@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المهام — Command</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080A;--glass:rgba(22,22,26,.72);--line:rgba(255,255,255,.07);--fg:#F2F2F5;--muted:#7E7E88;
+--accent:#A78BFA;--accent2:#7C5CFF;--gold:#F5C542;--ok:#3DD68C;--bad:#F2555A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Reem Kufi",system-ui,sans-serif}
+body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(124,92,255,.20),transparent 60%),radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.07),transparent 60%);background-attachment:fixed}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 50px}
+.cmd{display:flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--line);border-radius:15px;
+ padding:11px 13px;backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.cmd img{width:22px;height:22px;object-fit:contain}
+.cmd .inp{flex:1;font-size:12.5px;color:var(--muted)}
+.cmd .kbd{font-size:9.5px;color:#9C9CA6;border:1px solid var(--line);border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.03)}
+.hero{margin-top:14px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:17px;backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.hero .k{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.hero .v{font-size:34px;font-weight:700;letter-spacing:-1.6px;margin:4px 0 2px;background:linear-gradient(180deg,#fff,#B9A7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .s{font-size:11px;color:var(--muted)}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:11px;color:#C9C9D2;background:rgba(255,255,255,.045);border:1px solid var(--line);
+ border-radius:99px;padding:6px 11px;white-space:nowrap}
+.chip.on{color:#fff;background:linear-gradient(180deg,rgba(167,139,250,.30),rgba(124,92,255,.18));border-color:rgba(167,139,250,.45)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:12px;backdrop-filter:blur(14px);
+ display:flex;flex-direction:column;gap:7px;min-height:96px;position:relative;overflow:hidden;transition:transform .14s,border-color .14s}
+.tile:active{transform:scale(.985)}
+.tile .h{display:flex;align-items:center;gap:6px}
+.tile .d{width:6px;height:6px;border-radius:50%}
+.tile .t{font-size:12.5px;line-height:1.4;flex:1}
+.tile .f{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}
+.tile .n{font-variant-numeric:tabular-nums}
+.tile.done{border-color:rgba(61,214,140,.22)}
+.tile.block{border-color:rgba(242,85,90,.20)}
+.tile.sched{border-color:rgba(245,197,66,.20)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%);pointer-events:none}
+.sec{margin-top:20px;display:flex;align-items:center;gap:8px}
+.sec h2{font-size:11.5px;color:var(--muted);margin:0;font-weight:600;letter-spacing:.4px}
+.sec .ln{flex:1;height:1px;background:var(--line)}
+.accs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.arow{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 13px;backdrop-filter:blur(14px)}
+.arow .nm{font-size:12.5px;flex:1}
+.arow .pl{font-size:10px;color:var(--muted)}
+.arow .pc{font-size:12px;font-variant-numeric:tabular-nums;color:#C9B6FF}
+.arow .ring{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--accent) var(--p),rgba(255,255,255,.07) 0);display:grid;place-items:center;flex:none}
+.arow .ring b{width:19px;height:19px;border-radius:50%;background:#0C0C10;display:grid;place-items:center;font-size:8px;color:#C9C9D2}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs a{flex:1;text-align:center;font-size:11.5px;color:var(--muted);text-decoration:none;padding:9px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.tabs a.on{color:#fff;background:linear-gradient(180deg,rgba(167,139,250,.26),rgba(124,92,255,.14));border-color:rgba(167,139,250,.4)}
+.fl{background:var(--glass);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;backdrop-filter:blur(14px)}
+.flr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.flr:last-child{border-bottom:0}
+.flr .e{font-size:10.5px;color:var(--muted);direction:ltr}
+.flr .b{font-size:13.5px;font-variant-numeric:tabular-nums;color:#E7E7EE}
+</style></head><body><div class="wrap">
+<div class="cmd"><img src="./logo-gold.png" alt=""><span class="inp">المهام اليومية</span><span class="kbd" id="date">—</span></div>
+<div class="hero">
+  <div class="k"><span>التقدّم النهاردة</span><span id="pct">0%</span></div>
+  <div class="v"><span id="dn">0</span> <span style="font-size:15px;color:#7E7E88;letter-spacing:0">/ <span id="tt">41</span></span></div>
+  <div class="s">خطة اتنفذت من إجمالي اليوم</div>
+  <div class="bar"><i id="pb" style="width:0%"></i></div>
+</div>
+<div class="tabs" id="tabs"><a href="?v=tasks" class="on">المهام</a><a href="?v=accounts">الحسابات</a><a href="?v=flow">الأرصدة</a></div>
+<div class="chips" id="chips"></div>
+<div id="main"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search), view=q.get('v')||'tasks';
+const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
+fetch('./matrix.json?x='+Date.now()).then(r=>r.json()).then(async m=>{
+  const v=await fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}}));
+  const f=await fetch('./flow.json?x='+Date.now()).then(r=>r.json()).catch(()=>({}));
+  const all=m.accounts.flatMap(a=>a.tasks), done=all.filter(t=>t.done).length, pct=Math.round(done/all.length*100);
+  date.textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+  dn.textContent=ar(done); tt.textContent=ar(all.length); pb.style.width=pct+'%'; pct.textContent=pct+'%';
+  [...tabs.children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
+  const st=t=>t.status||(t.done?'done':'pending');
+  const main=document.getElementById('main');
+  if(view==='tasks'){
+    const chips=document.getElementById('chips');
+    chips.innerHTML='<span class="chip on">كل الحسابات</span>'+m.accounts.map(a=>'<span class="chip">'+a.name+'</span>').join('');
+    let html='';
+    m.accounts.forEach(acc=>{
+      html+='<div class="sec"><h2>'+acc.name+'</h2><span class="ln"></span></div><div class="grid">';
+      acc.tasks.forEach(t=>{
+        const s=st(t), vv=t.content_id&&v.items[t.content_id];
+        html+='<div class="tile '+s+'" '+(t.url?'data-url="'+t.url+'"':'')+'>'+
+          '<div class="h"><span class="d" style="background:'+(s==='done'?'#3DD68C':s==='blocked'?'#F2555A':s==='scheduled'?'#F5C542':'#4A4A55')+'"></span>'+
+          '<span class="t">'+t.title+'</span></div>'+
+          '<div class="f"><span>'+(s==='done'?'تم':s==='blocked'?'متعطّل':s==='scheduled'?'متجدول':'لم يتم')+'</span>'+(vv?'<span class="n">'+ar(vv.views)+'</span>':'')+'</div></div>';
+      });
+      html+='</div>';
+    });
+    main.innerHTML=html;
+    main.querySelectorAll('[data-url]').forEach(e=>e.onclick=()=>window.open(e.dataset.url,'_blank'));
+  } else if(view==='accounts'){
+    main.innerHTML='<div class="accs">'+m.accounts.map(acc=>{
+      const d=acc.tasks.filter(t=>t.done).length, p=Math.round(d/acc.tasks.length*100);
+      return '<div class="arow"><span class="ring" style="--p:'+p+'%"><b>'+p+'</b></span><span class="nm">'+acc.name+'<br><span class="pl">'+acc.platform+'</span></span><span class="pc">'+ar(d)+'/'+ar(acc.tasks.length)+'</span></div>';
+    }).join('')+'</div>';
+  } else {
+    main.innerHTML='<div class="sec"><h2>أرصدة Flow</h2><span class="ln"></span></div><div class="fl">'+
+      (f.accounts||[]).map(a=>'<div class="flr"><span class="e">'+a.email+'</span><span class="b">'+ar(a.balance)+'</span></div>').join('')+'</div>'+
+      '<div class="hero" style="margin-top:12px"><div class="k"><span>الإجمالي</span></div><div class="v">'+ar(f.total)+'</div><div class="s">'+(f.note||'')+'</div></div>';
+  }
+});
+</script></body></html>
