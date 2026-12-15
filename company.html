@@ -65,6 +65,7 @@ header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
   font-size:9.5px;color:#E7E7EE;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:opacity .2s}
 .lbl i{width:5px;height:5px;border-radius:99px;background:var(--idle);flex:0 0 auto}
 .lbl.sel{border-color:var(--accent);background:rgba(124,92,255,.28)}
+@media(max-width:899px){.lbl{font-size:11.5px;padding:3.5px 9px;gap:5px}.lbl i{width:6px;height:6px}}
 .lbl.hide{opacity:0;pointer-events:none}
 #hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);
   background:rgba(10,10,13,.6);border:1px solid var(--line);border-radius:99px;padding:4px 10px;backdrop-filter:blur(8px);white-space:nowrap}
@@ -454,19 +455,19 @@ function buildModel(data){
   // مكتب Flow
   const flow=(data.flow||[]).map(f=>({...f, days:daysTo(f.next_renewal)}));
   const flowTotalRow=(data.settings||[]).find(s=>s.key==='flow_total');
-  const flowPerson={id:'flow-mgr',dept:'flow',kind:'special',name:'متابع أرصدة Flow',short:'Flow',role:'متابع أرصدة الحسابات',
+  const flowPerson={id:'flow-mgr',dept:'flow',kind:'special',name:'متابع أرصدة Flow',short:'الأرصدة',role:'متابع أرصدة الحسابات',
     color:'#5AC8FA',tasks:[],current:null,stage:'monitor',seed:3};
   // مكتب HR
   const hires=data.hires||[];
-  const hrPerson={id:'hr-mgr',dept:'hr',kind:'special',name:'HR — التوظيف',short:'HR',role:'يوظّف نماذج AI ويوزّعها',
+  const hrPerson={id:'hr-mgr',dept:'hr',kind:'special',name:'HR — التوظيف',short:'التوظيف',role:'يوظّف نماذج AI ويوزّعها',
     color:'#F5C542',tasks:[],current:null,stage:'create',seed:5};
   const specials=[
-    {id:'flow',name:'مكتب أرصدة Flow',short:'Flow',color:'#5AC8FA',people:[flowPerson],flow,
+    {id:'flow',name:'مكتب أرصدة Flow',short:'الأرصدة',color:'#5AC8FA',people:[flowPerson],flow,
       total:flow.length,done:flow.filter(f=>f.balance>0).length,blocked:flow.filter(f=>f.balance<=0).length,pending:0,scheduled:0,pct:0,
-      notes:[],manager:flowPerson,accounts:[],flowTotal:flowTotalRow?flowTotalRow.value:null,isSpecial:'flow'},
-    {id:'hr',name:'مكتب التوظيف HR',short:'HR',color:'#F5C542',people:[hrPerson],hires,hiresMissing:!!data.hiresMissing,
+      notes:[],manager:flowPerson,accounts:[],flowTotal:flowTotalRow?flowTotalRow.value:null,isSpecial:'flow',unit:'رصيد'},
+    {id:'hr',name:'مكتب التوظيف HR',short:'التوظيف',color:'#F5C542',people:[hrPerson],hires,hiresMissing:!!data.hiresMissing,
       total:hires.length,done:hires.filter(h=>String(h.status||'').toLowerCase().indexOf('active')>=0).length,
-      blocked:0,pending:hires.length,scheduled:0,pct:0,notes:[],manager:hrPerson,accounts:[],isSpecial:'hr'}
+      blocked:0,pending:hires.length,scheduled:0,pct:0,notes:[],manager:hrPerson,accounts:[],isSpecial:'hr',unit:'نموذج'}
   ];
 
   const kpi={day,isToday:day===today,total:Object.keys(cellBy).length,done:0,pending:0,scheduled:0,blocked:0};
@@ -514,7 +515,7 @@ function renderChips(M){
     const b=document.createElement('button');
     b.className='chip'; b.dataset.dept=d.id;
     b.innerHTML='<i style="background:'+d.color+'"></i>'+esc(d.short)
-      +' <span style="color:var(--muted);font-size:9px">'+(d.isSpecial?d.total:d.done+'/'+d.total)+'</span>';
+      +' <span style="color:var(--muted);font-size:9px">'+(d.isSpecial?d.total+' '+(d.unit||''):d.done+'/'+d.total)+'</span>';
     b.onclick=()=>selectDept(d.id);
     box.appendChild(b);
   });
@@ -525,7 +526,7 @@ function renderMobileList(M){
   M.depts.concat(M.specials).forEach(d=>{
     const b=document.createElement('button'); b.className='mrow2';
     const right=d.isSpecial
-      ? '<span class="st2" style="color:var(--accent)">'+d.total+'</span>'
+      ? '<span class="st2" style="color:var(--accent)">'+d.total+' '+(d.unit||'')+'</span>'
       : '<span class="st2" style="color:'+(d.blocked?'var(--bad)':'var(--ok)')+'">'+(d.blocked?d.blocked+' متعطل':'تمام')+'</span>'
         +'<span class="pb2"><i style="width:'+d.pct+'%;background:'+d.color+'"></i></span>'
         +'<span class="st2" style="color:var(--muted)">'+d.done+'/'+d.total+'</span>';
@@ -845,14 +846,44 @@ function finalizeStatic(){
 
 /* ---------- لافتات الأقسام (canvas) ---------- */
 function signTexture(text,color){
-  const c=document.createElement('canvas'); c.width=512; c.height=128;
+  const c=document.createElement('canvas'); c.width=1024; c.height=256;
   const g=c.getContext('2d');
-  g.fillStyle='#15151B'; g.fillRect(0,0,512,128);
-  g.fillStyle=color; g.fillRect(0,0,14,128);
-  g.fillStyle='#F4F1EA'; g.font='600 46px "Reem Kufi", system-ui, sans-serif';
+  g.fillStyle='#15151B'; g.fillRect(0,0,1024,256);
+  g.fillStyle=color; g.fillRect(0,0,26,256);
+  g.fillStyle='#F4F1EA'; g.font='600 92px "Reem Kufi", system-ui, sans-serif';
   g.textAlign='right'; g.textBaseline='middle';
-  g.fillText(text, 486, 66);
+  g.fillText(text, 972, 132);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function slideTexture(title,sub,color){
+  const c=document.createElement('canvas'); c.width=512; c.height=256;
+  const g=c.getContext('2d');
+  const grd=g.createLinearGradient(0,0,0,256); grd.addColorStop(0,'#2A3650'); grd.addColorStop(1,'#1B2233');
+  g.fillStyle=grd; g.fillRect(0,0,512,256);
+  g.fillStyle=color; g.fillRect(0,0,512,9);
+  g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='#F4F1EA'; g.font='600 38px "Reem Kufi", system-ui, sans-serif';
+  g.fillText(title,256,96);
+  g.fillStyle=color; g.font='600 62px "Reem Kufi", system-ui, sans-serif';
+  g.fillText(sub,256,178);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function screenMesh(title,sub,color,x,y,z,ry,w){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w||2.7,(w||2.7)*0.5),
+    new THREE.MeshBasicMaterial({map:slideTexture(title,sub,color)}));
+  m.position.set(x,y,z); m.rotation.y=ry||0; scene.add(m); return m;
+}
+function floorLabel(text,color,x,z,w){
+  const c=document.createElement('canvas'); c.width=1024; c.height=192;
+  const g=c.getContext('2d');
+  g.clearRect(0,0,1024,192);
+  g.fillStyle=color; g.font='600 86px "Reem Kufi", system-ui, sans-serif';
+  g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(text,512,100);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w||3.4,(w||3.4)*0.1875),
+    new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
+  m.rotation.x=-Math.PI/2; m.position.set(x,0.03,z); scene.add(m); return m;
 }
 function addSign(text,color,x,y,z,ry,w){
   const mat=new THREE.MeshBasicMaterial({map:signTexture(text,color)});
@@ -877,6 +908,8 @@ const HALL={x:3.7,z:-4.4,seats:[[2.3,-5.4],[3.7,-5.5],[5.1,-5.4],[2.3,-3.3],[3.7
 const ANALYTICS={x:8.3,z:-0.6,stand:{x:7.5,z:-0.6}};
 const PRINT={x:0.2,z:5.7,stand:{x:0.2,z:5.0}};
 const HRDESK={x:4.4,z:2.4}, FLOWDESK={x:7.0,z:2.4};
+const TRAIN={x:4.9,z:-0.4,seats:[]};
+const OPS={x:10.05,z:-1.5};
 const LOUNGE={x:4.6,z:5.5}, KITCHEN={x:9.4,z:4.6}, TERRACE={x:1.4,z:6.2};
 
 /* ---------- الأرضيات والمناطق ---------- */
@@ -906,13 +939,15 @@ function buildFloors(){
   // قاعة: خشب
   zonePlane(5.2,4.2,PAL.wood,HALL.x,HALL.z,0.01);
   // استراحة: سجاد
-  zonePlane(4.4,3.2,0x8C8FA6,LOUNGE.x,LOUNGE.z,0.009,0.55);
+  zonePlane(5.8,3.6,0x8C8FA6,LOUNGE.x-0.4,LOUNGE.z,0.009,0.55);
   // مطبخ: بلاط
   zonePlane(3.0,4.6,0xDCE3E6,KITCHEN.x,KITCHEN.z,0.009);
   // تراس: خشب خارجي
   zonePlane(3.8,2.0,PAL.deck,TERRACE.x,TERRACE.z,0.012);
   // منطقة التحليلات
   zonePlane(2.6,3.0,0xDCD6E8,ANALYTICS.stand.x,ANALYTICS.stand.z,0.009);
+  // قاعة تدريب النماذج: أرضية رمادية باردة
+  zonePlane(4.6,3.4,0xCFD6E4,TRAIN.x,TRAIN.z+0.6,0.009);
 }
 
 /* ---------- الحوائط والزجاج ---------- */
@@ -941,7 +976,8 @@ function buildWalls(){
   bx(0.1,1.5,0.1,0x6B6660,HALL.x+0.6,0.75,HALL.z+2.1);
   bx(1.3,0.1,0.1,0x6B6660,HALL.x,1.5,HALL.z+2.1);
   // حيطة التحليلات
-  bx(0.24,1.7,3.4,0x22222A,ANALYTICS.x,0.85,ANALYTICS.z);
+  bx(0.24,1.7,3.4,PAL.deskPanel,ANALYTICS.x,0.85,ANALYTICS.z);
+  bx(0.06,1.5,3.2,0x1C1C24,ANALYTICS.x-0.16,0.9,ANALYTICS.z);
   for(let i=0;i<3;i++){
     glowPlane(0.9,0.55,[0x6E86C8,0x7FC0A8,0xC2A87A][i],ANALYTICS.x-0.14,1.15,ANALYTICS.z-1.0+i*1.0,-Math.PI/2);
   }
@@ -951,6 +987,16 @@ function buildWalls(){
 function chair(x,z,ry,color){
   bx(0.42,0.05,0.42,color,x,0.44,z,ry);
   bx(0.42,0.34,0.05,color,x,0.62,z+0.2,ry);
+  cy(0.035,0.035,0.4,8,PAL.metal,x,0.22,z);
+  for(let i=0;i<5;i++){
+    const a=(i/5)*Math.PI*2;
+    bx(0.05,0.04,0.2,PAL.dark,x+Math.sin(a)*0.12,0.05,z+Math.cos(a)*0.12,a);
+    bx(0.05,0.06,0.05,0x1A1A20,x+Math.sin(a)*0.22,0.03,z+Math.cos(a)*0.22);
+  }
+}
+function chairFace(x,z,dir,color){
+  bx(0.42,0.05,0.42,color,x,0.44,z);
+  bx(0.42,0.34,0.05,color,x,0.62,z+0.2*dir);
   cy(0.035,0.035,0.4,8,PAL.metal,x,0.22,z);
   for(let i=0;i<5;i++){
     const a=(i/5)*Math.PI*2;
@@ -1010,9 +1056,10 @@ function buildFurniture(){
       glowPlane(0.3,0.18,new THREE.Color(ADVISORS[i].color).lerp(new THREE.Color(0x2A2A33),0.35).getHex(),
         sx,0.75,c.bench.z+0.72,Math.PI);
     }
-    bx(0.07,1.42,0.07,PAL.metal,c.xc-1.05,0.71,c.zc-1.62);
-    addSign(d.name,d.color,c.xc,1.5,c.zc-1.6,0,2.0);
-    bx(2.1,0.05,0.05,PAL.metal,c.xc,1.44,c.zc-1.61);
+    bx(0.07,1.62,0.07,PAL.metal,c.xc-1.35,0.81,c.zc-1.62);
+    bx(0.07,1.62,0.07,PAL.metal,c.xc+1.35,0.81,c.zc-1.62);
+    addSign(d.name,d.color,c.xc,1.78,c.zc-1.6,0,2.9);
+    bx(3.0,0.05,0.05,PAL.metal,c.xc,1.62,c.zc-1.61);
   });
   // قاعة المديرين
   bx(2.6,0.09,1.25,PAL.deskTop,HALL.x,0.74,HALL.z);
@@ -1025,8 +1072,50 @@ function buildFurniture(){
   // مكتب HR و Flow
   desk(HRDESK.x,HRDESK.z,0xF5C542,true); chair(HRDESK.x,HRDESK.z-0.55,0,0x6A6040);
   desk(FLOWDESK.x,FLOWDESK.z,0x5AC8FA,true); chair(FLOWDESK.x,FLOWDESK.z-0.55,0,0x3E5A66);
-  addSign('HR',0xF5C542,HRDESK.x,1.5,HRDESK.z-0.95,0,0.8);
-  addSign('Flow',0x5AC8FA,FLOWDESK.x,1.5,FLOWDESK.z-0.95,0,0.9);
+  addSign('مكتب التوظيف HR',0xF5C542,HRDESK.x,1.62,HRDESK.z-0.95,0,1.7);
+  addSign('مكتب أرصدة Flow',0x5AC8FA,FLOWDESK.x,1.62,FLOWDESK.z-0.95,0,1.7);
+  bx(0.05,1.5,0.05,PAL.metal,HRDESK.x-0.8,0.75,HRDESK.z-0.9);
+  bx(0.05,1.5,0.05,PAL.metal,FLOWDESK.x-0.8,0.75,FLOWDESK.z-0.9);
+
+  /* ----- قاعة تدريب النماذج: الكراسي بعدد النماذج المرشّحة الحقيقي ----- */
+  const sp=(APP.model&&APP.model.specials)||[];
+  const hrU=sp.find(s=>s.id==='hr'), flU=sp.find(s=>s.id==='flow');
+  const candN=hrU?hrU.total:0, flowN=flU?flU.total:0;
+  // شاشة القاعة (الوش للكراسي، وضهرها معلّق عليه لوحة باسم القاعة من ناحية الكاميرا)
+  bx(3.0,1.6,0.1,0x3A3F4C,TRAIN.x,1.05,TRAIN.z+1.98);
+  screenMesh('قاعة تدريب النماذج',candN?candN+' نموذج مرشّح':'مفيش نماذج',0x6E86C8,TRAIN.x,1.05,TRAIN.z+1.92,Math.PI,2.7);
+  glowPlane(2.5,1.15,PAL.deskPanel,TRAIN.x,1.08,TRAIN.z+2.04,0);
+  addSign('قاعة تدريب النماذج',0x6E86C8,TRAIN.x,1.5,TRAIN.z+2.05,0,2.2);
+  addSign(candN?candN+' نموذج مرشّح للتدريب':'مفيش نماذج مسجّلة',0x9BE0B4,TRAIN.x,0.82,TRAIN.z+2.05,0,1.7);
+  floorLabel('قاعة تدريب النماذج · '+(candN?candN+' نموذج':''),0x6E86C8,TRAIN.x-2.9,TRAIN.z+0.3,3.0);
+  addSign('قاعة تدريب النماذج',0x6E86C8,TRAIN.x,2.02,TRAIN.z+1.99,Math.PI,2.5);
+  addSign(candN?candN+' نموذج مرشّح':'مفيش نماذج مسجّلة',0x9BE0B4,TRAIN.x,0.42,TRAIN.z+1.99,Math.PI,1.6);
+  // منصة صغيرة
+  bx(1.0,0.12,0.5,PAL.deskTop,TRAIN.x+1.95,0.55,TRAIN.z+1.15);
+  bx(0.42,0.52,0.42,PAL.deskPanel,TRAIN.x+1.95,0.26,TRAIN.z+1.15);
+  bx(0.16,0.2,0.03,0x1B1D24,TRAIN.x+1.95,0.72,TRAIN.z+1.05);
+  // كراسي: صفوف 4 + 5 + 5 = 14
+  const trRows=[[4,0.55],[5,-0.32],[5,-1.19]];
+  trRows.forEach(([n,rz])=>{
+    for(let k=0;k<n;k++){
+      const sx=TRAIN.x+(k-(n-1)/2)*0.94;
+      chairFace(sx,rz,-1,0x4E5570); TRAIN.seats.push([sx,rz]);
+    }
+  });
+  // طاولة المدرب + نبات
+  cy(0.34,0.36,0.06,16,PAL.deskTop,TRAIN.x-2.0,0.72,TRAIN.z-1.5);
+  cy(0.06,0.07,0.7,10,PAL.metal,TRAIN.x-2.0,0.36,TRAIN.z-1.5);
+  plant(TRAIN.x+2.35,TRAIN.z-1.7,0.9);
+
+  /* ----- لوحة العمليات على الحيطة الشرقية: أرقام حقيقية ----- */
+  const kpi=(APP.model&&APP.model.kpi)||{total:0,blocked:0};
+  bx(0.12,1.7,3.9,0x1C1C24,OPS.x+0.06,1.0,OPS.z);
+  addSign('لوحة العمليات',0x7C5CFF,OPS.x-0.02,1.98,OPS.z,-Math.PI/2,2.2);
+  const opsCards=[[kpi.total+' مهمة',0x9BE0B4,OPS.z-1.05,1.5],[kpi.blocked+' متعطّلة',0xF2757A,OPS.z+1.05,1.5],
+                  [candN+' نموذج',0xF5C542,OPS.z-1.05,0.78],[flowN+' رصيد',0x5AC8FA,OPS.z+1.05,0.78]];
+  opsCards.forEach(([t,c,z,y])=>addSign(t,c,OPS.x-0.02,y,z,-Math.PI/2,1.5));
+  // طاولة مراقبة صغيرة تحت اللوحة
+  desk(OPS.x-0.95,OPS.z,0x5AC8FA,false); chair(OPS.x-0.95,OPS.z-0.62,0,0x3E5A66);
   // استراحة
   sofa(LOUNGE.x-1.6,LOUNGE.z,Math.PI/2,PAL.fabric);
   sofa(LOUNGE.x+1.6,LOUNGE.z,-Math.PI/2,PAL.fabric);
@@ -1054,8 +1143,15 @@ function buildFurniture(){
   bx(0.34,0.3,0.4,PAL.deskPanel,PRINT.x,0.15,PRINT.z);
   glowPlane(0.2,0.08,0x3DD68C,PRINT.x,0.78,PRINT.z+0.29,0);
   addSign('نشر',0x9BE0B4,PRINT.x,1.45,PRINT.z+0.6,0,0.8);
+  // ركن مناقشة صغير (كرسيين + ترابيزة) في الفراغ قبل الاستراحة
+  const TALK={x:2.4,z:4.2};
+  chairFace(TALK.x-0.85,TALK.z,1,0x6E7891);
+  chairFace(TALK.x+0.85,TALK.z,-1,0x6E7891);
+  cy(0.3,0.32,0.06,14,PAL.wood,TALK.x,0.52,TALK.z);
+  cy(0.05,0.06,0.5,8,PAL.metal,TALK.x,0.26,TALK.z);
+  cy(0.09,0.08,0.12,10,0xD8D2C6,TALK.x+0.1,0.6,TALK.z-0.08);
   // نباتات
-  [[-10,-6.2],[-10,6.4],[10,-6.4],[10,6.4],[-0.6,-6.3],[6.4,-6.2],[2.2,6.4],[-5.6,6.5]].forEach(([x,z])=>plant(x,z,1));
+  [[-10,-6.2],[-10,6.4],[10,-6.4],[10,6.4],[-0.6,-6.3],[6.4,-6.2],[2.2,6.4],[-5.6,6.5],[0.6,3.2],[7.9,3.4],[9.6,-4.6],[1.2,-2.6]].forEach(([x,z])=>plant(x,z,1));
 }
 
 /* ---------- شبكة المشي ---------- */
@@ -1148,6 +1244,16 @@ function buildBlockers(){
   addBlocker(TERRACE.x,TERRACE.z+1.0,3.9,0.15,0.02);
   addBlocker(TERRACE.x-1.9,TERRACE.z,0.15,2.0,0.02);
   addBlocker(TERRACE.x+1.9,TERRACE.z,0.15,2.0,0.02);
+  // قاعة التدريب
+  addBlocker(TRAIN.x,TRAIN.z+1.98,3.1,0.2,0.03);
+  addBlocker(TRAIN.x+1.95,TRAIN.z+1.15,1.0,0.5,0.03);
+  TRAIN.seats.forEach(([x,z])=>addBlocker(x,z,0.44,0.44,0.02));
+  addBlocker(TRAIN.x-2.0,TRAIN.z-1.5,0.7,0.7,0.03);
+  // لوحة العمليات + طاولتها
+  addBlocker(OPS.x+0.06,OPS.z,0.3,3.9,0.03);
+  addBlocker(OPS.x-0.95,OPS.z,1.0,0.6,0.02);
+  addBlocker(OPS.x-0.95,OPS.z-0.62,0.44,0.44,0.02);
+  addBlocker(2.4,4.2,2.2,0.7,0.04);
   addBlocker(0.2,0.9,-1,0,0); // لا شيء
   addBlocker(-0.2,-6.9,20.4,0.3,0.05);
   addBlocker(10.3,-3.2,0.3,7.2,0.05);
