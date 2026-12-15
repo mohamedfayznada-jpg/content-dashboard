@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-15",
+  "updated_at": "2026-12-15T16:10:00+02:00",
+  "owner": "محمد فايز",
+  "targets": {
+    "reel": 500,
+    "episode": 2000,
+    "video": 1000
+  },
+  "notes": {
+    "تيك توك": "نفس محتوى يوتيوب في نفس المواعيد"
+  },
+  "accounts": [
+    {
+      "id": "fb-story",
+      "name": "«الرواية الأخيرة»",
+      "platform": "فيسبوك",
+      "section": "فيسبوك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-1",
+          "id": "fb-story-1"
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-2",
+          "id": "fb-story-2"
+        },
+        {
+          "title": "فيديو عرضي ١ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-3",
+          "id": "fb-story-3"
+        },
+        {
+          "title": "فيديو عرضي ٢ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-4",
+          "id": "fb-story-4"
+        }
+      ]
+    },
+    {
+      "id": "fb-datum",
+      "name": "المنتج الهندسي Datum",
+      "platform": "فيسبوك",
+      "section": "فيسبوك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-1",
+          "id": "fb-datum-1"
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-2",
+          "id": "fb-datum-2"
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": true,
+          "url": null,
+          "content_id": "fb-datum-3",
+          "id": "fb-datum-3"
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-4",
+          "id": "fb-datum-4"
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-5",
+          "id": "fb-datum-5"
+        }
+      ]
+    },
+    {
+      "id": "yt-horror",
+      "name": "رعب مصري",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-1",
+          "id": "yt-horror-1"
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": true,
+          "url": null,
+          "content_id": "yt-horror-2",
+          "id": "yt-horror-2"
+        },
+        {
+          "title": "فيديو عرضي ١ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-3",
+          "id": "yt-horror-3"
+        },
+        {
+          "title": "فيديو عرضي ٢ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-4",
+          "id": "yt-horror-4"
+        }
+      ]
+    },
+    {
+      "id": "yt-datum",
+      "name": "Datum الهندسية",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": "https://www.youtube.com/@datum_engineering",
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-1",
+          "id": "yt-datum-1"
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-2",
+          "id": "yt-datum-2"
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": true,
+          "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+          "content_id": "yt-datum-3",
+          "id": "yt-datum-3"
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-4",
+          "id": "yt-datum-4"
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": true,
+          "url": null,
+          "content_id": "yt-datum-5",
+          "id": "yt-datum-5"
+        }
+      ]
+    },
+    {
+      "id": "yt-lise",
+      "name": "Lise world",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": "https://www.youtube.com/@liseworld1",
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-1",
+          "id": "yt-lise-1"
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": true,
+          "url": null,
+          "content_id": "yt-lise-2",
+          "id": "yt-lise-2"
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-3",
+          "id": "yt-lise-3"
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-4",
+          "id": "yt-lise-4"
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-5",
+          "id": "yt-lise-5"
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-6",
+          "id": "yt-lise-6"
+        }
+      ]
+    },
+    {
+      "id": "yt-athar",
+      "name": "أثر باقي",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": null,
+      "tasks": [
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-athar-1",
+          "id": "yt-athar-1"
+        }
+      ]
+    },
+    {
+      "id": "tt-kids",
+      "name": "قناة الأطفال",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1"
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2"
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3"
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4"
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5"
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-6",
+          "id": "tt-kids-6"
+        }
+      ]
+    },
+    {
+      "id": "tt-horror",
+      "name": "قناة الرعب",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1"
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2"
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3"
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4"
+        }
+      ]
+    },
+    {
+      "id": "tt-datum",
+      "name": "المنتج الهندسي",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1"
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2"
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3"
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4"
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5"
+        }
+      ]
+    },
+    {
+      "id": "tt-athar",
+      "name": "ريل «أثر باقي»",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1"
+        }
+      ]
+    }
+  ]
+}
