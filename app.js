@@ -1,0 +1,205 @@
+/* لوحة المهام اليومية — قراءة فقط من ملفات JSON في الريبو */
+const state = { matrix:null, views:{items:{}}, comments:{items:[]}, config:{}, local:[] };
+
+const $ = (s, r=document) => r.querySelector(s);
+const mk = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
+
+function arNum(n){ return (n==null||n==='') ? '—' : Number(n).toLocaleString('ar-EG'); }
+function shortNum(n){ if(n==null) return '—'; if(n<1000) return arNum(n); if(n<1e6) return (n/1000).toFixed(n<1e4?1:0).replace('.0','')+' ألف'; return (n/1e6).toFixed(1).replace('.0','')+' مليون'; }
+
+async function getJSON(path){
+  const res = await fetch(path + '?v=' + Date.now(), {cache:'no-store'});
+  if(!res.ok) throw new Error(path);
+  return res.json();
+}
+
+function fmtTime(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d)) return '—';
+  return d.toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'});
+}
+function hoursSince(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null; return (Date.now()-d.getTime())/36e5; }
+
+function taskById(accId, taskId){
+  const acc = state.matrix.accounts.find(a=>a.id===accId);
+  if(!acc) return {};
+  return { acc, task: acc.tasks.find(t=>t.id===taskId) };
+}
+
+function viewFor(task){ return task && task.content_id ? state.views.items[task.content_id] : null; }
+
+function render(){
+  const m = state.matrix;
+  $('#today').textContent = new Date(m.date + 'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const all = m.accounts.flatMap(a=>a.tasks);
+  const done = all.filter(t=>t.done).length;
+  $('#doneCount').textContent = arNum(done);
+  $('#totalCount').textContent = arNum(all.length);
+
+  const h = hoursSince(state.views.updated_at || m.updated_at);
+  const dot = $('#freshDot'), txt = $('#freshText');
+  if(h==null){ dot.className='dot'; txt.textContent='مفيش قراءة مشاهدات لسه'; }
+  else if(h<=3){ dot.className='dot ok'; txt.textContent='المشاهدات محدَّثة — آخر قراءة ' + fmtTime(state.views.updated_at); }
+  else { dot.className='dot stale'; txt.textContent='المشاهدات قديمة — آخر قراءة ' + fmtTime(state.views.updated_at); }
+  $('#updated').textContent = 'آخر تحديث للجدول: ' + fmtTime(m.updated_at);
+
+  const wrap = $('#matrix'); wrap.innerHTML='';
+  const sections = [...new Set(m.accounts.map(a=>a.section))];
+  sections.forEach(sec=>{
+    const accounts = m.accounts.filter(a=>a.section===sec);
+    const slots = Math.max(...accounts.map(a=>a.tasks.length));
+    const s = mk('section','section');
+    s.appendChild(mk('h2','section-title', sec));
+    if(m.notes && m.notes[sec]) s.appendChild(mk('p','section-note', m.notes[sec]));
+    const sc = mk('div','scroller');
+    accounts.forEach(acc=>{
+      const row = mk('div','row'); row.style.setProperty('--slots', slots);
+      const pct = Math.round(acc.tasks.filter(t=>t.done).length / acc.tasks.length * 100);
+      const label = mk('button','acc');
+      label.innerHTML = '<span class="acc-name">'+acc.name+'</span><span class="acc-plat">'+acc.platform+'</span>'+
+        '<span class="acc-bar"><i style="width:'+pct+'%"></i></span><span class="acc-pct">'+pct+'٪</span>';
+      if(acc.url){ label.onclick = ()=>window.open(acc.url,'_blank','noopener'); }
+      else { label.disabled = true; }
+      row.appendChild(label);
+      for(let i=0;i<slots;i++){
+        const t = acc.tasks[i];
+        if(!t){ row.appendChild(mk('div','cell empty')); continue; }
+        const v = viewFor(t);
+        const c = mk('button','cell'+(t.done?' done':''));
+        let extra = '';
+        if(v && v.views!=null) extra = '<span class="badge-views">'+shortNum(v.views)+' مشاهدة</span>';
+        c.innerHTML = '<span class="cell-title">'+t.title+'</span>'+
+          '<span class="cell-state">'+(t.done?'<span class="tick">✓</span>تم':'<span class="ring"></span>لم يتم')+'</span>'+extra;
+        c.onclick = ()=>openTask(acc.id, t.id);
+        row.appendChild(c);
+      }
+      sc.appendChild(row);
+    });
+    s.appendChild(sc);
+    wrap.appendChild(s);
+  });
+}
+
+function openTask(accId, taskId){
+  const {acc, task} = taskById(accId, taskId);
+  if(!acc||!task) return;
+  const v = viewFor(task);
+  const target = (state.matrix.targets||{})[task.type] || 0;
+  const views = v ? v.views : null;
+  const pct = (views!=null && target) ? Math.min(100, Math.round(views/target*100)) : null;
+  const cm = state.comments.items.filter(c=>c.task_id===taskId);
+  const localCm = state.local.filter(c=>c.task_id===taskId);
+
+  const body = $('#sheetBody'); body.innerHTML='';
+  body.appendChild(mk('h3','', task.title));
+  body.appendChild(mk('p','sub', acc.name + ' <span class="chip">'+acc.platform+'</span> <span class="chip">'+(task.done?'تم':'لم يتم')+'</span>'));
+
+  const link = mk(task.url?'a':'button','btn'+(task.url?'':' ghost'));
+  link.textContent = task.url ? 'افتح المحتوى ↗' : 'مفيش لينك لسه';
+  if(task.url){ link.href=task.url; link.target='_blank'; link.rel='noopener'; } else { link.disabled=true; }
+  body.appendChild(link);
+
+  const stats = mk('div','stats');
+  stats.innerHTML =
+    '<div class="stat"><b>'+shortNum(views)+'</b><span>مشاهدة</span></div>'+
+    '<div class="stat"><b>'+shortNum(v?v.likes:null)+'</b><span>لايك</span></div>'+
+    '<div class="stat"><b>'+shortNum(v?v.comments:null)+'</b><span>تعليق</span></div>';
+  body.appendChild(stats);
+
+  if(target){
+    const ach = mk('div','ach');
+    ach.innerHTML = '<div class="ach-head"><span>نسبة التحقيق</span><span>'+(pct==null?'—':pct+'٪')+' — الهدف '+shortNum(target)+'</span></div>'+
+      '<div class="ach-bar"><i style="width:'+(pct||0)+'%"></i></div>';
+    body.appendChild(ach);
+  }
+  body.appendChild(mk('p','sub','آخر قراءة للمشاهدات: '+fmtTime(v?v.fetched_at:null)+(v&&v.source?' — المصدر: '+v.source:'')));
+
+  const list = mk('div','cm-list');
+  if(!cm.length && !localCm.length) list.appendChild(mk('p','hint','مفيش تعليقات على المهمة دي'));
+  cm.forEach(c=>{
+    const d = mk('div','cm');
+    d.innerHTML = '<p>'+escapeHtml(c.text)+'</p><div class="meta"><span>'+fmtTime(c.at)+'</span><span class="st">'+(c.status==='done'?'اتنفذ':c.status==='read'?'اتقرأ':'وصل')+'</span></div>';
+    if(c.reply) d.innerHTML += '<p style="margin-top:8px;color:#cfc08a">رد: '+escapeHtml(c.reply)+'</p>';
+    list.appendChild(d);
+  });
+  localCm.forEach(c=>{
+    const d = mk('div','cm');
+    d.innerHTML = '<p>'+escapeHtml(c.text)+'</p><div class="meta"><span>'+fmtTime(c.at)+'</span><span class="st">'+(c.sent?'اتبعت':'لسه')+'</span></div>';
+    list.appendChild(d);
+  });
+  body.appendChild(mk('p','sub','التعليقات'));
+  body.appendChild(list);
+
+  const ta = mk('textarea'); ta.placeholder='اكتب تعليق أو تعليمات على المهمة دي…';
+  body.appendChild(ta);
+  const send = mk('button','btn','ابعت التعليق'); send.style.marginTop='10px';
+  const msg = mk('p','hint','');
+  send.onclick = async ()=>{
+    const text = ta.value.trim();
+    if(!text){ msg.className='hint err'; msg.textContent='اكتب حاجة الأول'; return; }
+    send.disabled = true; msg.className='hint'; msg.textContent='بيتبعت…';
+    const rec = {task_id:task.id, text, at:new Date().toISOString(), sent:false};
+    state.local.push(rec);
+    const ok = await sendComment(acc, task, text);
+    rec.sent = ok;
+    if(ok){ ta.value=''; msg.className='hint ok'; msg.textContent='وصل — هيظهر هنا بعد ما أقرأه وأكتب حالته'; }
+    else { msg.className='hint err'; msg.textContent='مش عارف أبعت دلوقتي. جرّب تاني أو ابعت التعليق في الشات.'; }
+    send.disabled = false;
+  };
+  body.appendChild(send); body.appendChild(msg);
+
+  $('#backdrop').hidden=false; $('#sheet').hidden=false;
+  document.body.style.overflow='hidden';
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function sendComment(acc, task, text){
+  const cfg = state.config || {};
+  if(!cfg.comment_endpoint || !cfg.access_key){
+    if(cfg.form_url){ window.open(cfg.form_url,'_blank','noopener'); return true; }
+    return false;
+  }
+  try{
+    const res = await fetch(cfg.comment_endpoint, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        access_key: cfg.access_key,
+        subject: 'تعليق مهمة — ' + acc.name + ' / ' + task.title,
+        from_name: cfg.owner || 'محمد فايز',
+        message: text,
+        task_id: task.id,
+        task_title: task.title,
+        account: acc.name,
+        platform: acc.platform,
+        day: state.matrix.date
+      })
+    });
+    const data = await res.json().catch(()=>({}));
+    return res.ok && data.success !== false;
+  }catch(e){ return false; }
+}
+
+function closeSheet(){
+  $('#sheet').hidden=true; $('#backdrop').hidden=true; document.body.style.overflow='';
+}
+$('#backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+(async function init(){
+  try{
+    const [matrix, views, comments, config] = await Promise.all([
+      getJSON('./matrix.json'),
+      getJSON('./views.json').catch(()=>({items:{}})),
+      getJSON('./comments.json').catch(()=>({items:[]})),
+      getJSON('./config.json').catch(()=>({}))
+    ]);
+    state.matrix = matrix; state.views = views || {items:{}}; state.comments = comments || {items:[]}; state.config = config || {};
+    render();
+  }catch(err){
+    $('#matrix').innerHTML = '<p style="color:#e0574f">مش قادر أحمّل بيانات الجدول. جرّب تحديث الصفحة.</p>';
+    console.error(err);
+  }
+})();
