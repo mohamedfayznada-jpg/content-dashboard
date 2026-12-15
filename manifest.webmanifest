@@ -1,0 +1,11 @@
+{
+  "name": "المهام اليومية — محمد فايز",
+  "short_name": "المهام",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}
