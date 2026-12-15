@@ -253,6 +253,24 @@ function openTask(accId, taskId){
   body.appendChild(mk('p','sub','التعليقات'));
   body.appendChild(list);
 
+  if(state.dbMode && SB.session){
+    const row = mk('div','btn-row');
+    ['done','pending'].forEach(st2=>{
+      const b = mk('button','btn'+(st==='done'&&st2==='done'?'':' ghost'));
+      b.textContent = st2==='done' ? '✓ علّم تم' : 'لم يتم';
+      b.onclick = async ()=>{
+        b.disabled = true;
+        try{
+          await sbSetCell(task.id, state.matrix.date, {status: st2, done_at: st2==='done'?new Date().toISOString():null});
+          task.status = st2; task.done = (st2==='done');
+          closeSheet(); render();
+        }catch(e){ b.disabled=false; alert('مش عارف أحفظ التغيير دلوقتي'); }
+      };
+      row.appendChild(b);
+    });
+    body.appendChild(row);
+  }
+
   const ta = mk('textarea'); ta.placeholder='اكتب تعليق أو تعليمات على المهمة دي…';
   body.appendChild(ta);
   const send = mk('button','btn','ابعت التعليق'); send.style.marginTop='10px';
@@ -263,7 +281,14 @@ function openTask(accId, taskId){
     send.disabled = true; msg.className='hint'; msg.textContent='بيتبعت…';
     const rec = {task_id:task.id, text, at:new Date().toISOString(), sent:false};
     state.local.push(rec);
-    const ok = await sendComment(acc, task, text);
+    let ok = await sendComment(acc, task, text);
+    if(state.dbMode && SB.session){
+      try{
+        await sbAddComment({task_id:task.id, task_title:task.title, body:text, author:'محمد فايز'});
+        state.comments.items.unshift({task_id:task.id, text, at:new Date().toISOString(), status:'read'});
+        ok = true;
+      }catch(e){ console.warn('db comment failed', e); }
+    }
     rec.sent = ok;
     if(ok){ ta.value=''; msg.className='hint ok'; msg.textContent='وصل — هيظهر هنا بعد ما أقرأه وأكتب حالته'; }
     else { msg.className='hint err'; msg.textContent='مش عارف أبعت دلوقتي. جرّب تاني أو ابعت التعليق في الشات.'; }

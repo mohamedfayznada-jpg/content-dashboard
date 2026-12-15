@@ -159,3 +159,46 @@ textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid #2a2a2a;
 .login-card button{margin-top:6px;background:#f5c542;color:#100e0a;border:0;border-radius:12px;
   padding:13px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .login-card button:disabled{opacity:.6}
+
+/* ===== نسختين ألوان (تحديث الإحساس مش الهوية) ===== */
+/* A — فحمي دافئ: أسطح بنّية غامقة، ذهبي مهدّى، تباين ناعم */
+html[data-theme="a"]{
+  --black:#0A0907; --panel:#141110; --panel2:#1B1713; --line:#2B241B;
+  --gold:#E7BE58; --gold-dim:#8A7031; --text:#F2ECE1; --muted:#9A8F7E;
+}
+html[data-theme="a"] body{background:
+  radial-gradient(120% 60% at 100% 0%, #1a1410 0%, transparent 55%),
+  radial-gradient(90% 50% at 0% 20%, #16110c 0%, transparent 50%), var(--black)}
+html[data-theme="a"] .counter{background:linear-gradient(180deg,#171208,#0e0b08);border-color:#3a2f1a;
+  box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(231,190,88,.14)}
+html[data-theme="a"] .acc,html[data-theme="a"] .cell,html[data-theme="a"] .idcard{
+  background:linear-gradient(180deg,#171310,#100d0b);border-color:#2b241b;
+  box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.03)}
+html[data-theme="a"] .titles h1{background:linear-gradient(180deg,#F3D485,#D9A93C);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="a"] .tab.active{background:linear-gradient(180deg,#2a2110,#1a150c);border-color:#6b5622;color:#F3D485}
+html[data-theme="a"] .section-title{border-bottom-color:#3a2f1a}
+
+/* B — ليلي بارد: أسود مزرق، ذهبي لامع، أسطح زجاجية */
+html[data-theme="b"]{
+  --black:#06070B; --panel:#0E1219; --panel2:#141A24; --line:#1F2733;
+  --gold:#F7CB4F; --gold-dim:#8F7833; --text:#EEF2F8; --muted:#8A95A5;
+}
+html[data-theme="b"] body{background:
+  radial-gradient(110% 55% at 90% -5%, #101a2b 0%, transparent 55%),
+  radial-gradient(80% 45% at 0% 25%, #0d1420 0%, transparent 50%), var(--black)}
+html[data-theme="b"] .counter{background:linear-gradient(180deg,#101722,#0a0e14);border-color:#3b4a5e;
+  box-shadow:0 12px 34px rgba(0,0,0,.6), inset 0 1px 0 rgba(247,203,79,.16)}
+html[data-theme="b"] .acc,html[data-theme="b"] .cell,html[data-theme="b"] .idcard{
+  background:linear-gradient(180deg,rgba(22,29,40,.92),rgba(12,16,23,.92));
+  border-color:#232d3b;backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-theme="b"] .titles h1{background:linear-gradient(180deg,#FFE08A,#F0B92F);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="b"] .tab.active{background:linear-gradient(180deg,#1d2532,#141b26);border-color:#6f7f96;color:#FFE08A}
+html[data-theme="b"] .section-title{border-bottom-color:#26313f}
+html[data-theme="b"] .acc-pct,html[data-theme="b"] .ach-bar i{filter:drop-shadow(0 0 6px rgba(247,203,79,.35))}
+
+/* لمسات مشتركة: مسافات وأنيميشن خفيف */
+.acc,.cell,.idcard,.tab,.btn{transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+.acc:active,.cell:active,.btn:active{transform:scale(.985)}
+.btn-row{display:flex;gap:8px;margin:12px 0 4px}
+.btn-row .btn{flex:1}

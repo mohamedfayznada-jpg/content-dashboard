@@ -96,7 +96,7 @@ async function sbSnapshot(day){
       }),
     })),
     views: { items: viewBy, checked_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    comments: { items: (comments||[]).map(c=>({task_id:c.task_id, task_title:c.task_title, body:c.body, author:c.author, created_at:c.created_at})) },
+    comments: { items: (comments||[]).map(c=>({task_id:c.task_id, task_title:c.task_title, text:c.body, at:c.created_at, author:c.author, status:'read'})) },
     flow: {
       updated_at: (flow&&flow[0]&&flow[0].reading_at) || null,
       total: flowTotal ? flowTotal.value.total : (flow||[]).reduce((s,a)=>s+Number(a.balance||0),0),
