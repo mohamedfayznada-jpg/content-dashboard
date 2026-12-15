@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المهام اليومية — محمد فايز</title>
 <meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=5">
+<link rel="stylesheet" href="./styles.css?v=6">
 <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
@@ -31,6 +34,13 @@
     <span id="freshText">جارٍ التحميل…</span>
   </div>
 
+  <nav class="tabs" id="tabs">
+    <a href="#tasks" data-view="tasks" class="tab active">المهام</a>
+    <a href="#accounts" data-view="accounts" class="tab">الحسابات</a>
+    <a href="#published" data-view="published" class="tab">نزل النهاردة</a>
+    <a href="#flow" data-view="flow" class="tab">الأرصدة</a>
+  </nav>
+
   <section class="idcard">
     <a class="idcard-img" href="./card.jpg" target="_blank" rel="noopener"><img src="./card.jpg" alt="كارت محمد فايز"></a>
     <div class="idcard-txt">
@@ -40,11 +50,21 @@
     </div>
   </section>
 
-  <main id="matrix" class="matrix"></main>
+  <div class="view" id="view-tasks">
+    <main id="matrix" class="matrix"></main>
+  </div>
 
-  <section id="flow" class="flowbox"></section>
+  <div class="view" id="view-accounts" hidden>
+    <section id="accounts" class="accounts"></section>
+  </div>
 
-  <section id="published" class="published"></section>
+  <div class="view" id="view-published" hidden>
+    <section id="published" class="published"></section>
+  </div>
+
+  <div class="view" id="view-flow" hidden>
+    <section id="flow" class="flowbox"></section>
+  </div>
 
   <footer class="foot">
     <span id="updated">—</span>
@@ -58,6 +78,6 @@
   <div id="sheetBody"></div>
 </section>
 
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=6"></script>
 </body>
 </html>

@@ -46,6 +46,7 @@ function render(){
 
   renderFlow();
   renderPublished();
+  renderAccounts();
   const wrap = $('#matrix'); wrap.innerHTML='';
   const sections = [...new Set(m.accounts.map(a=>a.section))];
   sections.forEach(sec=>{
@@ -98,6 +99,46 @@ function fmtRenewal(v){
   if(dayOf(d)===dayOf(new Date(now.getTime()+86400000))) return 'غدًا '+t;
   const day = new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d);
   return day+' '+t;
+}
+
+
+function renderAccounts(){
+  const host = $('#accounts'); if(!host) return;
+  const m = state.matrix; if(!m) return;
+  host.innerHTML='';
+  host.appendChild(mk('h2','section-title','الحسابات'));
+  const list = mk('div','acc-list');
+  m.accounts.forEach(acc=>{
+    const total = acc.tasks.length;
+    const done = acc.tasks.filter(t=>t.status==='done').length;
+    const sched = acc.tasks.filter(t=>t.status==='scheduled').length;
+    const blocked = acc.tasks.filter(t=>t.status==='blocked').length;
+    const pending = total - done - sched - blocked;
+    const pct = Math.round(done/total*100);
+    const card = mk('a','acc-card');
+    card.href = acc.url || '#';
+    if(!acc.url){ card.removeAttribute('href'); card.style.cursor='default'; }
+    card.innerHTML =
+      '<div class="acc-top"><b>'+escapeHtml(acc.name)+'</b><span class="acc-plat">'+escapeHtml(acc.platform)+'</span></div>'+
+      '<div class="acc-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="acc-stats">'+
+        '<span class="s-done">'+arNum(done)+' تم</span>'+
+        '<span class="s-sched">'+arNum(sched)+' متجدول</span>'+
+        '<span class="s-block">'+arNum(blocked)+' متعطّل</span>'+
+        '<span class="s-pend">'+arNum(pending)+' لم يتم</span>'+
+      '</div>'+
+      '<div class="acc-pct2">'+pct+'٪ من '+arNum(total)+'</div>';
+    list.appendChild(card);
+  });
+  host.appendChild(list);
+}
+
+function setView(name){
+  const views = ['tasks','accounts','published','flow'];
+  if(views.indexOf(name)<0) name='tasks';
+  views.forEach(v=>{ const el = document.getElementById('view-'+v); if(el) el.hidden = (v!==name); });
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.view===name));
+  window.scrollTo(0,0);
 }
 
 function renderFlow(){
@@ -268,6 +309,12 @@ function closeSheet(){
 }
 $('#backdrop').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+
+window.addEventListener('hashchange', ()=> setView((location.hash||'#tasks').slice(1)));
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+}
 
 (async function init(){
   try{
