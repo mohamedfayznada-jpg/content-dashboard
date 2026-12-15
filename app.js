@@ -37,13 +37,14 @@ function render(){
   $('#doneCount').textContent = arNum(done);
   $('#totalCount').textContent = arNum(all.length);
 
-  const h = hoursSince(state.views.updated_at || m.updated_at);
+  const h = hoursSince(state.views.updated_at);
   const dot = $('#freshDot'), txt = $('#freshText');
-  if(h==null){ dot.className='dot'; txt.textContent='مفيش قراءة مشاهدات لسه'; }
+  if(h==null){ dot.className='dot stale'; txt.textContent='مفيش قراءة مشاهدات لسه'; }
   else if(h<=3){ dot.className='dot ok'; txt.textContent='المشاهدات محدَّثة — آخر قراءة ' + fmtTime(state.views.updated_at); }
   else { dot.className='dot stale'; txt.textContent='المشاهدات قديمة — آخر قراءة ' + fmtTime(state.views.updated_at); }
   $('#updated').textContent = 'آخر تحديث للجدول: ' + fmtTime(m.updated_at);
 
+  renderPublished();
   const wrap = $('#matrix'); wrap.innerHTML='';
   const sections = [...new Set(m.accounts.map(a=>a.section))];
   sections.forEach(sec=>{
@@ -69,6 +70,7 @@ function render(){
         const c = mk('button','cell'+(t.done?' done':''));
         let extra = '';
         if(v && v.views!=null) extra = '<span class="badge-views">'+shortNum(v.views)+' مشاهدة</span>';
+        else if(t.done && !t.url) extra = '<span class="badge-nolink">اللينك لسه</span>';
         c.innerHTML = '<span class="cell-title">'+t.title+'</span>'+
           '<span class="cell-state">'+(t.done?'<span class="tick">✓</span>تم':'<span class="ring"></span>لم يتم')+'</span>'+extra;
         c.onclick = ()=>openTask(acc.id, t.id);
@@ -79,6 +81,25 @@ function render(){
     s.appendChild(sc);
     wrap.appendChild(s);
   });
+}
+
+
+function renderPublished(){
+  const host = $('#published'); if(!host) return;
+  const list = (state.matrix.published||[]);
+  host.innerHTML='';
+  if(!list.length) return;
+  host.appendChild(mk('h2','section-title','نزل النهاردة'));
+  const box = mk('div','pub-list');
+  list.forEach(item=>{
+    const v = item.content_id ? state.views.items[item.content_id] : null;
+    const a = mk('a','pub');
+    a.href = item.url; a.target='_blank'; a.rel='noopener';
+    a.innerHTML = '<span class="pub-main"><b>'+escapeHtml(item.title)+'</b><small>'+escapeHtml(item.platform)+'</small></span>'+
+      '<span class="pub-side">'+(v&&v.views!=null?shortNum(v.views)+' مشاهدة':'')+'<i>↗</i></span>';
+    box.appendChild(a);
+  });
+  host.appendChild(box);
 }
 
 function openTask(accId, taskId){
@@ -96,7 +117,7 @@ function openTask(accId, taskId){
   body.appendChild(mk('p','sub', acc.name + ' <span class="chip">'+acc.platform+'</span> <span class="chip">'+(task.done?'تم':'لم يتم')+'</span>'));
 
   const link = mk(task.url?'a':'button','btn'+(task.url?'':' ghost'));
-  link.textContent = task.url ? 'افتح المحتوى ↗' : 'مفيش لينك لسه';
+  link.textContent = task.url ? 'افتح المحتوى ↗' : 'اللينك لسه';
   if(task.url){ link.href=task.url; link.target='_blank'; link.rel='noopener'; } else { link.disabled=true; }
   body.appendChild(link);
 

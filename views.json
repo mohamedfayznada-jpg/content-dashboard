@@ -1,4 +1,13 @@
 {
-  "updated_at": null,
-  "items": {}
+  "updated_at": "2026-12-15T14:27:02+00:00",
+  "items": {
+    "yt-datum-3": {
+      "views": 6,
+      "source": "youtube",
+      "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+      "fetched_at": "2026-12-15T14:27:02+00:00"
+    }
+  },
+  "checked_at": "2026-12-15T14:27:02+00:00",
+  "ok_count": 1
 }

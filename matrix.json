@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T16:31:00+02:00",
+  "updated_at": "2026-12-15T16:38:00+02:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -430,6 +430,50 @@
           "id": "tt-athar-1"
         }
       ]
+    }
+  ],
+  "published": [
+    {
+      "title": "TPM ١٨ — «التنظيف مش تلميع»",
+      "platform": "يوتيوب · Datum",
+      "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+      "content_id": "yt-datum-3"
+    },
+    {
+      "title": "TPM ١٨ — «التنظيف مش تلميع»",
+      "platform": "فيسبوك · Datum",
+      "url": "https://www.facebook.com/reel/1557526916231634",
+      "content_id": "fb-datum-3"
+    },
+    {
+      "title": "لعنة الفراعنة",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+      "content_id": "yt-horror-2"
+    },
+    {
+      "title": "ريل الألوان",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/Heb1zbg3g6I",
+      "content_id": "yt-lise-2"
+    },
+    {
+      "title": "TPM ٥",
+      "platform": "يوتيوب · Datum",
+      "url": "https://youtube.com/shorts/7E1WvNwsOvs",
+      "content_id": null
+    },
+    {
+      "title": "أثر باقي ٢ — «الستر»",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/Avc9AwQFKhI",
+      "content_id": null
+    },
+    {
+      "title": "أثر باقي ٣ — «الإتقان»",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/-Y6FG9psWWM",
+      "content_id": null
     }
   ]
 }
