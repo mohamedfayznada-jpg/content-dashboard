@@ -52,6 +52,28 @@ async function boot(){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
   }
 }
+const SB_URL='https://vfxuclytapxjgxgbnprp.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
+function dayStr(d){const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
+async function setCell(taskId,status){
+  const day=dayStr(), now=new Date().toISOString();
+  const body=[{id:taskId+'@'+day,task_id:taskId,day:day,status:status,done_at:status==='done'?now:null,updated_at:now}];
+  const r=await fetch(SB_URL+'/rest/v1/task_cells?on_conflict=id',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('supabase '+r.status);
+}
+function rerender(){
+  ({home:renderHome,content:renderContent,tasks:renderTasks,accounts:renderAccounts,balances:renderBalances}[document.body.dataset.page]||renderHome)();
+}
+async function toggleDaily(id){
+  const t=(D.m.accounts||[]).flatMap(a=>a.tasks).find(x=>x.id===id); if(!t) return;
+  const next=stOf(t)==='done'?'pending':'done';
+  const prev=stOf(t);
+  t.status=next; t.done=next==='done'; rerender();
+  try{ await setCell(id,next); }
+  catch(e){ t.status=prev; t.done=prev==='done'; rerender(); alert('مش قادر أحفظ الحالة — جرّب تاني'); }
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-daily]');if(el)toggleDaily(el.getAttribute('data-daily'));});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-daily]');if(el){e.preventDefault();toggleDaily(el.getAttribute('data-daily'));}}});
 function counts(){
   const all=D.m.accounts.flatMap(a=>a.tasks), c={done:0,scheduled:0,blocked:0,pending:0};
   all.forEach(t=>c[stOf(t)]++); return {all,c,done:c.done,pct:Math.round(c.done/all.length*100)};
@@ -91,9 +113,9 @@ function postCard(a,t,vv){
     '<div class="acts"><a class="pri" href="'+esc(t.url||'#')+'" target="_blank" rel="noopener">افتح المحتوى ↗</a><a href="./tasks.html">المهمة</a></div></article>';
 }
 function taskRow(t){
-  const s=stOf(t);
-  const sub=s==='blocked'?('السبب: '+(t.blocker||'—')):s==='scheduled'?('مجدول '+(t.scheduled_at||'')):'';
-  return '<div class="task '+s+'"><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
+  const s=stOf(t), daily=t.type==='daily';
+  const sub=s==='blocked'?('السبب: '+(t.blocker||'—')):s==='scheduled'?('مجدول '+(t.scheduled_at||'')):(daily&&s!=='done'&&t.scheduled_at?('ميعاد '+(t.scheduled_at)+' · دوس عشان تعلّم خلص'):'');
+  return '<div class="task '+s+(daily?' tap':'')+'"'+(daily?' data-daily="'+esc(t.id)+'" role="button" tabindex="0"':'')+'><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
 }
 function flowCard(n){
   const accs=D.f.accounts||[];

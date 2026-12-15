@@ -123,3 +123,7 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#DCE6F3 0,transparent 
 .pill{font-size:9.5px;padding:3px 8px;border-radius:99px;background:#EEF1F6;color:#63738A}
 .pill.ok{background:var(--mint);color:#1E6B58}.pill.warn{background:#FDF0CF;color:#8A6608}.pill.bad{background:#FBE0DE;color:#A93B35}
 .empty{text-align:center;font-size:11px;color:var(--ink2);padding:18px 0}
+
+.task.tap{cursor:pointer;border-radius:10px;padding-left:6px;padding-right:6px;margin:0 -6px}
+.task.tap:active{background:rgba(90,200,250,.10)}
+.task.tap .st{text-decoration:underline dotted}
