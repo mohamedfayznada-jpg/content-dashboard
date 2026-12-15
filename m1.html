@@ -60,7 +60,8 @@ html,body{margin:0;background:
 .nav a.on{color:#2E6E63}
 .nav .ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:transparent}
 .nav a.on .ico{background:#DCEFE9}
-</style></head><body><div class="wrap">
+html{scroll-behavior:smooth}
+</style></head><body id="top"><div class="wrap">
 <div class="hello">
   <span class="ava"><img src="./portrait.jpg" alt="محمد فايز" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span>
   <div class="tx"><h1>مساء الخير يا محمد</h1><p id="today">—</p></div>
@@ -77,17 +78,17 @@ html,body{margin:0;background:
   <div class="stat card peach"><div class="ic">!</div><div class="l">متعطّل</div><div class="v" id="sBlock">0</div><div class="s">محتاجة حل</div></div>
   <div class="stat card lav"><div class="ic">○</div><div class="l">لم يتم</div><div class="v" id="sPend">0</div><div class="s">لسه فاضلة</div></div>
 </div>
-<div class="card sec"><h2>مشاهدات المحتوى <span>آخر قراءة <i id="upd">—</i></span></h2><div class="bars" id="bars"></div></div>
+<div class="card sec" id="views"><h2>مشاهدات المحتوى <span>آخر قراءة <i id="upd">—</i></span></h2><div class="bars" id="bars"></div></div>
 <div class="card sec"><h2>توزيع الشغل</h2>
   <div class="donut"><svg width="104" height="104" viewBox="0 0 42 42" id="dnt"></svg><div class="leg" id="leg"></div></div>
 </div>
-<div class="card sec"><h2>أرصدة Flow <span id="ftotal">—</span></h2><div id="flow"></div></div>
-<div class="card sec"><h2>آخر اللينكات <span id="pubN"></span></h2><div id="pub"></div></div>
+<div class="card sec" id="flowsec"><h2>أرصدة Flow <span id="ftotal">—</span></h2><div id="flow"></div></div>
+<div class="card sec" id="pubsec"><h2>آخر اللينكات <span id="pubN"></span></h2><div id="pub"></div></div>
 <nav class="nav">
-  <a href="#" class="on"><span class="ico">▦</span>الرئيسية</a>
-  <a href="./m1.html?v=tasks"><span class="ico">✓</span>المهام</a>
-  <a href="./m1.html?v=flow"><span class="ico">◍</span>الأرصدة</a>
-  <a href="./m1.html?v=pub"><span class="ico">▶</span>اللينكات</a>
+  <a href="#top" class="on"><span class="ico">▦</span>الرئيسية</a>
+  <a href="#views"><span class="ico">✓</span>المهام</a>
+  <a href="#flowsec"><span class="ico">◍</span>الأرصدة</a>
+  <a href="#pubsec"><span class="ico">▶</span>اللينكات</a>
 </nav>
 </div><script>
 const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
