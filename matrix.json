@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T17:00:32+00:00",
+  "updated_at": "2026-12-15T17:01:40+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -356,16 +356,17 @@
         {
           "title": "فيديو اليوم",
           "type": "video",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/87HkjQ5oLj0",
           "content_id": "yt-athar-1",
           "id": "yt-athar-1",
-          "status": "scheduled",
-          "scheduled_at": "٦:٣٠ م",
+          "status": "done",
+          "scheduled_at": null,
           "blocker": null,
-          "link": null
+          "link": "https://youtube.com/shorts/87HkjQ5oLj0"
         }
-      ]
+      ],
+      "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
     },
     {
       "id": "tt-kids",
@@ -597,6 +598,12 @@
     }
   ],
   "published": [
+    {
+      "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/87HkjQ5oLj0",
+      "content_id": null
+    },
     {
       "title": "الصيانة الذاتية على مصنعك: 3 طرق للتطبيق وواحدة بس بتكسب | سلسلة الصيانة الذاتية — الحلقة 13",
       "platform": "يوتيوب · Datum الهندسية",
