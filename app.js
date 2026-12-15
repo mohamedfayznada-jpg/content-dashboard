@@ -52,6 +52,12 @@ async function boot(){
     D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
+    try{
+      const r=await fetch(SB_URL+'/rest/v1/flow_balances?select=email,balance,next_renewal,read_at,reading_at,ai_units&order=email',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+      if(r.ok){const rows=await r.json();
+        if(rows.length)D.f={accounts:rows.map(x=>({email:x.email,balance:x.balance,next_renewal:x.next_renewal,reading_at:x.read_at||x.reading_at,ai_units:x.ai_units})),total:rows.reduce((s,x)=>s+Number(x.balance||0),0),updated_at:rows.map(x=>x.read_at||x.reading_at).filter(Boolean).sort().pop()};
+      }
+    }catch(e){}
     ({home:renderHome,content:renderContent,tasks:renderTasks,accounts:renderAccounts,balances:renderBalances}[document.body.dataset.page]||renderHome)();
   }catch(e){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
