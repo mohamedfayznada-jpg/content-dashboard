@@ -52,6 +52,75 @@ def feed(channel_id):
             })
     return out
 
+SECRETS = "/tmp/.secrets/sb_keys.json"
+SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
+
+
+def push_db(matrix, views):
+    """يرفع الحالة والمشاهدات على Supabase. لو المفاتيح مش موجودة أو الشبكة وقعت، المزامنة تكمل عادي."""
+    try:
+        keys = json.load(open(SECRETS, encoding="utf-8"))
+        key = keys["service_role"]
+    except Exception:
+        print("db: skipped (no key)")
+        return
+    import urllib.request, urllib.error
+
+    def call(path, method="GET", body=None, prefer=None):
+        h = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"}
+        if prefer:
+            h["Prefer"] = prefer
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+        req = urllib.request.Request(SB_URL + path, method=method, data=data, headers=h)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return r.status, r.read().decode("utf-8", "ignore")
+
+    day = matrix.get("date") or datetime.date.today().isoformat()
+    try:
+        # 1) خانات النهاردة
+        cells = []
+        for acc in matrix.get("accounts", []):
+            for t in acc.get("tasks", []):
+                tid = t.get("id") or t.get("content_id")
+                st = t.get("status") or ("done" if t.get("done") else "pending")
+                sa = t.get("scheduled_at")
+                iso = bool(sa and re.match(r"^\d{4}-\d{2}-\d{2}", str(sa)))
+                cells.append({
+                    "id": "%s@%s" % (tid, day),
+                    "task_id": tid,
+                    "day": day,
+                    "status": st,
+                    "scheduled_at": sa if iso else None,
+                    "scheduled_label": None if (not sa or iso) else sa,
+                    "blocker": t.get("blocker"),
+                    "url": t.get("link") or t.get("url"),
+                    "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                })
+        if cells:
+            call("/rest/v1/task_cells?on_conflict=id", "POST", cells, prefer="resolution=merge-duplicates,return=minimal")
+        # 2) المشاهدات
+        vrows = []
+        for k, rec in (views.get("items") or {}).items():
+            if rec.get("views") is None:
+                continue
+            vrows.append({"task_id": k, "platform": rec.get("source"), "views": int(rec["views"]),
+                          "url": rec.get("url"), "fetched_at": rec.get("fetched_at") or views.get("checked_at")})
+        if vrows:
+            call("/rest/v1/views", "POST", vrows, prefer="return=minimal")
+        # 3) ملخص اليوم
+        counts = {"done": 0, "scheduled": 0, "blocked": 0, "pending": 0}
+        for c in cells:
+            counts[c["status"]] = counts.get(c["status"], 0) + 1
+        call("/rest/v1/daily_reports?on_conflict=day", "POST", [{
+            "day": day, "total": len(cells), "done": counts["done"], "scheduled": counts["scheduled"],
+            "blocked": counts["blocked"], "pending": counts["pending"],
+            "payload": {"targets": matrix.get("targets"), "published": len(matrix.get("published") or [])},
+        }], prefer="resolution=merge-duplicates,return=minimal")
+        print("db: ok %d cells, %d view rows" % (len(cells), len(vrows)))
+    except Exception as e:
+        print("db: failed", type(e).__name__, str(e)[:200], file=sys.stderr)
+
+
 def main():
     matrix = json.load(open("matrix.json", encoding="utf-8"))
     try:
@@ -139,6 +208,7 @@ def main():
 
     json.dump(views, open("views.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(matrix, open("matrix.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    push_db(matrix, views)
     print("changed" if changed else "nochange")
 
 if __name__ == "__main__":
