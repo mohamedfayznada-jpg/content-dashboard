@@ -98,6 +98,19 @@ def main():
     cells = call("task_cells?select=id,task_id,status,blocker,url&day=eq." + today + "&task_id=in.(" + ",".join(t["id"] for t in TASKS) + ")")[1] or []
     by_id = {c["task_id"]: c for c in cells}
 
+    # 4ب) سجل اليوم في daily_snapshot + هات أمس للعرض
+    today_cells_all = call("task_cells?select=status&day=eq." + today)[1] or []
+    cnt = {"total": len(today_cells_all), "done": 0, "blocked": 0, "scheduled": 0, "pending": 0}
+    for c in today_cells_all:
+        k = c.get("status") or "pending"
+        if k in cnt:
+            cnt[k] += 1
+    call("daily_snapshot?on_conflict=date", "POST", [dict(date=today, **cnt,
+         updated_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))],
+         prefer="resolution=merge-duplicates,return=minimal")
+    prev_rows = call("daily_snapshot?select=date,total,done,blocked,scheduled,pending&date=lt." + today + "&order=date.desc&limit=1")[1] or []
+    prev_snap = prev_rows[0] if prev_rows else None
+
     # 5) اكتبها في matrix.json
     m = json.load(open(MATRIX, encoding="utf-8"))
     accs = m.setdefault("accounts", [])
@@ -123,6 +136,7 @@ def main():
         "link": by_id.get(t["id"], {}).get("url"),
     } for t in TASKS]
     m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    m["prev"] = {"date": prev_snap["date"], "total": prev_snap["total"], "done": prev_snap["done"]} if prev_snap else None
     json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     done = sum(1 for t in TASKS if by_id.get(t["id"], {}).get("status") == "done")

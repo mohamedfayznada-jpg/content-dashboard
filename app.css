@@ -127,3 +127,6 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#DCE6F3 0,transparent 
 .task.tap{cursor:pointer;border-radius:10px;padding-left:6px;padding-right:6px;margin:0 -6px}
 .task.tap:active{background:rgba(90,200,250,.10)}
 .task.tap .st{text-decoration:underline dotted}
+
+.prevline{font-size:10.5px;color:var(--ink2);margin:2px 0 6px}
+.empty{padding:16px 4px;text-align:center;font-size:11.5px;color:var(--ink2)}

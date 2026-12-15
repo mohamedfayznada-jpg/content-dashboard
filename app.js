@@ -10,6 +10,11 @@ const hm=d=>new Date(d).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-dig
 function age(iso){if(!iso)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));
   if(m<2)return 'أقل من دقيقتين';if(m<60)return 'قديمة من '+ar(m)+' دقيقة';
   const hh=Math.round(m/60);if(hh<24)return 'قديمة من '+ar(hh)+' ساعة';return 'قديمة من '+ar(Math.round(hh/24))+' يوم';}
+function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
+function prevLine(){
+  const pv=D.m.prev; if(!pv) return '';
+  return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
+}
 const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
@@ -84,9 +89,9 @@ function renderHome(){
   const {all,c,done,pct}=counts();
   const items=[];D.m.accounts.forEach(a=>a.tasks.forEach(t=>{const vv=viewsFor(t);if(vv&&vv.views!=null)items.push({a,t,vv});}));
   items.sort((x,y)=>y.vv.views-x.vv.views);
-  const pubs=D.m.published||[];
+  const pubs=pubsToday();
   $('#page').innerHTML='<div class="wrap">'+
-    '<section class="card sum"><div class="k"><span>خطة النهاردة</span><b>نسبة التحقيق '+ar(pct)+'٪</b></div>'+
+    '<section class="card sum"><div class="k"><span>خطة النهاردة</span><b>نسبة التحقيق '+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+' خانة</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="mini">'+[['d','تم',c.done],['s','مجدول',c.scheduled],['b','متعطّل',c.blocked],['p','لم يتم',c.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
@@ -97,7 +102,7 @@ function renderHome(){
     '<div class="sec"><h2>أرصدة Flow</h2><a href="./balances.html">التفاصيل ›</a></div>'+
     flowCard(3)+
     '<div class="sec"><h2>نزل النهاردة</h2><span class="small">'+ar(pubs.length)+' لينك</span></div>'+
-    '<div class="card"><div class="today">'+pubs.slice(0,4).map(todayRow).join('')+'</div></div>'+
+    '<div class="card"><div class="today">'+(pubs.length?pubs.slice(0,4).map(todayRow).join(''):'<div class="empty">مفيش نشر النهاردة</div>')+'</div></div>'+
     '</div>';
 }
 function postCard(a,t,vv){
@@ -143,19 +148,19 @@ function renderContent(){
     const vv=viewsFor(t); if(vv||t.url) items.push({a,t,vv});
   }));
   items.sort((x,y)=>((y.vv&&y.vv.views)||-1)-((x.vv&&x.vv.views)||-1));
-  const pubs=D.m.published||[];
+  const pubs=pubsToday();
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>المحتوى</h2><span>'+ar(items.length)+' عنصر · '+ar(pubs.length)+' لينك نازل النهاردة</span></div>'+
     '<div class="feed">'+items.map(({a,t,vv})=>postCard(a,t,vv)).join('')+'</div>'+
     '<div class="sec"><h2>نزل النهاردة</h2><span class="small">آخر قراءة '+hm(D.m.updated_at)+'</span></div>'+
-    '<div class="card"><div class="today">'+pubs.map(todayRow).join('')+'</div></div></div>';
+    '<div class="card"><div class="today">'+(pubs.length?pubs.map(todayRow).join(''):'<div class="empty">مفيش نشر النهاردة — اللينكات اللي بتنزل هتظهر هنا أول ما تتنشر</div>')+'</div></div></div>';
 }
 
 /* ===== المهام ===== */
 function renderTasks(){
   const {all,c,done,pct}=counts();
   $('#page').innerHTML='<div class="wrap">'+
-    '<section class="card sum"><div class="k"><span>كل مهام النهاردة</span><b>'+ar(pct)+'٪</b></div>'+
+    '<section class="card sum"><div class="k"><span>كل مهام النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="mini">'+[['d','تم',c.done],['s','مجدول',c.scheduled],['b','متعطّل',c.blocked],['p','لم يتم',c.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+

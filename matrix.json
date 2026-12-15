@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated_at": "2026-12-15T22:55:39+00:00",
+ "updated_at": "2026-12-15T22:58:00+00:00",
  "owner": "محمد فايز",
  "targets": {
   "reel": 500,
@@ -647,79 +647,97 @@
    "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
    "platform": "يوتيوب · أثر باقي",
    "url": "https://youtube.com/shorts/87HkjQ5oLj0",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "الصيانة الذاتية على مصنعك: 3 طرق للتطبيق وواحدة بس بتكسب | سلسلة الصيانة الذاتية — الحلقة 13",
    "platform": "يوتيوب · Datum الهندسية",
    "url": "https://youtube.com/shorts/0Z8qVgt1Izg",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "ماكينة الموديل في الصيانة الذاتية: 5 شروط تختار بيها صح | سلسلة الصيانة الذاتية — الحلقة 14",
    "platform": "يوتيوب · Datum الهندسية",
    "url": "https://youtube.com/shorts/oiF67TYy_zo",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "ورشة نون: حلقة الجلد 👟 | من الجلد للجزمة | قصص أطفال",
    "platform": "يوتيوب · Lise world",
    "url": "https://youtube.com/shorts/dnx-BJ9AxQ8",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "سلسلة الصيانة الذاتية — الحلقة ١٧ | الفواقد الـ16: فين بتروح أرباح مصنعك؟",
    "platform": "يوتيوب · Datum الهندسية",
    "url": "https://youtube.com/shorts/s3SEITwz9hs",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "الصيانة الذاتية في مصنع قديم: 5 خطوات قبل ما تبدأ | سلسلة الصيانة الذاتية — الحلقة 10",
    "platform": "يوتيوب · Datum الهندسية",
    "url": "https://youtube.com/shorts/3QXq2-CRnzk",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "TPM ١٨ — «التنظيف مش تلميع»",
    "platform": "يوتيوب · Datum",
    "url": "https://youtube.com/shorts/7M5i7tw6u_I",
-   "content_id": "yt-datum-3"
+   "content_id": "yt-datum-3",
+   "date": "2026-12-15"
   },
   {
    "title": "TPM ١٨ — «التنظيف مش تلميع»",
    "platform": "فيسبوك · Datum",
    "url": "https://www.facebook.com/reel/1557526916231634",
-   "content_id": "fb-datum-3"
+   "content_id": "fb-datum-3",
+   "date": "2026-12-15"
   },
   {
    "title": "لعنة الفراعنة",
    "platform": "يوتيوب · رعب مصري",
    "url": "https://youtube.com/shorts/WtFFz-x9ef4",
-   "content_id": "yt-horror-2"
+   "content_id": "yt-horror-2",
+   "date": "2026-12-15"
   },
   {
    "title": "ريل الألوان",
    "platform": "يوتيوب · Lise world",
    "url": "https://youtube.com/shorts/Heb1zbg3g6I",
-   "content_id": "yt-lise-2"
+   "content_id": "yt-lise-2",
+   "date": "2026-12-15"
   },
   {
    "title": "TPM ٥",
    "platform": "يوتيوب · Datum",
    "url": "https://youtube.com/shorts/7E1WvNwsOvs",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "أثر باقي ٢ — «الستر»",
    "platform": "يوتيوب · أثر باقي",
    "url": "https://youtube.com/shorts/Avc9AwQFKhI",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   },
   {
    "title": "أثر باقي ٣ — «الإتقان»",
    "platform": "يوتيوب · أثر باقي",
    "url": "https://youtube.com/shorts/-Y6FG9psWWM",
-   "content_id": null
+   "content_id": null,
+   "date": "2026-12-15"
   }
- ]
+ ],
+ "prev": {
+  "date": "2026-12-15",
+  "total": 41,
+  "done": 6
+ }
 }
