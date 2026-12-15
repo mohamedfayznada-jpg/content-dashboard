@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المهام</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EEF5;--ink:#243247;--ink2:#5C6B80;--card:#FFFFFF;--line:rgba(36,50,71,.07);
+--mint:#CFEDE4;--lav:#DEDCF7;--snow:#D8E7F7;--peach:#FBE3D6;--accent:#2E6E63}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:
+ radial-gradient(120% 60% at 100% 0%,#DCE6F3 0%,transparent 55%),
+ radial-gradient(90% 50% at 0% 10%,#E4E9F6 0%,transparent 50%),var(--bg);
+ color:var(--ink);font-family:"Reem Kufi",system-ui,sans-serif}
+.wrap{max-width:540px;margin:0 auto;padding:16px 14px 96px}
+.card{background:var(--card);border-radius:24px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(36,50,71,.07)}
+.hello{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#DCE9F6,#E8E6FA);border-radius:24px;border:1px solid rgba(255,255,255,.6);box-shadow:0 12px 30px rgba(36,50,71,.10)}
+.ava{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(36,50,71,.12)}
+.ava img{width:34px;height:34px;object-fit:contain}
+.hello .tx{flex:1;min-width:0}
+.hello h1{margin:0;font-size:15px;font-weight:600}
+.hello p{margin:3px 0 0;font-size:11.5px;color:var(--ink2)}
+.btn{background:linear-gradient(180deg,#3C7F73,#2E6E63);color:#fff;border:0;border-radius:14px;padding:9px 14px;font-family:inherit;font-size:11.5px;font-weight:600;box-shadow:0 8px 18px rgba(46,110,99,.28)}
+.big{margin-top:12px;padding:18px 18px 16px;background:linear-gradient(135deg,#E7F3EF,#DCEAF7)}
+.big .k{font-size:11.5px;color:var(--ink2)}
+.big .n{display:flex;align-items:baseline;gap:7px;margin-top:4px}
+.big .n b{font-size:52px;line-height:1;letter-spacing:-2.5px}
+.big .n span{font-size:13px;color:var(--ink2)}
+.big .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.7);margin-top:14px;overflow:hidden}
+.big .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4E9E8F,#2E6E63)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{padding:14px;border-radius:22px}
+.stat .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.7);box-shadow:0 4px 10px rgba(36,50,71,.08)}
+.stat .l{font-size:11px;color:var(--ink2);margin-top:10px}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-1px;margin-top:1px}
+.stat .s{font-size:10px;color:var(--ink2);margin-top:2px}
+.mint{background:var(--mint)}.lav{background:var(--lav)}.snow{background:var(--snow)}.peach{background:var(--peach)}
+.sec{margin-top:12px;padding:16px}
+.sec h2{margin:0 0 12px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.sec h2 span{font-size:10.5px;color:var(--ink2);font-weight:400}
+.bars{display:flex;align-items:flex-end;gap:9px;height:104px;margin-top:4px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{width:100%;border-radius:9px 9px 6px 6px;background:linear-gradient(180deg,#8FC7E8,#5E9FCB);min-height:6px}
+.bars .b:nth-child(2n) i{background:linear-gradient(180deg,#B7A9EA,#8E7FD8)}
+.bars .b:nth-child(3n) i{background:linear-gradient(180deg,#8ED8C4,#4E9E8F)}
+.bars .b span{font-size:9px;color:var(--ink2);white-space:nowrap}
+.donut{display:flex;align-items:center;gap:14px}
+.donut svg{flex:none}
+.leg{flex:1;display:flex;flex-direction:column;gap:7px}
+.leg div{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink2)}
+.leg i{width:8px;height:8px;border-radius:50%;flex:none}
+.leg b{margin-inline-start:auto;color:var(--ink);font-weight:600}
+.li{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .th{width:34px;height:34px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:12px;background:#EDF2F8}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx span{font-size:10px;color:var(--ink2)}
+.li .go{width:26px;height:26px;border-radius:50%;background:#2E6E63;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#8A98AB;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav a.on{color:#2E6E63}
+.nav .ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:transparent}
+.nav a.on .ico{background:#DCEFE9}
+</style></head><body><div class="wrap">
+<div class="hello">
+  <span class="ava"><img src="./logo-gold.png" alt=""></span>
+  <div class="tx"><h1>مساء الخير يا محمد</h1><p id="today">—</p></div>
+  <button class="btn" id="goTasks">المهام</button>
+</div>
+<div class="card big">
+  <div class="k">مهام خلصتها النهاردة</div>
+  <div class="n"><b id="done">0</b><span>من <span id="total">41</span></span></div>
+  <div class="bar"><i id="pbar" style="width:0%"></i></div>
+</div>
+<div class="row">
+  <div class="stat card mint"><div class="ic">✓</div><div class="l">تم</div><div class="v" id="sDone">0</div><div class="s">مهمة خلصت</div></div>
+  <div class="stat card snow"><div class="ic">◔</div><div class="l">متجدول</div><div class="v" id="sSched">0</div><div class="s">مستنية ميعادها</div></div>
+  <div class="stat card peach"><div class="ic">!</div><div class="l">متعطّل</div><div class="v" id="sBlock">0</div><div class="s">محتاجة حل</div></div>
+  <div class="stat card lav"><div class="ic">○</div><div class="l">لم يتم</div><div class="v" id="sPend">0</div><div class="s">لسه فاضلة</div></div>
+</div>
+<div class="card sec"><h2>مشاهدات المحتوى <span>آخر قراءة <i id="upd">—</i></span></h2><div class="bars" id="bars"></div></div>
+<div class="card sec"><h2>توزيع الشغل</h2>
+  <div class="donut"><svg width="104" height="104" viewBox="0 0 42 42" id="dnt"></svg><div class="leg" id="leg"></div></div>
+</div>
+<div class="card sec"><h2>أرصدة Flow <span id="ftotal">—</span></h2><div id="flow"></div></div>
+<div class="card sec"><h2>آخر اللينكات <span id="pubN"></span></h2><div id="pub"></div></div>
+<nav class="nav">
+  <a href="#" class="on"><span class="ico">▦</span>الرئيسية</a>
+  <a href="./m1.html?v=tasks"><span class="ico">✓</span>المهام</a>
+  <a href="./m1.html?v=flow"><span class="ico">◍</span>الأرصدة</a>
+  <a href="./m1.html?v=pub"><span class="ico">▶</span>اللينكات</a>
+</nav>
+</div><script>
+const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
+const st=t=>t.status||(t.done?'done':'pending');
+const COL={done:'#4E9E8F',scheduled:'#5E9FCB',blocked:'#E08D7A',pending:'#9AA6B8'};
+Promise.all([
+ fetch('./matrix.json?x='+Date.now()).then(r=>r.json()),
+ fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
+ fetch('./flow.json?x='+Date.now()).then(r=>r.json()).catch(()=>({}))
+]).then(([m,v,f])=>{
+  const all=m.accounts.flatMap(a=>a.tasks), done=all.filter(t=>t.done).length;
+  const c={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>c[st(t)]++);
+  document.getElementById('today').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('done').textContent=ar(done);
+  document.getElementById('total').textContent=ar(all.length);
+  document.getElementById('pbar').style.width=Math.round(done/all.length*100)+'%';
+  sDone.textContent=ar(c.done); sSched.textContent=ar(c.scheduled); sBlock.textContent=ar(c.blocked); sPend.textContent=ar(c.pending);
+  upd.textContent=v.updated_at?new Date(v.updated_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'—';
+  const items=Object.entries(v.items||{}).sort((a,b)=>(b[1].views||0)-(a[1].views||0)).slice(0,6);
+  const max=Math.max(1,...items.map(i=>i[1].views||0));
+  document.getElementById('bars').innerHTML=items.map(([k,x])=>
+    '<div class="b"><i style="height:'+Math.max(6,Math.round((x.views||0)/max*88))+'%"></i><span>'+ar(x.views)+'</span></div>').join('');
+  const segs=[['تم',c.done,COL.done],['متجدول',c.scheduled,COL.scheduled],['متعطّل',c.blocked,COL.blocked],['لم يتم',c.pending,COL.pending]];
+  let off=0, svg='';
+  segs.forEach(([l,n,col])=>{
+    const pct=n/all.length*100, dash=pct*1.005, gap=100-dash;
+    svg+='<circle cx="21" cy="21" r="15.9" fill="none" stroke="'+col+'" stroke-width="6" stroke-dasharray="'+dash+' '+gap+'" stroke-dashoffset="'+(25-off)+'" transform="rotate(0 21 21)"/>';
+    off+=pct;
+  });
+  document.getElementById('dnt').innerHTML=svg+'<circle cx="21" cy="21" r="12" fill="#fff"/>';
+  document.getElementById('leg').innerHTML=segs.map(([l,n,col])=>'<div><i style="background:'+col+'"></i>'+l+'<b>'+ar(n)+'</b></div>').join('');
+  document.getElementById('ftotal').textContent=ar(f.total)+' متاح';
+  document.getElementById('flow').innerHTML=(f.accounts||[]).slice(0,4).map(a=>{
+    const t=a.next_renewal?new Date(a.next_renewal):null;
+    const hm=t?t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'';
+    const tom=t&&new Date(Date.now()+864e5).toDateString()===t.toDateString();
+    return '<div class="li"><span class="th">◍</span><span class="tx"><b>'+a.email+'</b><span>'+ar(a.balance)+' كريدت · '+(t?(tom?'بكرة ':'')+hm:'—')+'</span></span><span class="go">›</span></div>';
+  }).join('');
+  const pub=(m.published||[]).slice(0,3);
+  document.getElementById('pubN').textContent=ar((m.published||[]).length)+' لينك';
+  document.getElementById('pub').innerHTML=pub.map(p=>
+    '<div class="li"><span class="th">▶</span><span class="tx"><b>'+p.title+'</b><span>'+p.platform+'</span></span>'+(p.url?'<a class="go" href="'+p.url+'" target="_blank" rel="noopener">↗</a>':'')+'</div>').join('');
+  document.getElementById('goTasks').onclick=()=>location.href='./m1.html?v=tasks';
+});
+</script></body></html>
