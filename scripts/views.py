@@ -90,6 +90,11 @@ def main():
                 continue
             key = t.get("content_id") or t["id"]
             rec = items.get(key) or {}
+            prev = rec.get("views")
+            # المشاهدات مبتنقصش أبدًا: أي قراءة أقل من المسجّل تبقى قراءة فاشلة، فنسيب القديم
+            if prev is not None and v < prev:
+                print("keep", key, prev, ">", v, file=sys.stderr)
+                v = prev
             rec.update({"views": v, "source": "youtube", "url": t.get("url"), "fetched_at": now})
             items[key] = rec
             ok += 1
