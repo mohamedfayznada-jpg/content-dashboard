@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T16:10:00+02:00",
+  "updated_at": "2026-12-15T16:31:00+02:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -79,7 +79,7 @@
           "title": "TPM حلقة ١",
           "type": "episode",
           "done": true,
-          "url": null,
+          "url": "https://www.facebook.com/reel/1557526916231634",
           "content_id": "fb-datum-3",
           "id": "fb-datum-3"
         },
@@ -120,7 +120,7 @@
           "title": "ريل القصة الحقيقية",
           "type": "reel",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/WtFFz-x9ef4",
           "content_id": "yt-horror-2",
           "id": "yt-horror-2"
         },
@@ -189,7 +189,8 @@
           "content_id": "yt-datum-5",
           "id": "yt-datum-5"
         }
-      ]
+      ],
+      "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
     },
     {
       "id": "yt-lise",
@@ -210,7 +211,7 @@
           "title": "ريل ٢",
           "type": "reel",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/Heb1zbg3g6I",
           "content_id": "yt-lise-2",
           "id": "yt-lise-2"
         },
@@ -246,7 +247,8 @@
           "content_id": "yt-lise-6",
           "id": "yt-lise-6"
         }
-      ]
+      ],
+      "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
     },
     {
       "id": "yt-athar",
