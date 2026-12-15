@@ -134,9 +134,10 @@ async function loadAll(){
   ]);
   state.matrix=m; state.views=v||{items:{}}; state.flow=f||{};
   state.comments=(c&&c.items)||[];
+  render();  // الواجهة تظهر فورًا من الملفات، وبعدين تتحدّث من الداتابيز لو فيه جلسة
   if(state.dbMode && SB.session){
     try{
-      const snap=await sbSnapshot(m.date);
+      const snap=await Promise.race([sbSnapshot(m.date), new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),7000))]);
       if(snap.accounts&&snap.accounts.length){ state.matrix.accounts=snap.accounts; state.fromDB=true; }
       if(snap.views&&snap.views.items) state.views.items=Object.assign({},state.views.items,snap.views.items);
       if(snap.comments&&snap.comments.items&&snap.comments.items.length) state.comments=snap.comments.items;
