@@ -72,13 +72,13 @@ body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(124,92,255,.20),t
 .login-card button{margin-top:6px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 /* الشيت */
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:50}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:86vh;overflow:auto;background:#0E0E13;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px 26px;box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);right:auto;width:min(560px,100%);bottom:0;z-index:51;max-height:86vh;overflow:auto;background:#0E0E13;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px 26px;box-shadow:0 -18px 50px rgba(0,0,0,.6)}
 .sheet[hidden],.backdrop[hidden]{display:none}
 .sheet h3{margin:0 0 6px;font-size:16px}
 .sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 12px}
 .sheet .blk{font-size:11.5px;color:#F2555A;background:rgba(242,85,90,.08);border:1px solid rgba(242,85,90,.2);border-radius:10px;padding:9px 11px;margin:0 0 12px}
-.btn-row{display:flex;gap:8px;margin:12px 0}
-.btn-row button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-family:inherit;font-size:13px;cursor:pointer}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.btn-row button{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-family:inherit;font-size:13px;cursor:pointer}
 .btn-row button.pri{background:linear-gradient(180deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:700}
 .sheet a.btn{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:13px;margin-bottom:10px;background:rgba(255,255,255,.04)}
 .sheet textarea{width:100%;min-height:74px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--fg);font-family:inherit;font-size:13px;padding:11px}
