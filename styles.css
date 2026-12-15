@@ -94,3 +94,11 @@ textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid #2a2a2a;
 .pub-main small{font-size:10.5px;color:var(--muted)}
 .pub-side{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--gold)}
 .pub-side i{font-style:normal;font-size:14px}
+.logo{height:44px;width:auto;display:block;margin:0 0 6px auto;opacity:.95}
+.idcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;background:var(--panel);margin:0 0 16px}
+.idcard-img img{display:block;width:56px;height:82px;object-fit:cover;border-radius:8px;border:1px solid #222}
+.idcard-txt{display:flex;flex-direction:column;gap:3px}
+.idcard-txt b{font-size:14px}
+.idcard-txt span{font-size:11px;color:var(--muted)}
+.idcard-link{font-size:11px;color:var(--gold);text-decoration:none;margin-top:2px}
