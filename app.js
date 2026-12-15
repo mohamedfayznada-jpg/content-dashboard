@@ -86,6 +86,20 @@ function render(){
 
 
 
+
+function fmtRenewal(v){
+  if(!v) return '—';
+  if(!/\d{4}-\d{2}-\d{2}T/.test(v)) return v;
+  const d = new Date(v); if(isNaN(d)) return v;
+  const dayOf = x => new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(x);
+  const t = new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'}).format(d);
+  const now = new Date();
+  if(dayOf(d)===dayOf(now)) return 'اليوم '+t;
+  if(dayOf(d)===dayOf(new Date(now.getTime()+86400000))) return 'غدًا '+t;
+  const day = new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d);
+  return day+' '+t;
+}
+
 function renderFlow(){
   const host = $('#flow'); if(!host) return;
   const f = state.flow || {};
@@ -106,13 +120,14 @@ function renderFlow(){
     const bal = (a.balance==null) ? '—' : a.balance;
     row.innerHTML = '<span class="flow-acc">'+escapeHtml(a.email)+'</span>'+
       '<span class="flow-bal'+(a.balance>0?'':' zero')+'">'+bal+'</span>'+
-      '<span class="flow-ren">'+escapeHtml(a.next_renewal || '—')+'</span>';
+      '<span class="flow-ren">'+escapeHtml(fmtRenewal(a.next_renewal))+'</span>';
     tbl.appendChild(row);
   });
   const lbl = mk('div','flow-row flow-lbl');
   lbl.innerHTML = '<span class="flow-acc">الحساب</span><span class="flow-bal">الرصيد</span><span class="flow-ren">التجديد القادم</span>';
   host.appendChild(lbl);
   host.appendChild(tbl);
+  if(f.note) host.appendChild(mk('p','flow-note', escapeHtml(f.note)));
 }
 
 function renderPublished(){
