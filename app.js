@@ -316,17 +316,62 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
 }
 
+/* ===== وضع قاعدة البيانات ===== */
+const useDB = new URLSearchParams(location.search).get('db') === '1';
+state.dbMode = useDB;
+
+function showLogin(msg){
+  const box = $('#login');
+  box.hidden = false;
+  $('#loginErr').textContent = msg || '';
+  const form = $('#loginForm');
+  form.onsubmit = async (e)=>{
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    btn.disabled = true; btn.textContent = 'بيدخل…';
+    try{
+      await sbLogin($('#loginEmail').value.trim(), $('#loginPass').value);
+      box.hidden = true;
+      await loadAll(true);
+    }catch(err){
+      $('#loginErr').textContent = 'الباسورد أو الإيميل مش مظبوط';
+      btn.disabled = false; btn.textContent = 'دخول';
+    }
+  };
+}
+
+async function loadAll(fromDB){
+  const [matrix, views, comments, config, flow] = await Promise.all([
+    getJSON('./matrix.json'),
+    getJSON('./views.json').catch(()=>({items:{}})),
+    getJSON('./comments.json').catch(()=>({items:[]})),
+    getJSON('./config.json').catch(()=>({})),
+    getJSON('./flow.json').catch(()=>({}))
+  ]);
+  state.matrix = matrix; state.views = views || {items:{}}; state.comments = comments || {items:[]};
+  state.config = config || {}; state.flow = flow || {};
+  if(fromDB && SB.session){
+    try{
+      const snap = await sbSnapshot(matrix.date);
+      if(snap.accounts && snap.accounts.length){
+        state.matrix.accounts = snap.accounts;
+        if(snap.views.items) state.views.items = Object.assign({}, state.views.items, snap.views.items);
+        if(snap.comments.items && snap.comments.items.length) state.comments = snap.comments;
+        if(snap.flow && snap.flow.accounts && snap.flow.accounts.length) state.flow = snap.flow;
+        state.fromDB = true;
+      }
+    }catch(e){ console.warn('db snapshot failed', e); }
+  }
+  render();
+}
+
 (async function init(){
+  if(useDB){
+    SB.session = sbLoadSession();
+    if(!SB.session){ showLogin(''); return; }
+  }
   try{
-    const [matrix, views, comments, config, flow] = await Promise.all([
-      getJSON('./matrix.json'),
-      getJSON('./views.json').catch(()=>({items:{}})),
-      getJSON('./comments.json').catch(()=>({items:[]})),
-      getJSON('./config.json').catch(()=>({})),
-      getJSON('./flow.json').catch(()=>({}))
-    ]);
-    state.matrix = matrix; state.views = views || {items:{}}; state.comments = comments || {items:[]}; state.config = config || {}; state.flow = flow || {};
-    render();
+    await loadAll(useDB);
   }catch(err){
     $('#matrix').innerHTML = '<p style="color:#e0574f">مش قادر أحمّل بيانات الجدول. جرّب تحديث الصفحة.</p>';
     console.error(err);

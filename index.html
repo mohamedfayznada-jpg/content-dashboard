@@ -11,10 +11,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=6">
+<link rel="stylesheet" href="./styles.css?v=7">
 <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
+  <div id="login" class="login" hidden>
+    <form id="loginForm" class="login-card">
+      <img src="./logo-gold.png" alt="" class="login-logo">
+      <h2>دخول لوحة المهام</h2>
+      <p class="login-sub">مسموح لصاحب اللوحة بس</p>
+      <label>الإيميل</label>
+      <input id="loginEmail" type="email" value="mohamedfayznada@gmail.com" autocomplete="username" required>
+      <label>الباسورد</label>
+      <input id="loginPass" type="password" autocomplete="current-password" required>
+      <p id="loginErr" class="login-err"></p>
+      <button id="loginBtn" type="submit">دخول</button>
+    </form>
+  </div>
+
 <div class="app">
   <header class="head">
     <div class="counter" id="counter">
@@ -78,6 +92,7 @@
   <div id="sheetBody"></div>
 </section>
 
-<script src="./app.js?v=6"></script>
+<script src="./db.js?v=1"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>
