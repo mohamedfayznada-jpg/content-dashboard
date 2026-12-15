@@ -87,6 +87,39 @@ body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(124,92,255,.20),t
 .cm{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px}
 .cm p{margin:0;font-size:12.5px}
 .cm .meta{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* أكسنتين: ذهبي (أ) / زمردي (ب) */
+html[data-accent="gold"]{--accent:#F5C542;--accent2:#C79A1E;--accentsoft:rgba(245,197,66,.14)}
+html[data-accent="emerald"]{--accent:#3ECF8E;--accent2:#1F9D6B;--accentsoft:rgba(62,207,142,.14)}
+html[data-accent="gold"] body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(245,197,66,.10),transparent 60%),radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.05),transparent 60%)}
+html[data-accent="emerald"] body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(62,207,142,.10),transparent 60%),radial-gradient(70% 40% at 100% 100%,rgba(62,207,142,.05),transparent 60%)}
+html[data-accent="gold"] .hero .v{background:linear-gradient(180deg,#fff,#F7D778);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-accent="emerald"] .hero .v{background:linear-gradient(180deg,#fff,#8FE7C0);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-accent="gold"] .tabs a.on,html[data-accent="gold"] .chip.on{background:linear-gradient(180deg,rgba(245,197,66,.24),rgba(199,154,30,.14));border-color:rgba(245,197,66,.45);color:#FFE9A8}
+html[data-accent="emerald"] .tabs a.on,html[data-accent="emerald"] .chip.on{background:linear-gradient(180deg,rgba(62,207,142,.22),rgba(31,157,107,.14));border-color:rgba(62,207,142,.42);color:#B9F2D8}
+html[data-accent="gold"] .arow .pc{color:#F7D778}
+html[data-accent="emerald"] .arow .pc{color:#8FE7C0}
+html[data-accent="gold"] .arow .ring{background:conic-gradient(#F5C542 var(--p),rgba(255,255,255,.07) 0)}
+html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--p),rgba(255,255,255,.07) 0)}
+/* تفصيل كارت التقدّم */
+.brk{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:14px}
+.brk .b{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.brk .b i{height:4px;border-radius:99px;flex:1;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.brk .b i s{position:absolute;inset:0 auto 0 0;display:block;border-radius:99px}
+.brk .b b{font-size:11px;color:#D8D8E0;font-variant-numeric:tabular-nums;min-width:14px;text-align:left}
+/* بحث */
+.srch{display:flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:13px;padding:9px 12px}
+.srch input{flex:1;background:transparent;border:0;outline:0;color:var(--fg);font-family:inherit;font-size:12.5px}
+.srch input::placeholder{color:#6E6E78}
+.chip{cursor:pointer;user-select:none}
+/* حركة دخول */
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tile,.arow,.flr{animation:up .28s ease both}
+.grid .tile:nth-child(2n){animation-delay:.02s}.grid .tile:nth-child(3n){animation-delay:.05s}
+/* أرصدة: وقت التجديد */
+.ren{font-size:10px;color:var(--muted);margin-top:2px}
+.ren.soon{color:#F5C542}
+.ren.zero{color:#F2555A}
 </style></head><body>
 <div id="login" class="login" hidden>
   <form id="loginForm" class="login-card">
@@ -110,13 +143,16 @@ body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(124,92,255,.20),t
   <div class="v"><span id="dn">0</span> <span style="font-size:15px;color:#7E7E88;letter-spacing:0">/ <span id="tt">41</span></span></div>
   <div class="s">خطة اتنفذت من إجمالي اليوم</div>
   <div class="bar"><i id="pb" style="width:0%"></i></div>
+  <div class="brk" id="brk"></div>
 </div>
+<div class="srch"><span style="color:#6E6E78">⌕</span><input id="srch" placeholder="دوّر على مهمة أو حساب…" aria-label="بحث"></div>
 <div class="tabs" id="tabs"><a href="?v=tasks" class="on">المهام</a><a href="?v=accounts">الحسابات</a><a href="?v=flow">الأرصدة</a></div>
 <div class="chips" id="chips"></div>
 <div id="main"></div>
 </div>
 <script>
 const q=new URLSearchParams(location.search), view=q.get('v')||'tasks';
+document.documentElement.setAttribute('data-accent', q.get('accent')||'gold');
 const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -147,20 +183,26 @@ async function loadAll(){
   render();
 }
 
+let filterAcc=null, filterText='';
 function render(){
   const m=state.matrix, v=state.views;
   const all=m.accounts.flatMap(a=>a.tasks), done=all.filter(t=>t.done).length, pct=Math.round(done/all.length*100);
+  const cnt={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>{cnt[stOf(t)]=(cnt[stOf(t)]||0)+1;});
+  const brk=$('#brk');
+  if(brk) brk.innerHTML=[['تم',cnt.done,'#3DD68C'],['متجدول',cnt.scheduled,'#F5C542'],['متعطّل',cnt.blocked,'#F2555A'],['لم يتم',cnt.pending,'#6B6B78']]
+    .map(([lbl,n,c])=>'<div class="b"><b>'+ar(n)+'</b><i><s style="width:'+Math.round(n/all.length*100)+'%;background:'+c+'"></s></i><span>'+lbl+'</span></div>').join('');
   $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
   $('#dn').textContent=ar(done); $('#tt').textContent=ar(all.length);
   $('#pb').style.width=pct+'%'; $('#pct').textContent=pct+'%';
   [...$('#tabs').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
   const main=$('#main');
   if(view==='tasks'){
-    $('#chips').innerHTML='<span class="chip on">كل الحسابات</span>'+m.accounts.map(a=>'<span class="chip">'+esc(a.name)+'</span>').join('');
+    $('#chips').innerHTML='<span class="chip'+(filterAcc?'':' on')+'" data-acc="">كل الحسابات</span>'+m.accounts.map(a=>'<span class="chip'+(filterAcc===a.id?' on':'')+'" data-acc="'+esc(a.id)+'">'+esc(a.name)+'</span>').join('');
+    $('#chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ filterAcc=c.dataset.acc||null; render(); });
     let html='';
-    m.accounts.forEach(acc=>{
+    m.accounts.filter(acc=>!filterAcc||acc.id===filterAcc).forEach(acc=>{
       html+='<div class="sec"><h2>'+esc(acc.name)+'</h2><span class="ln"></span></div><div class="grid">';
-      acc.tasks.forEach(t=>{
+      acc.tasks.filter(t=>!filterText||(t.title+' '+acc.name).toLowerCase().includes(filterText)).forEach(t=>{
         const s=stOf(t), vv=t.content_id&&v.items[t.content_id];
         html+='<div class="tile '+s+'" data-acc="'+esc(acc.id)+'" data-task="'+esc(t.id)+'">'+
           '<div class="h"><span class="d" style="background:'+(s==='done'?'#3DD68C':s==='blocked'?'#F2555A':s==='scheduled'?'#F5C542':'#4A4A55')+'"></span>'+
@@ -181,8 +223,18 @@ function render(){
     main.innerHTML='<div class="sec"><h2>أرصدة Flow</h2><span class="ln"></span></div><div class="fl">'+
       (f.accounts||[]).map(a=>{
         const t=a.next_renewal?new Date(a.next_renewal):null;
-        const when=t?t.toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'';
-        return '<div class="flr"><span class="e">'+esc(a.email)+(when?'<br><span style="color:#5E5E68">'+when+'</span>':'')+'</span><span class="b">'+ar(a.balance)+'</span></div>';
+        const mins=t?Math.round((t-Date.now())/60000):null;
+        let lbl='', cls='ren';
+        if(t){
+          const hm=t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+          const sameDay=t.toDateString()===new Date().toDateString();
+          const tom=new Date(Date.now()+864e5).toDateString()===t.toDateString();
+          lbl='بيتجدد '+(sameDay?hm:tom?'بكرة '+hm:t.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+hm);
+          if(mins!=null&&mins>=0&&mins<60){ lbl+=' · فاضل '+ar(mins)+' دقيقة'; cls+=' soon'; }
+          if(mins!=null&&mins<0){ lbl='مستني تجديد من '+ar(Math.abs(mins))+' دقيقة'; cls+=' zero'; }
+        }
+        if(!a.balance){ cls+=' zero'; if(!lbl) lbl='مستني تجديد'; }
+        return '<div class="flr"><span class="e">'+esc(a.email)+'<div class="'+cls+'">'+lbl+'</div></span><span class="b">'+ar(a.balance)+'</span></div>';
       }).join('')+'</div>'+
       '<div class="hero" style="margin-top:12px"><div class="k"><span>الإجمالي</span></div><div class="v">'+ar(f.total)+'</div><div class="s">'+esc(f.note||'')+'</div></div>';
   }
@@ -228,6 +280,7 @@ function openTask(accId,taskId){
   };
 }
 $('#backdrop').onclick=closeSheet;
+document.addEventListener('input', e=>{ if(e.target.id==='srch'){ filterText=e.target.value.trim().toLowerCase(); render(); const s=$('#srch'); if(s){s.value=e.target.value; s.focus();} } });
 
 function showLogin(msg){
   $('#login').hidden=false; $('#loginErr').textContent=msg||'';
