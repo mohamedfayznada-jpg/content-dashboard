@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>مقر الشركة — Command</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C5CFF'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Emf%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080A; --glass:rgba(22,22,26,.78); --line:rgba(255,255,255,.08);
+  --fg:#F2F2F5; --muted:#8A8A96;
+  --accent:#A78BFA; --accent2:#7C5CFF; --gold:#F5C542;
+  --ok:#3DD68C; --bad:#F2555A; --wait:#F5A742; --idle:#7E7E88;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font-family:"Reem Kufi",system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background-image:radial-gradient(90% 45% at 50% -8%,rgba(124,92,255,.20),transparent 60%),
+                   radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.07),transparent 60%);
+  background-attachment:fixed}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+
+/* ---------- header ---------- */
+header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
+.brandrow{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.logo{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12px;
+  background:linear-gradient(150deg,var(--accent2),#3B2C86);color:#fff;letter-spacing:-.5px}
+.brandrow h1{font-size:13.5px;margin:0;font-weight:600;letter-spacing:-.2px}
+.brandrow .sub{font-size:9.5px;color:var(--muted)}
+.brandrow .spacer{flex:1}
+.pill{font-size:9px;color:#B9B9C4;border:1px solid var(--line);border-radius:99px;padding:3px 8px;background:rgba(255,255,255,.03)}
+.pill.live{color:var(--ok);border-color:rgba(61,214,140,.35);background:rgba(61,214,140,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kpi{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:7px 8px;backdrop-filter:blur(14px);min-width:0}
+.kpi .k{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:16px;font-weight:700;letter-spacing:-.6px;margin-top:1px;line-height:1.15}
+.kpi .v small{font-size:9px;font-weight:500;color:var(--muted);letter-spacing:0}
+.kpi.warn .v{color:var(--bad)} .kpi.good .v{color:var(--ok)} .kpi.time .v{font-size:11px;letter-spacing:0;color:#C9C9D4;font-weight:500}
+
+/* ---------- stage ---------- */
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+#stage::before{content:"";position:absolute;inset:-10% -20%;pointer-events:none;
+  background:radial-gradient(45% 42% at 50% 52%,rgba(124,92,255,.16),transparent 70%),
+             radial-gradient(38% 34% at 50% 60%,rgba(245,197,66,.06),transparent 72%)}
+#moblist{display:flex;flex-direction:column;gap:5px;padding:0 12px 6px;max-height:34dvh;overflow:auto;z-index:6}
+.mrow2{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);
+  border-radius:11px;padding:6px 9px;backdrop-filter:blur(12px);text-align:right;width:100%}
+.mrow2 .d{width:7px;height:7px;border-radius:99px;flex:0 0 auto}
+.mrow2 .nm2{font-size:10.5px;color:#E4E4EE;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow2 .st2{font-size:9px;white-space:nowrap}
+.mrow2 .pb2{width:44px;height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;flex:0 0 auto}
+.mrow2 .pb2 i{display:block;height:100%;background:var(--accent)}
+#cv{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;
+  display:flex;align-items:center;gap:4px;padding:2.5px 7px;border-radius:99px;white-space:nowrap;
+  background:rgba(14,14,18,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  font-size:9.5px;color:#E7E7EE;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:opacity .2s}
+.lbl i{width:5px;height:5px;border-radius:99px;background:var(--idle);flex:0 0 auto}
+.lbl.sel{border-color:var(--accent);background:rgba(124,92,255,.28)}
+.lbl.hide{opacity:0;pointer-events:none}
+#hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);
+  background:rgba(10,10,13,.6);border:1px solid var(--line);border-radius:99px;padding:4px 10px;backdrop-filter:blur(8px);white-space:nowrap}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.92);z-index:5;
+  transition:opacity .45s;text-align:center;padding:20px}
+#loading.gone{opacity:0;pointer-events:none}
+#loading .ttl{font-size:12.5px;color:#D8D8E2;margin-bottom:10px}
+#loading .barw{width:170px;height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:0 auto}
+#loading .barw i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .35s}
+#loading .err{color:var(--bad);font-size:11px;margin-top:12px;max-width:260px;line-height:1.6}
+#fallback{position:absolute;inset:0;overflow:auto;padding:14px;display:none;z-index:4}
+#fallback.on{display:block}
+.fcard{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px;font-size:11px}
+.fcard b{font-size:12px}
+
+/* ---------- bottom ---------- */
+footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(8,8,10,0),rgba(8,8,10,.9) 22%)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:10px;padding:5px 9px;border-radius:99px;
+  background:var(--glass);border:1px solid var(--line);color:#D6D6E0;backdrop-filter:blur(12px)}
+.chip i{width:6px;height:6px;border-radius:99px;flex:0 0 auto}
+.chip.sel{border-color:var(--accent);background:rgba(124,92,255,.22);color:#fff}
+.adv{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 9px;backdrop-filter:blur(16px)}
+.advrow{display:flex;align-items:center;gap:6px}
+.advrow .t{font-size:10px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abtn{font-size:10px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#E3E3EC;font-weight:500}
+.abtn.on{background:rgba(124,92,255,.28);border-color:var(--accent);color:#fff}
+#askbox{display:none;margin-top:8px}
+#askbox.on{display:block}
+#askbox textarea{width:100%;min-height:96px;resize:vertical;background:rgba(0,0,0,.35);color:#EDEDF4;
+  border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-family:inherit;font-size:10.5px;line-height:1.7}
+#askbox .row{display:flex;gap:6px;margin-top:6px;align-items:center}
+#askbox .send{flex:1;background:linear-gradient(150deg,var(--accent2),#5B3FD6);color:#fff;font-size:11px;padding:9px;border-radius:10px;font-weight:600}
+#askbox .copy{font-size:10px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);color:#C9C9D4}
+#asknote{font-size:9px;color:var(--muted);margin-top:6px;line-height:1.6}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:rgba(20,20,26,.96);border:1px solid var(--line);color:#EDEDF4;font-size:10.5px;padding:8px 13px;border-radius:99px;
+  opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- panel ---------- */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:18}
+#scrim.on{opacity:1;pointer-events:auto}
+#panel{position:fixed;z-index:20;left:0;right:0;bottom:0;max-height:82dvh;display:flex;flex-direction:column;
+  background:rgba(16,16,20,.97);border:1px solid var(--line);border-radius:20px 20px 0 0;
+  backdrop-filter:blur(22px);transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+#panel.on{transform:translateY(0)}
+.ph{display:flex;align-items:center;gap:9px;padding:12px 13px 10px;border-bottom:1px solid var(--line)}
+.av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#0B0B0F}
+.ph .nm{font-size:13px;font-weight:600}
+.ph .rl{font-size:9.5px;color:var(--muted);margin-top:1px}
+.ph .sp{flex:1}
+.x{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:#B9B9C4}
+.pb{padding:11px 13px calc(16px + env(safe-area-inset-bottom));overflow:auto;font-size:11px;line-height:1.75}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;padding:3px 8px;border-radius:99px;border:1px solid var(--line)}
+.st i{width:6px;height:6px;border-radius:99px}
+.sect{margin-top:12px}
+.sect h3{font-size:9.5px;color:var(--muted);margin:0 0 5px;font-weight:500;letter-spacing:.2px}
+.item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin-bottom:5px}
+.item .t{font-size:11px;color:#EAEAF2}
+.item .m{font-size:9px;color:var(--muted);margin-top:2px}
+.item.bad{border-color:rgba(242,85,90,.32);background:rgba(242,85,90,.08)}
+.item.ok{border-color:rgba(61,214,140,.28);background:rgba(61,214,140,.07)}
+.item.wait{border-color:rgba(245,167,66,.28);background:rgba(245,167,66,.07)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.mbox{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.mbox .k{font-size:9px;color:var(--muted)}
+.mbox .v{font-size:15px;font-weight:700;letter-spacing:-.4px}
+.empty{font-size:10.5px;color:var(--muted);background:rgba(255,255,255,.03);border:1px dashed var(--line);
+  border-radius:10px;padding:9px;text-align:center}
+.note{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.7}
+.pbar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+
+@media(min-width:900px){
+  header{padding:14px 20px 10px}
+  .brandrow h1{font-size:15px}
+  .kpi .v{font-size:20px}
+  .kpis{max-width:640px;gap:8px}
+  footer{padding:8px 20px 14px;display:flex;gap:14px;align-items:flex-end}
+  .chips{flex:1;padding-bottom:0;flex-wrap:wrap;overflow:visible}
+  .adv{width:430px;flex:0 0 auto}
+  #panel{left:auto;right:16px;top:96px;bottom:14px;width:390px;max-height:none;border-radius:20px;transform:translateX(112%)}
+  #panel.on{transform:translateX(0)}
+  #scrim{display:none}
+}
+@media(max-width:899px){.chips{display:none}}
+@media(min-width:900px){#moblist{display:none}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brandrow">
+    <div class="logo">mf</div>
+    <div>
+      <h1>مقر الشركة</h1>
+      <div class="sub">Command — فريق المحتوى</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" id="daypill">…</div>
+    <div class="pill" id="srcpill">…</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">مهام اليوم</div><div class="v" id="k-tasks">—</div></div>
+    <div class="kpi good"><div class="k">نسبة الإنجاز</div><div class="v" id="k-done">—</div></div>
+    <div class="kpi warn"><div class="k">متعطل</div><div class="v" id="k-blocked">—</div></div>
+    <div class="kpi time"><div class="k">آخر تحديث</div><div class="v" id="k-upd">—</div></div>
+  </div>
+</header>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="labels"></div>
+  <div id="hint">اسحب لتدوير المقر · دوس على أي موظف</div>
+  <div id="fallback"></div>
+  <div id="loading">
+    <div>
+      <div class="ttl">بنجهّز المقر…</div>
+      <div class="barw"><i id="lbar"></i></div>
+      <div class="err" id="lerr" style="display:none"></div>
+    </div>
+  </div>
+</div>
+<div id="moblist"></div>
+
+<footer>
+  <div class="chips" id="chips"></div>
+  <div class="adv">
+    <div class="advrow">
+      <div class="t">مجلس المستشارين</div>
+      <button class="abtn" data-adv="chatgpt">ChatGPT</button>
+      <button class="abtn" data-adv="gemini">Gemini</button>
+      <button class="abtn" data-adv="claude">Claude</button>
+    </div>
+    <div id="askbox">
+      <textarea id="asktext" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="send" id="asksend">افتح المستشار بالسؤال</button>
+        <button class="copy" id="askcopy">نسخ</button>
+      </div>
+      <div id="asknote"></div>
+    </div>
+  </div>
+</footer>
+
+<div id="scrim"></div>
+<aside id="panel" aria-hidden="true">
+  <div class="ph">
+    <div class="av" id="p-av">—</div>
+    <div>
+      <div class="nm" id="p-name">—</div>
+      <div class="rl" id="p-role">—</div>
+    </div>
+    <div class="sp"></div>
+    <button class="x" id="p-close">✕</button>
+  </div>
+  <div class="pb" id="p-body"></div>
+</aside>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =======================================================================
+   مقر الشركة — صفحة واحدة، بيانات حقيقية من نفس مصدر لوحة المهام
+   المصادر: Supabase (نفس مشروع content-dashboard) + metrics.json
+   ======================================================================= */
+
+const SB_URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
+const METRICS_URL = './metrics.json';
+
+const $ = (s) => document.querySelector(s);
+const TZ = 'Africa/Cairo';
+
+/* ---------- helpers ---------- */
+const AR_D = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',timeZone:TZ});
+const AR_T = new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const AR_DT = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+function cairoDayKey(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
+function fmtDay(key){ if(!key) return '—'; const p=key.split('-'); return AR_D.format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12))); }
+function fmtStamp(v){ if(!v) return '—'; const d=new Date(v); return isNaN(d)?'—':AR_DT.format(d); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
+
+/* ---------- الموظفون الستة: كل واحد مربوط بحسابات حقيقية ---------- */
+const STAFF = [
+  { id:'eng',     short:'مهندس', name:'مهندس المحتوى الهندسي', role:'Datum / TPM — يوتيوب و فيسبوك و تيك توك', color:'#A78BFA',
+    accounts:['yt-datum','fb-datum','tt-datum'], hair:'#2B2B33', skin:'#E8C9A8', home:0 },
+  { id:'horror',  short:'كاتب الرعب', name:'كاتب الرعب', role:'«الرواية الأخيرة» · «رعب مصري»', color:'#F2555A',
+    accounts:['fb-story','yt-horror','tt-horror'], hair:'#1E1B22', skin:'#D9B08C', home:1 },
+  { id:'athar',   short:'أثر باقي', name:'منتج أثر باقي', role:'أثر باقي — يوتيوب و تيك توك', color:'#3DD68C',
+    accounts:['yt-athar','tt-athar'], hair:'#3A2A1E', skin:'#EBCBAE', home:2 },
+  { id:'kids',    short:'الأطفال', name:'منتج الأطفال', role:'Lise world — يوتيوب و تيك توك', color:'#F5C542',
+    accounts:['yt-lise','tt-kids'], hair:'#4A3520', skin:'#F0D3B4', home:3 },
+  { id:'wird',    short:'الورد', name:'مسؤول الورد اليومي', role:'الورد اليومي — مفيش حسابات في لوحة المهام', color:'#5AC8FA',
+    accounts:[], hair:'#22242C', skin:'#E3C09A', home:4 },
+  { id:'publish', short:'النشر', name:'مسؤول النشر والتفاعل', role:'النشر والتفاعل على كل الحسابات', color:'#7C5CFF',
+    accounts:null, hair:'#2A2320', skin:'#DDBB98', home:5 }  /* null = كل الحسابات */
+];
+
+/* ---------- حالة التحميل ---------- */
+const STATE = { day:null, accounts:[], tasks:[], cells:[], views:[], metrics:null, error:null, loaded:false };
+
+function bar(p){ const b=$('#lbar'); if(b) b.style.width=Math.max(8,Math.min(100,p))+'%'; }
+
+async function sbGet(path){
+  const r = await fetch(SB_URL+'/rest/v1/'+path, { headers:{ apikey:SB_KEY, Authorization:'Bearer '+SB_KEY } });
+  if(!r.ok) throw new Error('supabase '+r.status);
+  return r.json();
+}
+
+async function loadData(){
+  bar(15);
+  const out = { accounts:[], tasks:[], cells:[], views:[], metrics:null, error:null };
+  try{
+    const [accounts, tasks, cells, views] = await Promise.all([
+      sbGet('accounts?select=id,name,platform,position&order=position.asc'),
+      sbGet('tasks?select=id,account_id,title,type,position&order=position.asc'),
+      sbGet('task_cells?select=task_id,day,status,blocker,url,scheduled_at,scheduled_label,done_at,updated_at&order=day.desc&limit=2000'),
+      sbGet('views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=500')
+    ]);
+    Object.assign(out,{accounts:accounts||[],tasks:tasks||[],cells:cells||[],views:views||[]});
+  }catch(e){ out.error = 'تعذّر قراءة قاعدة البيانات: '+e.message; }
+  bar(45);
+  try{
+    const r = await fetch(METRICS_URL+'?x='+Date.now(), {cache:'no-store'});
+    if(r.ok) out.metrics = await r.json();
+  }catch(e){ /* metrics اختيارية */ }
+  bar(65);
+  return out;
+}
+
+/* ---------- بناء الموديل من البيانات الحقيقية ---------- */
+const STATUS_AR = { done:'خلّص', pending:'شغال عليه', scheduled:'مستني مراجعة', blocked:'متعطل' };
+const STATE_AR  = { work:'شغال', wait:'مستني مراجعة', done:'خلّص', blocked:'متعطل', nodata:'مفيش بيانات' };
+const STATE_COL = { work:'var(--ok)', wait:'var(--wait)', done:'var(--accent)', blocked:'var(--bad)', nodata:'var(--idle)' };
+
+function buildModel(data){
+  const today = cairoDayKey(new Date());
+  const days = Array.from(new Set((data.cells||[]).map(c=>c.day))).sort();
+  const day = days.length ? days[days.length-1] : today;
+  const cellBy = {}, viewBy = {}, accById = {};
+  (data.cells||[]).forEach(c=>{ if(c.day===day) cellBy[c.task_id]=c; });
+  (data.views||[]).forEach(v=>{ const p=viewBy[v.task_id]; if(!p || String(v.fetched_at)>String(p.fetched_at)) viewBy[v.task_id]=v; });
+  (data.accounts||[]).forEach(a=>accById[a.id]=a);
+
+  const all = (data.tasks||[]).map(t=>({ ...t, cell:cellBy[t.id]||null, view:viewBy[t.id]||null,
+    status:(cellBy[t.id]&&cellBy[t.id].status)||'pending', account:accById[t.account_id]||null }));
+
+  const staff = STAFF.map(st=>{
+    const accIds = st.accounts===null ? Object.keys(accById) : st.accounts;
+    const mine = all.filter(t=>accIds.indexOf(t.account_id)>=0);
+    const c = { done:0, pending:0, scheduled:0, blocked:0 };
+    mine.forEach(t=>{ c[t.status] = (c[t.status]||0)+1; });
+    const total = mine.length;
+    let state = 'nodata';
+    if(total===0) state='nodata';
+    else {
+      const order = ['blocked','scheduled','pending','done'];
+      const toState = {blocked:'blocked', scheduled:'wait', pending:'work', done:'done'};
+      let best = null, bestN = -1;
+      order.forEach(k=>{ if(c[k] > bestN){ bestN = c[k]; best = k; } });
+      state = toState[best] || 'work';
+    }
+
+    const doneList = mine.filter(t=>t.status==='done')
+      .sort((a,b)=>String(b.cell.done_at||b.cell.updated_at||'').localeCompare(String(a.cell.done_at||a.cell.updated_at||'')));
+    const lastDone = doneList[0] ? {
+      title: doneList[0].title, platform: doneList[0].account ? doneList[0].account.name : '',
+      at: doneList[0].cell.done_at || doneList[0].cell.updated_at || null,
+      url: doneList[0].cell.url || (doneList[0].view && doneList[0].view.url) || null
+    } : null;
+    const working = mine.filter(t=>t.status==='pending'||t.status==='scheduled')
+      .map(t=>({ title:t.title, status:t.status, platform:t.account?t.account.name:'', at:t.cell.scheduled_at||null }));
+    const blockedList = mine.filter(t=>t.status==='blocked')
+      .map(t=>({ title:t.title, blocker:t.cell.blocker||null, platform:t.account?t.account.name:'' }));
+    const viewsTotal = mine.reduce((s,t)=>s+((t.view&&+t.view.views)||0),0);
+
+    return {
+      id:st.id, name:st.name, short:st.short, role:st.role, color:st.color, home:st.home, hair:st.hair, skin:st.skin,
+      state, total, done:c.done, pending:c.pending, scheduled:c.scheduled, blocked:c.blocked,
+      pct: total ? Math.round(c.done/total*100) : 0,
+      lastDone, working, blockedList, viewsTotal,
+      accounts: (st.accounts===null ? Object.values(accById) : st.accounts.map(id=>accById[id]).filter(Boolean)).map(a=>a.name)
+    };
+  });
+
+  const kpi = { day, isToday: day===today, total: Object.keys(cellBy).length, done:0, blocked:0, pending:0, scheduled:0 };
+  Object.keys(cellBy).forEach(k=>{ const s=cellBy[k].status||'pending'; if(kpi[s]!==undefined) kpi[s]++; });
+  kpi.pct = kpi.total ? Math.round(kpi.done/kpi.total*100) : 0;
+  const stamps = [data.metrics && data.metrics.updated_at].concat(Object.keys(cellBy).map(k=>cellBy[k].updated_at)).filter(Boolean).map(String).sort();
+  kpi.updated = stamps.length ? stamps[stamps.length-1] : null;
+  return { day, days, staff, kpi, all, hasData: kpi.total>0, error: data.error, metrics: data.metrics };
+}
+
+/* ---------- الهيدر ---------- */
+function renderKpis(M){
+  const k = M.kpi;
+  $('#k-tasks').textContent = k.total ? String(k.total) : 'مفيش بيانات';
+  $('#k-done').innerHTML  = k.total ? k.pct+'<small>%</small>' : '—';
+  $('#k-blocked').textContent = k.total ? String(k.blocked) : '—';
+  $('#k-upd').textContent = k.updated ? fmtStamp(k.updated) : '—';
+  $('#daypill').textContent = k.total ? (k.isToday?'مهام النهاردة':'آخر يوم مسجّل · '+fmtDay(M.day)) : 'مفيش بيانات';
+  const src = $('#srcpill');
+  if(M.error){ src.textContent='قاعدة البيانات مش متاحة'; src.style.color='var(--bad)'; }
+  else { src.textContent = M.metrics ? 'Supabase + metrics' : 'Supabase'; src.classList.add('live'); }
+}
+
+/* ---------- شريط الموظفين ---------- */
+function renderChips(M){
+  const box = $('#chips'); box.innerHTML='';
+  M.staff.forEach(st=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.dataset.id=st.id;
+    b.innerHTML = '<i style="background:'+st.color+'"></i>'+esc(st.name.split(' ').slice(0,2).join(' '));
+    b.onclick = ()=>select(st.id);
+    box.appendChild(b);
+  });
+  syncChips();
+}
+function renderMobileList(M){
+  const box = $('#moblist'); box.innerHTML='';
+  M.staff.forEach(st=>{
+    const b = document.createElement('button');
+    b.className='mrow2';
+    b.innerHTML = '<span class="d" style="background:'+st.color+'"></span>'
+      + '<span class="nm2">'+esc(st.name)+'</span>'
+      + '<span class="st2" style="color:'+STATE_COL[st.state]+'">'+STATE_AR[st.state]+'</span>'
+      + '<span class="pb2"><i style="width:'+st.pct+'%;background:'+st.color+'"></i></span>'
+      + '<span class="st2" style="color:var(--muted)">'+st.done+'/'+st.total+'</span>';
+    b.onclick = ()=>select(st.id);
+    box.appendChild(b);
+  });
+}
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel', c.dataset.id===APP.selected));
+  document.querySelectorAll('.lbl').forEach(l=>l.classList.toggle('sel', l.dataset.id===APP.selected));
+}
+
+/* ---------- لوحة الموظف ---------- */
+function renderPanel(st){
+  const av = $('#p-av'); av.style.background = st.color; av.textContent = st.name.trim()[0];
+  $('#p-name').textContent = st.name;
+  $('#p-role').textContent = st.role;
+  const body = $('#p-body');
+  const sc = STATE_COL[st.state];
+  let h = '<div><span class="st" style="color:'+sc+';border-color:'+sc+'44;background:'+sc+'14">'
+        + '<i style="background:'+sc+'"></i>'+STATE_AR[st.state]+'</span></div>';
+
+  if(st.total===0){
+    h += '<div class="sect"><h3>الحالة</h3><div class="empty">مفيش بيانات</div>'
+       + '<div class="note">مفيش مهام أو حسابات مرتبطة بالموظف ده في لوحة المهام. مش هنألف شغل من عندنا.</div></div>';
+    body.innerHTML = h; return;
+  }
+
+  h += '<div class="mrow">'
+     + '<div class="mbox"><div class="k">مهام مكتملة</div><div class="v">'+st.done+' <small style="font-size:9px;color:var(--muted)">من '+st.total+'</small></div></div>'
+     + '<div class="mbox"><div class="k">نسبة الإنجاز</div><div class="v">'+st.pct+'%</div>'
+     + '<div class="pbar"><i style="width:'+st.pct+'%"></i></div></div>'
+     + '</div>';
+
+  h += '<div class="sect"><h3>آخر شغل سلّمه</h3>';
+  if(st.lastDone){
+    h += '<div class="item ok"><div class="t">'+esc(st.lastDone.title)+'</div><div class="m">'
+       + esc(st.lastDone.platform)+(st.lastDone.at?' · '+fmtStamp(st.lastDone.at):'')
+       + (st.lastDone.url?' · <a href="'+esc(st.lastDone.url)+'" target="_blank" rel="noopener">اللينك</a>':'')
+       + '</div></div>';
+  } else {
+    h += '<div class="empty">مفيش شغل مسلّم في آخر يوم مسجّل</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="sect"><h3>الشغل الجاري ('+st.working.length+')</h3>';
+  if(st.working.length){
+    st.working.slice(0,6).forEach(w=>{
+      h += '<div class="item '+(w.status==='scheduled'?'wait':'')+'"><div class="t">'+esc(w.title)+'</div><div class="m">'
+         + esc(w.platform)+' · '+STATUS_AR[w.status]+(w.at?' · '+fmtStamp(w.at):'')+'</div></div>';
+    });
+    if(st.working.length>6) h += '<div class="note">و '+(st.working.length-6)+' كمان في لوحة المهام</div>';
+  } else h += '<div class="empty">مفيش شغل جاري</div>';
+  h += '</div>';
+
+  h += '<div class="sect"><h3>متعطل / متأخر ('+st.blockedList.length+')</h3>';
+  if(st.blockedList.length){
+    st.blockedList.slice(0,6).forEach(b=>{
+      h += '<div class="item bad"><div class="t">'+esc(b.title)+'</div><div class="m">'
+         + esc(b.platform)+(b.blocker?' · '+esc(b.blocker):'')+'</div></div>';
+    });
+    if(st.blockedList.length>6) h += '<div class="note">و '+(st.blockedList.length-6)+' كمان</div>';
+  } else h += '<div class="empty">مفيش حاجة متعطلة</div>';
+  h += '</div>';
+
+  if(st.viewsTotal>0){
+    h += '<div class="sect"><h3>مشاهدات مسجّلة</h3><div class="item"><div class="t">'+st.viewsTotal+' مشاهدة</div>'
+       + '<div class="m">من يوتيوب — آخر قراءة في جدول views</div></div></div>';
+  }
+  h += '<div class="note">الحسابات: '+esc(st.accounts.join(' · ')||'—')+'</div>';
+  body.innerHTML = h;
+}
+
+/* ---------- التحديد واللوحة ---------- */
+const APP = { model:null, selected:null, focus:null, ready:false };
+
+function select(id){
+  const st = APP.model && APP.model.staff.find(s=>s.id===id);
+  if(!st) return;
+  APP.selected = id;
+  syncChips();
+  renderPanel(st);
+  $('#panel').classList.add('on'); $('#panel').setAttribute('aria-hidden','false');
+  $('#scrim').classList.add('on');
+  if(APP.focus) APP.focus(id);
+  if(APP.model) fillAsk();
+}
+function deselect(){
+  APP.selected = null; syncChips();
+  $('#panel').classList.remove('on'); $('#panel').setAttribute('aria-hidden','true');
+  $('#scrim').classList.remove('on');
+  if(APP.focus) APP.focus(null);
+}
+$('#p-close').onclick = deselect;
+$('#scrim').onclick = deselect;
+
+/* ---------- مجلس المستشارين ---------- */
+let advPick = null;
+const ADV = {
+  chatgpt: { name:'ChatGPT', url:q=>'https://chatgpt.com/?q='+encodeURIComponent(q), prefill:true },
+  claude:  { name:'Claude',  url:q=>'https://claude.ai/new?q='+encodeURIComponent(q), prefill:true },
+  gemini:  { name:'Gemini',  url:()=>'https://gemini.google.com/app', prefill:false }
+};
+
+function buildPrompt(){
+  const M = APP.model; if(!M) return '';
+  const k = M.kpi;
+  if(!k.total) return 'شركتي: مفيش بيانات مهام مسجّلة في لوحة المهام النهاردة. إيه أهم حاجة أرتبها الأول؟';
+  const st = APP.selected ? M.staff.find(s=>s.id===APP.selected) : null;
+  const bl = {};
+  M.all.filter(t=>t.status==='blocked' && t.cell && t.cell.blocker).forEach(t=>{ bl[t.cell.blocker]=(bl[t.cell.blocker]||0)+1; });
+  const top = Object.keys(bl).sort((a,b)=>bl[b]-bl[a]).slice(0,3).map(x=>'• '+x+' ('+bl[x]+' مهمة)').join('\n');
+  let q = 'شركتي للمحتوى النهاردة ('+fmtDay(M.day)+'): '+k.total+' مهمة — خلص '+k.done+'، شغال '+k.pending+'، مستني مراجعة '+k.scheduled+'، متعطل '+k.blocked+' (نسبة الإنجاز '+k.pct+'%).';
+  if(top) q += '\nأهم المتعطلات:\n'+top;
+  if(st){
+    q += '\nالموظف اللي بيسأل عنه: '+st.name+' ('+st.role+') — حالته: '+STATE_AR[st.state]+'، مكتمل '+st.done+' من '+st.total+'، متعطل '+st.blocked+'.';
+    if(st.blockedList[0] && st.blockedList[0].blocker) q += ' أول عائق عنده: '+st.blockedList[0].blocker+'.';
+  }
+  q += '\nإيه أهم ٣ قرارات تنفيذية أرتب بيها الشغل النهاردة؟ خليها عملية ومختصرة.';
+  return q;
+}
+
+function fillAsk(){ $('#asktext').value = buildPrompt(); }
+
+document.querySelectorAll('[data-adv]').forEach(b=>{
+  b.onclick = ()=>{
+    advPick = b.dataset.adv;
+    document.querySelectorAll('[data-adv]').forEach(x=>x.classList.toggle('on', x===b));
+    $('#askbox').classList.add('on');
+    fillAsk();
+    const a = ADV[advPick];
+    $('#asksend').textContent = 'افتح '+a.name+' بالسؤال';
+    $('#asknote').innerHTML = a.prefill
+      ? 'بيفتح '+a.name+' في تاب جديد والسؤال متعبّى فيه — الخدمة خارج الموقع، مش محادثة جوه الصفحة.'
+      : a.name+' مش بيقبل سؤال جاهز من اللينك. السؤال هيتنسخ، وتفتح الخدمة في تاب جديد وتلصقه.';
+    $('#askbox').scrollIntoView({block:'nearest',behavior:'smooth'});
+  };
+});
+
+async function copyAsk(){
+  const q = $('#asktext').value.trim();
+  if(!q){ toast('اكتب سؤال الأول'); return false; }
+  try{ await navigator.clipboard.writeText(q); return true; }
+  catch(e){
+    const ta=$('#asktext'); ta.select();
+    try{ document.execCommand('copy'); return true; }catch(_){ return false; }
+  }
+}
+$('#askcopy').onclick = async ()=>{ (await copyAsk()) ? toast('السؤال اتنسخ') : toast('النسخ مش متاح — علّم على النص وانسخه'); };
+
+$('#asksend').onclick = async ()=>{
+  if(!advPick){ toast('اختار مستشار الأول'); return; }
+  const q = $('#asktext').value.trim();
+  if(!q){ toast('السؤال فاضي'); return; }
+  const a = ADV[advPick];
+  const copied = await copyAsk();
+  const w = window.open(a.url(q), '_blank', 'noopener');
+  if(!w){ toast('المتصفح منع التاب — افتح '+a.name+' من المتصفح'); return; }
+  toast(a.prefill ? 'اتفتح '+a.name+' بالسؤال في تاب جديد' : 'اتفتح '+a.name+' — السؤال '+(copied?'متنسخ، الصقه':'انسخه والصقه'));
+};
+
+/* ---------- التشغيل ---------- */
+function showFallback(msg){
+  const fb = $('#fallback');
+  fb.innerHTML = '<div class="fcard" style="border-color:rgba(242,85,90,.35)"><b>المقر ثلاثي الأبعاد مش شغال على الجهاز ده</b>'
+    + '<div class="note">'+esc(msg||'WebGL مش متاح')+'</div></div>'
+    + APP.model.staff.map(s=>'<div class="fcard"><b style="color:'+s.color+'">'+esc(s.name)+'</b>'
+      + '<div class="note">'+STATE_AR[s.state]+' · مكتمل '+s.done+'/'+s.total+' · متعطل '+s.blocked+'</div></div>').join('');
+  fb.classList.add('on');
+  $('#hint').style.display='none';
+}
+
+async function boot(){
+  bar(10);
+  const data = await loadData();
+  const M = buildModel(data);
+  APP.model = M;
+  renderKpis(M); renderChips(M); renderMobileList(M); fillAsk();
+  bar(80);
+  if(M.error){ const el=$('#lerr'); el.style.display='block'; el.textContent=M.error; }
+  $('#loading').classList.add('gone');
+  if(!M.hasData) $('#hint').textContent='مفيش مهام مسجّلة في لوحة المهام';
+  // التحميل المتأخر للمشهد: بعد أول رسم للصفحة
+  const start = ()=>init3D().catch(e=>{ console.error(e); showFallback(e.message||'فشل تحميل المشهد'); });
+  if('requestIdleCallback' in window) requestIdleCallback(start,{timeout:1200}); else setTimeout(start,120);
+}
+
+/* =======================================================================
+   المشهد ثلاثي الأبعاد
+   ======================================================================= */
+let LITE = (navigator.hardwareConcurrency||4) <= 4 || (navigator.deviceMemory||4) <= 4
+             || Math.min(window.innerWidth, window.innerHeight) < 420;
+if(location.hash==='#hq') LITE = false;
+if(location.hash==='#lite') LITE = true;
+const ROOM = { x:11, z:8.6 };
+
+async function loadThree(){
+  const urls = ['https://unpkg.com/three@0.160.0/build/three.module.js',
+                'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'];
+  let err = null;
+  for(const u of urls){ try{ return await import(u); }catch(e){ err = e; } }
+  throw new Error('تعذّر تحميل مكتبة الثري دي ('+((err&&err.message)||'')+')');
+}
+
+let THREE, renderer, scene, camera, clock, raycaster, pickables = [], employees = [], floorY = 0;
+let camState = { az:-0.62, pol:1.02, r:18, rTarget:18, azT:-0.62, polT:1.02 };
+let printers = [], monitors = [], animTime = 0;
+
+function box(w,h,d,color,opts={}){
+  const g = new THREE.BoxGeometry(w,h,d);
+  const m = new THREE.MeshStandardMaterial(Object.assign({color, roughness:.85, metalness:.02}, opts.mat||{}));
+  const mesh = new THREE.Mesh(g,m);
+  if(opts.y!==undefined) mesh.position.y = opts.y;
+  if(opts.x!==undefined) mesh.position.x = opts.x;
+  if(opts.z!==undefined) mesh.position.z = opts.z;
+  mesh.castShadow = !LITE; mesh.receiveShadow = !LITE;
+  return mesh;
+}
+function cyl(rt,rb,h,color,seg=14,opts={}){
+  const g = new THREE.CylinderGeometry(rt,rb,h,seg);
+  const m = new THREE.MeshStandardMaterial(Object.assign({color, roughness:.8}, opts.mat||{}));
+  const mesh = new THREE.Mesh(g,m);
+  mesh.castShadow = !LITE; mesh.receiveShadow = !LITE;
+  return mesh;
+}
+function gridTexture(){
+  const c = document.createElement('canvas'); c.width=c.height=256;
+  const g = c.getContext('2d');
+  g.fillStyle='#E9E0CF'; g.fillRect(0,0,256,256);
+  g.strokeStyle='rgba(140,128,108,.20)'; g.lineWidth=2;
+  g.beginPath(); g.moveTo(0,0); g.lineTo(256,0); g.moveTo(0,0); g.lineTo(0,256); g.stroke();
+  g.fillStyle='rgba(160,148,128,.06)';
+  for(let i=0;i<90;i++){ const s=Math.random()*3; g.fillRect(Math.random()*256,Math.random()*256,s,s); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(ROOM.x/2, ROOM.z/2);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/* ---------- بناء الغرفة ---------- */
+function buildRoom(){
+  // القاعدة
+  const base = box(ROOM.x+0.5, 0.36, ROOM.z+0.5, 0x14141A, {y:-0.19});
+  scene.add(base);
+  // الأرضية
+  const floorMat = new THREE.MeshStandardMaterial({map:gridTexture(), roughness:.96, metalness:0});
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x, ROOM.z), floorMat);
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = !LITE; scene.add(floor);
+
+  // سجادة قاعة الاجتماعات
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.0),
+    new THREE.MeshStandardMaterial({color:0x2A2A38, roughness:1}));
+  rug.rotation.x = -Math.PI/2; rug.position.set(4.35,0.012,-1.0); scene.add(rug);
+
+  // مكاتب
+  DESKS.forEach((d,i)=>{
+    const g = new THREE.Group();
+    g.add(box(1.5,0.07,0.78,0xFCF8F1,{y:0.75}));
+    [[-0.66,-0.31],[0.66,-0.31],[-0.66,0.31],[0.66,0.31]].forEach(([dx,dz])=>{
+      g.add(box(0.06,0.75,0.06,0xCFC5B4,{x:dx,y:0.375,z:dz}));
+    });
+    // شاشة
+    const scr = box(0.64,0.38,0.035,0x1B1B22,{x:0,y:1.02,z:-0.12});
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.58,0.32),
+      new THREE.MeshBasicMaterial({color:STAFF[i].color, transparent:true, opacity:.85}));
+    glow.position.set(0,1.02,-0.1); glow.rotation.y = Math.PI;
+    const stand = box(0.1,0.16,0.08,0x2A2A33,{x:0,y:0.87,z:-0.14});
+    monitors.push(glow);
+    g.add(scr, glow, stand);
+    g.add(box(0.44,0.02,0.15,0xE7E1D6,{y:0.79,z:0.14}));
+    const mug = cyl(0.055,0.05,0.09,STAFF[i].color,10); mug.position.set(0.5,0.83,0.18); g.add(mug);
+    g.add(box(0.2,0.012,0.28,0xFFFFFF,{x:-0.5,y:0.79,z:0.16}));
+    // كرسي
+    g.add(box(0.46,0.06,0.46,0x3A3A46,{x:0,y:0.44,z:-0.95}));
+    g.add(box(0.46,0.42,0.06,0x33333E,{x:0,y:0.65,z:-1.17}));
+    const post = cyl(0.035,0.035,0.44,0x4A4A56,8); post.position.set(0,0.22,-0.95); g.add(post);
+    g.position.set(d.x, 0, d.z);
+    scene.add(g);
+  });
+
+  // طابعة
+  const pg = new THREE.Group();
+  pg.add(box(0.8,0.5,0.6,0xE9E4DA,{y:0.55}));
+  pg.add(box(0.7,0.06,0.5,0x9E968A,{y:0.83}));
+  pg.add(box(0.42,0.04,0.34,0xFFFFFF,{y:0.88,z:0.06}));
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.035,8,8), new THREE.MeshBasicMaterial({color:0x3DD68C}));
+  led.position.set(0.3,0.7,0.31); pg.add(led); printers.push(led);
+  pg.add(box(0.7,0.3,0.55,0xB8B0A4,{y:0.15}));
+  pg.position.set(2.35,0,1.6); scene.add(pg);
+
+  // قاعة الاجتماعات: طاولة + كراسي + شاشة
+  const tg = new THREE.Group();
+  tg.add(box(2.1,0.08,0.95,0xF7F2E9,{y:0.74}));
+  tg.add(box(0.12,0.7,0.12,0xCFC5B4,{y:0.35,x:-0.9}));
+  tg.add(box(0.12,0.7,0.12,0xCFC5B4,{y:0.35,x:0.9}));
+  [[-0.7,-0.75],[0.7,-0.75],[-0.7,0.75],[0.7,0.75]].forEach(([dx,dz])=>{
+    tg.add(box(0.4,0.05,0.4,0x3A3A46,{x:dx,y:0.44,z:dz}));
+    tg.add(box(0.4,0.36,0.05,0x33333E,{x:dx,y:0.62,z:dz+(dz<0?-0.2:0.2)}));
+  });
+  tg.add(box(0.3,0.02,0.2,0xFFFFFF,{y:0.78,z:0.2}));
+  tg.position.set(4.35,0,-1.0); scene.add(tg);
+  const board = box(1.9,1.05,0.06,0xF2F4F8,{y:1.35,z:-2.45,x:4.35});
+  scene.add(board);
+  const boardFrame = box(2.0,1.15,0.04,0x2A2A33,{y:1.35,z:-2.49,x:4.35});
+  scene.add(boardFrame);
+
+  // نباتات
+  const plantSpots = LITE ? [[-5.0,3.6],[5.0,3.6]] : [[-5.0,3.6],[5.0,3.6],[-5.0,-3.7],[0.9,-3.7]];
+  plantSpots.forEach(([x,z])=>{
+    const pot = cyl(0.24,0.18,0.34,0xB98D6A,12); pot.position.set(x,0.17,z); scene.add(pot);
+    const stem = cyl(0.03,0.03,0.3,0x4A6B3E,8); stem.position.set(x,0.46,z); scene.add(stem);
+    const leafMat = new THREE.MeshStandardMaterial({color:0x4E8B57, roughness:.9});
+    for(let i=0;i<(LITE?2:3);i++){
+      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24-i*0.03,0), leafMat);
+      leaf.position.set(x+Math.cos(i*2.1)*0.12, 0.62+i*0.16, z+Math.sin(i*2.1)*0.12);
+      leaf.castShadow = !LITE; scene.add(leaf);
+    }
+  });
+
+  // ركن القهوة
+  const coffee = new THREE.Group();
+  coffee.add(box(1.5,0.06,0.55,0xE9E1D3,{y:0.86}));
+  coffee.add(box(0.1,0.84,0.1,0xCFC5B4,{y:0.42,x:-0.65,z:-0.2}));
+  coffee.add(box(0.1,0.84,0.1,0xCFC5B4,{y:0.42,x:0.65,z:-0.2}));
+  coffee.add(box(0.34,0.4,0.3,0x2E2E38,{y:1.1,x:-0.4}));
+  coffee.add(box(0.12,0.16,0.12,0xFFFFFF,{y:0.97,x:0.15}));
+  coffee.add(cyl(0.05,0.04,0.08,0xFFFFFF,8)); coffee.children[coffee.children.length-1].position.set(0.42,0.93,0.1);
+  coffee.position.set(-3.2,0,3.2); scene.add(coffee);
+
+  // ركن جلوس
+  const lounge = new THREE.Group();
+  const pouf = (x,z,c)=>{ const m = cyl(0.3,0.32,0.34,c,14); m.position.set(x,0.17,z); lounge.add(m); };
+  pouf(-0.9,3.4,0xA78BFA); pouf(0.4,3.4,0x3DD68C); pouf(-0.25,2.5,0xF5C542);
+  lounge.add(box(0.7,0.05,0.7,0xF7F2E9,{y:0.4,x:-0.25,z:2.95}));
+  lounge.add(box(0.06,0.38,0.06,0xCFC5B4,{y:0.19,x:-0.25,z:2.95}));
+  lounge.position.set(0,0,0); scene.add(lounge);
+
+  // رفّ كتب على الحرف الشرقي
+  const shelf = new THREE.Group();
+  shelf.add(box(0.4,0.86,1.9,0xE7DFD1,{y:0.43}));
+  shelf.add(box(0.44,0.05,1.94,0xFCF8F1,{y:0.88}));
+  for(let i=0;i<5;i++){
+    const c = [0xF2555A,0x3DD68C,0xA78BFA,0xF5C542,0x7C5CFF][i];
+    shelf.add(box(0.22,0.16+0.04*(i%3),0.16,c,{y:0.99,z:-0.7+i*0.3}));
+  }
+  shelf.add(box(0.3,0.26,0.3,0x2E2E38,{y:1.03,z:0.75}));
+  shelf.position.set(4.9,0,2.55); scene.add(shelf);
+
+  // مبرّد مياه
+  const wc = new THREE.Group();
+  wc.add(box(0.34,0.9,0.34,0xE4E7EC,{y:0.45}));
+  wc.add(cyl(0.16,0.16,0.34,0x7FC6E8,12)); wc.children[1].position.set(0,1.05,0);
+  wc.position.set(-4.55,0,2.85); scene.add(wc);
+}
+
+/* ---------- مواضع المكاتب ---------- */
+const DESKS = [
+  {x:-3.9, z:-2.2}, {x:-1.8, z:-2.2}, {x:0.3, z:-2.2},
+  {x:-3.9, z: 0.2}, {x:-1.8, z: 0.2}, {x:0.3, z: 0.2}
+];
+
+/* ---------- شبكة المشي ---------- */
+const NODES = {
+  nWn:{x:-5.0,z:-3.9}, nA:{x:-3.9,z:-3.9}, nB:{x:-1.8,z:-3.9}, nC:{x:0.3,z:-3.9}, nEn:{x:2.0,z:-3.9},
+  nWm:{x:-5.0,z:-1.15}, mA:{x:-3.9,z:-1.15}, mB:{x:-1.8,z:-1.15}, mC:{x:0.3,z:-1.15}, nEm:{x:2.0,z:-1.15},
+  nWs:{x:-5.0,z:1.1}, sA:{x:-3.9,z:1.1}, sB:{x:-1.8,z:1.1}, sC:{x:0.3,z:1.1}, nEs:{x:2.0,z:1.1},
+  meet:{x:4.35,z:1.1}
+};
+const EDGES = {
+  nWn:['nA','nWm'], nA:['nWn','nB'], nB:['nA','nC'], nC:['nB','nEn'], nEn:['nC','nEm'],
+  nWm:['nWn','nWs','mA'], mA:['nWm','mB'], mB:['mA','mC'], mC:['mB','nEm'], nEm:['nEn','nEs','mC'],
+  nWs:['nWm','sA'], sA:['nWs','sB'], sB:['sA','sC'], sC:['sB','nEs'], nEs:['nEm','nWs','sC','meet'],
+  meet:['nEs']
+};
+const HOME_NODE = ['nA','nB','nC','mA','mB','mC'];
+
+function bfs(from,to){
+  if(from===to) return [to];
+  const prev = {[from]:null}, q=[from];
+  while(q.length){
+    const cur=q.shift();
+    for(const nb of (EDGES[cur]||[])){
+      if(prev[nb]!==undefined) continue;
+      prev[nb]=cur; if(nb===to){ const p=[nb]; let c=cur; while(c){ p.unshift(c); c=prev[c]; } return p; }
+      q.push(nb);
+    }
+  }
+  return [from,to];
+}
+
+/* ---------- الشخصيات ---------- */
+function makeEmployee(st, i){
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({color:new THREE.Color(st.color), roughness:.7});
+  const skinMat = new THREE.MeshStandardMaterial({color:new THREE.Color(st.skin), roughness:.75});
+  const hairMat = new THREE.MeshStandardMaterial({color:new THREE.Color(st.hair), roughness:.9});
+
+  const legGeo = new THREE.BoxGeometry(0.09,0.36,0.09); legGeo.translate(0,-0.18,0);
+  const legL = new THREE.Mesh(legGeo, new THREE.MeshStandardMaterial({color:0x2B2B35,roughness:.9}));
+  const legR = legL.clone();
+  legL.position.set(-0.075,0.36,0); legR.position.set(0.075,0.36,0);
+
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.145,0.185,0.44,14), bodyMat);
+  body.position.y = 0.58;
+  const armGeo = new THREE.BoxGeometry(0.07,0.32,0.07); armGeo.translate(0,-0.16,0);
+  const armL = new THREE.Mesh(armGeo, bodyMat), armR = armL.clone();
+  armL.position.set(-0.2,0.76,0); armR.position.set(0.2,0.76,0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.135,16,12), skinMat);
+  head.position.y = 0.93;
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.142,16,12,0,Math.PI*2,0,Math.PI*0.58), hairMat);
+  hair.position.y = 0.945;
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(0.46,10,8),
+    new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false}));
+  hit.position.y = 0.6; hit.userData.staffId = st.id;
+
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.3,0.4,24),
+    new THREE.MeshBasicMaterial({color:0x7E7E88, transparent:true, opacity:.5, side:THREE.DoubleSide}));
+  ring.rotation.x = -Math.PI/2; ring.position.y = 0.02;
+
+  [legL,legR,body,armL,armR,head,hair].forEach(m=>{ m.castShadow = !LITE; g.add(m); });
+  g.add(hit, ring);
+  g.position.set(DESKS[i].x, 0, DESKS[i].z-0.95);
+  g.rotation.y = 0;
+  scene.add(g);
+  pickables.push(hit);
+
+  const label = document.createElement('div');
+  label.className='lbl'; label.dataset.id = st.id;
+  const shortName = window.innerWidth < 560 ? (st.short || st.name.split(' ')[0]) : st.name.split(' ').slice(0,2).join(' ');
+  label.innerHTML = '<i style="background:'+st.color+'"></i>'+esc(shortName);
+  label.onclick = ()=>select(st.id);
+  $('#labels').appendChild(label);
+
+  return {
+    staff: st, group: g, legL, legR, armL, armR, body, head, ring, label, hit,
+    node: HOME_NODE[i],
+    homePoint: {x:DESKS[i].x, z:DESKS[i].z-0.95},
+    path: null, pathI: 0, journey: null, wait: 0, atHome: true,
+    phase: Math.random()*6.28, nextThink: 2+Math.random()*6, walkT: 0
+  };
+}
+
+/* ---------- اختيار الزميل ---------- */
+function colleagueOf(e){
+  const others = employees.filter(o=>o!==e);
+  const work = others.filter(o=>o.staff.state==='work'||o.staff.state==='wait');
+  const pool = work.length ? work : others;
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  return { node: pick.node, point: {x:pick.homePoint.x + 0.55, z:pick.homePoint.z} };
+}
+
+function setJourney(e, stops){
+  e.journey = stops.slice();
+  e.atHome = false;
+  stepJourney(e);
+}
+function stepJourney(e){
+  const j = e.journey; if(!j || !j.length){ e.journey=null; return; }
+  const s = j[0];
+  if(s.k==='walk'){
+    const nodes = bfs(e.node, s.node);
+    e.path = nodes.map(id=>({x:NODES[id].x, z:NODES[id].z}));
+    e.path.push({x:s.point.x, z:s.point.z});
+    e.pathI = 0; e.node = s.node; e.wait = 0;
+  } else if(s.k==='stay'){
+    e.wait = s.dur; e.path = null;
+  } else if(s.k==='home'){
+    const hi = e.staff.home;
+    const nodes = bfs(e.node, HOME_NODE[hi]);
+    e.path = nodes.map(id=>({x:NODES[id].x, z:NODES[id].z}));
+    e.path.push({x:e.homePoint.x, z:e.homePoint.z});
+    e.pathI = 0; e.node = HOME_NODE[hi]; e.wait = 0;
+  }
+}
+function planThink(e){
+  /* الحركة مربوطة بمزيج مهام الموظف الحقيقي:
+     مستني مراجعة → قاعة الاجتماعات · تسليم → الطابعة · متعطل → زميل يساعده · غير كده → مكتبه */
+  const st = e.staff, r = Math.random();
+  const meetPoint = {x:4.35, z:0.25};
+  const printPoint = {x:1.7, z:1.65};
+  const idlePoint = {x:0.3, z:2.5};
+  const tot = Math.max(1, st.total);
+  const pWait = Math.min(0.34, (st.scheduled/tot)*1.6);
+  const pDone = Math.min(0.34, (st.done/tot)*0.9);
+  const pBlock = Math.min(0.42, (st.blocked/tot)*0.8);
+  let stops = null;
+  if(st.total===0){
+    if(r<0.5) stops=[{k:'walk',node:'sC',point:idlePoint},{k:'stay',dur:6+Math.random()*6},{k:'home'}];
+  } else if(r < pWait){
+    stops=[{k:'walk',node:'meet',point:meetPoint},{k:'stay',dur:9+Math.random()*8},{k:'home'}];
+  } else if(r < pWait+pDone){
+    stops=[{k:'walk',node:'nEs',point:printPoint},{k:'stay',dur:4+Math.random()*4},{k:'home'}];
+  } else if(r < pWait+pDone+pBlock){
+    const c = colleagueOf(e);
+    stops=[{k:'walk',node:c.node,point:c.point},{k:'stay',dur:7+Math.random()*6},{k:'home'}];
+  } else if(r > 0.86){
+    stops=[{k:'walk',node:'nEs',point:printPoint},{k:'stay',dur:3+Math.random()*3},{k:'home'}];
+  }
+  if(stops) setJourney(e, stops);
+  e.nextThink = 6+Math.random()*8;
+}
+
+/* ---------- تحديث الموظف ---------- */
+function lerpAngle(a,b,t){
+  let d = ((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+  return a + d*t;
+}
+const RING_COL = { work:0x3DD68C, wait:0xF5A742, done:0xA78BFA, blocked:0xF2555A, nodata:0x7E7E88 };
+
+function updateEmployee(e, dt, t){
+  const g = e.group;
+  if(e.path){
+    const tgt = e.path[e.pathI];
+    const dx = tgt.x-g.position.x, dz = tgt.z-g.position.z;
+    const d = Math.hypot(dx,dz);
+    if(d < 0.07){
+      e.pathI++;
+      if(e.pathI >= e.path.length){
+        e.path = null;
+        if(e.journey){ e.journey.shift(); stepJourney(e); }
+        if(!e.journey) e.atHome = true;
+      }
+    } else {
+      const step = Math.min(0.95*dt, d);
+      g.position.x += dx/d*step; g.position.z += dz/d*step;
+      g.rotation.y = lerpAngle(g.rotation.y, Math.atan2(dx,dz), 1-Math.pow(0.0005,dt));
+      e.walkT += dt;
+      const s = Math.sin(e.walkT*9.5);
+      e.legL.rotation.x = s*0.6; e.legR.rotation.x = -s*0.6;
+      e.armL.rotation.x = -s*0.45; e.armR.rotation.x = s*0.45;
+      g.position.y = Math.abs(Math.sin(e.walkT*9.5))*0.022;
+    }
+  } else {
+    g.position.y = 0;
+    if(e.journey && e.journey.length && e.journey[0].k==='stay'){
+      e.wait -= dt;
+      e.legL.rotation.x = 0; e.legR.rotation.x = 0;
+      e.armL.rotation.x = Math.sin(t*1.2+e.phase)*0.08;
+      e.armR.rotation.x = -Math.sin(t*1.2+e.phase)*0.08;
+      g.rotation.y = lerpAngle(g.rotation.y, Math.sin(t*0.35+e.phase)*0.7, 1-Math.pow(0.05,dt));
+      e.head.rotation.y = Math.sin(t*0.8+e.phase)*0.35;
+      if(e.wait <= 0){ e.journey.shift(); stepJourney(e); }
+    } else if(!e.journey){
+      const atDesk = Math.abs(g.position.x-e.homePoint.x)<0.25 && Math.abs(g.position.z-e.homePoint.z)<0.25;
+      if(atDesk){
+        g.rotation.y = lerpAngle(g.rotation.y, 0, 1-Math.pow(0.02,dt));
+        e.legL.rotation.x = -1.25; e.legR.rotation.x = -1.25;
+        const typing = Math.sin(t*7+e.phase)*0.35;
+        e.armL.rotation.x = -0.9 + typing*0.18;
+        e.armR.rotation.x = -0.9 - typing*0.18;
+        e.head.rotation.y = Math.sin(t*0.6+e.phase)*0.18;
+      } else {
+        e.legL.rotation.x = 0; e.legR.rotation.x = 0;
+        e.armL.rotation.x = Math.sin(t*1.4+e.phase)*0.12;
+        e.armR.rotation.x = -Math.sin(t*1.4+e.phase)*0.12;
+      }
+      e.nextThink -= dt;
+      if(e.nextThink <= 0) planThink(e);
+    }
+  }
+  // حلقة الحالة
+  const col = RING_COL[e.staff.state] || 0x7E7E88;
+  if(e.ring.material.color.getHex() !== col) e.ring.material.color.setHex(col);
+  const pulse = e.staff.state==='blocked' ? 0.45+0.35*Math.abs(Math.sin(t*2.2)) : 0.42;
+  e.ring.material.opacity = e.staff.id===APP.selected ? 0.95 : pulse;
+  const sc = e.staff.id===APP.selected ? 1.25 : 1;
+  e.ring.scale.setScalar(sc);
+}
+
+/* ---------- العناوين ---------- */
+const _v = {x:0,y:0,z:0};
+let labelTick = 0;
+function updateLabels(dt){
+  labelTick += dt;
+  const every = LITE ? 0.16 : 0.07;
+  if(labelTick < every) return;
+  labelTick = 0;
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  employees.forEach(e=>{
+    _v.x = e.group.position.x; _v.y = 1.14; _v.z = e.group.position.z;
+    const v = new THREE.Vector3(_v.x,_v.y,_v.z).project(camera);
+    const x = (v.x*0.5+0.5)*w, y = (-v.y*0.5+0.5)*h;
+    const vis = v.z < 1 && x > -60 && x < w+60 && y > -20 && y < h+40;
+    e.label.style.left = x+'px'; e.label.style.top = (y-6)+'px';
+    e.label.classList.toggle('hide', !vis);
+  });
+}
+
+/* ---------- الكاميرا ---------- */
+const CAM_TARGET = {x:0.1, y:0.35, z:-0.3};
+let fitR = 18;
+function placeCamera(r){
+  const {az,pol} = camState;
+  camera.position.set(
+    CAM_TARGET.x + r*Math.sin(az)*Math.sin(pol),
+    CAM_TARGET.y + r*Math.cos(pol),
+    CAM_TARGET.z + r*Math.cos(az)*Math.sin(pol)
+  );
+  camera.lookAt(CAM_TARGET.x, CAM_TARGET.y, CAM_TARGET.z);
+}
+function fitCamera(){
+  const corners = [];
+  for(const x of [-ROOM.x/2, ROOM.x/2]) for(const z of [-ROOM.z/2, ROOM.z/2]) for(const y of [0,1.5])
+    corners.push(new THREE.Vector3(x,y,z));
+  const portrait = camera.aspect < 1;
+  const tx = portrait ? 0.95 : 0.985;
+  const ty = portrait ? 1.12 : 0.955;
+  let r = camState.r || 16;
+  for(let i=0;i<16;i++){
+    placeCamera(r); camera.updateMatrixWorld(true); camera.updateProjectionMatrix();
+    let mx = 0, my = 0;
+    corners.forEach(c=>{ const p = c.clone().project(camera); mx = Math.max(mx, Math.abs(p.x)); my = Math.max(my, Math.abs(p.y)); });
+    if(mx < 0.001) break;
+    const k = Math.max(mx/tx, my/ty);
+    r *= k;
+    if(Math.abs(k-1) < 0.006) break;
+  }
+  fitR = r; camState.r = r; camState.rTarget = r;
+  placeCamera(r);
+}
+
+/* ---------- الإدخال ---------- */
+const ptrs = new Map();
+let dragStart = null, moved = 0, pinchStart = 0;
+function bindInput(){
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', ev=>{
+    cv.setPointerCapture(ev.pointerId);
+    ptrs.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+    if(ptrs.size===1){ dragStart = {x:ev.clientX, y:ev.clientY, az:camState.az, pol:camState.pol, t:Date.now()}; moved = 0; }
+    if(ptrs.size===2){ const a=[...ptrs.values()]; pinchStart = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); }
+  });
+  cv.addEventListener('pointermove', ev=>{
+    if(!ptrs.has(ev.pointerId)) return;
+    const prev = ptrs.get(ev.pointerId);
+    ptrs.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+    if(ptrs.size===2){
+      const a=[...ptrs.values()], d=Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if(pinchStart>0) camState.rTarget = Math.max(fitR*0.45, Math.min(fitR*1.7, camState.rTarget * (pinchStart/d)));
+      pinchStart = d; moved = 99; return;
+    }
+    if(!dragStart) return;
+    const dx = ev.clientX - dragStart.x, dy = ev.clientY - dragStart.y;
+    moved = Math.max(moved, Math.abs(dx)+Math.abs(dy));
+    camState.az = dragStart.az - dx*0.006;
+    camState.pol = Math.max(0.5, Math.min(1.32, dragStart.pol - dy*0.004));
+  });
+  const up = ev=>{
+    ptrs.delete(ev.pointerId);
+    if(ptrs.size===0){
+      const tap = dragStart && moved < 8 && (Date.now()-dragStart.t) < 450;
+      dragStart = null; pinchStart = 0;
+      if(tap) pickAt(ev.clientX, ev.clientY);
+    }
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', ev=>{
+    ev.preventDefault();
+    camState.rTarget = Math.max(fitR*0.45, Math.min(fitR*1.7, camState.rTarget * (1 + Math.sign(ev.deltaY)*0.12)));
+  }, {passive:false});
+}
+function pickAt(cx, cy){
+  const rect = renderer.domElement.getBoundingClientRect();
+  const nx = ((cx-rect.left)/rect.width)*2-1, ny = -((cy-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera({x:nx,y:ny}, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  if(hit && hit.object.userData.staffId) select(hit.object.userData.staffId);
+}
+
+/* ---------- الحلقة ---------- */
+let rafId = null, lastT = 0, acc = 0;
+const FPS_CAP = LITE ? 32 : 61;
+function loop(){
+  rafId = requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  acc += dt;
+  if(acc < 1/FPS_CAP) return;
+  const step = acc; acc = 0;
+  animTime += step;
+
+  camState.r += (camState.rTarget - camState.r) * Math.min(1, step*6);
+  placeCamera(camState.r);
+  employees.forEach(e=>updateEmployee(e, step, animTime));
+  if(!LITE){
+    monitors.forEach((m,i)=>{ m.material.opacity = 0.7 + 0.3*Math.sin(animTime*1.6 + i); });
+  }
+  printers.forEach(l=>{ l.material.color.setHex(Math.sin(animTime*3)>0 ? 0x3DD68C : 0x1E7A50); });
+  updateLabels(step);
+  renderer.render(scene, camera);
+}
+
+function resize(){
+  const w = renderer.domElement.clientWidth || window.innerWidth;
+  const h = renderer.domElement.clientHeight || (window.innerHeight-200);
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h;
+  camera.fov = w/h < 1 ? 26 : 20;
+  camera.updateProjectionMatrix();
+}
+
+/* ---------- التشغيل ---------- */
+async function init3D(){
+  THREE = await loadThree();
+  const canvas = $('#cv');
+  renderer = new THREE.WebGLRenderer({canvas, antialias:!LITE, powerPreference:'high-performance'});
+  if(!renderer.getContext()) throw new Error('WebGL مش متاح');
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, LITE?1:1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if(!LITE){ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x08080A);
+
+  camera = new THREE.PerspectiveCamera(20, 1, 0.1, 160);
+  const portrait = window.innerWidth/window.innerHeight < 1;
+  camState.az = portrait ? 1.46 : -0.62;
+  camState.pol = portrait ? 0.84 : 1.02;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x26262F, LITE?1.05:0.9));
+  const key = new THREE.DirectionalLight(0xffffff, LITE?1.9:1.6);
+  key.position.set(7,14,6);
+  if(!LITE){
+    key.castShadow = true; key.shadow.mapSize.set(1024,1024);
+    const d = 9;
+    key.shadow.camera.left=-d; key.shadow.camera.right=d; key.shadow.camera.top=d; key.shadow.camera.bottom=-d;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 42; key.shadow.bias = -0.0008;
+  }
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xA78BFA, 0.38); fill.position.set(-8,6,-7); scene.add(fill);
+
+  buildRoom();
+  employees = APP.model.staff.map((st,i)=>makeEmployee(st,i));
+  clock = new THREE.Clock();
+  raycaster = new THREE.Raycaster();
+
+  resize(); fitCamera(); bindInput();
+  scene.fog = new THREE.Fog(0x08080A, fitR*2.4, fitR*3.6);
+  APP.ready = true;
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden){ if(rafId) cancelAnimationFrame(rafId); rafId = null; }
+    else if(!rafId){ clock.getDelta(); loop(); }
+  });
+  let rt = null;
+  const refit = ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ resize(); fitCamera(); }, 120); };
+  window.addEventListener('resize', refit);
+  if(window.ResizeObserver) new ResizeObserver(refit).observe($('#stage'));
+  loop();
+  window.COMPANY = { select, deselect, model: APP.model, staff: APP.model.staff };
+}
+
+APP.focus = (id)=>{
+  if(!employees.length) return;
+  const e = employees.find(x=>x.staff.id===id);
+  if(!e) return;
+  e.ring.material.opacity = 1;
+};
+
+boot();
+</script>
+</body>
+</html>
