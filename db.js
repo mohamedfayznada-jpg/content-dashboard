@@ -45,17 +45,15 @@ function sbLogout(){ sbSaveSession(null); }
 
 async function sbRest(path, opts={}){
   const s = SB.session;
-  if(!s) throw new Error('no session');
   const res = await fetch(SB.url + '/rest/v1/' + path, {
     method: opts.method || 'GET',
     headers: Object.assign({
       'apikey': SB.key,
-      'Authorization': 'Bearer ' + s.access_token,
+      'Authorization': 'Bearer ' + (s ? s.access_token : SB.key),
       'Content-Type': 'application/json',
     }, opts.headers || {}),
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
-  if(res.status === 401){ sbSaveSession(null); throw new Error('session expired'); }
   if(!res.ok) throw new Error('rest ' + res.status);
   const txt = await res.text();
   return txt ? JSON.parse(txt) : null;

@@ -171,7 +171,7 @@ async function loadAll(){
   state.matrix=m; state.views=v||{items:{}}; state.flow=f||{};
   state.comments=(c&&c.items)||[];
   render();  // الواجهة تظهر فورًا من الملفات، وبعدين تتحدّث من الداتابيز لو فيه جلسة
-  if(state.dbMode && SB.session){
+  if(state.dbMode){
     try{
       const snap=await Promise.race([sbSnapshot(m.date), new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),7000))]);
       if(snap.accounts&&snap.accounts.length){ state.matrix.accounts=snap.accounts; state.fromDB=true; }
@@ -261,7 +261,7 @@ function openTask(accId,taskId){
   $('#backdrop').hidden=false; $('#sheet').hidden=false; document.body.style.overflow='hidden';
 
   const save=async(status)=>{
-    if(!(state.dbMode&&SB.session)){ alert('سجّل الدخول الأول'); return; }
+    if(!state.dbMode){ return; }
     try{
       await sbSetCell(t.id,state.matrix.date,{status,done_at:status==='done'?new Date().toISOString():null});
       t.status=status; t.done=(status==='done'); closeSheet(); render();
@@ -271,7 +271,7 @@ function openTask(accId,taskId){
   $('#setPend').onclick=()=>save('pending');
   $('#cmSend').onclick=async ()=>{
     const ta=$('#cmText'), text=ta.value.trim(); if(!text) return;
-    if(!(state.dbMode&&SB.session)){ alert('سجّل الدخول الأول'); return; }
+    if(!state.dbMode){ return; }
     try{
       await sbAddComment({task_id:t.id,task_title:t.title,body:text,author:'محمد فايز'});
       state.comments.unshift({task_id:t.id,text,at:new Date().toISOString()});
@@ -294,8 +294,7 @@ function showLogin(msg){
 
 (async function(){
   SB.session=sbLoadSession();
-  state.dbMode=!!SB.session;
-  if(!SB.session){ showLogin(''); }
+  state.dbMode=true;   // مفيش تسجيل دخول — الأبلكيشن بينا وبين صاحبه
   try{ await loadAll(); }
   catch(e){ $('#main').innerHTML='<p style="color:#F2555A;padding:20px 4px">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p>'; }
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
