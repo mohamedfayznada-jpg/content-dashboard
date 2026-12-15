@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "updated_at": "2026-12-15T22:54:04+00:00",
+ "date": "2026-12-16",
+ "updated_at": "2026-12-15T22:55:39+00:00",
  "owner": "محمد فايز",
  "targets": {
   "reel": 500,
@@ -102,11 +102,11 @@
     {
      "title": "TPM حلقة ١",
      "type": "episode",
-     "done": true,
+     "done": false,
      "url": "https://www.facebook.com/reel/1557526916231634",
      "content_id": "fb-datum-3",
      "id": "fb-datum-3",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": "https://www.facebook.com/reel/1557526916231634"
@@ -130,7 +130,7 @@
      "url": null,
      "content_id": "fb-datum-5",
      "id": "fb-datum-5",
-     "status": "scheduled",
+     "status": "pending",
      "scheduled_at": "غدًا ١١:٠٠ ص",
      "blocker": null,
      "link": null
@@ -159,11 +159,11 @@
     {
      "title": "ريل القصة الحقيقية",
      "type": "reel",
-     "done": true,
+     "done": false,
      "url": "https://youtube.com/shorts/WtFFz-x9ef4",
      "content_id": "yt-horror-2",
      "id": "yt-horror-2",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": "https://youtube.com/shorts/WtFFz-x9ef4"
@@ -228,11 +228,11 @@
     {
      "title": "TPM حلقة ١",
      "type": "episode",
-     "done": true,
+     "done": false,
      "url": "https://youtube.com/shorts/7M5i7tw6u_I",
      "content_id": "yt-datum-3",
      "id": "yt-datum-3",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": "https://youtube.com/shorts/7M5i7tw6u_I"
@@ -252,11 +252,11 @@
     {
      "title": "حلقة الكوتشينج",
      "type": "episode",
-     "done": true,
+     "done": false,
      "url": null,
      "content_id": "yt-datum-5",
      "id": "yt-datum-5",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": null
@@ -286,11 +286,11 @@
     {
      "title": "ريل ٢",
      "type": "reel",
-     "done": true,
+     "done": false,
      "url": "https://youtube.com/shorts/Heb1zbg3g6I",
      "content_id": "yt-lise-2",
      "id": "yt-lise-2",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": "https://youtube.com/shorts/Heb1zbg3g6I"
@@ -356,11 +356,11 @@
     {
      "title": "فيديو اليوم",
      "type": "video",
-     "done": true,
+     "done": false,
      "url": "https://youtube.com/shorts/87HkjQ5oLj0",
      "content_id": "yt-athar-1",
      "id": "yt-athar-1",
-     "status": "done",
+     "status": "pending",
      "scheduled_at": null,
      "blocker": null,
      "link": "https://youtube.com/shorts/87HkjQ5oLj0"
