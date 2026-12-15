@@ -67,12 +67,12 @@ function render(){
         const t = acc.tasks[i];
         if(!t){ row.appendChild(mk('div','cell empty')); continue; }
         const v = viewFor(t);
-        const c = mk('button','cell'+(t.done?' done':''));
+        const st = t.status || (t.done ? 'done' : 'pending');
+        const c = mk('button','cell '+st);
         let extra = '';
         if(v && v.views!=null) extra = '<span class="badge-views">'+shortNum(v.views)+' مشاهدة</span>';
-        else if(t.done && !t.url) extra = '<span class="badge-nolink">اللينك لسه</span>';
         c.innerHTML = '<span class="cell-title">'+t.title+'</span>'+
-          '<span class="cell-state">'+(t.done?'<span class="tick">✓</span>تم':'<span class="ring"></span>لم يتم')+'</span>'+extra;
+          '<span class="cell-state">'+stateHtml(t, st)+'</span>'+extra;
         c.onclick = ()=>openTask(acc.id, t.id);
         row.appendChild(c);
       }
@@ -102,6 +102,18 @@ function renderPublished(){
   host.appendChild(box);
 }
 
+
+function stateHtml(t, st){
+  if(st==='done') return '<span class="tick">✓</span>تم';
+  if(st==='scheduled') return '<span class="ic">◷</span>متجدول'+(t.scheduled_at?' '+t.scheduled_at:'');
+  if(st==='blocked') return '<span class="ic">⊘</span>متعطّل';
+  return '<span class="ring"></span>لم يتم';
+}
+function statusLabel(t){
+  const st = t.status || (t.done ? 'done' : 'pending');
+  return st==='done'?'تم':st==='scheduled'?'متجدول':st==='blocked'?'متعطّل':'لم يتم';
+}
+
 function openTask(accId, taskId){
   const {acc, task} = taskById(accId, taskId);
   if(!acc||!task) return;
@@ -114,7 +126,9 @@ function openTask(accId, taskId){
 
   const body = $('#sheetBody'); body.innerHTML='';
   body.appendChild(mk('h3','', task.title));
-  body.appendChild(mk('p','sub', acc.name + ' <span class="chip">'+acc.platform+'</span> <span class="chip">'+(task.done?'تم':'لم يتم')+'</span>'));
+  const st = task.status || (task.done ? 'done' : 'pending');
+  body.appendChild(mk('p','sub', acc.name + ' <span class="chip">'+acc.platform+'</span> <span class="chip st-'+st+'">'+statusLabel(task)+(task.scheduled_at?' '+task.scheduled_at:'')+'</span>'));
+  if(task.blocker) body.appendChild(mk('p','blocker','السبب: '+escapeHtml(task.blocker)));
 
   const link = mk(task.url?'a':'button','btn'+(task.url?'':' ghost'));
   link.textContent = task.url ? 'افتح المحتوى ↗' : 'اللينك لسه';
