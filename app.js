@@ -44,6 +44,7 @@ function render(){
   else { dot.className='dot stale'; txt.textContent='المشاهدات قديمة — آخر قراءة ' + fmtTime(state.views.updated_at); }
   $('#updated').textContent = 'آخر تحديث للجدول: ' + fmtTime(m.updated_at);
 
+  renderFlow();
   renderPublished();
   const wrap = $('#matrix'); wrap.innerHTML='';
   const sections = [...new Set(m.accounts.map(a=>a.section))];
@@ -83,6 +84,36 @@ function render(){
   });
 }
 
+
+
+function renderFlow(){
+  const host = $('#flow'); if(!host) return;
+  const f = state.flow || {};
+  host.innerHTML='';
+  host.appendChild(mk('h2','section-title','أرصدة Google Flow'));
+  const accs = f.accounts || [];
+  if(!accs.length){
+    host.appendChild(mk('p','empty-note','الأرصدة لسه ما اتقرتش'));
+    return;
+  }
+  const head = mk('div','flow-head');
+  head.innerHTML = '<span class="flow-total">'+shortNum(f.total)+' رصيد</span>'+
+    '<span class="flow-time">آخر قراءة: '+fmtTime(f.updated_at)+'</span>';
+  host.appendChild(head);
+  const tbl = mk('div','flow-table');
+  accs.forEach(a=>{
+    const row = mk('div','flow-row');
+    const bal = (a.balance==null) ? '—' : a.balance;
+    row.innerHTML = '<span class="flow-acc">'+escapeHtml(a.email)+'</span>'+
+      '<span class="flow-bal'+(a.balance>0?'':' zero')+'">'+bal+'</span>'+
+      '<span class="flow-ren">'+escapeHtml(a.next_renewal || '—')+'</span>';
+    tbl.appendChild(row);
+  });
+  const lbl = mk('div','flow-row flow-lbl');
+  lbl.innerHTML = '<span class="flow-acc">الحساب</span><span class="flow-bal">الرصيد</span><span class="flow-ren">التجديد القادم</span>';
+  host.appendChild(lbl);
+  host.appendChild(tbl);
+}
 
 function renderPublished(){
   const host = $('#published'); if(!host) return;
@@ -225,13 +256,14 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
 
 (async function init(){
   try{
-    const [matrix, views, comments, config] = await Promise.all([
+    const [matrix, views, comments, config, flow] = await Promise.all([
       getJSON('./matrix.json'),
       getJSON('./views.json').catch(()=>({items:{}})),
       getJSON('./comments.json').catch(()=>({items:[]})),
-      getJSON('./config.json').catch(()=>({}))
+      getJSON('./config.json').catch(()=>({})),
+      getJSON('./flow.json').catch(()=>({}))
     ]);
-    state.matrix = matrix; state.views = views || {items:{}}; state.comments = comments || {items:[]}; state.config = config || {};
+    state.matrix = matrix; state.views = views || {items:{}}; state.comments = comments || {items:[]}; state.config = config || {}; state.flow = flow || {};
     render();
   }catch(err){
     $('#matrix').innerHTML = '<p style="color:#e0574f">مش قادر أحمّل بيانات الجدول. جرّب تحديث الصفحة.</p>';
