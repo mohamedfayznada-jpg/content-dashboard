@@ -1,99 +1,249 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المهام اليومية — محمد فايز</title>
-<meta name="theme-color" content="#050505">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المهام — Command</title>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="./styles.css?v=8">
-<link rel="manifest" href="./manifest.webmanifest">
-</head>
-<body>
-  <div id="login" class="login" hidden>
-    <form id="loginForm" class="login-card">
-      <img src="./logo-gold.png" alt="" class="login-logo">
-      <h2>دخول لوحة المهام</h2>
-      <p class="login-sub">مسموح لصاحب اللوحة بس</p>
-      <label>الإيميل</label>
-      <input id="loginEmail" aria-label="الإيميل" type="email" value="mohamedfayznada@gmail.com" autocomplete="username" required>
-      <label>الباسورد</label>
-      <input id="loginPass" aria-label="الباسورد" type="password" autocomplete="current-password" required>
-      <p id="loginErr" class="login-err"></p>
-      <button id="loginBtn" type="submit">دخول</button>
-    </form>
-  </div>
+<style>
+:root{--bg:#08080A;--glass:rgba(22,22,26,.72);--line:rgba(255,255,255,.07);--fg:#F2F2F5;--muted:#7E7E88;
+--accent:#A78BFA;--accent2:#7C5CFF;--gold:#F5C542;--ok:#3DD68C;--bad:#F2555A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Reem Kufi",system-ui,sans-serif}
+body{background-image:radial-gradient(90% 50% at 50% -10%,rgba(124,92,255,.20),transparent 60%),radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.07),transparent 60%);background-attachment:fixed}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 50px}
+.cmd{display:flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--line);border-radius:15px;
+ padding:11px 13px;backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.cmd img{width:22px;height:22px;object-fit:contain}
+.cmd .inp{flex:1;font-size:12.5px;color:var(--muted)}
+.cmd .kbd{font-size:9.5px;color:#9C9CA6;border:1px solid var(--line);border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.03)}
+.hero{margin-top:14px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:17px;backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.hero .k{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.hero .v{font-size:34px;font-weight:700;letter-spacing:-1.6px;margin:4px 0 2px;background:linear-gradient(180deg,#fff,#B9A7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .s{font-size:11px;color:var(--muted)}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:11px;color:#C9C9D2;background:rgba(255,255,255,.045);border:1px solid var(--line);
+ border-radius:99px;padding:6px 11px;white-space:nowrap}
+.chip.on{color:#fff;background:linear-gradient(180deg,rgba(167,139,250,.30),rgba(124,92,255,.18));border-color:rgba(167,139,250,.45)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:12px;backdrop-filter:blur(14px);
+ display:flex;flex-direction:column;gap:7px;min-height:96px;position:relative;overflow:hidden;transition:transform .14s,border-color .14s}
+.tile:active{transform:scale(.985)}
+.tile .h{display:flex;align-items:center;gap:6px}
+.tile .d{width:6px;height:6px;border-radius:50%}
+.tile .t{font-size:12.5px;line-height:1.4;flex:1}
+.tile .f{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}
+.tile .n{font-variant-numeric:tabular-nums}
+.tile.done{border-color:rgba(61,214,140,.22)}
+.tile.block{border-color:rgba(242,85,90,.20)}
+.tile.sched{border-color:rgba(245,197,66,.20)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%);pointer-events:none}
+.sec{margin-top:20px;display:flex;align-items:center;gap:8px}
+.sec h2{font-size:11.5px;color:var(--muted);margin:0;font-weight:600;letter-spacing:.4px}
+.sec .ln{flex:1;height:1px;background:var(--line)}
+.accs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.arow{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 13px;backdrop-filter:blur(14px)}
+.arow .nm{font-size:12.5px;flex:1}
+.arow .pl{font-size:10px;color:var(--muted)}
+.arow .pc{font-size:12px;font-variant-numeric:tabular-nums;color:#C9B6FF}
+.arow .ring{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--accent) var(--p),rgba(255,255,255,.07) 0);display:grid;place-items:center;flex:none}
+.arow .ring b{width:19px;height:19px;border-radius:50%;background:#0C0C10;display:grid;place-items:center;font-size:8px;color:#C9C9D2}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs a{flex:1;text-align:center;font-size:11.5px;color:var(--muted);text-decoration:none;padding:9px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.tabs a.on{color:#fff;background:linear-gradient(180deg,rgba(167,139,250,.26),rgba(124,92,255,.14));border-color:rgba(167,139,250,.4)}
+.fl{background:var(--glass);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;backdrop-filter:blur(14px)}
+.flr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.flr:last-child{border-bottom:0}
+.flr .e{font-size:10.5px;color:var(--muted);direction:ltr}
+.flr .b{font-size:13.5px;font-variant-numeric:tabular-nums;color:#E7E7EE}
 
-<div class="app">
-  <header class="head">
-    <div class="counter" id="counter">
-      <b id="doneCount">0</b>
-      <span>من <i id="totalCount">41</i> خطة</span>
-      <small>أنجزت اليوم</small>
-    </div>
-    <div class="titles">
-      <img class="logo" src="./logo-gold.png" alt="محمد فايز">
-      <h1>المهام اليومية</h1>
-      <p id="today">—</p>
-    </div>
-  </header>
-
-  <div class="statusbar">
-    <span class="dot" id="freshDot"></span>
-    <span id="freshText">جارٍ التحميل…</span>
-  </div>
-
-  <nav class="tabs" id="tabs">
-    <a href="#tasks" data-view="tasks" class="tab active">المهام</a>
-    <a href="#accounts" data-view="accounts" class="tab">الحسابات</a>
-    <a href="#published" data-view="published" class="tab">نزل النهاردة</a>
-    <a href="#flow" data-view="flow" class="tab">الأرصدة</a>
-  </nav>
-
-  <section class="idcard">
-    <a class="idcard-img" href="./card.jpg" target="_blank" rel="noopener"><img src="./card.jpg" alt="كارت محمد فايز"></a>
-    <div class="idcard-txt">
-      <b>محمد فايز</b>
-      <span>مدير إنتاج وصانع محتوى</span>
-      <a class="idcard-link" href="./card.jpg" target="_blank" rel="noopener">الكارت الكامل ↗</a>
-    </div>
-  </section>
-
-  <div class="view" id="view-tasks">
-    <main id="matrix" class="matrix"></main>
-  </div>
-
-  <div class="view" id="view-accounts" hidden>
-    <section id="accounts" class="accounts"></section>
-  </div>
-
-  <div class="view" id="view-published" hidden>
-    <section id="published" class="published"></section>
-  </div>
-
-  <div class="view" id="view-flow" hidden>
-    <section id="flow" class="flowbox"></section>
-  </div>
-
-  <footer class="foot">
-    <span id="updated">—</span>
-    <span>أي خانة غير معلّمة معناها «لم يتم»</span>
-  </footer>
+/* شاشة الدخول */
+.login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#141018 0%,#08080A 60%);padding:24px}
+.login[hidden]{display:none}
+.login-card{width:100%;max-width:330px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.6)}
+.login-logo{width:52px;height:52px;object-fit:contain;margin:0 auto 4px}
+.login-card h2{margin:0;font-size:18px;text-align:center;color:#fff}
+.login-sub{margin:0 0 8px;text-align:center;font-size:11.5px;color:var(--muted)}
+.login-card label{font-size:11.5px;color:var(--muted);margin-top:6px}
+.login-card input{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:12px;font-family:inherit;font-size:14px}
+.login-card input:focus{outline:none;border-color:var(--accent)}
+.login-err{color:#F2555A;font-size:11.5px;min-height:14px;margin:2px 0}
+.login-card button{margin-top:6px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* الشيت */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:86vh;overflow:auto;background:#0E0E13;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px 26px;box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+.sheet[hidden],.backdrop[hidden]{display:none}
+.sheet h3{margin:0 0 6px;font-size:16px}
+.sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 12px}
+.sheet .blk{font-size:11.5px;color:#F2555A;background:rgba(242,85,90,.08);border:1px solid rgba(242,85,90,.2);border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.btn-row{display:flex;gap:8px;margin:12px 0}
+.btn-row button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-family:inherit;font-size:13px;cursor:pointer}
+.btn-row button.pri{background:linear-gradient(180deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:700}
+.sheet a.btn{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:13px;margin-bottom:10px;background:rgba(255,255,255,.04)}
+.sheet textarea{width:100%;min-height:74px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--fg);font-family:inherit;font-size:13px;padding:11px}
+.sheet .hint{font-size:11px;color:var(--muted);margin:6px 0 0}
+.sheet .hint.ok{color:var(--ok)}.sheet .hint.err{color:#F2555A}
+.cm{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px}
+.cm p{margin:0;font-size:12.5px}
+.cm .meta{font-size:10px;color:var(--muted);margin-top:4px}
+</style></head><body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <img src="./logo-gold.png" alt="" class="login-logo">
+    <h2>دخول لوحة المهام</h2>
+    <p class="login-sub">مسموح لصاحب اللوحة بس</p>
+    <label>الإيميل</label>
+    <input id="loginEmail" aria-label="الإيميل" type="email" value="mohamedfayznada@gmail.com" autocomplete="username" required>
+    <label>الباسورد</label>
+    <input id="loginPass" aria-label="الباسورد" type="password" autocomplete="current-password" required>
+    <p id="loginErr" class="login-err"></p>
+    <button id="loginBtn" type="submit">دخول</button>
+  </form>
 </div>
+<div id="backdrop" class="backdrop" hidden></div>
+<div id="sheet" class="sheet" hidden><div id="sheetBody"></div></div>
+<script src="./db.js?v=1"></script><div class="wrap">
+<div class="cmd"><img src="./logo-gold.png" alt=""><span class="inp">المهام اليومية</span><span class="kbd" id="date">—</span></div>
+<div class="hero">
+  <div class="k"><span>التقدّم النهاردة</span><span id="pct">0%</span></div>
+  <div class="v"><span id="dn">0</span> <span style="font-size:15px;color:#7E7E88;letter-spacing:0">/ <span id="tt">41</span></span></div>
+  <div class="s">خطة اتنفذت من إجمالي اليوم</div>
+  <div class="bar"><i id="pb" style="width:0%"></i></div>
+</div>
+<div class="tabs" id="tabs"><a href="?v=tasks" class="on">المهام</a><a href="?v=accounts">الحسابات</a><a href="?v=flow">الأرصدة</a></div>
+<div class="chips" id="chips"></div>
+<div id="main"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search), view=q.get('v')||'tasks';
+const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={matrix:null,views:{items:{}},comments:[],flow:{},dbMode:false};
+const stOf=t=>t.status||(t.done?'done':'pending');
 
-<div class="sheet-backdrop" id="backdrop" hidden></div>
-<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog">
-  <div class="sheet-grip"></div>
-  <div id="sheetBody"></div>
-</section>
+async function loadJSON(p){ const r=await fetch(p+'?x='+Date.now()); if(!r.ok) throw new Error(p); return r.json(); }
 
-<script src="./db.js?v=1"></script>
-<script src="./app.js?v=8"></script>
-</body>
-</html>
+async function loadAll(){
+  const [m,v,c,f]=await Promise.all([
+    loadJSON('./matrix.json'),
+    loadJSON('./views.json').catch(()=>({items:{}})),
+    loadJSON('./comments.json').catch(()=>({items:[]})),
+    loadJSON('./flow.json').catch(()=>({}))
+  ]);
+  state.matrix=m; state.views=v||{items:{}}; state.flow=f||{};
+  state.comments=(c&&c.items)||[];
+  if(state.dbMode && SB.session){
+    try{
+      const snap=await sbSnapshot(m.date);
+      if(snap.accounts&&snap.accounts.length){ state.matrix.accounts=snap.accounts; state.fromDB=true; }
+      if(snap.views&&snap.views.items) state.views.items=Object.assign({},state.views.items,snap.views.items);
+      if(snap.comments&&snap.comments.items&&snap.comments.items.length) state.comments=snap.comments.items;
+      if(snap.flow&&snap.flow.accounts&&snap.flow.accounts.length) state.flow=snap.flow;
+    }catch(e){ console.warn('db',e); }
+  }
+  render();
+}
+
+function render(){
+  const m=state.matrix, v=state.views;
+  const all=m.accounts.flatMap(a=>a.tasks), done=all.filter(t=>t.done).length, pct=Math.round(done/all.length*100);
+  $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+  $('#dn').textContent=ar(done); $('#tt').textContent=ar(all.length);
+  $('#pb').style.width=pct+'%'; $('#pct').textContent=pct+'%';
+  [...$('#tabs').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
+  const main=$('#main');
+  if(view==='tasks'){
+    $('#chips').innerHTML='<span class="chip on">كل الحسابات</span>'+m.accounts.map(a=>'<span class="chip">'+esc(a.name)+'</span>').join('');
+    let html='';
+    m.accounts.forEach(acc=>{
+      html+='<div class="sec"><h2>'+esc(acc.name)+'</h2><span class="ln"></span></div><div class="grid">';
+      acc.tasks.forEach(t=>{
+        const s=stOf(t), vv=t.content_id&&v.items[t.content_id];
+        html+='<div class="tile '+s+'" data-acc="'+esc(acc.id)+'" data-task="'+esc(t.id)+'">'+
+          '<div class="h"><span class="d" style="background:'+(s==='done'?'#3DD68C':s==='blocked'?'#F2555A':s==='scheduled'?'#F5C542':'#4A4A55')+'"></span>'+
+          '<span class="t">'+esc(t.title)+'</span></div>'+
+          '<div class="f"><span>'+(s==='done'?'تم':s==='blocked'?'متعطّل':s==='scheduled'?'متجدول':'لم يتم')+'</span>'+(vv?'<span class="n">'+ar(vv.views)+'</span>':'')+'</div></div>';
+      });
+      html+='</div>';
+    });
+    main.innerHTML=html;
+    main.querySelectorAll('.tile').forEach(el=>el.onclick=()=>openTask(el.dataset.acc,el.dataset.task));
+  } else if(view==='accounts'){
+    main.innerHTML='<div class="accs">'+m.accounts.map(acc=>{
+      const d=acc.tasks.filter(t=>t.done).length, p=Math.round(d/acc.tasks.length*100);
+      return '<div class="arow"><span class="ring" style="--p:'+p+'%"><b>'+p+'</b></span><span class="nm">'+esc(acc.name)+'<br><span class="pl">'+esc(acc.platform)+'</span></span><span class="pc">'+ar(d)+'/'+ar(acc.tasks.length)+'</span></div>';
+    }).join('')+'</div>';
+  } else {
+    const f=state.flow;
+    main.innerHTML='<div class="sec"><h2>أرصدة Flow</h2><span class="ln"></span></div><div class="fl">'+
+      (f.accounts||[]).map(a=>{
+        const t=a.next_renewal?new Date(a.next_renewal):null;
+        const when=t?t.toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'';
+        return '<div class="flr"><span class="e">'+esc(a.email)+(when?'<br><span style="color:#5E5E68">'+when+'</span>':'')+'</span><span class="b">'+ar(a.balance)+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="hero" style="margin-top:12px"><div class="k"><span>الإجمالي</span></div><div class="v">'+ar(f.total)+'</div><div class="s">'+esc(f.note||'')+'</div></div>';
+  }
+}
+
+function closeSheet(){ $('#sheet').hidden=true; $('#backdrop').hidden=true; document.body.style.overflow=''; }
+
+function openTask(accId,taskId){
+  const acc=state.matrix.accounts.find(a=>a.id===accId); if(!acc) return;
+  const t=acc.tasks.find(x=>x.id===taskId); if(!t) return;
+  const s=stOf(t), vv=t.content_id&&state.views.items[t.content_id];
+  const body=$('#sheetBody');
+  const cms=state.comments.filter(c=>c.task_id===t.id).slice(0,6);
+  body.innerHTML='<h3>'+esc(t.title)+'</h3><p class="sub">'+esc(acc.name)+' · '+esc(acc.platform)+' · '+
+    (s==='done'?'تم':s==='blocked'?'متعطّل':s==='scheduled'?'متجدول':'لم يتم')+
+    (t.scheduled_at?' · '+esc(t.scheduled_at):'')+'</p>'+
+    (t.blocker?'<p class="blk">السبب: '+esc(t.blocker)+'</p>':'')+
+    (t.url?'<a class="btn" href="'+esc(t.url)+'" target="_blank" rel="noopener">افتح المحتوى ↗</a>':'')+
+    (vv?'<p class="sub">'+ar(vv.views)+' مشاهدة · آخر قراءة '+new Date(vv.fetched_at||Date.now()).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'</p>':'')+
+    '<div class="btn-row"><button id="setDone" class="pri">✓ علّم تم</button><button id="setPend">لم يتم</button></div>'+
+    '<p class="sub">التعليقات</p><div id="cmlist">'+(cms.length?cms.map(c=>'<div class="cm"><p>'+esc(c.text)+'</p><div class="meta">'+new Date(c.at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})+'</div></div>').join(''):'<p class="hint">مفيش تعليقات</p>')+'</div>'+
+    '<textarea id="cmText" placeholder="اكتب تعليق أو تعليمات…"></textarea>'+
+    '<button id="cmSend" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:13px;margin-top:8px">ابعت التعليق</button>'.replace('<button class="btn-row"','<button style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:13px;margin-top:8px"');
+  $('#backdrop').hidden=false; $('#sheet').hidden=false; document.body.style.overflow='hidden';
+
+  const save=async(status)=>{
+    if(!(state.dbMode&&SB.session)){ alert('سجّل الدخول الأول'); return; }
+    try{
+      await sbSetCell(t.id,state.matrix.date,{status,done_at:status==='done'?new Date().toISOString():null});
+      t.status=status; t.done=(status==='done'); closeSheet(); render();
+    }catch(e){ alert('مش عارف أحفظ التغيير دلوقتي'); }
+  };
+  $('#setDone').onclick=()=>save('done');
+  $('#setPend').onclick=()=>save('pending');
+  $('#cmSend').onclick=async ()=>{
+    const ta=$('#cmText'), text=ta.value.trim(); if(!text) return;
+    if(!(state.dbMode&&SB.session)){ alert('سجّل الدخول الأول'); return; }
+    try{
+      await sbAddComment({task_id:t.id,task_title:t.title,body:text,author:'محمد فايز'});
+      state.comments.unshift({task_id:t.id,text,at:new Date().toISOString()});
+      ta.value=''; openTask(accId,taskId);
+    }catch(e){ alert('مش عارف أبعت التعليق دلوقتي'); }
+  };
+}
+$('#backdrop').onclick=closeSheet;
+
+function showLogin(msg){
+  $('#login').hidden=false; $('#loginErr').textContent=msg||'';
+  $('#loginForm').onsubmit=async e=>{
+    e.preventDefault();
+    const b=$('#loginBtn'); b.disabled=true; b.textContent='بيدخل…';
+    try{ await sbLogin($('#loginEmail').value.trim(),$('#loginPass').value); $('#login').hidden=true; state.dbMode=true; await loadAll(); }
+    catch(err){ $('#loginErr').textContent='الباسورد أو الإيميل مش مظبوط'; b.disabled=false; b.textContent='دخول'; }
+  };
+}
+
+(async function(){
+  SB.session=sbLoadSession();
+  state.dbMode=!!SB.session;
+  if(!SB.session){ showLogin(''); }
+  try{ await loadAll(); }
+  catch(e){ $('#main').innerHTML='<p style="color:#F2555A;padding:20px 4px">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p>'; }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+})();
+</script></body></html>
