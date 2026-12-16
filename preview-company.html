@@ -247,6 +247,17 @@ html{overflow-x:hidden;max-width:100%}
 .pagenav a.back{color:#F5C542;border-color:rgba(245,197,66,.42);background:rgba(245,197,66,.08)}
 @media(max-width:899px){.pagenav a{padding:5px 8px;font-size:12px}}
 
+/* v46.1: اللوحات متقصّش من الجناب — لف نص + سكرول داخلي */
+#panel .pb{overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+#panel .pb .item,#panel .pb .hrrow,#panel .pb .pstage,#panel .pb .note-c{min-width:0}
+.hrrow{align-items:flex-start}
+.hrrow .nm,.hrrow .vd{min-width:0;overflow-wrap:anywhere}
+.pstage .hd .nm{white-space:normal;overflow-wrap:anywhere}
+.pstage ul li,.item .t,.item .m,.flowrow .em{overflow-wrap:anywhere}
+.pstage .sub,.pstage .lbl{overflow-wrap:anywhere}
+.tools{padding:2px 12px 8px}
+@media(max-width:899px){.tools{padding:0 10px 6px}}
+@media(min-width:900px){.tools{max-width:640px;padding:2px 20px 8px}}
 /* ترتيب الطبقات: شريط التحكم تحت اللوحات */
 #nav{z-index:9}
 #panel{z-index:24}
@@ -358,12 +369,12 @@ table.tbl tr:last-child td{border-bottom:0}
     <div class="kpi warn"><div class="k">متعطل</div><div class="v" id="k-blocked">—</div></div>
     <div class="kpi time"><div class="k">آخر تحديث</div><div class="v" id="k-upd">—</div></div>
   </div>
+</header>
   <div class="tools">
     <button class="tbtn" id="btn-pipe"><i></i>خط الإنتاج</button>
     <button class="tbtn" id="btn-report"><i style="background:#3DD68C"></i>تقارير وتارجت</button>
     <button class="tbtn" id="btn-hr"><i style="background:#C9A23F"></i>التوظيف</button>
   </div>
-</header>
 
 <div id="stage">
   <canvas id="cv"></canvas>
@@ -3141,14 +3152,18 @@ function placeCamera(){
   camera.lookAt(camState.tx,camState.ty===undefined?0.35:camState.ty,camState.tz);
 }
 function fitCamera(){
-  // الكاميرا تفتح في الاستقبال على مسافة آمنة من أي شخصية
+  // الافتتاحية: جوّه قسم المحتوى الهندسي بزاوية ٣/٤ — مكاتب وموظفين في الكادر
+  const r=ROOM_BY_ID.eng||ROOMS.filter(x=>x.kind==='dept')[0];
   const portrait=window.innerWidth/window.innerHeight<0.85;
-  const lob=ROOM_BY_ID.lobby||{cx:-14,cz:-6};
-  camState.az=portrait?0.55:-0.30;
-  camState.pol=portrait?0.34:0.30;
-  camState.r=camState.rTarget=portrait?13:15;
-  camState.tx=lob.cx+1.2; camState.tz=lob.cz+1.2;
-  camState.ty=1.35; camState.tyTarget=1.35;
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
+  const tx=r.cx+(portrait?0.0:0.35), tz=Z(portrait?4.2:4.8), ty=1.15;
+  const camX=r.x0+(portrait?1.25:0.85), camZ=Z(portrait?0.9:1.15), camY=portrait?1.85:1.95;
+  const dx=camX-tx, dz=camZ-tz, rr=Math.hypot(dx,dz);
+  camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
+  camState.r=camState.rTarget=Math.max(2.6,rr);
+  camState.az=Math.atan2(dx,dz);
+  camState.pol=Math.asin(Math.max(0.06,Math.min(0.85,(camY-0.8)/Math.max(2.6,rr))));
+  camState.follow=false;
   placeCamera();
 }
 function bindInput(){
