@@ -1817,13 +1817,13 @@ function prepBody(merged, ref, mat){
   const cx=ref?ref.cx:(bb.min.x+bb.max.x)/2, cz=ref?ref.cz:(bb.min.z+bb.max.z)/2, my=ref?ref.my:bb.min.y;
   merged.translate(-cx,-my,-cz); merged.scale(sc,sc,sc); merged.computeBoundingBox();
   const pa=merged.attributes.position, na=merged.attributes.normal;
-  const SH_Y=1.44, SH_X=0.16, ANG=0.95;
+  const SH_Y=1.44, SH_X=0.24, ANG=0.95;
   for(let i=0;i<pa.count;i++){
     const x=pa.getX(i), y=pa.getY(i), z=pa.getZ(i);
     if(Math.abs(x)<=SH_X || y<0.85 || y>1.60) continue;
     const side=x>0?1:-1;
     const d=Math.abs(x)-SH_X;
-    let w=Math.min(1,d/0.22); w=w*w*(3-2*w);
+    let w=Math.min(1,d/0.12); w=w*w*(3-2*w);
     const ang=-side*ANG*w;
     const px=side*SH_X, py=SH_Y;
     const dx=x-px, dy=y-py;
@@ -1855,7 +1855,11 @@ function prepBody(merged, ref, mat){
         else cls[i]=2;
       }
     }catch(e){ for(let i=0;i<n;i++) cls[i]=1; }
-  } else { for(let i=0;i<n;i++){ const y=pa.getY(i); cls[i]=y>=1.45?0:(y<0.10?3:2); } }
+  } else {
+    // نسخة الـLOD من غير تكستشر: تصنيف بالارتفاع (هدوم/بنطلون/جلد) عشان مفيش وشوش وردية
+    for(let i=0;i<n;i++){ const y=pa.getY(i);
+      cls[i]= y>=1.45?0 : (y>=0.97?1 : (y<0.10?3:2)); }
+  }
   return {geo:merged,cls,ref:{sc,cx,cz,my}};
 }
 function variantsOf(geo,cls,n,withMat){
@@ -1864,14 +1868,15 @@ function variantsOf(geo,cls,n,withMat){
     const g=geo.clone(), cnt=g.attributes.position.count, col=new Float32Array(cnt*3);
     const sh=new THREE.Color(BODY_PAL.shirts[v%BODY_PAL.shirts.length]);
     const pn=new THREE.Color(BODY_PAL.pants[v%BODY_PAL.pants.length]);
-    const sk=1.0+((v%3)-1)*0.05;
+    const SKIN=[[1.0,0.86,0.72],[0.92,0.76,0.60],[0.80,0.63,0.47],[0.95,0.80,0.66],[0.86,0.69,0.53],[1.0,0.90,0.78]][v%6];
+    const sk=1.0;
     for(let i=0;i<cnt;i++){
       const c=cls[i]; let r,g2,b2;
       if(c===1){ r=sh.r*1.35; g2=sh.g*1.35; b2=sh.b*1.35; }
       else if(c===2){ r=pn.r*1.25; g2=pn.g*1.25; b2=pn.b*1.25; }
       else if(c===4){ r=1.0; g2=0.99; b2=0.97; }
       else if(c===3){ r=0.72; g2=0.72; b2=0.74; }
-      else { r=sk; g2=sk*0.985; b2=sk*0.96; }
+      else { r=SKIN[0]*sk; g2=SKIN[1]*sk; b2=SKIN[2]*sk; }
       col[i*3]=r; col[i*3+1]=g2; col[i*3+2]=b2;
     }
     g.setAttribute('color',new THREE.BufferAttribute(col,3));
