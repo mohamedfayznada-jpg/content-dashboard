@@ -3226,11 +3226,11 @@ function poseRig(root,mode,phase,anim){
     if(tL) tL.rotation.z=-1.45; if(tR) tR.rotation.z=-1.45;
     if(cL) cL.rotation.z=1.45;  if(cR) cR.rotation.z=1.45;
     const type=Math.sin(ph*5.4)*0.045+Math.sin(ph*2.7)*0.03;
-    if(aL){ aL.rotation.z=-0.72; aL.rotation.x=type; }
-    if(aR){ aR.rotation.z=-0.72; aR.rotation.x=-type; }
-    if(fL){ fL.rotation.z=-0.42; fL.rotation.x=type*0.7; }
-    if(fR){ fR.rotation.z=-0.42; fR.rotation.x=-type*0.7; }
-    if(hips) hips.position.y*=0.60;
+    if(aL){ aL.rotation.z=-0.62; aL.rotation.x=0.16+type; }
+    if(aR){ aR.rotation.z=-0.62; aR.rotation.x=-0.16-type; }
+    if(fL){ fL.rotation.z=-0.30; fL.rotation.x=type*0.7; }
+    if(fR){ fR.rotation.z=0.30; fR.rotation.x=-type*0.7; }
+    if(hips){ if(hips.userData.y0==null) hips.userData.y0=hips.position.y; hips.position.y=hips.userData.y0*0.60; }
     if(sp1) sp1.rotation.x=0.09+Math.sin(ph*1.6)*0.018;
     if(sp2) sp2.rotation.x=Math.sin(ph*1.6+0.6)*0.012;
     if(head){ head.rotation.y=Math.sin(ph*0.42)*0.30; head.rotation.x=Math.sin(ph*0.9)*0.05; }
@@ -3238,18 +3238,18 @@ function poseRig(root,mode,phase,anim){
     const s=Math.sin(ph*1.25), s2=Math.sin(ph*1.25+1.1);
     if(tL) tL.rotation.z=-0.06; if(tR) tR.rotation.z=0.06;
     if(cL) cL.rotation.z=0.05;  if(cR) cR.rotation.z=0.05;
-    if(aL){ aL.rotation.x=1.22+s*0.02; aL.rotation.z=-0.12; }
-    if(aR){ aR.rotation.x=-1.22-s*0.02; aR.rotation.z=-0.12; }
-    if(fL){ fL.rotation.z=-0.18; fL.rotation.x=0; } if(fR){ fR.rotation.z=-0.18; fR.rotation.x=0; }
+    if(aL){ aL.rotation.x=0.10; aL.rotation.z=-0.04+s*0.05; }
+    if(aR){ aR.rotation.x=-0.10; aR.rotation.z=0.04-s*0.05; }
+    if(fL){ fL.rotation.z=-0.26; fL.rotation.x=0; } if(fR){ fR.rotation.z=0.26; fR.rotation.x=0; }
     if(sp1) sp1.rotation.x=s*0.02;
     if(head){ head.rotation.y=Math.sin(ph*0.33)*0.26; head.rotation.x=s2*0.03; }
   }else{
     const s=Math.sin(ph*2.6);
     if(tL) tL.rotation.z=-0.30*s; if(tR) tR.rotation.z=0.30*s;
     if(cL) cL.rotation.z=Math.max(0,s)*0.42; if(cR) cR.rotation.z=Math.max(0,-s)*0.42;
-    if(aL){ aL.rotation.x=1.22; aL.rotation.z=-0.12-0.14*s; }
-    if(aR){ aR.rotation.x=-1.22; aR.rotation.z=-0.12+0.14*s; }
-    if(fL) fL.rotation.z=-0.18; if(fR) fR.rotation.z=-0.18;
+    if(aL){ aL.rotation.x=0.10; aL.rotation.z=-0.34*s; }
+    if(aR){ aR.rotation.x=-0.10; aR.rotation.z=0.34*s; }
+    if(fL) fL.rotation.z=-0.26-Math.max(0,-s)*0.30; if(fR) fR.rotation.z=0.26+Math.max(0,s)*0.30;
     if(sp1) sp1.rotation.x=0.05;
     if(head) head.rotation.y=Math.sin(ph*0.5)*0.12;
   }
@@ -3344,6 +3344,11 @@ window.__cam=(o)=>{ if(!o) return {tx:camState.tx,tz:camState.tz,ty:camState.ty,
   camState.follow=null; return true; };
 window.__rigDept=(room)=>rigDepartment(room||'eng');
 window.__rigTick=(dt,n)=>{ n=n||1; for(let i=0;i<n;i++){ RIGT+=dt; updateRigs(RIGT,dt); } renderer.render(scene,camera); return +RIGT.toFixed(2); };
+window.__rigBox=()=>RIGS.map(r=>{ const bb=new THREE.Box3().setFromObject(r.inst);
+  const ms=[]; r.inst.traverse(o=>{ if(o.isMesh){ const b2=new THREE.Box3().setFromObject(o);
+    ms.push({n:o.name.slice(0,22),v:o.visible,min:+b2.min.y.toFixed(2),max:+b2.max.y.toFixed(2)}); } });
+  return {mode:r.mode,pos:[+r.inst.position.x.toFixed(2),+r.inst.position.y.toFixed(2),+r.inst.position.z.toFixed(2)],
+    sc:+r.inst.scale.x.toFixed(3),min:+bb.min.y.toFixed(2),max:+bb.max.y.toFixed(2),meshes:ms.slice(0,8)}; });
 window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
   return {id:a?a.id:null,mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
     task:a&&a.rigTask?a.rigTask.title:null,st:a&&a.rigTask?a.rigTask.status:null,
