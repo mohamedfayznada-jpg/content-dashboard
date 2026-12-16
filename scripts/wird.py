@@ -137,7 +137,7 @@ def main():
     } for t in TASKS]
     m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     m["prev"] = {"date": prev_snap["date"], "total": prev_snap["total"], "done": prev_snap["done"]} if prev_snap else None
-    json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     done = sum(1 for t in TASKS if by_id.get(t["id"], {}).get("status") == "done")
     print("wird %s: %d/%d خلصوا (%s)" % (today, done, len(TASKS),

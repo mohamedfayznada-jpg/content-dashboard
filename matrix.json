@@ -1,743 +1,743 @@
 {
- "date": "2026-12-16",
- "updated_at": "2026-12-16T06:33:35+00:00",
- "owner": "محمد فايز",
- "targets": {
-  "reel": 500,
-  "episode": 2000,
-  "video": 1000
- },
- "notes": {
-  "تيك توك": "نفس محتوى يوتيوب في نفس المواعيد"
- },
- "accounts": [
-  {
-   "id": "fb-story",
-   "name": "«الرواية الأخيرة»",
-   "platform": "فيسبوك",
-   "section": "فيسبوك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "ريل الأسطورة",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "fb-story-1",
-     "id": "fb-story-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
-     "link": null
-    },
-    {
-     "title": "ريل القصة الحقيقية",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "fb-story-2",
-     "id": "fb-story-2",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ١ (مانوس)",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "fb-story-3",
-     "id": "fb-story-3",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ٢ (مانوس)",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "fb-story-4",
-     "id": "fb-story-4",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
-     "link": null
-    }
-   ]
+  "date": "2026-12-16",
+  "updated_at": "2026-12-16T07:00:30+00:00",
+  "owner": "محمد فايز",
+  "targets": {
+    "reel": 500,
+    "episode": 2000,
+    "video": 1000
   },
-  {
-   "id": "fb-datum",
-   "name": "المنتج الهندسي Datum",
-   "platform": "فيسبوك",
-   "section": "فيسبوك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "ريل ١",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "fb-datum-1",
-     "id": "fb-datum-1",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "ريل ٢",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "fb-datum-2",
-     "id": "fb-datum-2",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "TPM حلقة ١",
-     "type": "episode",
-     "done": false,
-     "url": "https://www.facebook.com/reel/1557526916231634",
-     "content_id": "fb-datum-3",
-     "id": "fb-datum-3",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": "https://www.facebook.com/reel/1557526916231634"
-    },
-    {
-     "title": "TPM حلقة ٢",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "fb-datum-4",
-     "id": "fb-datum-4",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "حلقة الكوتشينج",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "fb-datum-5",
-     "id": "fb-datum-5",
-     "status": "pending",
-     "scheduled_at": "غدًا ١١:٠٠ ص",
-     "blocker": null,
-     "link": null
-    }
-   ]
+  "notes": {
+    "تيك توك": "نفس محتوى يوتيوب في نفس المواعيد"
   },
-  {
-   "id": "yt-horror",
-   "name": "رعب مصري",
-   "platform": "يوتيوب",
-   "section": "يوتيوب",
-   "url": null,
-   "tasks": [
+  "accounts": [
     {
-     "title": "ريل الأسطورة",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-horror-1",
-     "id": "yt-horror-1",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "id": "fb-story",
+      "name": "«الرواية الأخيرة»",
+      "platform": "فيسبوك",
+      "section": "فيسبوك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-1",
+          "id": "fb-story-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "link": null
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-2",
+          "id": "fb-story-2",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-3",
+          "id": "fb-story-3",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "fb-story-4",
+          "id": "fb-story-4",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "link": null
+        }
+      ]
     },
     {
-     "title": "ريل القصة الحقيقية",
-     "type": "reel",
-     "done": false,
-     "url": "https://youtube.com/shorts/WtFFz-x9ef4",
-     "content_id": "yt-horror-2",
-     "id": "yt-horror-2",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": "https://youtube.com/shorts/WtFFz-x9ef4"
+      "id": "fb-datum",
+      "name": "المنتج الهندسي Datum",
+      "platform": "فيسبوك",
+      "section": "فيسبوك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-1",
+          "id": "fb-datum-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-2",
+          "id": "fb-datum-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": "https://www.facebook.com/reel/1557526916231634",
+          "content_id": "fb-datum-3",
+          "id": "fb-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/1557526916231634"
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-4",
+          "id": "fb-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "fb-datum-5",
+          "id": "fb-datum-5",
+          "status": "pending",
+          "scheduled_at": "غدًا ١١:٠٠ ص",
+          "blocker": null,
+          "link": null
+        }
+      ]
     },
     {
-     "title": "فيديو عرضي ١ (مانوس)",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "yt-horror-3",
-     "id": "yt-horror-3",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "id": "yt-horror",
+      "name": "رعب مصري",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-1",
+          "id": "yt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+          "content_id": "yt-horror-2",
+          "id": "yt-horror-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/WtFFz-x9ef4"
+        },
+        {
+          "title": "فيديو عرضي ١ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-3",
+          "id": "yt-horror-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢ (مانوس)",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-horror-4",
+          "id": "yt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        }
+      ]
     },
     {
-     "title": "فيديو عرضي ٢ (مانوس)",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "yt-horror-4",
-     "id": "yt-horror-4",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "id": "yt-datum",
+      "name": "Datum الهندسية",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": "https://www.youtube.com/@datum_engineering",
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-1",
+          "id": "yt-datum-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-2",
+          "id": "yt-datum-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+          "content_id": "yt-datum-3",
+          "id": "yt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/7M5i7tw6u_I"
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-4",
+          "id": "yt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "yt-datum-5",
+          "id": "yt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        }
+      ],
+      "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
+    },
+    {
+      "id": "yt-lise",
+      "name": "Lise world",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": "https://www.youtube.com/@liseworld1",
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-1",
+          "id": "yt-lise-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "قناة Lise world بترفض الرفع",
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": "https://youtube.com/shorts/Heb1zbg3g6I",
+          "content_id": "yt-lise-2",
+          "id": "yt-lise-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/Heb1zbg3g6I"
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-3",
+          "id": "yt-lise-3",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "قناة Lise world بترفض الرفع",
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-4",
+          "id": "yt-lise-4",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "قناة Lise world بترفض الرفع",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-5",
+          "id": "yt-lise-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "yt-lise-6",
+          "id": "yt-lise-6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        }
+      ],
+      "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
+    },
+    {
+      "id": "yt-athar",
+      "name": "أثر باقي",
+      "platform": "يوتيوب",
+      "section": "يوتيوب",
+      "url": null,
+      "tasks": [
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": "https://youtube.com/shorts/87HkjQ5oLj0",
+          "content_id": "yt-athar-1",
+          "id": "yt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/87HkjQ5oLj0"
+        }
+      ],
+      "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
+    },
+    {
+      "id": "tt-kids",
+      "name": "قناة الأطفال",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-6",
+          "id": "tt-kids-6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "tt-horror",
+      "name": "قناة الرعب",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "tt-datum",
+      "name": "المنتج الهندسي",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "tt-athar",
+      "name": "ريل «أثر باقي»",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "blocked",
+          "scheduled_at": null,
+          "blocker": "حساب تيك توك لسه مش متعمل",
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "wird-daily",
+      "name": "الورد اليومي",
+      "platform": "داخلي",
+      "section": "الورد",
+      "url": null,
+      "tasks": [
+        {
+          "title": "صفحة القرآن — ربع الحزب",
+          "type": "daily",
+          "done": false,
+          "url": null,
+          "content_id": "wird-daily-1",
+          "id": "wird-daily-1",
+          "status": "pending",
+          "scheduled_at": "٩:٠٠ ص",
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "تذكير الورد",
+          "type": "daily",
+          "done": false,
+          "url": null,
+          "content_id": "wird-daily-2",
+          "id": "wird-daily-2",
+          "status": "pending",
+          "scheduled_at": "٩:١٥ ص",
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "سؤال الاختيارات",
+          "type": "daily",
+          "done": false,
+          "url": null,
+          "content_id": "wird-daily-3",
+          "id": "wird-daily-3",
+          "status": "pending",
+          "scheduled_at": "٩:٣٠ ص",
+          "blocker": null,
+          "link": null
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "yt-datum",
-   "name": "Datum الهندسية",
-   "platform": "يوتيوب",
-   "section": "يوتيوب",
-   "url": "https://www.youtube.com/@datum_engineering",
-   "tasks": [
+  ],
+  "published": [
     {
-     "title": "ريل ١",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-datum-1",
-     "id": "yt-datum-1",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/87HkjQ5oLj0",
+      "content_id": null,
+      "date": "2026-12-15"
     },
     {
-     "title": "ريل ٢",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-datum-2",
-     "id": "yt-datum-2",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "title": "الصيانة الذاتية على مصنعك: 3 طرق للتطبيق وواحدة بس بتكسب | سلسلة الصيانة الذاتية — الحلقة 13",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/0Z8qVgt1Izg",
+      "content_id": null,
+      "date": "2026-12-15"
     },
     {
-     "title": "TPM حلقة ١",
-     "type": "episode",
-     "done": false,
-     "url": "https://youtube.com/shorts/7M5i7tw6u_I",
-     "content_id": "yt-datum-3",
-     "id": "yt-datum-3",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": "https://youtube.com/shorts/7M5i7tw6u_I"
+      "title": "ماكينة الموديل في الصيانة الذاتية: 5 شروط تختار بيها صح | سلسلة الصيانة الذاتية — الحلقة 14",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/oiF67TYy_zo",
+      "content_id": null,
+      "date": "2026-12-15"
     },
     {
-     "title": "TPM حلقة ٢",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "yt-datum-4",
-     "id": "yt-datum-4",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "title": "ورشة نون: حلقة الجلد 👟 | من الجلد للجزمة | قصص أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/dnx-BJ9AxQ8",
+      "content_id": null,
+      "date": "2026-12-15"
     },
     {
-     "title": "حلقة الكوتشينج",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "yt-datum-5",
-     "id": "yt-datum-5",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
+      "title": "سلسلة الصيانة الذاتية — الحلقة ١٧ | الفواقد الـ16: فين بتروح أرباح مصنعك؟",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/s3SEITwz9hs",
+      "content_id": null,
+      "date": "2026-12-15"
+    },
+    {
+      "title": "الصيانة الذاتية في مصنع قديم: 5 خطوات قبل ما تبدأ | سلسلة الصيانة الذاتية — الحلقة 10",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/3QXq2-CRnzk",
+      "content_id": null,
+      "date": "2026-12-15"
+    },
+    {
+      "title": "TPM ١٨ — «التنظيف مش تلميع»",
+      "platform": "يوتيوب · Datum",
+      "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+      "content_id": "yt-datum-3",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "TPM ١٨ — «التنظيف مش تلميع»",
+      "platform": "فيسبوك · Datum",
+      "url": "https://www.facebook.com/reel/1557526916231634",
+      "content_id": "fb-datum-3",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "لعنة الفراعنة",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+      "content_id": "yt-horror-2",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "ريل الألوان",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/Heb1zbg3g6I",
+      "content_id": "yt-lise-2",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "TPM ٥",
+      "platform": "يوتيوب · Datum",
+      "url": "https://youtube.com/shorts/7E1WvNwsOvs",
+      "content_id": null,
+      "date": "2026-12-15"
+    },
+    {
+      "title": "أثر باقي ٢ — «الستر»",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/Avc9AwQFKhI",
+      "content_id": null,
+      "date": "2026-12-15"
+    },
+    {
+      "title": "أثر باقي ٣ — «الإتقان»",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/-Y6FG9psWWM",
+      "content_id": null,
+      "date": "2026-12-15"
     }
-   ],
-   "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
-  },
-  {
-   "id": "yt-lise",
-   "name": "Lise world",
-   "platform": "يوتيوب",
-   "section": "يوتيوب",
-   "url": "https://www.youtube.com/@liseworld1",
-   "tasks": [
-    {
-     "title": "ريل ١",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-lise-1",
-     "id": "yt-lise-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "قناة Lise world بترفض الرفع",
-     "link": null
-    },
-    {
-     "title": "ريل ٢",
-     "type": "reel",
-     "done": false,
-     "url": "https://youtube.com/shorts/Heb1zbg3g6I",
-     "content_id": "yt-lise-2",
-     "id": "yt-lise-2",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": "https://youtube.com/shorts/Heb1zbg3g6I"
-    },
-    {
-     "title": "ريل ٣",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-lise-3",
-     "id": "yt-lise-3",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "قناة Lise world بترفض الرفع",
-     "link": null
-    },
-    {
-     "title": "ريل ٤",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "yt-lise-4",
-     "id": "yt-lise-4",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "قناة Lise world بترفض الرفع",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ١",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "yt-lise-5",
-     "id": "yt-lise-5",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ٢",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "yt-lise-6",
-     "id": "yt-lise-6",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    }
-   ],
-   "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
-  },
-  {
-   "id": "yt-athar",
-   "name": "أثر باقي",
-   "platform": "يوتيوب",
-   "section": "يوتيوب",
-   "url": null,
-   "tasks": [
-    {
-     "title": "فيديو اليوم",
-     "type": "video",
-     "done": false,
-     "url": "https://youtube.com/shorts/87HkjQ5oLj0",
-     "content_id": "yt-athar-1",
-     "id": "yt-athar-1",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": "https://youtube.com/shorts/87HkjQ5oLj0"
-    }
-   ],
-   "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
-  },
-  {
-   "id": "tt-kids",
-   "name": "قناة الأطفال",
-   "platform": "تيك توك",
-   "section": "تيك توك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "ريل ١",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-1",
-     "id": "tt-kids-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "ريل ٢",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-2",
-     "id": "tt-kids-2",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "ريل ٣",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-3",
-     "id": "tt-kids-3",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "ريل ٤",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-4",
-     "id": "tt-kids-4",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ١",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-5",
-     "id": "tt-kids-5",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ٢",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "tt-kids-6",
-     "id": "tt-kids-6",
-     "status": "pending",
-     "scheduled_at": null,
-     "blocker": null,
-     "link": null
-    }
-   ]
-  },
-  {
-   "id": "tt-horror",
-   "name": "قناة الرعب",
-   "platform": "تيك توك",
-   "section": "تيك توك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "ريل الأسطورة",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-horror-1",
-     "id": "tt-horror-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "ريل القصة الحقيقية",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-horror-2",
-     "id": "tt-horror-2",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ١",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "tt-horror-3",
-     "id": "tt-horror-3",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    },
-    {
-     "title": "فيديو عرضي ٢",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "tt-horror-4",
-     "id": "tt-horror-4",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    }
-   ]
-  },
-  {
-   "id": "tt-datum",
-   "name": "المنتج الهندسي",
-   "platform": "تيك توك",
-   "section": "تيك توك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "ريل ١",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-datum-1",
-     "id": "tt-datum-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-     "link": null
-    },
-    {
-     "title": "ريل ٢",
-     "type": "reel",
-     "done": false,
-     "url": null,
-     "content_id": "tt-datum-2",
-     "id": "tt-datum-2",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-     "link": null
-    },
-    {
-     "title": "TPM حلقة ١",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "tt-datum-3",
-     "id": "tt-datum-3",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-     "link": null
-    },
-    {
-     "title": "TPM حلقة ٢",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "tt-datum-4",
-     "id": "tt-datum-4",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-     "link": null
-    },
-    {
-     "title": "حلقة الكوتشينج",
-     "type": "episode",
-     "done": false,
-     "url": null,
-     "content_id": "tt-datum-5",
-     "id": "tt-datum-5",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-     "link": null
-    }
-   ]
-  },
-  {
-   "id": "tt-athar",
-   "name": "ريل «أثر باقي»",
-   "platform": "تيك توك",
-   "section": "تيك توك",
-   "url": null,
-   "tasks": [
-    {
-     "title": "فيديو اليوم",
-     "type": "video",
-     "done": false,
-     "url": null,
-     "content_id": "tt-athar-1",
-     "id": "tt-athar-1",
-     "status": "blocked",
-     "scheduled_at": null,
-     "blocker": "حساب تيك توك لسه مش متعمل",
-     "link": null
-    }
-   ]
-  },
-  {
-   "id": "wird-daily",
-   "name": "الورد اليومي",
-   "platform": "داخلي",
-   "section": "الورد",
-   "url": null,
-   "tasks": [
-    {
-     "title": "صفحة القرآن — ربع الحزب",
-     "type": "daily",
-     "done": false,
-     "url": null,
-     "content_id": "wird-daily-1",
-     "id": "wird-daily-1",
-     "status": "pending",
-     "scheduled_at": "٩:٠٠ ص",
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "تذكير الورد",
-     "type": "daily",
-     "done": false,
-     "url": null,
-     "content_id": "wird-daily-2",
-     "id": "wird-daily-2",
-     "status": "pending",
-     "scheduled_at": "٩:١٥ ص",
-     "blocker": null,
-     "link": null
-    },
-    {
-     "title": "سؤال الاختيارات",
-     "type": "daily",
-     "done": false,
-     "url": null,
-     "content_id": "wird-daily-3",
-     "id": "wird-daily-3",
-     "status": "pending",
-     "scheduled_at": "٩:٣٠ ص",
-     "blocker": null,
-     "link": null
-    }
-   ]
+  ],
+  "prev": {
+    "date": "2026-12-15",
+    "total": 41,
+    "done": 6
   }
- ],
- "published": [
-  {
-   "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
-   "platform": "يوتيوب · أثر باقي",
-   "url": "https://youtube.com/shorts/87HkjQ5oLj0",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "الصيانة الذاتية على مصنعك: 3 طرق للتطبيق وواحدة بس بتكسب | سلسلة الصيانة الذاتية — الحلقة 13",
-   "platform": "يوتيوب · Datum الهندسية",
-   "url": "https://youtube.com/shorts/0Z8qVgt1Izg",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "ماكينة الموديل في الصيانة الذاتية: 5 شروط تختار بيها صح | سلسلة الصيانة الذاتية — الحلقة 14",
-   "platform": "يوتيوب · Datum الهندسية",
-   "url": "https://youtube.com/shorts/oiF67TYy_zo",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "ورشة نون: حلقة الجلد 👟 | من الجلد للجزمة | قصص أطفال",
-   "platform": "يوتيوب · Lise world",
-   "url": "https://youtube.com/shorts/dnx-BJ9AxQ8",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "سلسلة الصيانة الذاتية — الحلقة ١٧ | الفواقد الـ16: فين بتروح أرباح مصنعك؟",
-   "platform": "يوتيوب · Datum الهندسية",
-   "url": "https://youtube.com/shorts/s3SEITwz9hs",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "الصيانة الذاتية في مصنع قديم: 5 خطوات قبل ما تبدأ | سلسلة الصيانة الذاتية — الحلقة 10",
-   "platform": "يوتيوب · Datum الهندسية",
-   "url": "https://youtube.com/shorts/3QXq2-CRnzk",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "TPM ١٨ — «التنظيف مش تلميع»",
-   "platform": "يوتيوب · Datum",
-   "url": "https://youtube.com/shorts/7M5i7tw6u_I",
-   "content_id": "yt-datum-3",
-   "date": "2026-12-15"
-  },
-  {
-   "title": "TPM ١٨ — «التنظيف مش تلميع»",
-   "platform": "فيسبوك · Datum",
-   "url": "https://www.facebook.com/reel/1557526916231634",
-   "content_id": "fb-datum-3",
-   "date": "2026-12-15"
-  },
-  {
-   "title": "لعنة الفراعنة",
-   "platform": "يوتيوب · رعب مصري",
-   "url": "https://youtube.com/shorts/WtFFz-x9ef4",
-   "content_id": "yt-horror-2",
-   "date": "2026-12-15"
-  },
-  {
-   "title": "ريل الألوان",
-   "platform": "يوتيوب · Lise world",
-   "url": "https://youtube.com/shorts/Heb1zbg3g6I",
-   "content_id": "yt-lise-2",
-   "date": "2026-12-15"
-  },
-  {
-   "title": "TPM ٥",
-   "platform": "يوتيوب · Datum",
-   "url": "https://youtube.com/shorts/7E1WvNwsOvs",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "أثر باقي ٢ — «الستر»",
-   "platform": "يوتيوب · أثر باقي",
-   "url": "https://youtube.com/shorts/Avc9AwQFKhI",
-   "content_id": null,
-   "date": "2026-12-15"
-  },
-  {
-   "title": "أثر باقي ٣ — «الإتقان»",
-   "platform": "يوتيوب · أثر باقي",
-   "url": "https://youtube.com/shorts/-Y6FG9psWWM",
-   "content_id": null,
-   "date": "2026-12-15"
-  }
- ],
- "prev": {
-  "date": "2026-12-15",
-  "total": 41,
-  "done": 6
- }
 }
