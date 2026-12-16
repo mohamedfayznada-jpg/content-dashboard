@@ -2978,6 +2978,16 @@ async function init3D(){
   APP.exitPortrait=()=>{ camState.follow=null; camState.tyTarget=0.35;
     camState.tx=0; camState.tz=0; camState.rTarget=LITE?46:47; camState.pol=LITE?0.8:0.82; };
   fitCamera(); onResize(); bindInput();
+  // رجوع لنفس مكان الكاميرا بعد التنقل بين الصفحات
+  try{
+    const sv=sessionStorage.getItem('hqCam');
+    if(sv){ const c=JSON.parse(sv);
+      ['tx','tz','ty','tyTarget','r','rTarget','az','pol'].forEach(k=>{ if(typeof c[k]==='number'&&isFinite(c[k])) camState[k]=c[k]; });
+    }
+  }catch(_){}
+  const _saveCam=()=>{ try{ sessionStorage.setItem('hqCam', JSON.stringify({tx:camState.tx,tz:camState.tz,ty:camState.ty,tyTarget:camState.tyTarget,r:camState.r,rTarget:camState.rTarget,az:camState.az,pol:camState.pol})); }catch(_){} };
+  window.addEventListener('pagehide',_saveCam);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) _saveCam(); });
   window.openDeptReport=openDeptReport;
   APP.report=openDeptReport;
   APP.lodProbe=()=>{ updateLod(); renderer.render(scene,camera);
