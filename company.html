@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C5CFF'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Emf%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#08080A; --glass:rgba(22,22,26,.78); --line:rgba(255,255,255,.08);
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
-  font-family:"Reem Kufi",system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
+  font-family:"Cairo","Reem Kufi",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;
   background-image:radial-gradient(90% 45% at 50% -8%,rgba(124,92,255,.20),transparent 60%),
                    radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.07),transparent 60%);
@@ -62,11 +62,23 @@ header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
 .lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;
   display:flex;align-items:center;gap:4px;padding:2.5px 7px;border-radius:99px;white-space:nowrap;
   background:rgba(14,14,18,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);
-  font-size:9.5px;color:#E7E7EE;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:opacity .2s}
+  font-family:"Cairo","Reem Kufi",system-ui,sans-serif;font-weight:600;
+  font-size:12px;line-height:1.25;max-width:170px;overflow:hidden;text-overflow:ellipsis;
+  color:#F4F4FA;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:opacity .18s}
 .lbl i{width:5px;height:5px;border-radius:99px;background:var(--idle);flex:0 0 auto}
 .lbl.sel{border-color:var(--accent);background:rgba(124,92,255,.28)}
-@media(max-width:899px){.lbl{font-size:11.5px;padding:3.5px 9px;gap:5px}.lbl i{width:6px;height:6px}}
+@media(max-width:899px){.lbl{font-size:11px;padding:3px 8px;gap:5px}.lbl i{width:6px;height:6px}}
 .lbl.hide{opacity:0;pointer-events:none}
+#nav{position:fixed;right:10px;bottom:86px;z-index:40;display:grid;
+  grid-template-columns:repeat(3,42px);grid-auto-rows:42px;gap:6px;direction:ltr;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#nav button{display:flex;align-items:center;justify-content:center;
+  background:rgba(16,16,22,.82);border:1px solid rgba(255,255,255,.14);border-radius:11px;
+  color:#EDEDF5;font-size:15px;line-height:1;backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+#nav button:active{background:rgba(124,92,255,.38);border-color:var(--accent)}
+#nav button.home{color:#F5C542;font-size:18px}
+@media(max-width:899px){#nav{right:8px;bottom:calc(46vh + 12px);grid-template-columns:repeat(3,40px);grid-auto-rows:40px}}
 #hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);
   background:rgba(10,10,13,.6);border:1px solid var(--line);border-radius:99px;padding:4px 10px;backdrop-filter:blur(8px);white-space:nowrap}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.92);z-index:5;
@@ -235,7 +247,18 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
 <div id="stage">
   <canvas id="cv"></canvas>
   <div id="labels"></div>
-  <div id="hint">اسحب لتدوير المقر · دوس على أي موظف</div>
+  <div id="hint">اسحب لتدوير المقر · زر يمين للسحب · عجلة للزوم</div>
+  <div id="nav" aria-label="تحكم المنظور">
+    <button data-nav="up" title="فوق">▲</button>
+    <button data-nav="left" title="شمال">◀</button>
+    <button data-nav="home" title="رجّعني للاستقبال" class="home">⌂</button>
+    <button data-nav="right" title="يمين">▶</button>
+    <button data-nav="down" title="تحت">▼</button>
+    <button data-nav="rotl" title="لف شمال">⟲</button>
+    <button data-nav="zin" title="زوّم">＋</button>
+    <button data-nav="zout" title="بعّد">−</button>
+    <button data-nav="rotr" title="لف يمين">⟳</button>
+  </div>
   <div id="fallback"></div>
   <div id="loading">
     <div>
@@ -2333,6 +2356,15 @@ function buildTeam(){
         label:!SMALL,labelText:ad.name});
     });
   });
+  // موظف الاستقبال: واقف ورا الكونتر
+  const lobR=ROOM_BY_ID.lobby;
+  if(lobR){
+    const s=lobR.north?1:-1, Z=(t)=>lobR.doorZ-s*t;
+    addAgent({id:'reception',name:'موظف الاستقبال',short:'الاستقبال',color:'#C9A227',kind:'special',room:'lobby',
+      seat:{x:lobR.cx-0.6, z:Z(4.25)}, face:lobR.north?Math.PI:0, seated:false,
+      label:!SMALL, labelText:'موظف الاستقبال', shirt:0x2A3542, suit:0x1F2833, tie:0xC9A227,
+      why:'واقف على الاستقبال — بيستقبل الزوار ويوجّههم للأقسام'});
+  }
   // مدير الشركة: محمد
   const dirRoom=ROOM_BY_ID.lobby;
   const moh=addAgent({id:'ceo',name:'محمد إبراهيم',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
@@ -2592,9 +2624,10 @@ function placeCamera(){
     camera.lookAt(camState.tx,ty,camState.tz);
     return;
   }
-  const near=Math.max(0,Math.min(1,(26-r)/14));
-  const pol=Math.max(camState.pol, camState.pol+(1.32-camState.pol)*near);
-  camera.position.set(camState.tx+r*Math.cos(pol)*Math.sin(az), r*Math.sin(pol)+0.8, camState.tz+r*Math.cos(pol)*Math.cos(az));
+  // زاوية الكاميرا بقت بيد المستخدم: مفيش قفل بيجبر المنظر يبقى من فوق لما تقرب
+  const pol=Math.max(0.12,Math.min(1.45,camState.pol));
+  const camY=Math.max(0.95, r*Math.sin(pol)+0.8);
+  camera.position.set(camState.tx+r*Math.cos(pol)*Math.sin(az), camY, camState.tz+r*Math.cos(pol)*Math.cos(az));
   camera.lookAt(camState.tx,camState.ty===undefined?0.35:camState.ty,camState.tz);
 }
 function fitCamera(){
@@ -2614,13 +2647,21 @@ function bindInput(){
   const R_MIN=0.9, R_MAX=90;
   const pts=new Map();
   const clampR=(v)=>Math.max(R_MIN,Math.min(R_MAX,v));
+  const panBy=(mdx,mdy)=>{ const k=camState.r*0.0016, ca=Math.cos(camState.az), sa=Math.sin(camState.az);
+    camState.tx=Math.max(-70,Math.min(70,camState.tx-(mdx*ca-mdy*sa)*k));
+    camState.tz=Math.max(-70,Math.min(70,camState.tz-(mdx*sa+mdy*ca)*k)); };
+  let rDrag=null;
+  el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('pointerdown',e=>{
+    if(e.button===2){ rDrag={x:e.clientX,y:e.clientY}; try{el.setPointerCapture(e.pointerId);}catch(_){} return; }
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     drag={x:e.clientX,y:e.clientY}; moved=0;
     if(pts.size===2){ wasPinch=true; const [a,b]=[...pts.values()]; pinchMid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; pinch=Math.hypot(a.x-b.x,a.y-b.y); }
     try{ el.setPointerCapture(e.pointerId); }catch(_){}
   });
   el.addEventListener('pointermove',e=>{
+    if(rDrag){ const dx=e.clientX-rDrag.x, dy=e.clientY-rDrag.y; rDrag={x:e.clientX,y:e.clientY};
+      panBy(dx*3.2,dy*3.2); return; }
     if(!pts.has(e.pointerId)) return;
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size>=2){
@@ -2648,6 +2689,7 @@ function bindInput(){
     camState.pol=Math.max(0.25,Math.min(1.35,camState.pol+dy*0.004));
   });
   const up=(e)=>{
+    if(rDrag){ rDrag=null; return; }
     pts.delete(e.pointerId);
     if(pts.size<2){ pinch=0; pinchMid=null; }
     if(pts.size===0){
@@ -2671,6 +2713,29 @@ function bindInput(){
     }
   },{passive:true});
   window.addEventListener('resize',onResize);
+  const navEl=$('#nav');
+  const homeView=()=>{
+    const lob=ROOM_BY_ID.lobby;
+    camState.tx=lob?lob.cx:0; camState.tz=lob?(lob.doorZ+(lob.north?-3.4:3.4)):0;
+    camState.ty=1.5; camState.tyTarget=1.5; camState.r=4.8; camState.rTarget=4.8;
+    camState.az=0; camState.pol=0.13;
+  };
+  if(navEl){
+    const act=(k)=>{
+      const step=Math.max(0.7,Math.min(4,camState.r*0.22));
+      if(k==='up') panBy(0,step*90);
+      else if(k==='down') panBy(0,-step*90);
+      else if(k==='left') panBy(step*90,0);
+      else if(k==='right') panBy(-step*90,0);
+      else if(k==='rotl') camState.az+=0.22;
+      else if(k==='rotr') camState.az-=0.22;
+      else if(k==='zin') camState.rTarget=clampR(camState.rTarget*0.8);
+      else if(k==='zout') camState.rTarget=clampR(camState.rTarget*1.25);
+      else if(k==='home') homeView();
+    };
+    navEl.addEventListener('click',e=>{ const b=e.target.closest('button[data-nav]'); if(b) act(b.dataset.nav); });
+    navEl.addEventListener('touchend',e=>{ const b=e.target.closest('button[data-nav]'); if(b){ e.preventDefault(); act(b.dataset.nav); } },{passive:false});
+  }
 }
 function pickAt(cx,cy){
   if(!renderer) return;
@@ -2707,14 +2772,31 @@ function updateBubbles(){
 }
 function updateLabels(){
   if(labelTick++%2) return;
-  const v=new THREE.Vector3();
+  const R=stageRect(); const v=new THREE.Vector3();
+  const cam=camera.position;
+  const NEAR=Math.max(LITE?7.5:9.5, camState.r*0.28);
+  const cand=[];
   for(const a of AGENTS){
     if(!a.label) continue;
-    const R=stageRect();
+    const dx=a.x-camState.tx, dz=a.z-camState.tz; const dist=Math.sqrt(dx*dx+dz*dz);
+    const isSel=(a.id===APP.selected)||(camState.follow&&camState.follow.id===a.id);
+    if(!isSel && dist>NEAR){ a.label.style.display='none'; continue; }
     v.set(a.x,(a.state==='seat'?1.35:1.95)*a.scale,a.z).project(camera);
-    a.label.style.left=(R.left+(v.x*0.5+0.5)*R.width)+'px';
-    a.label.style.top=(R.top+(-v.y*0.5+0.5)*R.height)+'px';
-    a.label.style.display=(v.z>1||(camState.follow&&camState.follow.id===a.id))?'none':'flex';
+    if(v.z>1){ a.label.style.display='none'; continue; }
+    const x=R.left+(v.x*0.5+0.5)*R.width, y=R.top+(-v.y*0.5+0.5)*R.height;
+    cand.push({a,x,y,dist,isSel});
+  }
+  cand.sort((p,q)=>(q.isSel?1:0)-(p.isSel?1:0)||p.dist-q.dist);
+  const kept=[]; let shown=0;
+  for(const c of cand){
+    if(shown>=6){ c.a.label.style.display='none'; continue; }
+    const w=Math.min(170,(c.a.label.textContent||'').length*7+26), h=22;
+    const box={x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h,y1:c.y};
+    const clash=kept.some(k=>!(box.x1<k.x0||box.x0>k.x1||box.y1<k.y0||box.y0>k.y1));
+    if(clash){ c.a.label.style.display='none'; continue; }
+    kept.push(box);
+    c.a.label.style.left=c.x+'px'; c.a.label.style.top=c.y+'px';
+    c.a.label.style.display='flex'; shown++;
   }
 }
 let LODT=0;
