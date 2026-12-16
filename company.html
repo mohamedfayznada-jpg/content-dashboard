@@ -278,7 +278,7 @@ html{overflow-x:hidden;max-width:100%}
 <div id="stage">
   <canvas id="cv"></canvas>
   <div id="labels"></div>
-  <div id="hint">اسحب لتدوير المقر · زر يمين للسحب · عجلة للزوم</div>
+  <div id="hint" style="display:none">اسحب لتدوير المقر · زر يمين للسحب · عجلة للزوم</div>
   <div id="nav" aria-label="تحكم المنظور">
     <button data-nav="up" title="فوق">▲</button>
     <button data-nav="left" title="شمال">◀</button>
@@ -1441,7 +1441,7 @@ function chair(x,z,ry,color){
   });
   cy(0.035,0.035,0.10,8,0x24262D,x,0.44,z);                  // زر تعديل
 }
-function plant(x,z,s){
+function plant(x,z,s){ return;   // النباتات متشالة: كانت بتطلع بلوبات خضرا على الحيطة
   s=s||1;
   cy(0.21*s,0.17*s,0.34*s,14,0x8E6B4A,x,0.17*s,z);
   cy(0.225*s,0.225*s,0.05*s,14,0x7A5B3E,x,0.35*s,z);
@@ -1598,8 +1598,7 @@ function decorateRoom(r){
     whiteboard(r.cx-1.1, 1.45, r.north?r.z1-0.12:r.z1-0.12, Math.PI, 1.7, 0.95);
     wallClock(r.cx+1.5, 1.95, r.north?r.z1-0.12:r.z1-0.12, Math.PI);
     if(r.w>5.4) printer(r.x0+0.75, r.north?r.z0+0.9:r.z1-0.9, r.north?0:Math.PI);
-    plant(r.x1-0.55, r.north?r.z0+0.7:r.z1-0.7, 1.1);
-    plant(r.x0+0.55, r.north?r.z0+0.7:r.z1-0.7, 0.9);
+    // النباتات اتشالت من أوض الأقسام — كانت بتطلع بلوبات خضرا على الحيطة
   } else if(r.kind==='lobby'){
     plant(r.x0+0.7, r.z0+0.8, 1.5); plant(r.x0+0.7, r.z1-0.8, 1.5);
     wallClock(r.cx, 2.0, r.north?r.z1-0.12:r.z1-0.12, Math.PI);
