@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-16T13:00:34+00:00",
+  "updated_at": "2026-12-16T15:00:20+00:00",
   "items": {
     "yt-datum-3": {
       "views": 26,
       "source": "youtube",
       "url": "https://youtube.com/shorts/7M5i7tw6u_I",
-      "fetched_at": "2026-12-16T13:00:34+00:00"
+      "fetched_at": "2026-12-16T15:00:20+00:00"
     },
     "yt-lise-2": {
-      "views": 495,
+      "views": 502,
       "source": "youtube",
       "url": "https://youtube.com/shorts/Heb1zbg3g6I",
-      "fetched_at": "2026-12-16T13:00:34+00:00"
+      "fetched_at": "2026-12-16T15:00:20+00:00"
     },
     "yt-horror-2": {
       "views": 54,
@@ -23,9 +23,9 @@
       "views": 1051,
       "source": "youtube",
       "url": "https://youtube.com/shorts/87HkjQ5oLj0",
-      "fetched_at": "2026-12-16T13:00:34+00:00"
+      "fetched_at": "2026-12-16T15:00:20+00:00"
     }
   },
-  "checked_at": "2026-12-16T13:00:34+00:00",
+  "checked_at": "2026-12-16T15:00:20+00:00",
   "ok_count": 3
 }
