@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T09:25:41+00:00",
+  "updated_at": "2026-12-16T09:41:16+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -21,11 +21,11 @@
         {
           "title": "ريل الأسطورة",
           "type": "reel",
-          "done": false,
+          "done": true,
           "url": null,
           "content_id": "fb-story-1",
           "id": "fb-story-1",
-          "status": "blocked",
+          "status": "done",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -33,11 +33,11 @@
         {
           "title": "ريل القصة الحقيقية",
           "type": "reel",
-          "done": false,
+          "done": true,
           "url": null,
           "content_id": "fb-story-2",
           "id": "fb-story-2",
-          "status": "blocked",
+          "status": "done",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -753,6 +753,20 @@
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/Tm3MLR-nWUs",
       "content_id": "yt-lise-4",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "النداهة",
+      "platform": "فيسبوك · الرواية الأخيرة",
+      "url": "https://www.facebook.com/reel/2675127696295895",
+      "content_id": "fb-story-1",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "إغماءة ألف بنت",
+      "platform": "فيسبوك · الرواية الأخيرة",
+      "url": "https://www.facebook.com/reel/1495184549261272",
+      "content_id": "fb-story-2",
       "date": "2026-12-16"
     }
   ],
