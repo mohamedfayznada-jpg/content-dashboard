@@ -2413,6 +2413,50 @@ function openPanelHTML(av,name,role,color,html){
   $('#scrim').classList.add('on');
   APP.selected=null;
 }
+
+/* ===== تقرير إدارة (بيانات حقيقية من Supabase) ===== */
+function deptTasksOf(deptId){
+  const d=DEPTS.find(x=>x.id===deptId); if(!d) return [];
+  const ids=d.accounts||[];
+  return (APP.model&&APP.model.all?APP.model.all:[]).filter(t=>t.account&&ids.indexOf(t.account.id)>=0);
+}
+function openDeptReport(deptId){
+  const d=DEPTS.find(x=>x.id===deptId); if(!d) return false;
+  const ts=deptTasksOf(deptId);
+  const blocked=ts.filter(t=>t.status==='blocked');
+  const done=ts.filter(t=>t.status==='done');
+  const wait=ts.filter(t=>t.status==='scheduled');
+  const working=ts.filter(t=>t.status==='pending');
+  let h='<div class="why"><b>تقرير '+esc(d.name)+':</b> من جدول المهام الحقيقي (task_cells) — كل رقم هنا من الداتا، وأي حقل ناقص مكتوب «مش متاح».</div>';
+  h+='<div class="mrow">'
+   +'<div class="mbox"><div class="k">شغال عليه</div><div class="v">'+working.length+'</div></div>'
+   +'<div class="mbox"><div class="k">متعطّل</div><div class="v" style="color:var(--bad)">'+blocked.length+'</div></div>'
+   +'</div><div class="mrow">'
+   +'<div class="mbox"><div class="k">خلص</div><div class="v" style="color:var(--ok)">'+done.length+'</div></div>'
+   +'<div class="mbox"><div class="k">مستني قرار</div><div class="v" style="color:var(--wait)">'+wait.length+'</div></div>'
+   +'</div>';
+  h+='<div class="sect"><h3>المتعطّل وسببه ('+blocked.length+')</h3>';
+  h+=blocked.length? blocked.slice(0,10).map(t=>'<div class="item" style="border-color:var(--bad)44;background:rgba(242,85,90,.07)">'
+      +'<div class="t">'+esc(t.title)+'</div><div class="m">'+esc(t.account?t.account.name:'')
+      +(t.cell&&t.cell.blocker?' · السبب: '+esc(t.cell.blocker):' · السبب: مش مسجّل')
+      +' · آخر تحديث: '+(t.cell&&t.cell.updated_at?fmtStamp(t.cell.updated_at):'مش متاح')+'</div></div>').join('')
+    : '<div class="empty2">مفيش مهام متعطلة في القسم ده</div>';
+  h+='</div>';
+  h+='<div class="sect"><h3>اللي خلص ('+done.length+')</h3>';
+  h+=done.length? done.slice(0,8).map(t=>'<div class="item" style="border-color:var(--ok)44;background:rgba(61,214,140,.07)">'
+      +'<div class="t">'+esc(t.title)+'</div><div class="m">'+esc(t.account?t.account.name:'')
+      +' · خلص في: '+(t.cell&&t.cell.done_at?fmtStamp(t.cell.done_at):'مش متاح')+'</div></div>').join('')
+    : '<div class="empty2">مفيش مهام خلصت في القسم ده لحد دلوقتي</div>';
+  h+='</div>';
+  h+='<div class="sect"><h3>مين شغال عليه</h3>'
+   +'<div class="item"><div class="t">'+esc(d.manager||'مدير القسم')+'</div><div class="m">مدير القسم — مسؤول عن '+(d.accounts?d.accounts.length:0)+' أكونت</div></div>'
+   +(d.execs||[]).map(e=>'<div class="item"><div class="t">'+esc(e.name)+'</div><div class="m">'+esc(e.role||'')+'</div></div>').join('')
+   +'<div class="empty2">اسم الشخص المسؤول عن كل مهمة (assignee) مش موجود في الداتا — التقرير بيقول الأكونت والقسم.</div>'
+   +'</div>';
+  openPanelHTML((d.short||d.name).slice(0,2), d.name, 'تقرير إدارة — بيانات حقيقية', d.color, h);
+  return true;
+}
+
 function openCeoPanel(){
   const M=APP.model;
   let h='<div class="why"><b>شغل المدير:</b> بيلف على الأقسام ويسأل كل مدير عن المتعطل واللي خلص.</div>';
@@ -2423,7 +2467,8 @@ function openCeoPanel(){
     const cur=(d.manager&&d.manager.current);
     h+='<div class="item" style="border-color:'+d.color+'44;background:'+d.color+'10">'
       +'<div class="t">'+esc(d.name)+'</div><div class="m">'+d.total+' مهمة · متعطل '+d.blocked+' · خلص '+d.done
-      +(cur?' · شغال على «'+esc(cur.title)+'»':'')+'</div></div>';
+      +(cur?' · شغال على «'+esc(cur.title)+'»':'')+'</div>'
+      +'<button class="ask" onclick="openDeptReport(\''+d.id+'\')">تقرير الإدارة</button></div>';
   });
   h+='</div>';
   openPanelHTML('م','محمد إبراهيم','المدير التنفيذي — Command','#C9A227',h);
@@ -2659,6 +2704,8 @@ async function init3D(){
   APP.exitPortrait=()=>{ camState.follow=null; camState.tyTarget=0.35;
     camState.tx=0; camState.tz=0; camState.rTarget=LITE?46:47; camState.pol=LITE?0.8:0.82; };
   fitCamera(); onResize(); bindInput();
+  window.openDeptReport=openDeptReport;
+  APP.report=openDeptReport;
   APP.lodProbe=()=>{ updateLod(); renderer.render(scene,camera);
     return {tris:renderer.info.render.triangles, calls:renderer.info.render.calls}; };
   APP.loadMs=Math.round(performance.now());
