@@ -24,6 +24,7 @@ def main():
     cells = get("task_cells?select=task_id,status,blocker,scheduled_label,scheduled_at,url&day=eq." + today)
     cby = {c["task_id"]: c for c in cells}
 
+    old_by = {a.get("id"): a for a in (m.get("accounts") or [])}
     out = []
     for a in accs:
         ts = []
@@ -41,8 +42,12 @@ def main():
             })
         if not ts:
             continue
-        out.append({"id": a["id"], "name": a["name"], "platform": a.get("platform"),
-                    "section": a.get("section"), "url": a.get("url"), "tasks": ts})
+        prev = old_by.get(a["id"], {})
+        rec = {"id": a["id"], "name": a["name"], "platform": a.get("platform"),
+               "section": a.get("section"), "url": a.get("url") or prev.get("url"), "tasks": ts}
+        if prev.get("channel_id"):
+            rec["channel_id"] = prev["channel_id"]
+        out.append(rec)
     m["accounts"] = out
     m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
