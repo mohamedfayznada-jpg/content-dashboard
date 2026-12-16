@@ -2448,6 +2448,12 @@ function openDeptReport(deptId){
       +' · خلص في: '+(t.cell&&t.cell.done_at?fmtStamp(t.cell.done_at):'مش متاح')+'</div></div>').join('')
     : '<div class="empty2">مفيش مهام خلصت في القسم ده لحد دلوقتي</div>';
   h+='</div>';
+  if(deptId==='wird'){
+    const w=ts.map(t=>'<div class="item"><div class="t">'+esc(t.title)+'</div><div class="m">'+ST_AR[t.status]
+      +(t.cell&&t.cell.blocker?' · '+esc(t.cell.blocker):'')+'</div></div>').join('')||'<div class="empty2">مفيش صفوف للورد في الداتا</div>';
+    h+='<div class="sect"><h3>الورد اليومي — الحالة الحقيقية</h3>'+w
+     +'<div class="empty2">حالة «الصفحة اتبعتت النهاردة» و«التذكير» و«السؤال» و«حلقة الفيديو» مش موجودة كحقول في Supabase — مكتوب «مش متاح» لحد ما تتسجل.</div></div>';
+  }
   h+='<div class="sect"><h3>مين شغال عليه</h3>'
    +'<div class="item"><div class="t">'+esc(d.manager||'مدير القسم')+'</div><div class="m">مدير القسم — مسؤول عن '+(d.accounts?d.accounts.length:0)+' أكونت</div></div>'
    +(d.execs||[]).map(e=>'<div class="item"><div class="t">'+esc(e.name)+'</div><div class="m">'+esc(e.role||'')+'</div></div>').join('')
@@ -2605,6 +2611,35 @@ function updateLod(){
     a.h.mesh.castShadow=full&&!LITE;   // ظل الشخصية المفصّلة بس
   }
 }
+
+/* ===== اجتماعات الأقسام (حركة ليها سبب) ===== */
+let MEET_T=0, MEET=null;
+function meetingSpots(deptId){
+  const r=ROOM_BY_ID[deptId]; if(!r) return [];
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
+  return [[r.cx-0.85,Z(7.2)],[r.cx+0.85,Z(7.2)],[r.cx-0.85,Z(8.7)],[r.cx+0.85,Z(8.7)]];
+}
+function updateMeetings(dt){
+  MEET_T+=dt;
+  if(!MEET && MEET_T>35){
+    const depts=ROOMS.filter(x=>x.kind==='dept');
+    const r=depts[Math.floor(Math.random()*depts.length)];
+    const ag=AGENTS.filter(a=>a.room===r.id&&a.kind!=='ceo'&&a.h&&a.h.g.visible);
+    if(ag.length){
+      const spots=meetingSpots(r.id);
+      ag.forEach((a,i)=>{ const sp=spots[i%spots.length]; if(sp) goTo(a,{x:sp[0],z:sp[1]},'اجتماع '+r.name+' — مراجعة المتعطل وتوزيع المهام'); });
+      MEET={room:r.id,t:0,agents:ag,name:r.name};
+      MEET_T=0;
+    }
+  } else if(MEET){
+    MEET.t+=dt;
+    if(MEET.t>16){
+      MEET.agents.forEach(a=>{ if(a.home) goTo(a,{x:a.home.x,z:a.home.z},'رجع لمكتبه بعد اجتماع '+MEET.name); });
+      MEET=null;
+    }
+  }
+}
+
 function loop(){
   rafId=requestAnimationFrame(loop);
   const now=performance.now(); const dt=Math.min(0.05,(now-lastT)/1000||0.016); lastT=now;
@@ -2620,7 +2655,7 @@ function loop(){
   if(CEIL.length){ const up=camera.position.y>B.h*0.92; for(const m of CEIL) m.visible=!up; }
   LODT+=dt; if(LODT>0.4){ LODT=0; updateLod(); }
   for(const a of AGENTS) updateAgent(a,dt,t);
-  updateCeo(dt); updateHiring(dt);
+  updateCeo(dt); updateHiring(dt); updateMeetings(dt);
   updateBubbles(); updateLabels();
   renderer.render(scene,camera);
 }
