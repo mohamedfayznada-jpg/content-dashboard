@@ -1804,13 +1804,13 @@ function prepBody(merged, ref, mat){
   const cx=ref?ref.cx:(bb.min.x+bb.max.x)/2, cz=ref?ref.cz:(bb.min.z+bb.max.z)/2, my=ref?ref.my:bb.min.y;
   merged.translate(-cx,-my,-cz); merged.scale(sc,sc,sc); merged.computeBoundingBox();
   const pa=merged.attributes.position, na=merged.attributes.normal;
-  const SH_Y=1.44, SH_X=0.175, ANG=1.30;
+  const SH_Y=1.44, SH_X=0.16, ANG=0.95;
   for(let i=0;i<pa.count;i++){
     const x=pa.getX(i), y=pa.getY(i), z=pa.getZ(i);
     if(Math.abs(x)<=SH_X || y<0.85 || y>1.60) continue;
     const side=x>0?1:-1;
     const d=Math.abs(x)-SH_X;
-    let w=Math.min(1,d/0.10); w=w*w*(3-2*w);
+    let w=Math.min(1,d/0.22); w=w*w*(3-2*w);
     const ang=-side*ANG*w;
     const px=side*SH_X, py=SH_Y;
     const dx=x-px, dy=y-py;
