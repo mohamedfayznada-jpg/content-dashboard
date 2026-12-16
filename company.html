@@ -527,7 +527,8 @@ function renderKpis(M){
   $('#k-tasks').textContent=k.total?String(k.total):'مفيش بيانات';
   $('#k-done').innerHTML=k.total?k.pct+'<small>%</small>':'—';
   $('#k-blocked').textContent=k.total?String(k.blocked):'—';
-  $('#k-upd').textContent=k.updated?fmtStamp(k.updated):'—';
+  $('#k-upd').textContent=(k.updated?fmtStamp(k.updated):'—')+' · اتقرأ '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  $('#k-upd').title='التاريخ الأول هو آخر تعديل حقيقي على البيانات في Supabase، والتاني وقت قراءة الصفحة لها';
   $('#daypill').textContent=k.total?(k.isToday?'مهام النهاردة':'آخر يوم مسجّل · '+fmtDay(M.day)):'مفيش بيانات';
 }
 const MEET_MINUTES=5;
