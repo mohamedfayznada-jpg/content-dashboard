@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T00:54:18+00:00",
+  "updated_at": "2026-12-16T01:25:09+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -7,10 +7,10 @@
       "url": "https://youtube.com/shorts/7M5i7tw6u_I",
       "title": "الفواقد الـ16 في المصنع: فين بتروح أرباحك؟ | سلسلة الصيانة الذاتية — الحلقة 18",
       "published": "2026-12-15T13:00:04+00:00",
-      "views": 19,
+      "views": 21,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -19,10 +19,10 @@
       "url": "https://youtube.com/shorts/Heb1zbg3g6I",
       "title": "الألوان للأطفال | الكتكوت بيلوّن الدنيا",
       "published": "2026-12-15T13:13:30+00:00",
-      "views": 478,
+      "views": 481,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -31,10 +31,10 @@
       "url": "https://youtube.com/shorts/87HkjQ5oLj0",
       "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
       "published": "2026-12-15T16:30:01+00:00",
-      "views": 769,
+      "views": 772,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     }
   },
@@ -43,24 +43,24 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 1395,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "views_total": 1429,
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 5548,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "views_total": 5582,
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 3,
-      "views_total": 663,
-      "fetched_at": "2026-12-16T00:54:18+00:00",
+      "views_total": 773,
+      "fetched_at": "2026-12-16T01:25:09+00:00",
       "source": "youtube-rss"
     }
   },
