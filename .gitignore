@@ -1,0 +1,9 @@
+# أسرار وملفات مؤقتة — ممنوع تتكمّت
+.secrets/
+*.token
+gh_token
+.env
+.env.*
+__pycache__/
+*.pyc
+node_modules/
