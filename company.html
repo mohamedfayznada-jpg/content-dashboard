@@ -2363,7 +2363,9 @@ function buildTeam(){
   // المستشارين: ChatGPT / Claude / Gemini قاعدين على ترابيزة كل قسم
   const ADV_SPOT=(r)=>{
     const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, az=Z(7.9);
-    return [{x:r.cx-1.0,z:az+0.62},{x:r.cx,z:az+0.62},{x:r.cx+1.0,z:az+0.62}];
+    // clamp جوّه حدود القسم — كان بيحط مستشارين الأقسام الجنوبية بره الحيطة
+    const zc=Math.max(r.z0+0.7, Math.min(r.z1-0.7, az+0.62*s));
+    return [{x:r.cx-1.0,z:zc},{x:r.cx,z:zc},{x:r.cx+1.0,z:zc}];
   };
   ROOMS.filter(r=>r.kind==='dept').forEach(r=>{
     const spots=ADV_SPOT(r);
