@@ -192,6 +192,7 @@ def main():
                 "platform": "يوتيوب · " + acc["name"],
                 "url": url,
                 "content_id": None,
+                "date": p.astimezone(cairo).date().isoformat(),
             })
             known.add(url)
             changed = True
