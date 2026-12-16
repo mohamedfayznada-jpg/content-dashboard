@@ -11,6 +11,7 @@ const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'
 function age(t){if(!t)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso(t)))/60000));
   if(m<2)return 'أقل من دقيقتين';if(m<60)return 'قديمة من '+ar(m)+' دقيقة';
   const hh=Math.round(m/60);if(hh<24)return 'قديمة من '+ar(hh)+' ساعة';return 'قديمة من '+ar(Math.round(hh/24))+' يوم';}
+function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
@@ -54,9 +55,9 @@ async function boot(){
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
     try{
-      const r=await fetch(SB_URL+'/rest/v1/flow_balances?select=email,balance,next_renewal,read_at,reading_at,ai_units&order=email',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+      const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
       if(r.ok){const rows=await r.json();
-        if(rows.length)D.f={accounts:rows.map(x=>({email:x.email,balance:x.balance,next_renewal:x.next_renewal,reading_at:x.read_at||x.reading_at,ai_units:x.ai_units})),total:rows.reduce((s,x)=>s+Number(x.balance||0),0),updated_at:rows.map(x=>x.read_at||x.reading_at).filter(Boolean).sort().pop()};
+        if(rows.length)D.f={accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),total:rows.reduce((s,x)=>s+Number(x.balance||0),0),updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop()};
       }
     }catch(e){}
     try{
@@ -146,13 +147,9 @@ function flowCard(n){
     '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(accs.length)+' حسابات · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
 }
 function flowRow(a){
-  const t=a.next_renewal?new Date(a.next_renewal):null;let lbl='',cls='';
-  if(t){const mins=Math.round((t-Date.now())/60000);const tom=new Date(Date.now()+864e5).toDateString()===t.toDateString();
-    lbl='بيتجدد '+(tom?'بكرة ':t.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}))+' '+hm(t);
-    if(mins>=0&&mins<60){lbl+=' · فاضل '+ar(mins)+' دقيقة';cls='warn';}
-    if(mins<0){lbl='مستني تجديد — فات '+ar(Math.abs(mins))+' دقيقة';cls='zero';}}
-  if(!a.balance){cls='zero';if(!lbl)lbl='مستني تجديد';}
-  return '<div class="frow"><span class="e">'+esc(a.email)+'<em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
+  let lbl='',cls='';
+  if(!a.balance){cls='zero';lbl='مستني تجديد';}
+  return '<div class="frow"><span class="e">'+esc(alias(a.email))+'<em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
 }
 function todayRow(p){
   return '<a class="trow" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
