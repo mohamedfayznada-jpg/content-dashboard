@@ -1864,6 +1864,7 @@ function prepBody(merged, ref, mat){
 }
 function variantsOf(geo,cls,n,withMat){
   const out=[];
+  const useMap=!!(geo.attributes.uv);   // لو فيه UV التكستشر هو اللي يرسم الوش
   for(let v=0;v<n;v++){
     const g=geo.clone(), cnt=g.attributes.position.count, col=new Float32Array(cnt*3);
     const sh=new THREE.Color(BODY_PAL.shirts[v%BODY_PAL.shirts.length]);
@@ -1876,6 +1877,7 @@ function variantsOf(geo,cls,n,withMat){
       else if(c===2){ r=pn.r*1.25; g2=pn.g*1.25; b2=pn.b*1.25; }
       else if(c===4){ r=1.0; g2=0.99; b2=0.97; }
       else if(c===3){ r=0.72; g2=0.72; b2=0.74; }
+      else if(useMap){ r=1; g2=1; b2=1; }
       else { r=SKIN[0]*sk; g2=SKIN[1]*sk; b2=SKIN[2]*sk; }
       col[i*3]=r; col[i*3+1]=g2; col[i*3+2]=b2;
     }
