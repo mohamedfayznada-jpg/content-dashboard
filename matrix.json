@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T09:41:16+00:00",
+  "updated_at": "2026-12-16T09:46:14+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -45,11 +45,11 @@
         {
           "title": "فيديو عرضي ١ (مانوس)",
           "type": "video",
-          "done": false,
+          "done": true,
           "url": null,
           "content_id": "fb-story-3",
           "id": "fb-story-3",
-          "status": "blocked",
+          "status": "done",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -57,11 +57,11 @@
         {
           "title": "فيديو عرضي ٢ (مانوس)",
           "type": "video",
-          "done": false,
+          "done": true,
           "url": null,
           "content_id": "fb-story-4",
           "id": "fb-story-4",
-          "status": "blocked",
+          "status": "done",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
