@@ -3244,11 +3244,11 @@ function poseRig(root,mode,phase,anim){
     if(sp1) sp1.rotation.x=s*0.02;
     if(head){ head.rotation.y=Math.sin(ph*0.33)*0.26; head.rotation.x=s2*0.03; }
   }else{
-    const s=Math.sin(ph*3.1);
-    if(tL) tL.rotation.z=-0.52*s; if(tR) tR.rotation.z=0.52*s;
-    if(cL) cL.rotation.z=Math.max(0,s)*0.75; if(cR) cR.rotation.z=Math.max(0,-s)*0.75;
-    if(aL){ aL.rotation.x=1.20+s*0.05; aL.rotation.z=-0.12-0.22*s; }
-    if(aR){ aR.rotation.x=-1.20-s*0.05; aR.rotation.z=-0.12+0.22*s; }
+    const s=Math.sin(ph*2.6);
+    if(tL) tL.rotation.z=-0.30*s; if(tR) tR.rotation.z=0.30*s;
+    if(cL) cL.rotation.z=Math.max(0,s)*0.42; if(cR) cR.rotation.z=Math.max(0,-s)*0.42;
+    if(aL){ aL.rotation.x=1.22; aL.rotation.z=-0.12-0.14*s; }
+    if(aR){ aR.rotation.x=-1.22; aR.rotation.z=-0.12+0.14*s; }
     if(fL) fL.rotation.z=-0.18; if(fR) fR.rotation.z=-0.18;
     if(sp1) sp1.rotation.x=0.05;
     if(head) head.rotation.y=Math.sin(ph*0.5)*0.12;
