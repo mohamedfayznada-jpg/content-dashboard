@@ -764,8 +764,10 @@ function showFallback(msg){
   fb.classList.add('on'); $('#hint').style.display='none';
 }
 async function boot(){
+  window.__T={start:performance.now()};
+  const mark=(k)=>{ window.__T[k]=Math.round(performance.now()-window.__T.start); };
   bar(6);
-  const data=await loadData();
+  const data=await loadData(); mark('data');
   const M=buildModel(data);
   APP.model=M;
   renderKpis(M); renderChips(M); renderMobileList(M); renderMeetPill();
@@ -2571,8 +2573,11 @@ async function init3D(){
     decorateRoom(r);
   });
   finalizeStatic();
+  if(window.__T) window.__T.static=Math.round(performance.now()-window.__T.start);
   await Promise.all([loadHeadProto(),loadBodyProto()]);
+  if(window.__T) window.__T.body=Math.round(performance.now()-window.__T.start);
   buildGrid(); buildTour(); buildTeam();
+  if(window.__T) window.__T.team=Math.round(performance.now()-window.__T.start);
   APP.focus=(id)=>{ const a=AG_BY_ID[id]; if(a){ camState.tx=a.x; camState.tz=a.z; camState.rTarget=Math.min(camState.rTarget,22); } };
   APP.portrait=(id)=>{ const a=AG_BY_ID[id]; if(!a) return false;
     const R=ROOM_BY_ID[a.room]||{x0:-16,x1:16,z0:-9,z1:9};
@@ -2599,6 +2604,7 @@ async function init3D(){
   APP.lodProbe=()=>{ updateLod(); renderer.render(scene,camera);
     return {tris:renderer.info.render.triangles, calls:renderer.info.render.calls}; };
   APP.loadMs=Math.round(performance.now());
+  APP.timing=window.__T||null;
   APP.ready=true; $('#loading').classList.add('gone');
   lastT=performance.now(); loop();
   console.log('company v5 ready: agents='+AGENTS.length+' calls='+renderer.info.render.calls);
