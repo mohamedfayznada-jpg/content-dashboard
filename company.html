@@ -221,6 +221,8 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
 .pipe2{display:flex;gap:4px;margin-top:4px}
 .pipe2 b{font-size:8px;color:var(--muted);flex:1;text-align:center;font-weight:400}
 .pipe2 b.on{color:#fff}
+a.pill.back{text-decoration:none;display:inline-flex;align-items:center;gap:5px;color:#F5C542;border-color:rgba(245,197,66,.4)}
+a.pill.back:hover{background:rgba(245,197,66,.12)}
 </style>
 </head>
 <body>
@@ -233,6 +235,7 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
       <div class="sub">Command — خط إنتاج المحتوى</div>
     </div>
     <div class="spacer"></div>
+    <a class="pill back" href="./index.html" title="رجوع للرئيسية" id="exitbtn">← خروج</a>
     <div class="count" id="meetpill">—</div>
     <div class="pill" id="daypill">…</div>
   </div>
@@ -2361,7 +2364,7 @@ function buildTeam(){
   if(lobR){
     const s=lobR.north?1:-1, Z=(t)=>lobR.doorZ-s*t;
     addAgent({id:'reception',name:'موظف الاستقبال',short:'الاستقبال',color:'#C9A227',kind:'special',room:'lobby',
-      seat:{x:lobR.cx-0.6, z:Z(4.25)}, face:lobR.north?Math.PI:0, seated:false,
+      seat:{x:lobR.cx+1.55, z:Z(3.05)}, face:lobR.north?Math.PI:0, seated:false,
       label:!SMALL, labelText:'موظف الاستقبال', shirt:0x2A3542, suit:0x1F2833, tie:0xC9A227,
       why:'واقف على الاستقبال — بيستقبل الزوار ويوجّههم للأقسام'});
   }
@@ -2626,7 +2629,9 @@ function placeCamera(){
   }
   // زاوية الكاميرا بقت بيد المستخدم: مفيش قفل بيجبر المنظر يبقى من فوق لما تقرب
   const pol=Math.max(0.12,Math.min(1.45,camState.pol));
-  const camY=Math.max(0.95, r*Math.sin(pol)+0.8);
+  let camY=Math.max(0.95, r*Math.sin(pol)+0.8);
+  // جوه المبنى الكاميرا متطلعش فوق السقف (كانت بتعدّي البلاطة وتقطع المنظر)
+  if(r<14) camY=Math.min(camY, 2.18);
   camera.position.set(camState.tx+r*Math.cos(pol)*Math.sin(az), camY, camState.tz+r*Math.cos(pol)*Math.cos(az));
   camera.lookAt(camState.tx,camState.ty===undefined?0.35:camState.ty,camState.tz);
 }
