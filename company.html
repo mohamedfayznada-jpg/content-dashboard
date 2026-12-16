@@ -3209,6 +3209,16 @@ async function loadRigProto(f){
   RIGPROTO[f]={root,sc:1.68/h,rawH:h};
   return RIGPROTO[f];
 }
+const RIGBUF={};
+async function newRig(file){
+  const L=await gltfLoader(); const ld=new L();
+  try{ const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+    ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){}
+  if(!RIGBUF[file]){ const r=await fetch('./models/'+file); RIGBUF[file]=await r.arrayBuffer(); }
+  const gl=await new Promise((res,rej)=>ld.parse(RIGBUF[file].slice(0),'',res,rej));
+  const root=gl.scene; root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.frustumCulled=false; } });
+  return root;
+}
 function rigBones(root){
   if(root.userData.B) return root.userData.B;
   const B={}; root.traverse(o=>{ if(o.isBone) B[o.name]=o; });
@@ -3290,11 +3300,7 @@ async function rigDepartment(roomId){
     const file=RIGFILES[i%RIGFILES.length];
     try{
       const proto=await loadRigProto(file);
-      let inst;
-      try{
-        const SU=await import('https://unpkg.com/three@0.160.0/examples/jsm/utils/SkeletonUtils.js');
-        inst=SU.clone(proto.root);
-      }catch(e){ inst=proto.root.clone(true); }
+      const inst=await newRig(file);
       const tint=RIGTINT[i%RIGTINT.length];
       if(tint!==null) inst.traverse(o=>{ if(o.isMesh&&o.material&&/body/i.test(o.material.name||'')){
         o.material=o.material.clone(); o.material.color.lerp(new THREE.Color(tint),0.55); } });
