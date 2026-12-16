@@ -1278,6 +1278,72 @@ function buildCeiling(){
     bx(1.16,0.04,0.56,0x8E8C88,x,B.h-0.21,z);
   });
 }
+/* ---------- احتواء المكان: سما + أرض + محيط ---------- */
+function texAsphalt(){
+  const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#5A5A5E'; g.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){ const v=90+Math.random()*70|0;
+    g.fillStyle='rgba('+v+','+v+','+(v+4)+','+(0.10+Math.random()*0.22)+')';
+    g.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*2); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(46,46);
+  t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function texPaving(){
+  const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#B9B4A8'; g.fillRect(0,0,256,256);
+  g.strokeStyle='rgba(120,116,108,.55)'; g.lineWidth=2;
+  for(let i=0;i<=4;i++){ const p=i*64; g.beginPath(); g.moveTo(p,0); g.lineTo(p,256); g.moveTo(0,p); g.lineTo(256,p); g.stroke(); }
+  for(let i=0;i<900;i++){ const v=150+Math.random()*60|0;
+    g.fillStyle='rgba('+v+','+v+','+(v-6)+',.18)'; g.fillRect(Math.random()*256,Math.random()*256,2,2); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(14,6);
+  t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function texSky(){
+  const c=document.createElement('canvas'); c.width=8; c.height=256; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#7FA8D9'); gr.addColorStop(0.45,'#AFC7E4');
+  gr.addColorStop(0.72,'#D8E2EC'); gr.addColorStop(1,'#E9E6DE');
+  g.fillStyle=gr; g.fillRect(0,0,8,256);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function buildEnvironment(){
+  // سما متدرجة
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(160,24,16),
+    new THREE.MeshBasicMaterial({map:texSky(),side:THREE.BackSide,fog:false}));
+  sky.position.y=20; scene.add(sky);
+  scene.fog=new THREE.Fog(0xD5DEE8,120,250);
+  // أرض أسفلت واسعة
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,320),
+    new THREE.MeshStandardMaterial({map:texAsphalt(),roughness:0.96,metalness:0}));
+  ground.rotation.x=-Math.PI/2; ground.position.y=-0.08; ground.receiveShadow=!LITE; scene.add(ground);
+  // رصيف حوالين المبنى
+  const ap=new THREE.Mesh(new THREE.PlaneGeometry((B.x1-B.x0)+10,(B.z1-B.z0)+10),
+    new THREE.MeshStandardMaterial({map:texPaving(),roughness:0.9,metalness:0}));
+  ap.rotation.x=-Math.PI/2; ap.position.set((B.x0+B.x1)/2,0.004,(B.z0+B.z1)/2); ap.receiveShadow=!LITE; scene.add(ap);
+  // حافة الرصيف
+  const curbMat=new THREE.MeshStandardMaterial({color:0xD6D2C8,roughness:0.85});
+  const cw=(B.x1-B.x0)+10, cd=(B.z1-B.z0)+10, ccx=(B.x0+B.x1)/2, ccz=(B.z0+B.z1)/2;
+  [[ccx,ccz-cd/2,cw,0.22],[ccx,ccz+cd/2,cw,0.22],[ccx-cw/2,ccz,0.22,cd],[ccx+cw/2,ccz,0.22,cd]].forEach(([x,z,w,d])=>{
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.16,d),curbMat);
+    m.position.set(x,0.03,z); m.receiveShadow=!LITE; scene.add(m);
+  });
+  // شجر منخفض البولي حوالين المبنى
+  const trunkMat=new THREE.MeshStandardMaterial({color:0x6B4F35,roughness:0.95});
+  const leafMat=new THREE.MeshStandardMaterial({color:0x4F7A46,roughness:0.95});
+  const treeGeos=[];
+  const spots=[];
+  for(let x=B.x0-6;x<=B.x1+6;x+=7.5){ spots.push([x,B.z0-7],[x,B.z1+7]); }
+  for(let z=B.z0+3;z<=B.z1-3;z+=8){ spots.push([B.x0-7,z],[B.x1+7,z]); }
+  spots.forEach(([x,z],i)=>{
+    if(i%2) return;
+    const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.13,1.5,6),trunkMat);
+    tr.position.set(x,0.75,z); scene.add(tr);
+    const lf=new THREE.Mesh(new THREE.ConeGeometry(0.95,2.1,7),leafMat);
+    lf.position.set(x,2.1,z); scene.add(lf);
+    const lf2=new THREE.Mesh(new THREE.ConeGeometry(0.68,1.5,7),leafMat);
+    lf2.position.set(x,2.95,z); scene.add(lf2);
+  });
+}
 /* ---------- أثاث ---------- */
 const BLOCKERS=[], ACCOUNT_SEATS=[], HR_SEATS=[];
 let DESK_I=0;
@@ -2923,16 +2989,17 @@ async function init3D(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,LITE?1:2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   if(!LITE){ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; }
-  scene=new THREE.Scene(); scene.background=new THREE.Color(0x0A0A0E);
+  scene=new THREE.Scene(); scene.background=new THREE.Color(0xAFC7E4);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.02;
   camera=new THREE.PerspectiveCamera(42,1,0.1,300);
   raycaster=new THREE.Raycaster();
-  scene.add(new THREE.HemisphereLight(0xffffff,0x2E2E3A,LITE?1.2:0.85));
-  const key=new THREE.DirectionalLight(0xFFF4E4,LITE?1.35:1.45);
-  key.position.set(18,30,16);
+  scene.add(new THREE.HemisphereLight(0xEAF2FF,0x8A8478,LITE?1.25:0.95));
+  const key=new THREE.DirectionalLight(0xFFF6E8,LITE?1.6:1.9);
+  key.position.set(24,42,20);
   if(!LITE){ key.castShadow=true; key.shadow.mapSize.set(1024,1024);
-    const d=26; key.shadow.camera.left=-d; key.shadow.camera.right=d;
+    const d=40; key.shadow.camera.left=-d; key.shadow.camera.right=d;
     key.shadow.camera.top=d; key.shadow.camera.bottom=-d;
-    key.shadow.camera.near=1; key.shadow.camera.far=90; key.shadow.bias=-0.0007; }
+    key.shadow.camera.near=1; key.shadow.camera.far=140; key.shadow.bias=-0.0006; }
   scene.add(key);
   const fill=new THREE.DirectionalLight(0xC9D2FF,0.6); fill.position.set(-14,10,-18); scene.add(fill);
   const warm=new THREE.DirectionalLight(0xFFE3B0,0.22); warm.position.set(6,8,18); scene.add(warm);
@@ -2943,6 +3010,7 @@ async function init3D(){
     const f=_fr[r.fi]||null; r.acct=f;
     r.name=f?(String(f.email||'').split('@')[0]||('قسم Flow '+(r.fi+1))):('قسم Flow '+(r.fi+1));
   });
+  buildEnvironment();
   buildFloors();
   ROOMS.forEach(buildShell);
   buildCorridor();
@@ -3010,4 +3078,50 @@ async function init3D(){
 
 /* تشغيل */
 boot();
+/* ===== اختبار: جسم rigged حقيقي (three.js Soldier — MIT) ===== */
+window.__rigTest=async(x,z,ry)=>{
+  const L=await gltfLoader();
+  const ld=new L();
+  try{
+    const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+    ld.setMeshoptDecoder(MD.MeshoptDecoder);
+  }catch(e){ console.warn('meshopt decoder missing',e&&e.message); }
+  const gl=await new Promise((res,rej)=>ld.load('./models/rb-business-male-01.glb',res,undefined,rej));
+  const root=gl.scene;
+  root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.receiveShadow=false; o.frustumCulled=false;
+    if(o.material){ o.material.roughness=0.85; o.material.metalness=0.05; } } });
+  const bones={};
+  root.traverse(o=>{ if(o.isBone) bones[o.name]=o; });
+  const find=(re)=>{ for(const k in bones) if(re.test(k)) return bones[k]; return null; };
+  const hips=find(/Pelvis/i), spine=find(/Spine1$/i),
+        upL=find(/L Thigh/i), upR=find(/R Thigh/i),
+        loL=find(/L Calf/i), loR=find(/R Calf/i),
+        armL=find(/L UpperArm/i), armR=find(/R UpperArm/i);
+  root.position.set(x,0,z); root.rotation.y=ry||0;
+  root.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(root); const hgt=Math.max(0.01,bb.max.y-bb.min.y);
+  const sc=1.68/hgt; root.scale.setScalar(sc);
+  root.updateMatrixWorld(true);
+  const bb2=new THREE.Box3().setFromObject(root);
+  root.position.y-=bb2.min.y;
+  let mats=0, mapped=0;
+  root.traverse(o=>{ if(o.isMesh&&o.material){ mats++; if(o.material.map) mapped++; } });
+  // قعدة حقيقية بالعظام
+  if(hips) hips.position.y*=0.62;
+  if(upL) upL.rotation.x=-1.5;
+  if(upR) upR.rotation.x=-1.5;
+  if(loL) loL.rotation.x=1.45;
+  if(loR) loR.rotation.x=1.45;
+  if(spine) spine.rotation.x=0.14;
+  if(armL){ armL.rotation.x=-0.45; }
+  if(armR){ armR.rotation.x=-0.45; }
+  root.updateMatrixWorld(true);
+  const bb3=new THREE.Box3().setFromObject(root);
+  root.position.y-=bb3.min.y;
+  root.updateMatrixWorld(true);
+  const bb4=new THREE.Box3().setFromObject(root);
+  scene.add(root);
+  return {bones:Object.keys(bones).length, clips:gl.animations.map(a=>a.name), rawH:+hgt.toFixed(1), sc:+sc.toFixed(4), mats, mapped, top:+bb4.max.y.toFixed(2), bot:+bb4.min.y.toFixed(2), w:+(bb4.max.x-bb4.min.x).toFixed(2),
+    tris:(()=>{let t=0; root.traverse(o=>{ if(o.isMesh&&o.geometry&&o.geometry.index) t+=o.geometry.index.count/3; }); return Math.round(t);})()};
+};
 </script></body></html>
