@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16",
-  "updated_at": "2026-12-16T22:07:06+00:00",
+  "date": "2026-12-17",
+  "updated_at": "2026-12-16T22:28:59+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -21,11 +21,11 @@
         {
           "title": "ريل الأسطورة",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "fb-story-1",
           "id": "fb-story-1",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -33,11 +33,11 @@
         {
           "title": "ريل القصة الحقيقية",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "fb-story-2",
           "id": "fb-story-2",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -45,11 +45,11 @@
         {
           "title": "فيديو عرضي ١ (مانوس)",
           "type": "video",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "fb-story-3",
           "id": "fb-story-3",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -57,11 +57,11 @@
         {
           "title": "فيديو عرضي ٢ (مانوس)",
           "type": "video",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "fb-story-4",
           "id": "fb-story-4",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
           "link": null
@@ -273,11 +273,11 @@
         {
           "title": "ريل ١",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "yt-lise-1",
           "id": "yt-lise-1",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "قناة Lise world بترفض الرفع",
           "link": null
@@ -297,11 +297,11 @@
         {
           "title": "ريل ٣",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "yt-lise-3",
           "id": "yt-lise-3",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "قناة Lise world بترفض الرفع",
           "link": null
@@ -309,11 +309,11 @@
         {
           "title": "ريل ٤",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": null,
           "content_id": "yt-lise-4",
           "id": "yt-lise-4",
-          "status": "done",
+          "status": "pending",
           "scheduled_at": null,
           "blocker": "قناة Lise world بترفض الرفع",
           "link": null
@@ -818,8 +818,8 @@
     }
   ],
   "prev": {
-    "date": "2026-12-15",
-    "total": 41,
-    "done": 6
+    "date": "2026-12-16",
+    "total": 44,
+    "done": 7
   }
 }
