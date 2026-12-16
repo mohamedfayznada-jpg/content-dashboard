@@ -113,6 +113,7 @@ function renderHome(){
     '<div class="mini">'+[['d','تم',c.done],['s','مجدول',c.scheduled],['b','متعطّل',c.blocked],['p','لم يتم',c.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     '<div class="sec"><h2>أعلى مشاهدات</h2><a href="./content.html">كل المحتوى ›</a></div>'+
     '<div class="feed">'+items.slice(0,2).map(({a,t,vv})=>postCard(a,t,vv)).join('')+'</div>'+
+    '<a class="card door" href="./company.html"><span class="dic">▤</span><span class="dtx"><b>مقر الشركة</b><small>الأقسام الستة · الموظفين · المستشارين — شاشة 3D</small></span><span class="dgo">›</span></a>'+
     '<div class="sec"><h2>مهام مستنية</h2><a href="./tasks.html">كل المهام ›</a></div>'+
     '<div class="card" style="padding:6px 13px">'+all.filter(t=>stOf(t)!=='done').slice(0,4).map(t=>taskRow(t)).join('')+'</div>'+
     '<div class="sec"><h2>أرصدة Flow</h2><a href="./balances.html">التفاصيل ›</a></div>'+
