@@ -882,7 +882,7 @@ let _glass=null;
 function glassMat(){ if(!_glass) _glass=new THREE.MeshStandardMaterial({color:PAL.glass,transparent:true,opacity:.17,roughness:.06,metalness:.15}); return _glass; }
 
 /* ---------- المخطط ---------- */
-const B={x0:-17,x1:17,z0:-10,z1:10,h:2.45,t:0.16,ch:1.75};
+const B={x0:-17,x1:33,z0:-10,z1:10,h:2.45,t:0.16,ch:1.75};
 const ROOMS=[
   {id:'lobby',kind:'lobby',name:'الاستقبال',color:0xC9A227,x0:-17,x1:-11,z0:-10,z1:-1.75},
   {id:'eng',kind:'dept',di:0,x0:-11,x1:-5,z0:-10,z1:-1.75},
@@ -895,7 +895,15 @@ const ROOMS=[
   {id:'publish',kind:'dept',di:5,x0:-6.2,x1:-0.8,z0:1.75,z1:10},
   {id:'accounts',kind:'accounts',name:'مكتب أرصدة Flow',color:0x5AC8FA,x0:-0.8,x1:6.6,z0:1.75,z1:10},
   {id:'blocked',kind:'blocked',name:'غرفة المتعطلات',color:0xF2555A,x0:6.6,x1:10.6,z0:1.75,z1:10},
-  {id:'lounge',kind:'lounge',name:'الاستراحة',color:0x8C8FA6,x0:10.6,x1:17,z0:1.75,z1:10}
+  {id:'lounge',kind:'lounge',name:'الاستراحة',color:0x8C8FA6,x0:10.6,x1:17,z0:1.75,z1:10},
+  {id:'fs0',kind:'flowsect',fi:0,color:0x5AC8FA,x0:17,x1:21,z0:-10,z1:-1.75},
+  {id:'fs1',kind:'flowsect',fi:1,color:0x5AC8FA,x0:21,x1:25,z0:-10,z1:-1.75},
+  {id:'fs2',kind:'flowsect',fi:2,color:0x5AC8FA,x0:25,x1:29,z0:-10,z1:-1.75},
+  {id:'fs3',kind:'flowsect',fi:3,color:0x5AC8FA,x0:29,x1:33,z0:-10,z1:-1.75},
+  {id:'fs4',kind:'flowsect',fi:4,color:0x5AC8FA,x0:17,x1:21,z0:1.75,z1:10},
+  {id:'fs5',kind:'flowsect',fi:5,color:0x5AC8FA,x0:21,x1:25,z0:1.75,z1:10},
+  {id:'fs6',kind:'flowsect',fi:6,color:0x5AC8FA,x0:25,x1:29,z0:1.75,z1:10},
+  {id:'fs7',kind:'flowsect',fi:7,color:0x5AC8FA,x0:29,x1:33,z0:1.75,z1:10}
 ];
 ROOMS.forEach(r=>{ r.cx=(r.x0+r.x1)/2; r.cz=(r.z0+r.z1)/2; r.w=r.x1-r.x0; r.d=r.z1-r.z0;
   r.north=r.z1<0; r.doorZ=r.north?r.z1:r.z0; r.dir=r.north?1:-1; });
@@ -967,7 +975,7 @@ function floorPlane(x0,x1,z0,z1,color,y){
   m.rotation.x=-Math.PI/2; m.position.set((x0+x1)/2,y===undefined?0.01:y,(z0+z1)/2);
   m.receiveShadow=!LITE; scene.add(m); return m;
 }
-const FLOOR_KEY={dept:'carpetA',accounts:'carpetB',blocked:'carpetC',meet:'carpetB',hr:'carpetC',lounge:'carpetC'};
+const FLOOR_KEY={dept:'carpetA',flowsect:'carpetB',accounts:'carpetB',blocked:'carpetC',meet:'carpetB',hr:'carpetC',lounge:'carpetC'};
 function buildFloors(){
   floorPlane(B.x0-0.6,B.x1+0.6,B.z0-0.6,B.z1+0.6,0x14141A,-0.03);
   texFloor('tile',B.x0,B.x1,-B.ch,B.ch,0.012,1.5);
@@ -1474,6 +1482,30 @@ function buildDeptRoom(r){
   cabinet(r.x0+0.85,Z(6.6),1.1,0.5,1.1,PAL.deskPanel);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
   if(!LITE) plant(r.x1-0.7,Z(7.6),0.9);
+}
+
+/* ---------- جناح Flow: قسم لكل أكونت ---------- */
+function buildFlowSection(r){
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
+  const f=r.acct||null;
+  const bal=(!f||f.balance===null||f.balance===undefined)?null:Number(f.balance);
+  const low=(bal!==null&&bal<=0);
+  const color=low?0xF2555A:0x5AC8FA;
+  const handle=f?String(f.email||'').split('@')[0]:'';
+  desk(cx,Z(1.7),color,0); chair(cx,Z(0.85),Math.PI,0x3E5A66);
+  texPanel(1.1,0.62,(g,w,h)=>{
+    g.fillStyle='#101017'; g.fillRect(0,0,w,h);
+    g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,10);
+    g.fillStyle='#F2F2F8'; g.textAlign='center';
+    g.font='600 52px "Reem Kufi", system-ui';
+    g.fillText((handle||'مفيش أكونت').slice(0,16),w/2,104);
+    g.font='600 62px "Reem Kufi", system-ui';
+    g.fillStyle=bal===null?'#B9B9C6':(low?'#FF8A8E':'#7FE3A8');
+    g.fillText(bal===null?'مفيش بيانات':(bal+' وحدة'),w/2,h-56);
+  },cx,1.34,Z(1.35),0);
+  cabinet(r.x0+0.5,Z(5.4),1.0,0.48,1.05,PAL.deskPanel);
+  plant(r.x1-0.55,Z(6.2),0.9);
+  if(!LITE) plant(r.x0+0.55,Z(7.4),0.8);
 }
 
 /* ---------- غرفة الأرصدة ---------- */
@@ -2262,12 +2294,17 @@ function buildTeam(){
       seat:{x:accRoom.cx,z:accRoom.doorZ+(accRoom.north?-1.62:1.62)},face:accRoom.north?Math.PI:0,seated:true,
       label:!SMALL,labelText:'مدير الأرصدة',shirt:0x2F6E86,suit:0x24384A,
       why:'بيراجع أرصدة الأكونتات الثمانية'});
-    ACCOUNT_SEATS.forEach((st,i)=>{
-      const id='acc-'+i;
-      addAgent({id, name:st.handle, short:st.handle.slice(0,10), color:'#5AC8FA', kind:'account', room:'accounts',
-        seat:{x:st.x, z:st.z+(accRoom.north?-0.72:0.72)}, face:accRoom.north?Math.PI:0, seated:true,
+    const sectRooms=ROOMS.filter(r=>r.kind==='flowsect');
+    sectRooms.forEach((sr,i)=>{
+      const f=sr.acct||null;
+      const handle=f?(String(f.email||'').split('@')[0]||('حساب '+(i+1))):('حساب '+(i+1));
+      const bal=(!f||f.balance===null||f.balance===undefined)?null:Number(f.balance);
+      const st={x:sr.cx, z:sr.doorZ+(sr.north?-0.85:0.85), acc:f, handle, balance:bal};
+      addAgent({id:'acc-'+i, name:handle, short:handle.slice(0,10), color:'#5AC8FA', kind:'account', room:sr.id,
+        seat:{x:st.x, z:st.z}, face:sr.north?Math.PI:0, seated:true,
+        label:!SMALL, labelText:handle,
         shirt:new THREE.Color(0x5AC8FA).lerp(new THREE.Color(0xE8EEF2),0.6).getHex(),
-        why:'مسؤول أكونت '+st.handle+' — الرصيد '+(st.balance===null?'مفيش قراءة':st.balance+' وحدة'),
+        why:'مسؤول أكونت '+handle+' — الرصيد '+(bal===null?'مفيش قراءة':bal+' وحدة'),
         onClick:()=>openAccountPanel(st)});
     });
   }
@@ -2783,6 +2820,12 @@ async function init3D(){
   const fill=new THREE.DirectionalLight(0xC9D2FF,0.6); fill.position.set(-14,10,-18); scene.add(fill);
   const warm=new THREE.DirectionalLight(0xFFE3B0,0.22); warm.position.set(6,8,18); scene.add(warm);
 
+  const _flowU=((APP.model&&APP.model.specials)||[]).find(x=>x.id==='flow');
+  const _fr=(_flowU&&_flowU.flow)||[];
+  ROOMS.filter(r=>r.kind==='flowsect').forEach(r=>{
+    const f=_fr[r.fi]||null; r.acct=f;
+    r.name=f?(String(f.email||'').split('@')[0]||('قسم Flow '+(r.fi+1))):('قسم Flow '+(r.fi+1));
+  });
   buildFloors();
   ROOMS.forEach(buildShell);
   buildCorridor();
@@ -2790,6 +2833,7 @@ async function init3D(){
   ROOMS.forEach(r=>{
     if(r.kind==='dept') buildDeptRoom(r);
     else if(r.kind==='accounts') buildAccountsRoom(r);
+    else if(r.kind==='flowsect') buildFlowSection(r);
     else if(r.kind==='hr') buildHRRoom(r);
     else if(r.kind==='blocked') buildBlockedRoom(r);
     else if(r.kind==='lobby') buildLobby(r);
