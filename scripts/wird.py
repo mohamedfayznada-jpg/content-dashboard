@@ -135,9 +135,19 @@ def main():
         "scheduled_at": t["label"], "blocker": by_id.get(t["id"], {}).get("blocker"),
         "link": by_id.get(t["id"], {}).get("url"),
     } for t in TASKS]
-    m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     m["prev"] = {"date": prev_snap["date"], "total": prev_snap["total"], "done": prev_snap["done"]} if prev_snap else None
-    json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    # اكتب بس لو المحتوى اتغيّر فعلًا (مش مجرد وقت التحديث)
+    before = {k: v for k, v in m.items() if k != "updated_at"}
+    try:
+        disk = json.load(open(MATRIX, encoding="utf-8"))
+        disk.pop("updated_at", None)
+    except Exception:
+        disk = None
+    if disk == before:
+        print("wird: nochange")
+    else:
+        m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     done = sum(1 for t in TASKS if by_id.get(t["id"], {}).get("status") == "done")
     print("wird %s: %d/%d خلصوا (%s)" % (today, done, len(TASKS),
