@@ -252,7 +252,9 @@ html{overflow-x:hidden;max-width:100%}
 #panel .pb .item,#panel .pb .hrrow,#panel .pb .pstage,#panel .pb .note-c{min-width:0}
 .hrrow{align-items:flex-start}
 .hrrow .nm,.hrrow .vd{min-width:0;overflow-wrap:anywhere}
-.pstage .hd .nm{white-space:normal;overflow-wrap:anywhere}
+.pstage .hd .nm{white-space:normal;overflow-wrap:anywhere;flex:1 1 60%}
+.pstage .hd{flex-wrap:wrap;gap:5px}
+.pstage .tag{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pstage ul li,.item .t,.item .m,.flowrow .em{overflow-wrap:anywhere}
 .pstage .sub,.pstage .lbl{overflow-wrap:anywhere}
 .tools{padding:2px 12px 8px}
@@ -483,19 +485,19 @@ function stageOfTask(t){
 /* ---------- الأقسام ---------- */
 const DEPTS=[
   { id:'eng', name:'قسم المحتوى الهندسي', short:'هندسي', color:'#A78BFA', manager:'مهندس المحتوى الهندسي', managerShort:'مهندس',
-    accounts:['yt-datum','fb-datum','tt-datum'],
+    accounts:['yt-datum','fb-datum'],
     execs:[{name:'منتج الحلقات',short:'حلقات',role:'حلقات TPM والكوتشينج',type:'episode'},
            {name:'منتج الريلز',short:'ريلز',role:'ريلز Datum',type:'reel'},
            {name:'مونتير الفيديو',short:'مونتاج',role:'فيديوهات Datum',type:'video'}] },
   { id:'horror', name:'قسم الرعب', short:'رعب', color:'#F2555A', manager:'كاتب الرعب', managerShort:'كاتب',
-    accounts:['fb-story','yt-horror','tt-horror'],
+    accounts:['fb-story','yt-horror'],
     execs:[{name:'كاتب الحكايات',short:'حكايات',role:'«الرواية الأخيرة» و«رعب مصري»',type:'reel'},
            {name:'منتج الفيديوهات',short:'فيديو',role:'فيديوهات الرعب',type:'video'}] },
   { id:'athar', name:'قسم أثر باقي', short:'أثر', color:'#3DD68C', manager:'منتج أثر باقي', managerShort:'أثر',
-    accounts:['yt-athar','tt-athar'],
+    accounts:['yt-athar'],
     execs:[{name:'باحث ومحرّر',short:'بحث',role:'محتوى «أثر باقي» اليومي',type:'video'}] },
   { id:'kids', name:'قسم الأطفال', short:'أطفال', color:'#F5C542', manager:'منتج الأطفال', managerShort:'أطفال',
-    accounts:['yt-lise','tt-kids'],
+    accounts:['yt-lise'],
     execs:[{name:'كاتب الأغاني',short:'أغاني',role:'ريلز Lise world',type:'reel'},
            {name:'منتج الأنيميشن',short:'أنيميشن',role:'فيديوهات الأطفال',type:'video'}] },
   { id:'wird', name:'قسم الورد اليومي', short:'ورد', color:'#5AC8FA', manager:'مسؤول الورد اليومي', managerShort:'ورد',
@@ -627,6 +629,19 @@ function buildModel(data){
       total:hires.length,done:hires.filter(h=>String(h.status||'').toLowerCase().indexOf('active')>=0).length,
       blocked:0,pending:hires.length,scheduled:0,pct:0,notes:[],manager:hrPerson,accounts:[],isSpecial:'hr',unit:'نموذج'}
   ];
+
+  // مكتب تيك توك — حساب واحد لكل المحتوى (@pixelbrain12)
+  const ttAcc=(data.accounts||[]).find(a=>a.id==='tt-pixelbrain12')||null;
+  const ttTasks=all.filter(t=>t.account_id==='tt-pixelbrain12');
+  const ttCount=(st)=>ttTasks.filter(t=>t.status===st).length;
+  const ttPerson={id:'tt-mgr',dept:'tiktok',kind:'special',name:'مسؤول تيك توك',short:'تيك توك',
+    role:'@pixelbrain12 — كل المحتوى على حساب واحد',color:'#25F4EE',tasks:ttTasks,
+    current:ttTasks.filter(t=>t.status!=='done')[0]||null,stage:'publish',seed:7};
+  specials.push({id:'tiktok',name:'مكتب تيك توك',short:'تيك توك',color:'#25F4EE',people:[ttPerson],
+    account:ttAcc,tasks:ttTasks,total:ttTasks.length,done:ttCount('done'),blocked:ttCount('blocked'),
+    pending:ttCount('pending'),scheduled:ttCount('scheduled'),
+    pct:ttTasks.length?Math.round(ttCount('done')/ttTasks.length*100):0,
+    notes:[],manager:ttPerson,accounts:ttAcc?[ttAcc]:[],isSpecial:'tiktok',unit:'فيديو'});
 
   const kpi={day,isToday:day===today,total:Object.keys(cellBy).length,done:0,pending:0,scheduled:0,blocked:0};
   Object.keys(cellBy).forEach(k=>{ const s=cellBy[k].status||'pending'; if(kpi[s]!==undefined) kpi[s]++; });
@@ -1040,7 +1055,7 @@ let _glass=null;
 function glassMat(){ if(!_glass) _glass=new THREE.MeshStandardMaterial({color:PAL.glass,transparent:true,opacity:.17,roughness:.06,metalness:.15}); return _glass; }
 
 /* ---------- المخطط ---------- */
-const B={x0:-17,x1:33,z0:-10,z1:10,h:2.45,t:0.16,ch:1.75};
+const B={x0:-17,x1:45,z0:-10,z1:10,h:2.45,t:0.16,ch:1.75};
 const ROOMS=[
   {id:'lobby',kind:'lobby',name:'الاستقبال',color:0xC9A227,x0:-17,x1:-11,z0:-10,z1:-1.75},
   {id:'eng',kind:'dept',di:0,x0:-11,x1:-5,z0:-10,z1:-1.75},
@@ -1061,7 +1076,11 @@ const ROOMS=[
   {id:'fs4',kind:'flowsect',fi:4,color:0x5AC8FA,x0:17,x1:21,z0:1.75,z1:10},
   {id:'fs5',kind:'flowsect',fi:5,color:0x5AC8FA,x0:21,x1:25,z0:1.75,z1:10},
   {id:'fs6',kind:'flowsect',fi:6,color:0x5AC8FA,x0:25,x1:29,z0:1.75,z1:10},
-  {id:'fs7',kind:'flowsect',fi:7,color:0x5AC8FA,x0:29,x1:33,z0:1.75,z1:10}
+  {id:'fs7',kind:'flowsect',fi:7,color:0x5AC8FA,x0:29,x1:33,z0:1.75,z1:10},
+  {id:'montage',kind:'montage',name:'مكتب المونتاج',color:0x9B7BFF,x0:33,x1:37,z0:-10,z1:-1.75},
+  {id:'publn',kind:'publn',name:'مكتب النشر',color:0x3DD68C,x0:37,x1:41,z0:-10,z1:-1.75},
+  {id:'reports',kind:'reports',name:'قاعة التقارير والتارجت',color:0xC9A23F,x0:33,x1:41,z0:1.75,z1:10},
+  {id:'tiktok',kind:'tiktok',name:'مكتب تيك توك',color:0x25F4EE,x0:41,x1:45,z0:-10,z1:-1.75}
 ];
 ROOMS.forEach(r=>{ r.cx=(r.x0+r.x1)/2; r.cz=(r.z0+r.z1)/2; r.w=r.x1-r.x0; r.d=r.z1-r.z0;
   r.north=r.z1<0; r.doorZ=r.north?r.z1:r.z0; r.dir=r.north?1:-1; });
@@ -1133,7 +1152,7 @@ function floorPlane(x0,x1,z0,z1,color,y){
   m.rotation.x=-Math.PI/2; m.position.set((x0+x1)/2,y===undefined?0.01:y,(z0+z1)/2);
   m.receiveShadow=!LITE; scene.add(m); return m;
 }
-const FLOOR_KEY={dept:'carpetA',flowsect:'carpetB',accounts:'carpetB',blocked:'carpetC',meet:'carpetB',hr:'carpetC',lounge:'carpetC'};
+const FLOOR_KEY={dept:'carpetA',flowsect:'carpetB',accounts:'carpetB',blocked:'carpetC',meet:'carpetB',hr:'carpetC',lounge:'carpetC',montage:'carpetB',publn:'carpetB',reports:'carpetC',tiktok:'carpetB'};
 function buildFloors(){
   floorPlane(B.x0-0.6,B.x1+0.6,B.z0-0.6,B.z1+0.6,0x14141A,-0.03);
   texFloor('tile',B.x0,B.x1,-B.ch,B.ch,0.012,1.5);
@@ -1385,7 +1404,7 @@ function buildCeiling(){
     }
   });
   // شرايط إضاءة في الممر
-  for(let i=0;i<9;i++){
+  for(let i=0;i<14;i++){
     const x=B.x0+2.2+i*3.9;
     bx(0.16,0.06,1.1,0xB9B7B2,x,B.h-0.06,0);
     ceilGlow(0.12,1.0,x,B.h-0.095,0);
@@ -1699,6 +1718,10 @@ function decorateRoom(r){
     wallClock(r.cx+1.5, 1.95, r.north?r.z1-0.12:r.z1-0.12, Math.PI);
     if(r.w>5.4) printer(r.x0+0.75, r.north?r.z0+0.9:r.z1-0.9, r.north?0:Math.PI);
     // النباتات اتشالت من أوض الأقسام — كانت بتطلع بلوبات خضرا على الحيطة
+  } else if(r.kind==='montage'||r.kind==='publn'||r.kind==='reports'||r.kind==='tiktok'){
+    const wz=r.north?r.z1-0.35:r.z1-0.35;
+    wallClock(r.cx+1.5,1.95,r.north?r.z1-0.12:r.z1-0.12,Math.PI);
+    if(r.w>5.4) printer(r.x0+0.75,r.north?r.z0+0.9:r.z1-0.9,r.north?0:Math.PI);
   } else if(r.kind==='lobby'){
     plant(r.x0+0.7, r.z0+0.8, 1.5); plant(r.x0+0.7, r.z1-0.8, 1.5);
     wallClock(r.cx, 2.0, r.north?r.z1-0.12:r.z1-0.12, Math.PI);
@@ -1716,7 +1739,7 @@ function buildDeptRoom(r){
   const chairCol=new THREE.Color(col).lerp(new THREE.Color(0xC9C3B8),0.55).getHex();
   desk(cx,Z(2.0),col,0); chair(cx,Z(1.02),Math.PI,chairCol);
   [cx-1.55,cx,cx+1.55].forEach(x=>{ desk(x,Z(5.0),col,0); chair(x,Z(4.02),Math.PI,chairCol); });
-  const az=Z(7.9);
+  const az=Z(6.9);
   bx(3.0,0.06,0.5,PAL.deskTop,cx,0.62,az);
   bx(0.06,0.6,0.44,PAL.deskPanel,cx-1.45,0.3,az);
   bx(0.06,0.6,0.44,PAL.deskPanel,cx+1.45,0.3,az);
@@ -2583,7 +2606,7 @@ function buildTeam(){
   }
   // المستشارين: ChatGPT / Claude / Gemini قاعدين على ترابيزة كل قسم
   const ADV_SPOT=(r)=>{
-    const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, az=Z(7.9);
+    const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, az=Z(6.6);
     // clamp جوّه حدود القسم — كان بيحط مستشارين الأقسام الجنوبية بره الحيطة
     const zc=Math.max(r.z0+0.7, Math.min(r.z1-0.7, az+0.62*s));
     return [{x:r.cx-1.0,z:zc},{x:r.cx,z:zc},{x:r.cx+1.0,z:zc}];
@@ -2606,6 +2629,43 @@ function buildTeam(){
       seat:{x:lobR.cx+1.55, z:Z(3.05)}, face:lobR.north?Math.PI:0, seated:false,
       label:!SMALL, labelText:'موظف الاستقبال', shirt:0x2A3542, suit:0x1F2833, tie:0xC9A227,
       why:'واقف على الاستقبال — بيستقبل الزوار ويوجّههم للأقسام'});
+  }
+  // جناح الإنتاج الشرقي: مونتاج / نشر / تقارير
+  const monR=ROOM_BY_ID.montage;
+  if(monR){
+    const s=monR.north?1:-1, Z=(t)=>monR.doorZ-s*t;
+    addAgent({id:'montage-mgr',name:'مونتير الفيديوهات',short:'مونتاج',color:'#9B7BFF',kind:'special',room:'montage',
+      seat:{x:monR.cx-0.85,z:Z(1.66)},face:monR.north?Math.PI:0,seated:true,
+      label:!SMALL,labelText:'مونتاج',shirt:0x6B5AA0,suit:0x2C2A38,
+      why:'بيراجع المهام اللي خلصت ولسه من غير لينك نشر ويشتغل عليها',
+      onClick:()=>openPipelinePanel()});
+  }
+  const pubR=ROOM_BY_ID.publn;
+  if(pubR){
+    const s=pubR.north?1:-1, Z=(t)=>pubR.doorZ-s*t;
+    addAgent({id:'publn-mgr',name:'مسؤول النشر',short:'نشر',color:'#3DD68C',kind:'special',room:'publn',
+      seat:{x:pubR.cx,z:Z(1.15)},face:pubR.north?Math.PI:0,seated:true,
+      label:!SMALL,labelText:'النشر',shirt:0x2F7D63,suit:0x1F3A32,
+      why:'بيرفع اللي خلص على الحسابات ويسجّل اللينك',
+      onClick:()=>openPipelinePanel()});
+  }
+  const rptR=ROOM_BY_ID.reports;
+  if(rptR){
+    const s=rptR.north?1:-1, Z=(t)=>rptR.doorZ-s*t;
+    addAgent({id:'rpt-mgr',name:'محلل التقارير',short:'تقارير',color:'#C9A23F',kind:'special',room:'reports',
+      seat:{x:rptR.cx+1.5,z:Z(3.4)},face:rptR.north?Math.PI:0,seated:false,
+      label:!SMALL,labelText:'التقارير والتارجت',shirt:0xB89544,suit:0x3A3320,
+      why:'بيقارن التارجت بالمنجز لكل أكونت ويطلّع تقرير اليوم',
+      onClick:()=>openReports()});
+  }
+  const ttR=ROOM_BY_ID.tiktok;
+  if(ttR){
+    const s=ttR.north?1:-1, Z=(t)=>ttR.doorZ-s*t;
+    addAgent({id:'tt-mgr',name:'مسؤول تيك توك',short:'تيك توك',color:'#25F4EE',kind:'special',room:'tiktok',
+      seat:{x:ttR.cx,z:Z(1.05)},face:ttR.north?Math.PI:0,seated:true,
+      label:!SMALL,labelText:'@pixelbrain12',shirt:0x2F7D80,suit:0x1F3438,
+      why:'مسؤول حساب تيك توك الواحد — بيرفع كل المحتوى عليه',
+      onClick:()=>openPipelinePanel()});
   }
   // مدير الشركة: محمد
   const dirRoom=ROOM_BY_ID.lobby;
@@ -2997,6 +3057,13 @@ function openReports(){
    +'<tr><td>مستني ميعاد</td><td class="num">'+P.sched.length+'</td><td>—</td></tr>'
    +'<tr><td>متعطّل</td><td class="num" style="color:#C0392B">'+P.blocked.length+'</td><td>سبب مكتوب لكل واحدة</td></tr>'
    +'</table><div class="hint">مفيش جدول مونتاج منفصل في Supabase؛ مرحلة المونتاج مشتقة من «خلص ومن غير لينك».</div></div>';
+  // ٣-ب) مكتب تيك توك
+  const ttU=(M.specials||[]).find(x=>x.id==='tiktok')||{};
+  h+='<div class="card"><h3>مكتب تيك توك — @pixelbrain12</h3><div class="grid3">'
+   +'<div class="cell"><div class="k">المهام</div><div class="v">'+(ttU.total||0)+'</div></div>'
+   +'<div class="cell"><div class="k">خلص</div><div class="v" style="color:#2E7D5B">'+(ttU.done||0)+'</div></div>'
+   +'<div class="cell"><div class="k">شغال عليه</div><div class="v" style="color:#B8791F">'+(ttU.pending||0)+'</div></div>'
+   +'</div><div class="hint">حساب واحد لكل المحتوى (هندسي + أطفال + رعب + أثر باقي) بدل حسابات منفصلة. المتابعين 1586 (من محمد).</div></div>';
   // ٤) الأقسام
   h+='<div class="card"><h3>الأقسام</h3><table class="tbl"><tr><th>القسم</th><th>مهام</th><th>خلص</th><th>%</th><th>متعطّل</th></tr>'
    +(M.depts||[]).map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+d.total+'</td><td class="num">'+d.done+'</td>'
@@ -3112,13 +3179,20 @@ async function sbSetSetting(key,value){
 /* ---------- كاميرا: روح لمكتب ---------- */
 function focusRoom(id){
   const r=ROOM_BY_ID[id]; if(!r||typeof camState==='undefined') return;
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
+  const portrait=window.innerWidth/window.innerHeight<0.85;
+  // نقف جوّه المكتب ونبص على لوحة الحالة اللي على الحيطة الخلفية
+  const tx=r.cx, tz=Z(Math.max(3.2, r.d-1.1)), ty=1.42;
+  const camX=r.cx+(portrait?0.2:0.95), camZ=Z(Math.min(3.6, r.d*0.46)), camY=portrait?1.8:1.9;
+  const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
-  camState.tx=r.cx; camState.tz=r.cz; camState.ty=1.4;
-  camState.r=camState.rTarget=Math.min(9,Math.max(5,Math.min(r.w,r.d)*0.9));
-  camState.pol=0.40; camState.az=r.north?0.15:Math.PI-0.15;
+  camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
+  camState.r=camState.rTarget=rr;
+  camState.az=Math.atan2(dx,dz);
+  camState.pol=Math.asin(Math.max(0.06,Math.min(0.85,(camY-0.8)/rr)));
   placeCamera();
-  if(typeof closeReports==='function') closeReports();
-  const p=document.getElementById('panel'); if(p) p.classList.remove('on');
+  closeReports();
+  const pnl=document.getElementById('panel'); if(pnl) pnl.classList.remove('on');
   const sc=document.getElementById('scrim'); if(sc) sc.classList.remove('on');
 }
 /* ---------- الأزرار ---------- */
@@ -3459,6 +3533,10 @@ async function init3D(){
     else if(r.kind==='lobby') buildLobby(r);
     else if(r.kind==='meet') buildMeetRoom(r);
     else if(r.kind==='lounge') buildLounge(r);
+    else if(r.kind==='montage') buildMontageRoom(r);
+    else if(r.kind==='publn') buildPublishLine(r);
+    else if(r.kind==='reports') buildReportsRoom(r);
+    else if(r.kind==='tiktok') buildTikTokOffice(r);
     decorateRoom(r);
   });
   finalizeStatic();
@@ -3569,6 +3647,149 @@ window.__rigTest=async(x,z,ry,mode)=>{
     top:+bb4.max.y.toFixed(2), bot:+bb4.min.y.toFixed(2), w:+(bb4.max.x-bb4.min.x).toFixed(2)};
 };
 
+function buildTikTokOffice(r){
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
+  const U=((APP.model&&APP.model.specials)||[]).find(x=>x.id==='tiktok')||{};
+  const acc=U.account||null, tasks=U.tasks||[];
+  const col=0x25F4EE;
+  desk(cx,Z(2.0),col,0); chair(cx,Z(1.05),Math.PI,0x2F6A70);
+  monitor(cx,0.86,Z(2.0)-0.06,Math.PI,0x22333A);
+  const bz=r.north?r.z0+0.16:r.z1-0.16;
+  texPanel(3.0,1.3,(g,w,h)=>{
+    boardTitle(g,w,h,'مكتب تيك توك','#25F4EE','@pixelbrain12 · 1586 متابع');
+    const rows2=[
+      ['إجمالي المهام',String(tasks.length),'#8FE6B4'],
+      ['خلص',String(U.done||0),'#3DD68C'],
+      ['شغال عليه',String(U.pending||0),'#F5C26B'],
+      ['متعطّل',String(U.blocked||0),'#FF8A8E']
+    ];
+    rows2.forEach((row,i)=>{ const y=112+i*Math.round((h-130)/4);
+      g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,Math.round((h-130)/4)-6);
+      g.fillStyle=row[2]; g.fillRect(w-24,y,6,Math.round((h-130)/4)-6);
+      g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillText(row[0],w-38,y+Math.round((h-130)/4)-20);
+      g.fillStyle=row[2]; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillText(row[1],34,y+Math.round((h-130)/4)-20);
+    });
+  },cx,1.52,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  cabinet(r.x0+0.55,Z(5.4),1.0,0.48,1.05,PAL.deskPanel);
+  plant(r.x1-0.6,Z(6.2),0.9);
+}
+/* ================= v47: جناح الإنتاج الشرقي — مونتاج ← نشر + قاعة التقارير ================= */
+function boardTitle(g,w,h,title,color,sub){
+  g.fillStyle='#111119'; g.fillRect(0,0,w,h);
+  g.fillStyle=color; g.fillRect(0,0,w,10);
+  g.fillStyle='#F4F1EA'; g.font='600 40px "Reem Kufi", system-ui'; g.textAlign='right';
+  g.fillText(title,w-24,58);
+  if(sub){ g.font='500 26px "Reem Kufi", system-ui'; g.fillStyle='#A9A9BC'; g.fillText(sub,w-24,96); }
+}
+function boardRow(g,w,y,h2,txt,right,left,color){
+  g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,h2);
+  g.fillStyle=color||'#5AC8FA'; g.fillRect(w-24,y,6,h2);
+  g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+  g.fillText(String(right||'').slice(0,26),w-38,y+h2-14);
+  if(left){ g.fillStyle='#8FE6B4'; g.font='600 24px "Reem Kufi", system-ui'; g.textAlign='left';
+    g.fillText(String(left).slice(0,14),30,y+h2-14); }
+}
+/* ---------- مكتب المونتاج ---------- */
+function buildMontageRoom(r){
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
+  const P=pipeModel()||{mont:[]};
+  const list=(P.mont||[]).slice(0,6);
+  const col=0x9B7BFF;
+  // بنش مونتاج طويل + شاشتين تايم لاين
+  bx(3.2,0.07,0.78,PAL.deskTop,cx,0.62,Z(2.6));
+  bx(0.06,0.6,0.66,PAL.deskPanel,cx-1.55,0.3,Z(2.6));
+  bx(0.06,0.6,0.66,PAL.deskPanel,cx+1.55,0.3,Z(2.6));
+  chair(cx-0.85,Z(1.66),Math.PI,0x5B4B7A); chair(cx+0.85,Z(1.66),Math.PI,0x5B4B7A);
+  monitor(cx-0.85,0.9,Z(2.6)-0.06,Math.PI,0x2A2A38);
+  monitor(cx+0.85,0.9,Z(2.6)-0.06,Math.PI,0x2A2A38);
+  keyboard(cx-0.85,0.665,Z(2.2),0); keyboard(cx+0.85,0.665,Z(2.2),0);
+  // لوحة الحالة: اللي مستني مونتاج
+  const bz=r.north?r.z0+0.16:r.z1-0.16;
+  texPanel(3.0,1.55,(g,w,h)=>{
+    boardTitle(g,w,h,'مكتب المونتاج','#9B7BFF',list.length?(list.length+' مهمة مستنية'):'مفيش حاجة مستنية');
+    if(!list.length){
+      g.fillStyle='#8FE6B4'; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='center';
+      g.fillText('كل حاجة خلصت اتعملها مونتاج',w/2,h/2+20); return;
+    }
+    const step=Math.round((h-120)/Math.max(1,list.length));
+    list.forEach((t,i)=>{
+      boardRow(g,w,104+i*step,step-6,t.title,
+        (t.account&&t.account.name)||'مفيش أكونت',
+        (t.cell&&t.cell.status==='done')?'خلص':'—','#9B7BFF');
+    });
+  },cx,1.42,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  cabinet(r.x0+0.55,Z(6.4),1.0,0.48,1.05,PAL.deskPanel);
+  bookshelf(r.x1-0.35,Z(5.2),r.north?0:Math.PI,1.1,1.8);
+}
+/* ---------- مكتب النشر ---------- */
+function buildPublishLine(r){
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
+  const P=pipeModel()||{pub:[],sched:[],blocked:[]};
+  const pub=(P.pub||[]).slice(0,4), sched=P.sched||[], blocked=P.blocked||[];
+  const chBlocked=blocked.filter(t=>/رفع|قناة|حساب|يوتيوب|تيك توك|فيسبوك/i.test(String((t.cell&&t.cell.blocker)||'')));
+  const col=0x3DD68C;
+  desk(cx,Z(2.1),col,0); chair(cx,Z(1.15),Math.PI,0x3E6A5A);
+  const bz=r.north?r.z0+0.16:r.z1-0.16;
+  texPanel(3.0,1.6,(g,w,h)=>{
+    boardTitle(g,w,h,'مكتب النشر','#3DD68C',
+      'منشور: '+pub.length+' · مستني ميعاد: '+sched.length+' · متعطّل: '+chBlocked.length);
+    if(!pub.length&&!sched.length){
+      g.fillStyle='#FF9A9E'; g.font='600 28px "Reem Kufi", system-ui'; g.textAlign='center';
+      g.fillText('مفيش حاجة اتنشرت النهاردة',w/2,h/2+16); return;
+    }
+    const list=pub.concat(sched).slice(0,6);
+    const step=Math.round((h-120)/Math.max(1,list.length));
+    list.forEach((t,i)=>{
+      const isPub=(t.cell&&t.cell.url);
+      boardRow(g,w,104+i*step,step-6,t.title,
+        (t.account&&t.account.name)||'',
+        isPub?'اتنشر':'مستني', isPub?'#3DD68C':'#F5C26B');
+    });
+  },cx,1.45,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  cabinet(r.x0+0.55,Z(5.6),1.0,0.48,1.05,PAL.deskPanel);
+  // رف الأصول الجاهزة
+  bx(1.6,0.06,0.42,PAL.deskTop,cx+0.9,1.28,Z(6.6));
+  [0,1,2].forEach(i=>bx(0.34,0.22,0.02,0x1B1D24,cx+0.4+i*0.5,1.44,Z(6.6)));
+}
+/* ---------- قاعة التقارير والتارجت ---------- */
+function buildReportsRoom(r){
+  const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
+  const rows=(typeof accountsTargets==='function'?accountsTargets():[])||[];
+  const M=APP.model||{kpi:{}};
+  const tgt=rows.reduce((a,x)=>a+x.target,0), done=rows.reduce((a,x)=>a+x.done,0);
+  // ترابيزة اجتماع + كراسي
+  table(cx,Z(3.4),1.25,0.74,0xB8A98A);
+  [[cx-1.5,Z(3.4)],[cx+1.5,Z(3.4)],[cx,Z(2.0)],[cx,Z(4.8)]].forEach(([x,z])=>chair(x,z,Math.PI,0x6A6040));
+  const bz=r.north?r.z0+0.16:r.z1-0.16;
+  texPanel(3.4,1.9,(g,w,h)=>{
+    boardTitle(g,w,h,'التارجت — '+rows.length+' أكونت','#C9A23F','منجز '+done+' من '+tgt+' ('+(tgt?Math.round(done/tgt*100):0)+'%)');
+    if(!rows.length){ g.fillStyle='#B9B9C6'; g.font='600 28px "Reem Kufi", system-ui'; g.textAlign='center';
+      g.fillText('مفيش بيانات',w/2,h/2+16); return; }
+    const list=rows.slice(0,7), step=Math.round((h-120)/Math.max(1,list.length));
+    list.forEach((x,i)=>{
+      const y=104+i*step;
+      g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,step-6);
+      g.fillStyle='#C9A23F'; g.fillRect(w-24,y,6,step-6);
+      g.fillStyle='#E8E8F0'; g.font='500 24px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillText(String(x.name||x.id).slice(0,20),w-38,y+step-16);
+      // شريط التارجت
+      const bw=Math.round((w-260)*Math.min(1,x.pct/100));
+      g.fillStyle='#2A2A34'; g.fillRect(150,y+step-40,w-260,14);
+      g.fillStyle=x.pct>=100?'#3DD68C':'#C9A23F'; g.fillRect(150,y+step-40,bw,14);
+      g.fillStyle='#8FE6B4'; g.font='600 22px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillText(x.done+'/'+x.target,30,y+step-16);
+    });
+  },cx,1.52,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  [[cx-2.6,Z(6.2)],[cx+2.6,Z(6.2)]].forEach(([x,z])=>desk(x,z,0xC9A23F,0));
+  [[cx-2.6,Z(5.2)],[cx+2.6,Z(5.2)]].forEach(([x,z])=>chair(x,z,Math.PI,0x6A6040));
+  cabinet(r.x0+0.6,Z(1.6),1.0,0.48,1.05,PAL.deskPanel);
+  plant(r.x1-0.8,Z(1.5),1.0);
+  bookshelf(r.x0+0.4,Z(6.6),r.north?0:Math.PI,1.2,1.85);
+  cabinet(r.x1-0.6,Z(6.4),1.0,0.48,1.05,PAL.deskPanel);
+}
+
 /* ===== Pilot: موظفين Rocketbox rigged — حركة idle + توزيع نشاط 60/25/15 ===== */
 const RIGFILES=['rb-business-male-01.glb','rb-business-male-01.glb','rb-business-male-01.glb'];
 const RIGTINT=[null,0x9FB8D8,0xE3D3B4,0xBFD3C4,0xD6CBE0,0xC9CFD8];
@@ -3595,6 +3816,20 @@ async function newRig(file){
   const root=gl.scene; root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.frustumCulled=false; } });
   return root;
 }
+/* توجيه عظمة في اتجاه عالمي محدد (بدل تدوير محاور ثابتة) */
+function aimBoneWorld(bone,child,dirVec){
+  if(!bone||!child) return;
+  const p0=bone.getWorldPosition(new THREE.Vector3());
+  const p1=child.getWorldPosition(new THREE.Vector3());
+  const cur=p1.clone().sub(p0);
+  if(cur.lengthSq()<1e-9) return;
+  cur.normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(cur,dirVec.clone().normalize());
+  const pw=new THREE.Quaternion(); (bone.parent||bone).getWorldQuaternion(pw);
+  const bw=new THREE.Quaternion(); bone.getWorldQuaternion(bw);
+  bone.quaternion.copy(pw.invert().multiply(q).multiply(bw));
+  bone.updateMatrixWorld(true);
+}
 function rigBones(root){
   if(root.userData.B) return root.userData.B;
   const B={}; root.traverse(o=>{ if(o.isBone) B[o.name]=o; });
@@ -3606,7 +3841,8 @@ function poseRig(root,mode,phase,anim){
   const g=(re)=>{ for(const k in B) if(re.test(k)) return B[k]; return null; };
   const hips=g(/Pelvis/i), sp1=g(/Spine1/i), sp2=g(/Spine2/i), head=g(/Head/i),
         tL=g(/L_Thigh/i), tR=g(/R_Thigh/i), cL=g(/L_Calf/i), cR=g(/R_Calf/i),
-        aL=g(/L_UpperArm/i), aR=g(/R_UpperArm/i), fL=g(/L_Forearm/i), fR=g(/R_Forearm/i);
+        aL=g(/L_UpperArm/i), aR=g(/R_UpperArm/i), fL=g(/L_Forearm/i), fR=g(/R_Forearm/i),
+        hL=g(/L_Hand/i), hR=g(/R_Hand/i);
   const ph=phase||0;
   if(mode==='sit'){
     if(tL) tL.rotation.z=-1.45; if(tR) tR.rotation.z=-1.45;
@@ -3638,6 +3874,27 @@ function poseRig(root,mode,phase,anim){
     if(fL) fL.rotation.z=-0.26-Math.max(0,-s)*0.30; if(fR) fR.rotation.z=0.26+Math.max(0,s)*0.30;
     if(sp1) sp1.rotation.x=0.05;
     if(head) head.rotation.y=Math.sin(ph*0.5)*0.12;
+  }
+  if(root.userData.aimMode!==mode){
+    try{
+      root.updateMatrixWorld(true);
+      const rigQ=new THREE.Quaternion(); root.getWorldQuaternion(rigQ);
+      const fwd=new THREE.Vector3(0,0,1).applyQuaternion(rigQ); fwd.y=0;
+      if(fwd.lengthSq()<1e-6) fwd.set(0,0,1); fwd.normalize();
+      const down=new THREE.Vector3(0,-1,0);
+      const armDir=(bn,ch)=>{ const q0=bn.getWorldPosition(new THREE.Vector3()), q1=ch.getWorldPosition(new THREE.Vector3());
+        const cur=q1.sub(q0).normalize(); const h=new THREE.Vector3(cur.x,0,cur.z);
+        if(h.lengthSq()<1e-6) h.set(1,0,0); h.normalize();
+        return down.clone().addScaledVector(h,0.20).normalize(); };
+      if(aL&&fL) aimBoneWorld(aL,fL,armDir(aL,fL));
+      if(aR&&fR) aimBoneWorld(aR,fR,armDir(aR,fR));
+      const fore = (mode==='sit')
+        ? down.clone().multiplyScalar(0.55).addScaledVector(fwd,0.85).normalize()
+        : down.clone().multiplyScalar(0.88).addScaledVector(fwd,0.30).normalize();
+      if(fL&&hL) aimBoneWorld(fL,hL,fore);
+      if(fR&&hR) aimBoneWorld(fR,hR,fore);
+      root.userData.aimMode=mode;
+    }catch(e){}
   }
   if(anim) return;
   root.updateMatrixWorld(true);
