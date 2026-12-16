@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T03:59:15+00:00",
+  "updated_at": "2026-12-16T04:29:59+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -42,25 +42,25 @@
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 15,
-      "views_total": 1434,
-      "fetched_at": "2026-12-16T03:59:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-16T04:29:59+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 15,
-      "views_total": 5614,
-      "fetched_at": "2026-12-16T03:59:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-16T04:29:59+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 3,
-      "views_total": 1049,
-      "fetched_at": "2026-12-16T03:59:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-16T04:29:59+00:00",
       "source": "youtube-rss"
     }
   },
