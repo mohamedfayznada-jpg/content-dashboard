@@ -1961,8 +1961,28 @@ function mkRealHuman(o){
     opts:o,height:1.72,real:true,mesh,geoFull,geoLod};
 }
 
+
+/* مستشار AI: تمثال هولوغرام بسيط (منخفض المثلثات) قاعد على ترابيزة القسم */
+function mkAdvisor(color){
+  const g=new THREE.Group();
+  const c=new THREE.Color(color||0x8FB8FF);
+  const mat=new THREE.MeshStandardMaterial({color:c.clone().multiplyScalar(0.55),emissive:c,emissiveIntensity:0.55,
+    roughness:0.35,metalness:0.1,transparent:true,opacity:0.9});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,0.78,10,1),mat);
+  body.position.y=0.62; g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.15,12,9),mat);
+  head.position.y=1.12; g.add(head);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.018,6,18),
+    new THREE.MeshBasicMaterial({color:c}));
+  ring.rotation.x=Math.PI/2; ring.position.y=0.20; g.add(ring);
+  g.userData.isAdvisor=true;
+  return {g,torso:null,head:null,hairMesh:null,armL:null,armR:null,legL:null,legR:null,
+    opts:{},height:1.72,real:false,advisor:true,mesh:body,geoFull:null,geoLod:null};
+}
+
 function mkHuman(opts){
   const o=opts||{};
+  if(o.advisor) return mkAdvisor(o.color);
   if(BODYP) return mkRealHuman(o);
 
   const seed=hashStr(o.id||'x'); const R=mkRand(seed);
@@ -2243,6 +2263,21 @@ function buildTeam(){
       label:!SMALL,labelText:'HR — التوظيف',shirt:0xE8C766,suit:0x3A3320,
       why:'بيقرا جدول التعيينات ويوزّع النماذج على الأقسام'});
   }
+  // المستشارين: ChatGPT / Claude / Gemini قاعدين على ترابيزة كل قسم
+  const ADV_SPOT=(r)=>{
+    const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, az=Z(7.9);
+    return [{x:r.cx-1.0,z:az+0.62},{x:r.cx,z:az+0.62},{x:r.cx+1.0,z:az+0.62}];
+  };
+  ROOMS.filter(r=>r.kind==='dept').forEach(r=>{
+    const spots=ADV_SPOT(r);
+    ADVISORS.forEach((ad,i)=>{
+      const sp=spots[i]; if(!sp) return;
+      addAgent({id:'adv-'+r.id+'-'+ad.id,name:ad.name,short:ad.name,color:ad.color,kind:'advisor',room:r.id,
+        seat:sp,face:r.north?0:Math.PI,seated:false,advisor:true,height:1.5,
+        why:'مستشار القسم — بيساعد '+r.name+' في المهام والرأي',
+        label:!SMALL,labelText:ad.name});
+    });
+  });
   // مدير الشركة: محمد
   const dirRoom=ROOM_BY_ID.lobby;
   const moh=addAgent({id:'ceo',name:'محمد إبراهيم',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
