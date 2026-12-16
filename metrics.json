@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:26:54+00:00",
+  "updated_at": "2026-12-16T02:57:39+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 21,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -19,10 +19,10 @@
       "url": "https://youtube.com/shorts/Heb1zbg3g6I",
       "title": "الألوان للأطفال | الكتكوت بيلوّن الدنيا",
       "published": "2026-12-15T13:13:30+00:00",
-      "views": 481,
+      "views": 483,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -34,7 +34,7 @@
       "views": 1048,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     }
   },
@@ -44,15 +44,15 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1431,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 5561,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "views_total": 5614,
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -60,7 +60,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 3,
       "views_total": 1049,
-      "fetched_at": "2026-12-16T02:26:54+00:00",
+      "fetched_at": "2026-12-16T02:57:39+00:00",
       "source": "youtube-rss"
     }
   },
