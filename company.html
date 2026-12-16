@@ -2935,10 +2935,12 @@ function updateLabels(){
   const cand=[];
   for(const a of AGENTS){
     if(!a.label) continue;
-    const dx=a.x-camState.tx, dz=a.z-camState.tz; const dist=Math.sqrt(dx*dx+dz*dz);
+    if(a.h&&a.h.g&&!a.h.g.visible&&!a.rig){ a.label.style.display='none'; continue; }
+    const lx=a.rig?a.rig.position.x:a.x, lz=a.rig?a.rig.position.z:a.z;
+    const dx=lx-camState.tx, dz=lz-camState.tz; const dist=Math.sqrt(dx*dx+dz*dz);
     const isSel=(a.id===APP.selected)||(camState.follow&&camState.follow.id===a.id);
     if(!isSel && dist>NEAR){ a.label.style.display='none'; continue; }
-    v.set(a.x,(a.state==='seat'?1.35:1.95)*a.scale,a.z).project(camera);
+    v.set(lx,(a.rig?1.92:(a.state==='seat'?1.35:1.95))*a.scale,lz).project(camera);
     if(v.z>1){ a.label.style.display='none'; continue; }
     const x=R.left+(v.x*0.5+0.5)*R.width, y=R.top+(-v.y*0.5+0.5)*R.height;
     cand.push({a,x,y,dist,isSel});
@@ -3236,16 +3238,18 @@ function poseRig(root,mode,phase,anim){
     const s=Math.sin(ph*1.25), s2=Math.sin(ph*1.25+1.1);
     if(tL) tL.rotation.z=-0.06; if(tR) tR.rotation.z=0.06;
     if(cL) cL.rotation.z=0.05;  if(cR) cR.rotation.z=0.05;
-    if(aL) aL.rotation.z=0.10+s*0.03; if(aR) aR.rotation.z=0.10-s*0.03;
-    if(fL) fL.rotation.z=-0.18; if(fR) fR.rotation.z=-0.18;
+    if(aL){ aL.rotation.z=-0.10; aL.rotation.x=1.25+s*0.03; }
+    if(aR){ aR.rotation.z=-0.10; aR.rotation.x=-1.25-s*0.03; }
+    if(fL){ fL.rotation.z=-0.10; fL.rotation.x=0.12; } if(fR){ fR.rotation.z=-0.10; fR.rotation.x=-0.12; }
     if(sp1) sp1.rotation.x=s*0.02;
     if(head){ head.rotation.y=Math.sin(ph*0.33)*0.26; head.rotation.x=s2*0.03; }
   }else{
     const s=Math.sin(ph*3.1);
     if(tL) tL.rotation.z=-0.52*s; if(tR) tR.rotation.z=0.52*s;
     if(cL) cL.rotation.z=Math.max(0,s)*0.75; if(cR) cR.rotation.z=Math.max(0,-s)*0.75;
-    if(aL) aL.rotation.z=0.14-0.34*s; if(aR) aR.rotation.z=0.14+0.34*s;
-    if(fL) fL.rotation.z=-0.28; if(fR) fR.rotation.z=-0.28;
+    if(aL){ aL.rotation.x=1.20+s*0.05; aL.rotation.z=-0.12-0.22*s; }
+    if(aR){ aR.rotation.x=-1.20-s*0.05; aR.rotation.z=-0.12+0.22*s; }
+    if(fL) fL.rotation.z=-0.18; if(fR) fR.rotation.z=-0.18;
     if(sp1) sp1.rotation.x=0.05;
     if(head) head.rotation.y=Math.sin(ph*0.5)*0.12;
   }
@@ -3279,6 +3283,8 @@ async function rigDepartment(roomId){
     const mode = (st==='blocked')?'stand':(i<nSit?'sit':(i<nSit+nStand?'stand':'walk'));
     a.rigTask=tk?{id:tk.id,title:tk.title,status:st,blocker:(tk.cell&&tk.cell.blocker)||'',
                   account:(tk.account&&tk.account.name)||''}:null;
+    if(tk){ try{ const hit=(typeof personById==='function')?personById(a.id):null;
+      if(hit&&hit.p){ hit.p.current=tk; hit.p.stage=(typeof stageOfTask==='function')?stageOfTask(tk):hit.p.stage; } }catch(e){} }
     if(a.label&&tk){ const w=STAT_AR[st]||st||'';
       a.label.innerHTML='<i style="background:'+(st==='blocked'?'#C0392B':st==='done'?'#2E7D5B':'#C9A23F')+'"></i>'+esc(a.short||a.name)+' · '+esc(w); }
     const file=RIGFILES[i%RIGFILES.length];
@@ -3296,7 +3302,10 @@ async function rigDepartment(roomId){
       const hx=(a.home&&a.home.x!=null)?a.home.x:a.x, hz=(a.home&&a.home.z!=null)?a.home.z:a.z;
       const face=a.face||0;
       if(mode==='sit'){ inst.position.set(hx,0,hz); inst.rotation.y=face; }
-      else if(mode==='stand'){ inst.position.set(hx+Math.cos(face)*0.62,0,hz-Math.sin(face)*0.62); inst.rotation.y=face; }
+      else if(mode==='stand'){
+        const ddx=cx-hx, ddz=cz-hz, dl=Math.hypot(ddx,ddz)||1;
+        inst.position.set(hx+ddx/dl*0.45,0,hz+ddz/dl*0.45);
+        inst.rotation.y=Math.atan2(-ddx/dl,-ddz/dl); }
       else { inst.position.set(cx-1.8,0,cz); inst.rotation.y=Math.PI/2; }
       if(a.h&&a.h.mesh) a.h.mesh.visible=false;
       if(a.h&&a.h.g) a.h.g.visible=false;
@@ -3336,7 +3345,7 @@ window.__cam=(o)=>{ if(!o) return {tx:camState.tx,tz:camState.tz,ty:camState.ty,
 window.__rigDept=(room)=>rigDepartment(room||'eng');
 window.__rigTick=(dt,n)=>{ n=n||1; for(let i=0;i<n;i++){ RIGT+=dt; updateRigs(RIGT,dt); } renderer.render(scene,camera); return +RIGT.toFixed(2); };
 window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
-  return {mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
+  return {id:a?a.id:null,mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
     task:a&&a.rigTask?a.rigTask.title:null,st:a&&a.rigTask?a.rigTask.status:null,
     blk:a&&a.rigTask?a.rigTask.blocker:null};});
 </script></body></html>
