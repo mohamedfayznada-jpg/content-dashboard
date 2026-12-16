@@ -49,7 +49,7 @@ async function boot(){
       fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
       fetch('./metrics.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
       fetch('./comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]})),
-      fetch('./flow.json?x='+Date.now()).then(r=>r.json()).catch(()=>({}))
+      Promise.resolve({})
     ]);
     D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
