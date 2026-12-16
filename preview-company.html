@@ -248,7 +248,7 @@ html{overflow-x:hidden;max-width:100%}
 @media(max-width:899px){.pagenav a{padding:5px 8px;font-size:12px}}
 
 /* v46.1: اللوحات متقصّش من الجناب — لف نص + سكرول داخلي */
-#panel .pb{overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+#panel .pb{overflow-y:auto;overflow-x:hidden;overflow-wrap:break-word}
 #panel .pb .item,#panel .pb .hrrow,#panel .pb .pstage,#panel .pb .note-c{min-width:0}
 .hrrow{align-items:flex-start}
 .hrrow .nm,.hrrow .vd{min-width:0;overflow-wrap:anywhere}
@@ -288,8 +288,7 @@ html{overflow-x:hidden;max-width:100%}
 .tbtn:active{background:#F1EDE4}
 
 /* خط الإنتاج */
-.pipewrap{display:grid;grid-template-columns:1fr;gap:7px}
-@media(min-width:720px){.pipewrap{grid-template-columns:1fr 1fr 1fr}}
+.pipewrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}
 .pstage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
 .pstage .hd{display:flex;align-items:center;gap:7px}
 .pstage .hd .dot{width:9px;height:9px;border-radius:99px;flex:0 0 auto}
