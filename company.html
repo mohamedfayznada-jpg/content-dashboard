@@ -2927,22 +2927,31 @@ function updateBubbles(){
     b.style.display=(v.z>1)?'none':'block';
   }
 }
+const LBLR=(typeof THREE!=='undefined')?new THREE.Raycaster():null;
 function updateLabels(){
   if(labelTick++%2) return;
   const R=stageRect(); const v=new THREE.Vector3();
   const cam=camera.position;
-  const NEAR=Math.max(LITE?7.5:9.5, camState.r*0.28);
+  const NEAR=3.9;   // الليبل يظهر للموظف القريب من الكاميرا بس، فمش بيبان لو صاحبه مستخبي ورا حيطة
   const cand=[];
   for(const a of AGENTS){
     if(!a.label) continue;
     if(a.h&&a.h.g&&!a.h.g.visible&&!a.rig){ a.label.style.display='none'; continue; }
     const lx=a.rig?a.rig.position.x:a.x, lz=a.rig?a.rig.position.z:a.z;
-    const dx=lx-camState.tx, dz=lz-camState.tz; const dist=Math.sqrt(dx*dx+dz*dz);
+    const dx=lx-cam.x, dz=lz-cam.z; const dist=Math.sqrt(dx*dx+dz*dz);
     const isSel=(a.id===APP.selected)||(camState.follow&&camState.follow.id===a.id);
     if(!isSel && dist>NEAR){ a.label.style.display='none'; continue; }
     v.set(lx,(a.rig?1.92:(a.state==='seat'?1.35:1.95))*a.scale,lz).project(camera);
-    if(v.z>1){ a.label.style.display='none'; continue; }
+    if(v.z>1||v.x<-0.96||v.x>0.96||v.y<-0.96||v.y>0.96){ a.label.style.display='none'; continue; }
     const x=R.left+(v.x*0.5+0.5)*R.width, y=R.top+(-v.y*0.5+0.5)*R.height;
+    if(!isSel && LBLR){
+      const ay=1.86;   // فوق الراس، مش جوه الجسم
+      const p3=new THREE.Vector3(lx,ay,lz);
+      const dir=p3.clone().sub(camera.position); const dd=dir.length(); dir.normalize();
+      LBLR.set(camera.position,dir); LBLR.far=Math.max(0.1,dd-0.06);
+      const hit=LBLR.intersectObjects(scene.children,true).filter(h=>h.object.visible);
+      if(hit.length){ a.label.style.display='none'; continue; }
+    }
     cand.push({a,x,y,dist,isSel});
   }
   cand.sort((p,q)=>(q.isSel?1:0)-(p.isSel?1:0)||p.dist-q.dist);
@@ -3166,7 +3175,7 @@ window.__rigTest=async(x,z,ry,mode)=>{
   const sit=(mode!=='walk');
   if(sit){
     if(tL) tL.rotation.z=-1.45; if(tR) tR.rotation.z=-1.45;
-    if(cL) cL.rotation.z=1.45;  if(cR) cR.rotation.z=1.45;
+    if(cL) cL.rotation.z=-1.45; if(cR) cR.rotation.z=-1.45;   // السمانة تنزل مش تطلع
     if(aL) aL.rotation.z=-0.75; if(aR) aR.rotation.z=-0.75;
     if(fL) fL.rotation.z=-0.45; if(fR) fR.rotation.z=-0.45;
     if(sp1) sp1.rotation.x=0.10;
@@ -3209,6 +3218,16 @@ async function loadRigProto(f){
   RIGPROTO[f]={root,sc:1.68/h,rawH:h};
   return RIGPROTO[f];
 }
+const RIGBUF={};
+async function newRig(file){
+  const L=await gltfLoader(); const ld=new L();
+  try{ const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+    ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){}
+  if(!RIGBUF[file]){ const r=await fetch('./models/'+file); RIGBUF[file]=await r.arrayBuffer(); }
+  const gl=await new Promise((res,rej)=>ld.parse(RIGBUF[file].slice(0),'',res,rej));
+  const root=gl.scene; root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.frustumCulled=false; } });
+  return root;
+}
 function rigBones(root){
   if(root.userData.B) return root.userData.B;
   const B={}; root.traverse(o=>{ if(o.isBone) B[o.name]=o; });
@@ -3224,7 +3243,7 @@ function poseRig(root,mode,phase,anim){
   const ph=phase||0;
   if(mode==='sit'){
     if(tL) tL.rotation.z=-1.45; if(tR) tR.rotation.z=-1.45;
-    if(cL) cL.rotation.z=1.45;  if(cR) cR.rotation.z=1.45;
+    if(cL) cL.rotation.z=-1.45; if(cR) cR.rotation.z=-1.45;   // السمانة تنزل مش تطلع
     const type=Math.sin(ph*5.4)*0.045+Math.sin(ph*2.7)*0.03;
     if(aL){ aL.rotation.z=-0.62; aL.rotation.x=0.16+type; }
     if(aR){ aR.rotation.z=-0.62; aR.rotation.x=-0.16-type; }
@@ -3280,7 +3299,7 @@ async function rigDepartment(roomId){
     const a=pick[i];
     const tk=pool.length?pool[i%pool.length]:null;
     const st=tk?tk.status:null;
-    const mode = (st==='blocked')?'stand':(i<nSit?'sit':(i<nSit+nStand?'stand':'walk'));
+    const mode = (st==='blocked')?'stand':(i<nSit?'sit':'stand');   // المشي متأجل لحد ما الوضعية تتعاير
     a.rigTask=tk?{id:tk.id,title:tk.title,status:st,blocker:(tk.cell&&tk.cell.blocker)||'',
                   account:(tk.account&&tk.account.name)||''}:null;
     if(tk){ try{ const hit=(typeof personById==='function')?personById(a.id):null;
@@ -3313,7 +3332,7 @@ async function rigDepartment(roomId){
       inst.updateMatrixWorld(true);
       poseRig(inst,mode,i*1.7);
       const r={inst,mode,ph:i*1.7,spd:mode==='sit'?(0.85+0.08*(i%4)):(mode==='stand'?0.95:1.0)};
-      if(mode==='walk'){ walkers++; r.u=(i%3)*0.33; r.ax=cx-2.2; r.bx2=cx+2.2; r.z=cz+((i%2)?1.4:-1.4); r.spd2=0.11; }
+      if(mode==='walk'){ walkers++; r.u=(i%3)*0.33; r.ax=cx-1.1; r.bx2=cx+1.1; r.z=cz+0.9; r.spd2=0.10; }
       RIGS.push(r); a.rig=inst; a.rigMode=mode;
     }catch(e){ console.warn('rig load failed',file,e&&e.message); }
   }
@@ -3354,6 +3373,27 @@ window.__cam=(o)=>{ if(!o) return {tx:camState.tx,tz:camState.tz,ty:camState.ty,
   camState.follow=null; return true; };
 window.__rigDept=(room)=>rigDepartment(room||'eng');
 window.__rigTick=(dt,n)=>{ n=n||1; for(let i=0;i<n;i++){ RIGT+=dt; updateRigs(RIGT,dt); } renderer.render(scene,camera); return +RIGT.toFixed(2); };
+window.__room=()=>{ const r=(typeof DEPTS!=='undefined')?DEPTS.find(d=>d.id==='eng'):null; return r?{x0:r.x0,x1:r.x1,z0:r.z0,z1:r.z1}:null; };
+window.__clearLens=(tx,ty,tz)=>{ const d=new THREE.Vector3(tx,ty,tz).sub(camera.position); const L=d.length(); d.normalize();
+  LBLR.set(camera.position,d); LBLR.far=Math.max(0.1,L-0.3);
+  const h=LBLR.intersectObjects(scene.children,true).filter(o=>o.object.visible);
+  return h.length?+h[0].distance.toFixed(2):-1; };
+window.__camPos=()=>camera.position.toArray().map(v=>+v.toFixed(2));
+window.__proj=(x,y,z)=>{ const v=new THREE.Vector3(x,y,z).project(camera); return [+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)]; };
+window.__only=(idxs)=>{ RIGS.forEach((r,i)=>{ r.inst.visible=idxs.includes(i); }); renderer.render(scene,camera); return RIGS.map(r=>r.inst.visible); };
+window.__legTest=(axT,vT,axC,vC)=>{
+  const r=RIGS.find(x=>x.mode==='sit'); if(!r) return {err:'no sit rig'};
+  const B=rigBones(r.inst); const g=(re)=>{for(const k in B) if(re.test(k)) return B[k]; return null;};
+  const tL=g(/L_Thigh/i), cL=g(/L_Calf/i), fL=g(/L_Foot/i), pv=g(/Pelvis/i);
+  tL.rotation.set(0,0,0); cL.rotation.set(0,0,0); fL.rotation.set(0,0,0);
+  tL.rotation[axT]=vT; cL.rotation[axC]=vC;
+  r.inst.updateMatrixWorld(true);
+  const W=(b)=>b?b.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2)):[0,0,0];
+  const P=W(pv), K=W(tL), A=W(cL), F=W(fL);
+  return {pelvis:P,knee:A,ankle:F,hipKnee:+Math.hypot(A[0]-P[0],A[1]-P[1],A[2]-P[2]).toFixed(2),
+          kneeAnkle:+Math.hypot(F[0]-A[0],F[1]-A[1],F[2]-A[2]).toFixed(2), kneeDrop:+(A[1]-P[1]).toFixed(2)};
+};
+window.__bones=()=>{ if(!RIGS[0]) return []; return Object.keys(rigBones(RIGS[0].inst)).filter(k=>/thigh|calf|arm|pelvis|spine|head|foot/i.test(k)); };
 window.__rigBox=()=>RIGS.map(r=>{ const bb=new THREE.Box3().setFromObject(r.inst);
   const ms=[]; r.inst.traverse(o=>{ if(o.isMesh){ const b2=new THREE.Box3().setFromObject(o);
     ms.push({n:o.name.slice(0,22),v:o.visible,min:+b2.min.y.toFixed(2),max:+b2.max.y.toFixed(2)}); } });
