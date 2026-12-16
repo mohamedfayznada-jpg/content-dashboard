@@ -2397,11 +2397,14 @@ function placeCamera(){
   camera.lookAt(camState.tx,camState.ty===undefined?0.35:camState.ty,camState.tz);
 }
 function fitCamera(){
+  // الكاميرا تفتح في الاستقبال على مسافة آمنة من أي شخصية
   const portrait=window.innerWidth/window.innerHeight<0.85;
-  camState.az=portrait?1.15:-0.66;
-  camState.pol=portrait?0.8:0.82;
-  camState.r=camState.rTarget=portrait?46:47;
-  camState.tx=0; camState.tz=0;
+  const lob=ROOM_BY_ID.lobby||{cx:-14,cz:-6};
+  camState.az=portrait?0.55:-0.30;
+  camState.pol=portrait?0.34:0.30;
+  camState.r=camState.rTarget=portrait?13:15;
+  camState.tx=lob.cx+1.2; camState.tz=lob.cz+1.2;
+  camState.ty=1.35; camState.tyTarget=1.35;
   placeCamera();
 }
 function bindInput(){
@@ -2482,12 +2485,19 @@ function updateLabels(){
 let LODT=0;
 function updateLod(){
   const cam=camera.position;
+  // شخصية واحدة بس بالتفصيل الكامل = أقرب واحدة للكاميرا؛ الباقي كله LOD خفيف
+  let near=null, nd=1e9;
+  for(const a of AGENTS){
+    if(!a.h||!a.h.mesh||!a.h.g.visible) continue;
+    const d=Math.hypot(cam.x-a.x,cam.z-a.z)+Math.abs(cam.y-1.6)*0.5;
+    if(d<nd){ nd=d; near=a; }
+  }
   for(const a of AGENTS){
     if(!a.h||!a.h.mesh) continue;
-    const d=Math.hypot(cam.x-a.x,cam.z-a.z)+Math.abs(cam.y-1.6)*0.6;
-    const far=d>9;
-    const want=far&&a.h.geoLod?a.h.geoLod:a.h.geoFull;
+    const full=(a===near && nd<6.5 && a.h.geoFull);
+    const want=full?a.h.geoFull:a.h.geoLod;
     if(want&&a.h.mesh.geometry!==want) a.h.mesh.geometry=want;
+    a.h.mesh.castShadow=full&&!LITE;   // ظل الشخصية المفصّلة بس
   }
 }
 function loop(){
@@ -2538,7 +2548,7 @@ async function init3D(){
   scene.add(new THREE.HemisphereLight(0xffffff,0x2E2E3A,LITE?1.2:0.85));
   const key=new THREE.DirectionalLight(0xFFF4E4,LITE?1.35:1.45);
   key.position.set(18,30,16);
-  if(!LITE){ key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+  if(!LITE){ key.castShadow=true; key.shadow.mapSize.set(1024,1024);
     const d=26; key.shadow.camera.left=-d; key.shadow.camera.right=d;
     key.shadow.camera.top=d; key.shadow.camera.bottom=-d;
     key.shadow.camera.near=1; key.shadow.camera.far=90; key.shadow.bias=-0.0007; }
@@ -2586,6 +2596,9 @@ async function init3D(){
   APP.exitPortrait=()=>{ camState.follow=null; camState.tyTarget=0.35;
     camState.tx=0; camState.tz=0; camState.rTarget=LITE?46:47; camState.pol=LITE?0.8:0.82; };
   fitCamera(); onResize(); bindInput();
+  APP.lodProbe=()=>{ updateLod(); renderer.render(scene,camera);
+    return {tris:renderer.info.render.triangles, calls:renderer.info.render.calls}; };
+  APP.loadMs=Math.round(performance.now());
   APP.ready=true; $('#loading').classList.add('gone');
   lastT=performance.now(); loop();
   console.log('company v5 ready: agents='+AGENTS.length+' calls='+renderer.info.render.calls);
