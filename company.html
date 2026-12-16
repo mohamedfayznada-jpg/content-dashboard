@@ -3317,6 +3317,16 @@ async function rigDepartment(roomId){
       RIGS.push(r); a.rig=inst; a.rigMode=mode;
     }catch(e){ console.warn('rig load failed',file,e&&e.message); }
   }
+  // المجسمات الثابتة (سكان) جوه الأوضة تتشال — الموظفين بقوا مجسمات متحركة مربوطة بمهام
+  for(const a of AGENTS){
+    if(a.rig) continue;
+    const hx=(a.home&&a.home.x!=null)?a.home.x:a.x, hz=(a.home&&a.home.z!=null)?a.home.z:a.z;
+    const inRoom = hx>=room.x0-0.8 && hx<=room.x1+0.8 && hz>=room.z0-0.8 && hz<=room.z1+0.8;
+    if(!inRoom) continue;
+    if(a.h&&a.h.mesh) a.h.mesh.visible=false;
+    if(a.h&&a.h.g) a.h.g.visible=false;
+    if(a.label) a.label.style.display='none';
+  }
   return {total:RIGS.length,sit:RIGS.filter(r=>r.mode==='sit').length,
           stand:RIGS.filter(r=>r.mode==='stand').length,walk:walkers};
 }
