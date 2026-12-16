@@ -2387,7 +2387,7 @@ function updateAgent(a,dt,t){
     if(d<0.09){
       a.pathI++;
       if(a.pathI>=a.path.length){
-        a.path=null; a.state='stand'; standPose(h); h.g.rotation.y=a.face;
+        a.path=null; a.state='stand'; standPose(h); h.g.rotation.set(0,a.face,0);
         h.g.position.set(a.x,0,a.z);
         const f=a.then; a.then=null; if(f) f();
       }
@@ -2403,14 +2403,25 @@ function updateAgent(a,dt,t){
       h.legL.knee.rotation.x=Math.max(0,-sw)*0.75; h.legR.knee.rotation.x=Math.max(0,sw)*0.75;
       h.armL.rotation.x=-sw*0.42; h.armR.rotation.x=sw*0.42;
     }
-    h.g.position.set(a.x,Math.abs(Math.sin(a.phase))*0.025,a.z);
+    if(h.real){
+      // حركة إجرائية لجسم واحد (السكان): تمايل عمودي + ميل للأمام + تمايل جانبي + لف خفيف مع الخطوة
+      const b=Math.abs(sw);
+      h.g.position.set(a.x, b*0.045, a.z);
+      h.g.rotation.x=0.055+b*0.02;
+      h.g.rotation.z=sw*0.05;
+      h.g.rotation.y=a.face+sw*0.07;
+    }else{
+      h.g.position.set(a.x,Math.abs(sw)*0.025,a.z);
+    }
   }else if(a.state==='seat'){
     const k=Math.sin(t*2.1+a.phase);
     if(h.armL){ h.armL.rotation.x=-0.95+k*0.06; h.armR.rotation.x=-0.95-k*0.06; }
+    h.g.rotation.x=0; h.g.rotation.z=0;
     h.g.position.set(a.x,h.real?0:(-0.45*sc+Math.sin(t*1.3+a.phase)*0.004),a.z);
   }else{
     const k=Math.sin(t*1.4+a.phase);
     if(h.armL){ h.armL.rotation.x=k*0.05; h.armR.rotation.x=-k*0.05; }
+    h.g.rotation.x=0; h.g.rotation.z=0;
     h.g.position.set(a.x,Math.abs(k)*0.006,a.z);
   }
 }
