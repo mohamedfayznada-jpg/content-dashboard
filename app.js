@@ -143,7 +143,7 @@ function flowCard(n){
   const accs=D.f.accounts||[];
   return '<div class="card"><div class="flow">'+accs.slice(0,n).map(flowRow).join('')+
     (accs.length>n?'<div class="frow"><span class="e" style="direction:rtl">و'+ar(accs.length-n)+' حسابات تانية<em>آخر قراءة '+hm(D.f.updated_at)+' · '+age(D.f.updated_at)+'</em></span><span class="b">…</span></div>':'')+
-    '</div><div class="total"><span>إجمالي أرصدة Flow · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
+    '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(accs.length)+' حسابات · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
 }
 function flowRow(a){
   const t=a.next_renewal?new Date(a.next_renewal):null;let lbl='',cls='';
