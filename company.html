@@ -473,7 +473,9 @@ function buildModel(data){
 
   const depts=DEPTS.map(D=>{
     const accIds=D.accounts===null?Object.keys(accById):D.accounts;
-    const tasks=all.filter(t=>accIds.indexOf(t.account_id)>=0);
+    let tasks=all.filter(t=>accIds.indexOf(t.account_id)>=0);
+    if(D.id==='publish'){ const isCh=(x)=>/رفع|قناة|تيك توك|فيسبوك|يوتيوب|Lise|حساب/i.test(String(x||''));
+      tasks=tasks.filter(t=>t.status==='done'||t.status==='scheduled'||(t.status==='blocked'&&isCh(t.cell&&t.cell.blocker))); }
     const c={done:0,pending:0,scheduled:0,blocked:0};
     tasks.forEach(t=>{ c[t.status]=(c[t.status]||0)+1; });
     const total=tasks.length;
