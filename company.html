@@ -3270,9 +3270,17 @@ async function rigDepartment(roomId){
   if(n>=3 && nSit+nStand>=n){ nStand=Math.max(1,n-nSit-1); if(nSit+nStand>=n) nSit=n-2; }
   const cx=(room.x0+room.x1)/2, cz=(room.z0+room.z1)/2;
   let walkers=0;
+  let pool=[];
+  try{ pool=(typeof deptTasksOf==='function'?deptTasksOf(roomId):[]).slice(); }catch(e){ pool=[]; }
   for(let i=0;i<n;i++){
     const a=pick[i];
-    const mode = i<nSit?'sit':(i<nSit+nStand?'stand':'walk');
+    const tk=pool.length?pool[i%pool.length]:null;
+    const st=tk?tk.status:null;
+    const mode = (st==='blocked')?'stand':(i<nSit?'sit':(i<nSit+nStand?'stand':'walk'));
+    a.rigTask=tk?{id:tk.id,title:tk.title,status:st,blocker:(tk.cell&&tk.cell.blocker)||'',
+                  account:(tk.account&&tk.account.name)||''}:null;
+    if(a.label&&tk){ const w=STAT_AR[st]||st||'';
+      a.label.innerHTML='<i style="background:'+(st==='blocked'?'#C0392B':st==='done'?'#2E7D5B':'#C9A23F')+'"></i>'+esc(a.short||a.name)+' · '+esc(w); }
     const file=RIGFILES[i%RIGFILES.length];
     try{
       const proto=await loadRigProto(file);
@@ -3327,5 +3335,8 @@ window.__cam=(o)=>{ if(!o) return {tx:camState.tx,tz:camState.tz,ty:camState.ty,
   camState.follow=null; return true; };
 window.__rigDept=(room)=>rigDepartment(room||'eng');
 window.__rigTick=(dt,n)=>{ n=n||1; for(let i=0;i<n;i++){ RIGT+=dt; updateRigs(RIGT,dt); } renderer.render(scene,camera); return +RIGT.toFixed(2); };
-window.__rigs=()=>RIGS.map(r=>({mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2)}));
+window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
+  return {mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
+    task:a&&a.rigTask?a.rigTask.title:null,st:a&&a.rigTask?a.rigTask.status:null,
+    blk:a&&a.rigTask?a.rigTask.blocker:null};});
 </script></body></html>
