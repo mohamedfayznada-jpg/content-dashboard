@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T04:29:59+00:00",
+  "updated_at": "2026-12-16T05:00:57+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 21,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-16T03:59:15+00:00",
+      "fetched_at": "2026-12-16T05:00:57+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -42,9 +42,9 @@
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-16T04:29:59+00:00",
+      "videos": 15,
+      "views_total": 1430,
+      "fetched_at": "2026-12-16T05:00:57+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -52,7 +52,7 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-16T04:29:59+00:00",
+      "fetched_at": "2026-12-16T05:00:57+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -60,7 +60,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-16T04:29:59+00:00",
+      "fetched_at": "2026-12-16T05:00:57+00:00",
       "source": "youtube-rss"
     }
   },
