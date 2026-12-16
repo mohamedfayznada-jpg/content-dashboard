@@ -1425,8 +1425,8 @@ function buildDeptRoom(r){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx, col=r.color;
   const d=DEPTS[r.di], u=unitById(d.id)||{};
   const chairCol=new THREE.Color(col).lerp(new THREE.Color(0xC9C3B8),0.55).getHex();
-  desk(cx,Z(2.0),col,0); chair(cx,Z(1.45),Math.PI,chairCol);
-  [cx-1.55,cx,cx+1.55].forEach(x=>{ desk(x,Z(5.0),col,0); chair(x,Z(4.45),Math.PI,chairCol); });
+  desk(cx,Z(2.0),col,0); chair(cx,Z(1.02),Math.PI,chairCol);
+  [cx-1.55,cx,cx+1.55].forEach(x=>{ desk(x,Z(5.0),col,0); chair(x,Z(4.02),Math.PI,chairCol); });
   const az=Z(7.9);
   bx(3.0,0.06,0.5,PAL.deskTop,cx,0.62,az);
   bx(0.06,0.6,0.44,PAL.deskPanel,cx-1.45,0.3,az);
@@ -1463,7 +1463,7 @@ function buildAccountsRoom(r){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
   const flowU=(APP.model&&APP.model.specials||[]).find(x=>x.id==='flow');
   const rows=(flowU&&flowU.flow)||[];
-  desk(cx,Z(1.9),0x5AC8FA,0); chair(cx,Z(1.35),Math.PI,0x3E5A66);
+  desk(cx,Z(1.9),0x5AC8FA,0); chair(cx,Z(0.95),Math.PI,0x3E5A66);
   addSign('مدير الأرصدة',0x5AC8FA,cx,1.56,Z(1.9)-0.02,0,1.2);
   const cols=[cx-2.55,cx-0.85,cx+0.85,cx+2.55];
   const rowZ=[Z(4.4),Z(7.2)];
@@ -1473,7 +1473,7 @@ function buildAccountsRoom(r){
     const bal=(f.balance===null||f.balance===undefined)?null:Number(f.balance);
     const low=(bal!==null&&bal<=0);
     const color=low?0xF2555A:0x5AC8FA;
-    desk(x,z,color,0); chair(x,z+s*0.55,Math.PI,0x3E5A66);
+    desk(x,z,color,0); chair(x,z+s*0.95,Math.PI,0x3E5A66);
     const handle=String(f.email||'').split('@')[0];
     texPanel(0.66,0.42,(g,w,h)=>{
       g.fillStyle='#101017'; g.fillRect(0,0,w,h);
@@ -1512,11 +1512,11 @@ function buildAccountsRoom(r){
 /* ---------- غرفة HR ---------- */
 function buildHRRoom(r){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
-  desk(cx-1.4,Z(2.0),0xF5C542,0); chair(cx-1.4,Z(1.45),Math.PI,0x6A6040);
+  desk(cx-1.4,Z(2.0),0xF5C542,0); chair(cx-1.4,Z(1.02),Math.PI,0x6A6040);
   addSign('التوظيف HR',0xF5C542,cx-1.4,1.56,Z(2.0)-0.02,0,1.25);
   HR_SEATS.length=0;
   [[cx+0.9,Z(2.0)],[cx-1.4,Z(5.2)],[cx+0.9,Z(5.2)]].forEach(([x,z])=>{
-    desk(x,z,0xF5C542,0,true); chair(x,z+s*0.55,Math.PI,0x6A6040);
+    desk(x,z,0xF5C542,0,true); chair(x,z+s*0.95,Math.PI,0x6A6040);
     addSign('مكتب فاضي',0x8E8A84,x,1.34,z+s*0.36,0,0.95);
     HR_SEATS.push({x,z});
   });
@@ -1803,7 +1803,7 @@ function prepBody(merged, ref, mat){
   const sc=ref?ref.sc:1.72/(bb.max.y-bb.min.y);
   const cx=ref?ref.cx:(bb.min.x+bb.max.x)/2, cz=ref?ref.cz:(bb.min.z+bb.max.z)/2, my=ref?ref.my:bb.min.y;
   merged.translate(-cx,-my,-cz); merged.scale(sc,sc,sc); merged.computeBoundingBox();
-  const pa=merged.attributes.position;
+  const pa=merged.attributes.position, na=merged.attributes.normal;
   const SH_Y=1.44, SH_X=0.175, ANG=1.30;
   for(let i=0;i<pa.count;i++){
     const x=pa.getX(i), y=pa.getY(i), z=pa.getZ(i);
@@ -1816,8 +1816,12 @@ function prepBody(merged, ref, mat){
     const dx=x-px, dy=y-py;
     const ca=Math.cos(ang), sa=Math.sin(ang);
     pa.setXYZ(i, px+dx*ca-dy*sa, py+dx*sa+dy*ca, z);
+    // نفس الدوران على النورمال — من غير ده بيبان شرخ أسود عند الكتف
+    if(na){ const nx=na.getX(i), ny=na.getY(i), nz=na.getZ(i);
+      na.setXYZ(i, nx*ca-ny*sa, nx*sa+ny*ca, nz); }
   }
-  pa.needsUpdate=true; merged.computeBoundingBox();
+  pa.needsUpdate=true; if(na) na.needsUpdate=true;
+  merged.computeBoundingBox();
   const n=pa.count, cls=new Uint8Array(n);
   if(mat&&mat.map){
     try{
@@ -2141,13 +2145,13 @@ function buildTeam(){
     const execs=u.people.filter(p=>p.kind==='exec');
     const shirt=new THREE.Color(r.color).lerp(new THREE.Color(0xF2F2F4),0.55).getHex();
     if(mgr) addAgent({id:mgr.id,name:mgr.name,short:u.short,color:r.color,kind:'manager',room:r.id,
-      seat:{x:r.cx,z:Z(1.45)},face:r.north?Math.PI:0,seated:true,label:!SMALL,labelText:u.short,
+      seat:{x:r.cx,z:Z(1.62)},face:r.north?Math.PI:0,seated:true,label:!SMALL,labelText:u.short,
       shirt:new THREE.Color(r.color).lerp(new THREE.Color(0x2A2E3A),0.35).getHex(),suit:0x2C3040,
       why:'قاعد على مكتبه بيراجع مهام القسم'});
     execs.forEach((p,i)=>{
       const xs=[r.cx-1.55,r.cx,r.cx+1.55];
       addAgent({id:p.id,name:p.name,short:p.short,color:r.color,kind:'exec',room:r.id,
-        seat:{x:xs[i]||r.cx,z:Z(4.45)},face:r.north?Math.PI:0,seated:true,shirt,
+        seat:{x:xs[i]||r.cx,z:Z(4.62)},face:r.north?Math.PI:0,seated:true,shirt,
         why:'شغال على مهامه في القسم'});
     });
   });
@@ -2157,13 +2161,13 @@ function buildTeam(){
     const flowU=(M.specials||[]).find(x=>x.id==='flow');
     const fp=flowU&&flowU.manager;
     if(fp) addAgent({id:fp.id,name:fp.name,short:'الأرصدة',color:'#5AC8FA',kind:'special',room:'accounts',
-      seat:{x:accRoom.cx,z:accRoom.doorZ+(accRoom.north?-1.35:1.35)},face:accRoom.north?Math.PI:0,seated:true,
+      seat:{x:accRoom.cx,z:accRoom.doorZ+(accRoom.north?-1.62:1.62)},face:accRoom.north?Math.PI:0,seated:true,
       label:!SMALL,labelText:'مدير الأرصدة',shirt:0x2F6E86,suit:0x24384A,
       why:'بيراجع أرصدة الأكونتات الثمانية'});
     ACCOUNT_SEATS.forEach((st,i)=>{
       const id='acc-'+i;
       addAgent({id, name:st.handle, short:st.handle.slice(0,10), color:'#5AC8FA', kind:'account', room:'accounts',
-        seat:{x:st.x, z:st.z+(accRoom.north?-0.55:0.55)}, face:accRoom.north?Math.PI:0, seated:true,
+        seat:{x:st.x, z:st.z+(accRoom.north?-0.72:0.72)}, face:accRoom.north?Math.PI:0, seated:true,
         shirt:new THREE.Color(0x5AC8FA).lerp(new THREE.Color(0xE8EEF2),0.6).getHex(),
         why:'مسؤول أكونت '+st.handle+' — الرصيد '+(st.balance===null?'مفيش قراءة':st.balance+' وحدة'),
         onClick:()=>openAccountPanel(st)});
@@ -2175,7 +2179,7 @@ function buildTeam(){
     const hrU=(M.specials||[]).find(x=>x.id==='hr');
     const hp=hrU&&hrU.manager;
     if(hp) addAgent({id:hp.id,name:hp.name,short:'التوظيف',color:'#F5C542',kind:'special',room:'hr',
-      seat:{x:hrRoom.cx-1.4,z:hrRoom.doorZ+(hrRoom.north?-1.45:1.45)},face:hrRoom.north?Math.PI:0,seated:true,
+      seat:{x:hrRoom.cx-1.4,z:hrRoom.doorZ+(hrRoom.north?-1.62:1.62)},face:hrRoom.north?Math.PI:0,seated:true,
       label:!SMALL,labelText:'HR — التوظيف',shirt:0xE8C766,suit:0x3A3320,
       why:'بيقرا جدول التعيينات ويوزّع النماذج على الأقسام'});
   }
