@@ -221,8 +221,13 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
 .pipe2{display:flex;gap:4px;margin-top:4px}
 .pipe2 b{font-size:8px;color:var(--muted);flex:1;text-align:center;font-weight:400}
 .pipe2 b.on{color:#fff}
-a.pill.back{text-decoration:none;display:inline-flex;align-items:center;gap:5px;color:#F5C542;border-color:rgba(245,197,66,.4)}
-a.pill.back:hover{background:rgba(245,197,66,.12)}
+.pagenav{display:flex;gap:5px;align-items:center}
+.pagenav a{text-decoration:none;display:inline-flex;align-items:center;padding:6px 11px;border-radius:99px;
+  font-size:13px;font-weight:600;color:#EDEDF5;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);transition:background .15s}
+.pagenav a:hover{background:rgba(255,255,255,.14)}
+.pagenav a.back{color:#F5C542;border-color:rgba(245,197,66,.42);background:rgba(245,197,66,.08)}
+@media(max-width:899px){.pagenav a{padding:5px 8px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -235,7 +240,12 @@ a.pill.back:hover{background:rgba(245,197,66,.12)}
       <div class="sub">Command — خط إنتاج المحتوى</div>
     </div>
     <div class="spacer"></div>
-    <a class="pill back" href="./index.html" title="رجوع للرئيسية" id="exitbtn">← خروج</a>
+    <nav class="pagenav" aria-label="تنقل">
+      <a href="./index.html" class="back" title="رجوع للرئيسية">← خروج</a>
+      <a href="./index.html?v=tasks">مهام</a>
+      <a href="./index.html?v=accounts">حسابات</a>
+      <a href="./index.html?v=flow">أرصدة</a>
+    </nav>
     <div class="count" id="meetpill">—</div>
     <div class="pill" id="daypill">…</div>
   </div>
