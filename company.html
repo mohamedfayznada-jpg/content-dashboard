@@ -1963,6 +1963,18 @@ function mkRealHuman(o){
 
 
 /* مستشار AI: تمثال هولوغرام بسيط (منخفض المثلثات) قاعد على ترابيزة القسم */
+function mkAdvisorReal(o){
+  const g=new THREE.Group();
+  const seed=hashStr(o.id||'adv');
+  const vars=(BODYP&&BODYP.varsLod&&BODYP.varsLod.length)?BODYP.varsLod:BODYP.vars;
+  const v=vars[seed%vars.length];
+  const mesh=new THREE.Mesh(v.geo,v.mat);
+  mesh.castShadow=!LITE; mesh.receiveShadow=false;
+  g.add(mesh);
+  g.scale.setScalar(0.95);
+  return {g,torso:null,head:null,hairMesh:null,armL:null,armR:null,legL:null,legR:null,
+    opts:o,height:1.72,real:true,advisor:true,mesh,geoFull:v.geo,geoLod:v.geo};
+}
 function mkAdvisor(color){
   const g=new THREE.Group();
   const c=new THREE.Color(color||0x8FB8FF);
@@ -1982,7 +1994,7 @@ function mkAdvisor(color){
 
 function mkHuman(opts){
   const o=opts||{};
-  if(o.advisor) return mkAdvisor(o.color);
+  if(o.advisor) return (BODYP&&BODYP.varsLod&&BODYP.varsLod.length)?mkAdvisorReal(o):mkAdvisor(o.color);
   if(BODYP) return mkRealHuman(o);
 
   const seed=hashStr(o.id||'x'); const R=mkRand(seed);
