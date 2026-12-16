@@ -1172,13 +1172,19 @@ function texFloor(key,x0,x1,z0,z1,y,tile){
     -Math.PI/2,0,0, w/t, d/t);
 }
 /* ---- سقف + وحدات إضاءة + شبابيك + سجاد ---- */
+const CEILGLOW=[];
+function ceilGlow(w,h,x,y,z){
+  const g=new THREE.PlaneGeometry(w,h).toNonIndexed();
+  g.rotateX(Math.PI/2); g.translate(x,y,z);
+  CEILGLOW.push(g);
+}
 function buildCeiling(){
   const y=B.h-0.02;
   pushTex('ceil',new THREE.PlaneGeometry(B.x1-B.x0,B.z1-B.z0),(B.x0+B.x1)/2,y,(B.z0+B.z1)/2,
     Math.PI/2,0,0,(B.x1-B.x0)/1.2,(B.z1-B.z0)/1.2);
   const panel=(x,z,w,d)=>{
     bx(w+0.06,0.05,d+0.06,0xB9B7B2,x,y-0.035,z);            // إطار
-    pushGeo(new THREE.PlaneGeometry(w,d),0xFFF6E2,x,y-0.062,z,Math.PI/2,0,0,true); // لوح مضيء
+    ceilGlow(w,d,x,y-0.062,z); // لوح مضيء
   };
   ROOMS.forEach(r=>{
     const w=r.x1-r.x0, d=r.z1-r.z0;
@@ -1204,7 +1210,12 @@ function buildCeiling(){
   for(let i=0;i<9;i++){
     const x=B.x0+2.2+i*3.9;
     bx(0.16,0.06,1.1,0xB9B7B2,x,B.h-0.06,0);
-    pushGeo(new THREE.PlaneGeometry(0.12,1.0),0xFFF3DC,x,B.h-0.095,0,Math.PI/2,0,0,true);
+    ceilGlow(0.12,1.0,x,B.h-0.095,0);
+  }
+  if(CEILGLOW.length){
+    const mg=mergeGeometries(CEILGLOW,false);
+    if(mg){ const mm=new THREE.Mesh(mg,new THREE.MeshBasicMaterial({color:0xFFF3DC}));
+      scene.add(mm); CEIL.push(mm); CEILGLOW.length=0; }
   }
   // مكيفات/فتحات تهوية
   [[-14,0],[0,0],[13,0]].forEach(([x,z])=>{
