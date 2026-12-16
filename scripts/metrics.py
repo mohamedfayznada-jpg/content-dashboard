@@ -67,11 +67,11 @@ def sb_push(rows):
         keys = json.load(open("/tmp/.secrets/sb_keys.json"))
     except Exception:
         return "no-keys"
-    url = "https://vfxuclytapxjgxgbnprp.supabase.co/rest/v1/metrics"
+    url = "https://vfxuclytapxjgxgbnprp.supabase.co/rest/v1/views"
     body = json.dumps(rows, ensure_ascii=False).encode()
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "apikey": keys["service_role"], "Authorization": "Bearer " + keys["service_role"],
-        "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal",
+        "Content-Type": "application/json", "Prefer": "return=minimal",
     })
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -91,6 +91,7 @@ def main():
     now = NOW.isoformat(timespec="seconds")
 
     feeds = {}
+    fresh = set()
     for acc in matrix.get("accounts", []):
         cid = acc.get("channel_id")
         if not cid:
@@ -127,16 +128,17 @@ def main():
                 "fetched_at": now if views is not None else rec.get("fetched_at"),
                 "source": "youtube-rss",
             })
+            if views is not None:
+                fresh.add(key)
             items[key] = rec
             print(" ", key, rec["views"], "مشاهدة |", rec.get("comments"), "تعليق |", (rec.get("title") or "")[:40])
 
-    out = {"updated_at": now, "items": items, "channels": channels,
+    out = {"updated_at": now, "items": items, "channels": channels, "fresh": sorted(fresh),
            "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."}
     json.dump(out, open("metrics.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    rows = [{"content_key": k, "account": v.get("account"), "video_id": v.get("video_id"),
-             "views": v.get("views"), "comments": v.get("comments"),
-             "title": v.get("title"), "published": v.get("published"),
-             "fetched_at": v.get("fetched_at"), "source": v.get("source")} for k, v in items.items()]
+    rows = [{"task_id": k, "platform": v.get("source") or "youtube", "views": v.get("views"),
+             "url": v.get("url"), "fetched_at": v.get("fetched_at")}
+            for k, v in items.items() if v.get("views") is not None and k in fresh]
     print("supabase:", sb_push(rows))
     print("done", len(items), "عنصر")
 

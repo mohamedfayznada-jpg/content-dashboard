@@ -6,8 +6,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const stOf=t=>t.status||(t.done?'done':'pending');
 const LBL={done:'تم',scheduled:'مجدول',blocked:'متعطّل',pending:'لم يتم'};
 const COL={done:'#2E9E6B',scheduled:'#E3B02A',blocked:'#E0574F',pending:'#B7C1CE'};
-const hm=d=>new Date(d).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-function age(iso){if(!iso)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));
+const iso=s=>{if(!s)return null;s=String(s);return /[Zz]$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z';};
+const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+function age(t){if(!t)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso(t)))/60000));
   if(m<2)return 'أقل من دقيقتين';if(m<60)return 'قديمة من '+ar(m)+' دقيقة';
   const hh=Math.round(m/60);if(hh<24)return 'قديمة من '+ar(hh)+' ساعة';return 'قديمة من '+ar(Math.round(hh/24))+' يوم';}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
@@ -57,6 +58,15 @@ async function boot(){
       if(r.ok){const rows=await r.json();
         if(rows.length)D.f={accounts:rows.map(x=>({email:x.email,balance:x.balance,next_renewal:x.next_renewal,reading_at:x.read_at||x.reading_at,ai_units:x.ai_units})),total:rows.reduce((s,x)=>s+Number(x.balance||0),0),updated_at:rows.map(x=>x.read_at||x.reading_at).filter(Boolean).sort().pop()};
       }
+    }catch(e){}
+    try{
+      const rv=await fetch(SB_URL+'/rest/v1/views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=400',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+      if(rv.ok){const rows=await rv.json();
+        if(rows.length){D.mt=D.mt||{items:{}};D.mt.items=D.mt.items||{};
+          rows.forEach(x=>{const k=x.task_id,cur=D.mt.items[k];
+            if(!cur||!cur.fetched_at||new Date(iso(x.fetched_at))>new Date(iso(cur.fetched_at)))
+              D.mt.items[k]={views:x.views,fetched_at:x.fetched_at,url:x.url,source:x.platform};});
+        }}
     }catch(e){}
     ({home:renderHome,content:renderContent,tasks:renderTasks,accounts:renderAccounts,balances:renderBalances}[document.body.dataset.page]||renderHome)();
   }catch(e){
