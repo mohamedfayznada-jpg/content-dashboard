@@ -1283,7 +1283,7 @@ function buildCeiling(){
 /* ---------- احتواء المكان: سما + أرض + محيط ---------- */
 function texAsphalt(){
   const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
-  g.fillStyle='#5A5A5E'; g.fillRect(0,0,256,256);
+  g.fillStyle='#4A4A4F'; g.fillRect(0,0,256,256);
   for(let i=0;i<2600;i++){ const v=90+Math.random()*70|0;
     g.fillStyle='rgba('+v+','+v+','+(v+4)+','+(0.10+Math.random()*0.22)+')';
     g.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*2); }
@@ -1313,7 +1313,7 @@ function buildEnvironment(){
   const sky=new THREE.Mesh(new THREE.SphereGeometry(160,24,16),
     new THREE.MeshBasicMaterial({map:texSky(),side:THREE.BackSide,fog:false}));
   sky.position.y=20; scene.add(sky);
-  scene.fog=new THREE.Fog(0xDCE6EF,150,420);
+  scene.fog=new THREE.Fog(0xDCE6EF,220,620);
   // أرض أسفلت واسعة
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,320),
     new THREE.MeshStandardMaterial({map:texAsphalt(),roughness:0.96,metalness:0}));
@@ -2995,8 +2995,8 @@ async function init3D(){
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.02;
   camera=new THREE.PerspectiveCamera(42,1,0.1,300);
   raycaster=new THREE.Raycaster();
-  scene.add(new THREE.HemisphereLight(0xEAF2FF,0x8A8478,LITE?1.25:0.95));
-  const key=new THREE.DirectionalLight(0xFFF6E8,LITE?1.6:1.9);
+  scene.add(new THREE.HemisphereLight(0xEAF2FF,0x7A756A,LITE?1.05:0.78));
+  const key=new THREE.DirectionalLight(0xFFF6E8,LITE?1.8:2.2);
   key.position.set(24,42,20);
   if(!LITE){ key.castShadow=true; key.shadow.mapSize.set(1024,1024);
     const d=40; key.shadow.camera.left=-d; key.shadow.camera.right=d;
@@ -3140,8 +3140,9 @@ async function loadRigProto(f){
     ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){}
   const gl=await new Promise((res,rej)=>ld.load('./models/'+f,res,undefined,rej));
   const root=gl.scene; root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.frustumCulled=false; } });
+  root.updateMatrixWorld(true);
   const bb=new THREE.Box3().setFromObject(root); const h=Math.max(0.01,bb.max.y-bb.min.y);
-  RIGPROTO[f]={root,sc:1.68/h};
+  RIGPROTO[f]={root,sc:1.68/h,rawH:h};
   return RIGPROTO[f];
 }
 function poseRig(root,mode,phase){
@@ -3192,6 +3193,7 @@ async function rigDepartment(roomId){
       if(a.h&&a.h.mesh) a.h.mesh.visible=false;
       if(a.h&&a.h.g) a.h.g.visible=false;
       scene.add(inst);
+      inst.updateMatrixWorld(true);
       poseRig(inst,'sit',i*1.7);
       a.rig=inst; a.rigPhase=i*1.7;
     }catch(e){ console.warn('rig load failed',e&&e.message); }
