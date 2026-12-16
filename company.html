@@ -1898,9 +1898,8 @@ async function loadBodyProto(){
     let varsLod=[];
     try{
       const lod=await fetchBody(BODY_LOD_URL);
-      const B=prepBody(lod.geo,A.ref,null);
-      const lmat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85,metalness:0});
-      varsLod=variantsOf(B.geo,B.cls,6,lmat);
+      const B=prepBody(lod.geo,A.ref,mat);
+      varsLod=variantsOf(B.geo,B.cls,6,mkMat());
       console.log('body lod tris',Math.round((B.geo.index?B.geo.index.count:B.geo.attributes.position.count)/3));
     }catch(e){ console.warn('lod body unavailable',e&&e.message); }
     BODYP={geo:A.geo,mat,cls:A.cls,box:A.geo.boundingBox.clone(),vars,varsLod};
