@@ -2984,7 +2984,7 @@ function loop(){
   LODT+=dt; if(LODT>0.4){ LODT=0; updateLod(); }
   for(const a of AGENTS) updateAgent(a,dt,t);
   updateCeo(dt); updateHiring(dt); updateMeetings(dt);
-  if(RIGS.length) updateRigs(t,dt);
+  if(RIGS.length){ RIGT+=dt; updateRigs(RIGT,dt); }
   updateBubbles(); updateLabels();
   renderer.render(scene,camera);
 }
@@ -3268,6 +3268,7 @@ async function rigDepartment(roomId){
   return {total:RIGS.length,sit:RIGS.filter(r=>r.mode==='sit').length,
           stand:RIGS.filter(r=>r.mode==='stand').length,walk:walkers};
 }
+let RIGT=0;
 function updateRigs(t,dt){
   for(const r of RIGS){
     if(r.mode==='walk'){
@@ -3290,5 +3291,6 @@ window.__cam=(o)=>{ if(!o) return {tx:camState.tx,tz:camState.tz,ty:camState.ty,
   if(o.ty!==undefined) camState.tyTarget=o.ty;
   camState.follow=null; return true; };
 window.__rigDept=(room)=>rigDepartment(room||'eng');
+window.__rigTick=(dt,n)=>{ n=n||1; for(let i=0;i<n;i++){ RIGT+=dt; updateRigs(RIGT,dt); } renderer.render(scene,camera); return +RIGT.toFixed(2); };
 window.__rigs=()=>RIGS.map(r=>({mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2)}));
 </script></body></html>
