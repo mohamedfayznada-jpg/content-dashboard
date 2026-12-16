@@ -1764,7 +1764,7 @@ function buildDeptRoom(r){
       g.fillStyle=(STAGE_BY_ID[k]||{}).color||'#8FB8FF'; g.fillRect(w-520,y,Math.min(420,v*46),22);
       g.fillStyle='#D8D8E2'; g.fillText(((STAGE_BY_ID[k]||{}).ar||k)+' · '+v,w-540,y+18);
     });
-  },cx,1.42,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   cabinet(r.x0+0.85,Z(6.6),1.1,0.5,1.1,PAL.deskPanel);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
   if(!LITE) plant(r.x1-0.7,Z(7.6),0.9);
@@ -1842,7 +1842,7 @@ function buildAccountsRoom(r){
       g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
-  },cx,1.5,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.5,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
 
 /* ---------- غرفة HR ---------- */
@@ -1873,7 +1873,7 @@ function buildHRRoom(r){
       g.fillStyle='#9A9AAC'; g.font='400 22px "Reem Kufi", system-ui'; g.textAlign='left';
       g.fillText(String(x.department||'').slice(0,18),26,y+step-14);
     });
-  },cx+0.1,1.45,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx+0.1,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
 
 /* ---------- غرفة المتعطلات ---------- */
@@ -1901,7 +1901,7 @@ function buildBlockedRoom(r){
       const dep=(APP.model.depts.find(d=>d.id===t.dept)||{});
       g.fillText(String(dep.short||''),x+12,y+56);
     });
-  },cx,1.62,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.62,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   desk(cx,Z(1.9),0xF2555A,0); chair(cx,Z(1.35),Math.PI,0x6A4A4A);
   addSign('متابعة العوائق',0xF2555A,cx,1.56,Z(1.9)-0.02,0,1.35);
 }
@@ -1925,7 +1925,7 @@ function buildLobby(r){
     g.fillText('شركة محمد إبراهيم — خط إنتاج المحتوى',w/2,246);
     g.fillStyle='#8E8EA0'; g.font='400 28px "Reem Kufi", system-ui';
     g.fillText('مقر الشركة · القاهرة',w/2,300);
-  },cx,1.45,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   sofa(cx-1.8,Z(5.6),0,0x6E7891);
   sofa(cx+1.2,Z(5.6),Math.PI,0x6E7891);
   table(cx-0.3,Z(5.6),0.42,0.42,0xB08D63);
@@ -1953,7 +1953,7 @@ function buildMeetRoom(r){
     const mm=meetingState();
     g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 34px "Reem Kufi", system-ui';
     g.fillText(mm.active?'الاجتماع شغّال الآن':'الاجتماع بعد '+mm.left+' دقيقة',w-24,156);
-  },cx,1.42,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
 }
 
@@ -3655,7 +3655,7 @@ function buildTikTokOffice(r){
   desk(cx,Z(2.0),col,0); chair(cx,Z(1.05),Math.PI,0x2F6A70);
   monitor(cx,0.86,Z(2.0)-0.06,Math.PI,0x22333A);
   const bz=r.north?r.z0+0.16:r.z1-0.16;
-  texPanel(3.0,1.3,(g,w,h)=>{
+  texPanel(3.0,1.2,(g,w,h)=>{
     boardTitle(g,w,h,'مكتب تيك توك','#25F4EE','@pixelbrain12 · 1586 متابع');
     const rows2=[
       ['إجمالي المهام',String(tasks.length),'#8FE6B4'],
@@ -3663,16 +3663,18 @@ function buildTikTokOffice(r){
       ['شغال عليه',String(U.pending||0),'#F5C26B'],
       ['متعطّل',String(U.blocked||0),'#FF8A8E']
     ];
-    rows2.forEach((row,i)=>{ const y=112+i*Math.round((h-130)/4);
-      g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,Math.round((h-130)/4)-6);
-      g.fillStyle=row[2]; g.fillRect(w-24,y,6,Math.round((h-130)/4)-6);
-      g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
-      g.fillText(row[0],w-38,y+Math.round((h-130)/4)-20);
-      g.fillStyle=row[2]; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='left';
-      g.fillText(row[1],34,y+Math.round((h-130)/4)-20);
+    const gx=Math.round(w/2), gy=118, ch=Math.round((h-gy-20)/2);
+    rows2.forEach((row,i)=>{
+      const cx2=(i%2)?Math.round(w*0.25):Math.round(w*0.75), cy2=gy+Math.floor(i/2)*ch;
+      g.fillStyle='#1C1C26'; g.fillRect(cx2-gx/2+10,cy2,gx-20,ch-10);
+      g.fillStyle=row[2]; g.fillRect(cx2+gx/2-16,cy2,6,ch-10);
+      g.fillStyle='#CFCFDA'; g.font='500 24px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillText(row[0],cx2+gx/2-28,cy2+42);
+      g.fillStyle=row[2]; g.font='600 46px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillText(row[1],cx2-gx/2+26,cy2+ch-34);
     });
-  },cx,1.52,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
-  cabinet(r.x0+0.55,Z(5.4),1.0,0.48,1.05,PAL.deskPanel);
+  },cx,1.56,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
+  cabinet(r.x0+0.5,Z(1.3),1.0,0.48,1.05,PAL.deskPanel);
   plant(r.x1-0.6,Z(6.2),0.9);
 }
 /* ================= v47: جناح الإنتاج الشرقي — مونتاج ← نشر + قاعة التقارير ================= */
@@ -3698,13 +3700,18 @@ function buildMontageRoom(r){
   const list=(P.mont||[]).slice(0,6);
   const col=0x9B7BFF;
   // بنش مونتاج طويل + شاشتين تايم لاين
-  bx(3.2,0.07,0.78,PAL.deskTop,cx,0.62,Z(2.6));
-  bx(0.06,0.6,0.66,PAL.deskPanel,cx-1.55,0.3,Z(2.6));
-  bx(0.06,0.6,0.66,PAL.deskPanel,cx+1.55,0.3,Z(2.6));
-  chair(cx-0.85,Z(1.66),Math.PI,0x5B4B7A); chair(cx+0.85,Z(1.66),Math.PI,0x5B4B7A);
-  monitor(cx-0.85,0.9,Z(2.6)-0.06,Math.PI,0x2A2A38);
-  monitor(cx+0.85,0.9,Z(2.6)-0.06,Math.PI,0x2A2A38);
-  keyboard(cx-0.85,0.665,Z(2.2),0); keyboard(cx+0.85,0.665,Z(2.2),0);
+  bx(3.2,0.07,0.78,PAL.deskTop,cx,0.62,Z(1.9));
+  bx(0.06,0.6,0.66,PAL.deskPanel,cx-1.55,0.3,Z(1.9));
+  bx(0.06,0.6,0.66,PAL.deskPanel,cx+1.55,0.3,Z(1.9));
+  chair(cx-0.85,Z(1.0),Math.PI,0x5B4B7A); chair(cx+0.85,Z(1.0),Math.PI,0x5B4B7A);
+  monitor(cx-0.85,0.9,Z(1.9)-0.06,Math.PI,0x2A2A38);
+  monitor(cx+0.85,0.9,Z(1.9)-0.06,Math.PI,0x2A2A38);
+  keyboard(cx-0.85,0.665,Z(1.5),0); keyboard(cx+0.85,0.665,Z(1.5),0);
+  // ترابيزة تانية أعمق للفريق
+  bx(2.2,0.06,0.7,PAL.deskTop,cx,0.62,Z(5.4));
+  bx(0.05,0.6,0.6,PAL.deskPanel,cx-1.0,0.3,Z(5.4));
+  bx(0.05,0.6,0.6,PAL.deskPanel,cx+1.0,0.3,Z(5.4));
+  chair(cx-0.6,Z(4.6),Math.PI,0x5B4B7A); chair(cx+0.6,Z(4.6),Math.PI,0x5B4B7A);
   // لوحة الحالة: اللي مستني مونتاج
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(3.0,1.55,(g,w,h)=>{
@@ -3717,11 +3724,11 @@ function buildMontageRoom(r){
     list.forEach((t,i)=>{
       boardRow(g,w,104+i*step,step-6,t.title,
         (t.account&&t.account.name)||'مفيش أكونت',
-        (t.cell&&t.cell.status==='done')?'خلص':'—','#9B7BFF');
+        'مستنية', '#F5C26B');
     });
-  },cx,1.42,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   cabinet(r.x0+0.55,Z(6.4),1.0,0.48,1.05,PAL.deskPanel);
-  bookshelf(r.x1-0.35,Z(5.2),r.north?0:Math.PI,1.1,1.8);
+  plant(r.x1-0.7,Z(1.4),1.0);
 }
 /* ---------- مكتب النشر ---------- */
 function buildPublishLine(r){
@@ -3747,7 +3754,7 @@ function buildPublishLine(r){
         (t.account&&t.account.name)||'',
         isPub?'اتنشر':'مستني', isPub?'#3DD68C':'#F5C26B');
     });
-  },cx,1.45,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   cabinet(r.x0+0.55,Z(5.6),1.0,0.48,1.05,PAL.deskPanel);
   // رف الأصول الجاهزة
   bx(1.6,0.06,0.42,PAL.deskTop,cx+0.9,1.28,Z(6.6));
@@ -3769,19 +3776,18 @@ function buildReportsRoom(r){
       g.fillText('مفيش بيانات',w/2,h/2+16); return; }
     const list=rows.slice(0,7), step=Math.round((h-120)/Math.max(1,list.length));
     list.forEach((x,i)=>{
-      const y=104+i*step;
-      g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,step-6);
-      g.fillStyle='#C9A23F'; g.fillRect(w-24,y,6,step-6);
-      g.fillStyle='#E8E8F0'; g.font='500 24px "Reem Kufi", system-ui'; g.textAlign='right';
-      g.fillText(String(x.name||x.id).slice(0,20),w-38,y+step-16);
-      // شريط التارجت
-      const bw=Math.round((w-260)*Math.min(1,x.pct/100));
-      g.fillStyle='#2A2A34'; g.fillRect(150,y+step-40,w-260,14);
-      g.fillStyle=x.pct>=100?'#3DD68C':'#C9A23F'; g.fillRect(150,y+step-40,bw,14);
-      g.fillStyle='#8FE6B4'; g.font='600 22px "Reem Kufi", system-ui'; g.textAlign='left';
-      g.fillText(x.done+'/'+x.target,30,y+step-16);
+      const y=104+i*step, rh=step-8;
+      g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,rh);
+      g.fillStyle='#C9A23F'; g.fillRect(w-24,y,6,rh);
+      g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillText(String(x.name||x.id).slice(0,18),w-38,y+34);
+      g.fillStyle=x.pct>=100?'#8FE6B4':'#F5C26B'; g.font='600 26px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillText(x.done+'/'+x.target,30,y+34);
+      const bw=Math.round((w-90)*Math.min(1,x.pct/100));
+      g.fillStyle='#2A2A34'; g.fillRect(30,y+rh-24,w-60,12);
+      g.fillStyle=x.pct>=100?'#3DD68C':'#C9A23F'; g.fillRect(30,y+rh-24,bw,12);
     });
-  },cx,1.52,bz+(r.north?0.02:-0.02),r.north?0:Math.PI);
+  },cx,1.52,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   [[cx-2.6,Z(6.2)],[cx+2.6,Z(6.2)]].forEach(([x,z])=>desk(x,z,0xC9A23F,0));
   [[cx-2.6,Z(5.2)],[cx+2.6,Z(5.2)]].forEach(([x,z])=>chair(x,z,Math.PI,0x6A6040));
   cabinet(r.x0+0.6,Z(1.6),1.0,0.48,1.05,PAL.deskPanel);
