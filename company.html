@@ -2715,7 +2715,7 @@ function openDeptReport(deptId){
   h+='<div class="sect"><h3>المتعطّل وسببه ('+blocked.length+')</h3>';
   h+=blocked.length? blocked.slice(0,10).map(t=>'<div class="item" style="border-color:var(--bad)44;background:rgba(242,85,90,.07)">'
       +'<div class="t">'+esc(t.title)+'</div><div class="m">'+esc(t.account?t.account.name:'')
-      +(t.cell&&t.cell.blocker?' · السبب: '+esc(t.cell.blocker):' · السبب: مش مسجّل')
+      +(t.cell&&t.cell.blocker?' · سبب التعطيل: '+esc(t.cell.blocker):' · سبب التعطيل: مش مسجّل')
       +' · آخر تحديث: '+(t.cell&&t.cell.updated_at?fmtStamp(t.cell.updated_at):'مش متاح')+'</div></div>').join('')
     : '<div class="empty2">مفيش مهام متعطلة في القسم ده</div>';
   h+='</div>';
@@ -3295,8 +3295,10 @@ async function rigDepartment(roomId){
   let walkers=0;
   let pool=[];
   try{ pool=(typeof deptTasksOf==='function'?deptTasksOf(roomId):[]).slice(); }catch(e){ pool=[]; }
+  const RIGNAMES=['أحمد','محمود','كريم','مصطفى','طارق','يوسف','شريف','هشام'];
   for(let i=0;i<n;i++){
     const a=pick[i];
+    if(RIGNAMES[i]){ a.name=RIGNAMES[i]; a.short=RIGNAMES[i]; }
     const tk=pool.length?pool[i%pool.length]:null;
     const st=tk?tk.status:null;
     const mode = (st==='blocked')?'stand':(i<nSit?'sit':'stand');   // المشي متأجل لحد ما الوضعية تتعاير
@@ -3323,7 +3325,7 @@ async function rigDepartment(roomId){
       if(mode==='sit'){ inst.position.set(hx,0,hz); inst.rotation.y=face; }
       else if(mode==='stand'){
         const ddx=cx-hx, ddz=cz-hz, dl=Math.hypot(ddx,ddz)||1;
-        inst.position.set(hx+ddx/dl*0.45,0,hz+ddz/dl*0.45);
+        inst.position.set(hx+ddx/dl*0.95,0,hz+ddz/dl*0.95);
         inst.rotation.y=Math.atan2(-ddx/dl,-ddz/dl); }
       else { inst.position.set(cx-1.8,0,cz); inst.rotation.y=Math.PI/2; }
       if(a.h&&a.h.mesh) a.h.mesh.visible=false;
