@@ -1552,6 +1552,7 @@ function stageH(){ const el=$('#stage'); return el?el.clientHeight:window.innerH
 
 /* ===== بناء الفريق ===== */
 function buildTeam(){
+  const SMALL=window.innerWidth/window.innerHeight<0.85;
   const M=APP.model;
   // مديرو الأقسام + المنفذين
   ROOMS.filter(r=>r.kind==='dept').forEach(r=>{
@@ -1561,7 +1562,7 @@ function buildTeam(){
     const execs=u.people.filter(p=>p.kind==='exec');
     const shirt=new THREE.Color(r.color).lerp(new THREE.Color(0xF2F2F4),0.55).getHex();
     if(mgr) addAgent({id:mgr.id,name:mgr.name,short:u.short,color:r.color,kind:'manager',room:r.id,
-      seat:{x:r.cx,z:Z(1.45)},face:r.north?Math.PI:0,seated:true,label:true,labelText:u.short,
+      seat:{x:r.cx,z:Z(1.45)},face:r.north?Math.PI:0,seated:true,label:!SMALL,labelText:u.short,
       shirt:new THREE.Color(r.color).lerp(new THREE.Color(0x2A2E3A),0.35).getHex(),suit:0x2C3040,
       why:'قاعد على مكتبه بيراجع مهام القسم'});
     execs.forEach((p,i)=>{
@@ -1578,7 +1579,7 @@ function buildTeam(){
     const fp=flowU&&flowU.manager;
     if(fp) addAgent({id:fp.id,name:fp.name,short:'الأرصدة',color:'#5AC8FA',kind:'special',room:'accounts',
       seat:{x:accRoom.cx,z:accRoom.doorZ+(accRoom.north?-1.35:1.35)},face:accRoom.north?Math.PI:0,seated:true,
-      label:true,labelText:'مدير الأرصدة',shirt:0x2F6E86,suit:0x24384A,
+      label:!SMALL,labelText:'مدير الأرصدة',shirt:0x2F6E86,suit:0x24384A,
       why:'بيراجع أرصدة الأكونتات الثمانية'});
     ACCOUNT_SEATS.forEach((st,i)=>{
       const id='acc-'+i;
@@ -1596,7 +1597,7 @@ function buildTeam(){
     const hp=hrU&&hrU.manager;
     if(hp) addAgent({id:hp.id,name:hp.name,short:'التوظيف',color:'#F5C542',kind:'special',room:'hr',
       seat:{x:hrRoom.cx-1.4,z:hrRoom.doorZ+(hrRoom.north?-1.45:1.45)},face:hrRoom.north?Math.PI:0,seated:true,
-      label:true,labelText:'HR — التوظيف',shirt:0xE8C766,suit:0x3A3320,
+      label:!SMALL,labelText:'HR — التوظيف',shirt:0xE8C766,suit:0x3A3320,
       why:'بيقرا جدول التعيينات ويوزّع النماذج على الأقسام'});
   }
   // مدير الشركة: محمد
@@ -1800,13 +1801,13 @@ function openAccountPanel(st){
 function placeCamera(){
   const r=camState.r, pol=camState.pol, az=camState.az;
   camera.position.set(camState.tx+r*Math.cos(pol)*Math.sin(az), r*Math.sin(pol)+0.8, camState.tz+r*Math.cos(pol)*Math.cos(az));
-  camera.lookAt(camState.tx,1.1,camState.tz);
+  camera.lookAt(camState.tx,0.35,camState.tz);
 }
 function fitCamera(){
   const portrait=window.innerWidth/window.innerHeight<0.85;
   camState.az=portrait?1.15:-0.66;
   camState.pol=portrait?0.8:0.82;
-  camState.r=camState.rTarget=portrait?48:45;
+  camState.r=camState.rTarget=portrait?46:47;
   camState.tx=0; camState.tz=0;
   placeCamera();
 }
