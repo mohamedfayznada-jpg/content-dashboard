@@ -1,0 +1,58 @@
+"""يعيد بناء accounts/tasks في matrix.json من Supabase (مصدر الحقيقة) مع الحفاظ على published/targets/notes.
+الاستخدام: python3 scripts/refresh_matrix.py
+"""
+import json, os, sys, datetime, urllib.request
+
+SB = "https://vfxuclytapxjgxgbnprp.supabase.co"
+SECRETS = "/tmp/.secrets/sb_keys.json"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MATRIX = os.path.join(ROOT, "matrix.json")
+
+
+def get(path):
+    k = json.load(open(SECRETS, encoding="utf-8"))["service_role"]
+    r = urllib.request.Request(SB + "/rest/v1/" + path,
+                               headers={"apikey": k, "Authorization": "Bearer " + k})
+    return json.load(urllib.request.urlopen(r, timeout=25))
+
+
+def main():
+    m = json.load(open(MATRIX, encoding="utf-8"))
+    today = m.get("date") or datetime.date.today().isoformat()
+    accs = get("accounts?select=id,name,platform,section,url,position&order=position.asc")
+    tasks = get("tasks?select=id,account_id,title,type,active,position&order=position.asc")
+    cells = get("task_cells?select=task_id,status,blocker,scheduled_label,scheduled_at,url&day=eq." + today)
+    cby = {c["task_id"]: c for c in cells}
+
+    out = []
+    for a in accs:
+        ts = []
+        for t in [x for x in tasks if x["account_id"] == a["id"] and x.get("active") is not False]:
+            c = cby.get(t["id"], {})
+            st = c.get("status") or "pending"
+            ts.append({
+                "title": t["title"], "type": t.get("type"),
+                "done": st == "done", "url": c.get("url"),
+                "content_id": t["id"], "id": t["id"],
+                "status": st,
+                "scheduled_at": c.get("scheduled_label") or c.get("scheduled_at"),
+                "blocker": c.get("blocker"),
+                "link": c.get("url"),
+            })
+        if not ts:
+            continue
+        out.append({"id": a["id"], "name": a["name"], "platform": a.get("platform"),
+                    "section": a.get("section"), "url": a.get("url"), "tasks": ts})
+    m["accounts"] = out
+    m["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    json.dump(m, open(MATRIX, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    n = sum(len(a["tasks"]) for a in out)
+    print("accounts", len(out), "tasks", n)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print("refresh fail", e, file=sys.stderr)
+        sys.exit(1)

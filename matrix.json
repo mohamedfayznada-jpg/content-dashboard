@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T21:00:16+00:00",
+  "updated_at": "2026-12-16T22:07:06+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -261,8 +261,7 @@
           "blocker": null,
           "link": null
         }
-      ],
-      "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
+      ]
     },
     {
       "id": "yt-lise",
@@ -343,8 +342,7 @@
           "blocker": null,
           "link": null
         }
-      ],
-      "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
+      ]
     },
     {
       "id": "yt-athar",
@@ -364,235 +362,6 @@
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/87HkjQ5oLj0"
-        }
-      ],
-      "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
-    },
-    {
-      "id": "tt-kids",
-      "name": "قناة الأطفال",
-      "platform": "تيك توك",
-      "section": "تيك توك",
-      "url": null,
-      "tasks": [
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-6",
-          "id": "tt-kids-6",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        }
-      ]
-    },
-    {
-      "id": "tt-horror",
-      "name": "قناة الرعب",
-      "platform": "تيك توك",
-      "section": "تيك توك",
-      "url": null,
-      "tasks": [
-        {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "ريل القصة الحقيقية",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-2",
-          "id": "tt-horror-2",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-3",
-          "id": "tt-horror-3",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
-        }
-      ]
-    },
-    {
-      "id": "tt-datum",
-      "name": "المنتج الهندسي",
-      "platform": "تيك توك",
-      "section": "تيك توك",
-      "url": null,
-      "tasks": [
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-          "link": null
-        },
-        {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "الدخول على تيك توك متعطّل — مش قادر أرفع",
-          "link": null
-        }
-      ]
-    },
-    {
-      "id": "tt-athar",
-      "name": "ريل «أثر باقي»",
-      "platform": "تيك توك",
-      "section": "تيك توك",
-      "url": null,
-      "tasks": [
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "blocked",
-          "scheduled_at": null,
-          "blocker": "حساب تيك توك لسه مش متعمل",
-          "link": null
         }
       ]
     },
@@ -636,6 +405,207 @@
           "id": "wird-daily-3",
           "status": "pending",
           "scheduled_at": "٩:٣٠ ص",
+          "blocker": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "tt-pixelbrain12",
+      "name": "@pixelbrain12",
+      "platform": "تيك توك",
+      "section": "تيك توك",
+      "url": null,
+      "tasks": [
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-6",
+          "id": "tt-kids-6",
+          "status": "pending",
+          "scheduled_at": null,
           "blocker": null,
           "link": null
         }
