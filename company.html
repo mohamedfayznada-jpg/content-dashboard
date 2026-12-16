@@ -3238,9 +3238,9 @@ function poseRig(root,mode,phase,anim){
     const s=Math.sin(ph*1.25), s2=Math.sin(ph*1.25+1.1);
     if(tL) tL.rotation.z=-0.06; if(tR) tR.rotation.z=0.06;
     if(cL) cL.rotation.z=0.05;  if(cR) cR.rotation.z=0.05;
-    if(aL){ aL.rotation.z=-0.10; aL.rotation.x=1.25+s*0.03; }
-    if(aR){ aR.rotation.z=-0.10; aR.rotation.x=-1.25-s*0.03; }
-    if(fL){ fL.rotation.z=-0.10; fL.rotation.x=0.12; } if(fR){ fR.rotation.z=-0.10; fR.rotation.x=-0.12; }
+    if(aL){ aL.rotation.x=1.22+s*0.02; aL.rotation.z=-0.12; }
+    if(aR){ aR.rotation.x=-1.22-s*0.02; aR.rotation.z=-0.12; }
+    if(fL){ fL.rotation.z=-0.18; fL.rotation.x=0; } if(fR){ fR.rotation.z=-0.18; fR.rotation.x=0; }
     if(sp1) sp1.rotation.x=s*0.02;
     if(head){ head.rotation.y=Math.sin(ph*0.33)*0.26; head.rotation.x=s2*0.03; }
   }else{
