@@ -1751,7 +1751,7 @@ function buildDeptRoom(r){
     g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#'+new THREE.Color(col).getHexString(); g.fillRect(0,0,w,10);
     g.fillStyle='#F4F1EA'; g.font='600 39px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText(d.name,w-28,64);
+    g.fillText(d.name,w-28,56);
     g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
     g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,116);
     const st=u.stages||{}; const keys=Object.keys(st);
@@ -1831,7 +1831,7 @@ function buildAccountsRoom(r){
     rows.forEach((f,i)=>{
       const y=76+i*step;
       const bal=Number(f.balance||0), low=bal<=0;
-      const handle=String(f.email||'').split('@')[0];
+      const handle=String(f.email||'').split('@')[0].slice(0,17);
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
       g.fillStyle=low?'#F2555A':'#5AC8FA'; g.fillRect(w-26,y,6,step-8);
       g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
