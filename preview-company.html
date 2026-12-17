@@ -3287,17 +3287,8 @@ function focusRoom(id){
   const isAcc=id==='accounts';
   const bt=Math.max(3.2, r.d-1.1);
   const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
-  let accR=3.05;
-  if(isAcc && typeof camera!=='undefined' && camera){
-    const stEl=document.getElementById('stage');
-    const stH=Math.max(120,(stEl?stEl.clientHeight:window.innerHeight*0.5));
-    const aspect=window.innerWidth/stH;
-    const wantFov = aspect<1.1 ? 74 : 42;   /* عدسة واسعة على الموبايل عشان لوحة ٣ أمتار تدخل كاملة */
-    if(camera.fov!==wantFov){ camera.fov=wantFov; camera.updateProjectionMatrix(); }
-    const fov=camera.fov*Math.PI/180;
-    const hfov=2*Math.atan(Math.tan(fov/2)*aspect);
-    accR=Math.max(2.2,(3.05*1.18/2)/Math.tan(hfov/2));
-  } else if(typeof camera!=='undefined' && camera && camera.fov!==42){ camera.fov=42; camera.updateProjectionMatrix(); }
+  const accR=3.05;
+  if(typeof camera!=='undefined' && camera && camera.fov!==42){ camera.fov=42; camera.updateProjectionMatrix(); }
   const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-accR):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.66:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
@@ -3306,11 +3297,36 @@ function focusRoom(id){
   camState.az=Math.atan2(dx,dz);
   camState.pol=Math.asin(Math.max(0.06,Math.min(0.85,(camY-0.8)/rr)));
   placeCamera();
-  try{ if(window.innerWidth<900){ document.body.classList.add('zoom3d'); setTimeout(onResize,60); } }catch(e){}
+  try{ if(window.innerWidth<900){ document.body.classList.add('zoom3d'); setTimeout(onResize,60); if(id==='accounts') setTimeout(showAccList,120); } }catch(e){}
   closeReports();
   const pnl=document.getElementById('panel'); if(pnl) pnl.classList.remove('on');
   const sc=document.getElementById('scrim'); if(sc) sc.classList.remove('on');
 }
+/* ---------- على الموبايل: قائمة الأرصدة المقروءة فوق المشهد ---------- */
+function showAccList(){
+  let box=document.getElementById('acclist');
+  if(!box){
+    box=document.createElement('div'); box.id='acclist';
+    box.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:2147480000;direction:rtl;'
+      +'background:#fff;border:1px solid #E5E0D6;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22);'
+      +'font-family:inherit;max-height:46vh;overflow:auto;display:none';
+    document.body.appendChild(box);
+  }
+  const rows=(typeof ACCOUNT_SEATS!=='undefined'?ACCOUNT_SEATS:[]).slice()
+    .sort(function(a,b){ const A=(a.balance===null?1e9:a.balance), B=(b.balance===null?1e9:b.balance); return A-B; });
+  let h='<div style="position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid #EFEAE0;display:flex;justify-content:space-between;align-items:center">'
+    +'<b style="font-size:13px">أرصدة Flow — '+rows.length+' أكونت</b>'
+    +'<button id="accclose" style="font-family:inherit;font-size:12px;font-weight:700;background:#1C1C1E;color:#fff;border:0;border-radius:999px;padding:5px 12px">قفل</button></div>';
+  rows.forEach(function(r){
+    const low=(r.balance!==null&&r.balance<=0);
+    h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #F4F1EA;font-size:13px">'
+      +'<span style="font-weight:600;direction:ltr;unicode-bidi:plaintext">'+String(r.handle).replace(/[<>&]/g,'')+'</span>'
+      +'<span style="font-weight:700;color:'+(low?'#B3261E':'#1B7A3D')+'">'+(r.balance===null?'مفيش قراءة':(r.balance+' وحدة'))+'</span></div>';
+  });
+  box.innerHTML=h; box.style.display='block';
+  const c=document.getElementById('accclose'); if(c) c.onclick=function(){ box.style.display='none'; };
+}
+
 /* ---------- الأزرار ---------- */
 function wireNewUI(){
   const t=document.getElementById('btn-pipe'); if(t) t.onclick=openPipelinePanel;
