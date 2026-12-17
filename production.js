@@ -382,17 +382,24 @@ function hhmm(iso) {
   } catch (e) { return ''; }
 }
 
+function pickAccount(min) {
+  return P.accounts.find(a => (a.balance - (P.spent[a.alias] || 0)) >= min) || null;
+}
 function activeBar() {
-  if (!P.accounts.length) return '<div class="paccbar"><div><span class="plabel">الأكونت النشط</span><b>مفيش أكونت متاح</b></div></div>';
-  const cur = P.accounts.find(a => a.alias === P.active);
-  const left = cur ? cur.balance - (P.spent[cur.alias] || 0) : null;
-  const opts = P.accounts.map(a => '<option value="' + esc(a.alias) + '"' + (a.alias === P.active ? ' selected' : '') + '>' + esc(a.alias) + ' — ' + (a.balance - (P.spent[a.alias] || 0)) + '</option>').join('');
-  return '<div class="paccbar">' +
-    '<div class="pact"><span class="plabel">الأكونت النشط دلوقتي</span>' +
-    (cur ? '<b>' + esc(cur.alias) + '</b><span class="pbal ' + (left >= 10 ? 'ok' : 'bad') + '">فاضل ' + left + ' كريدت</span>' : '<b>مفيش أكونت مفتوح</b>') +
-    '</div>' +
-    '<select id="pActive" class="pactsel"><option value="">— اختار أكونت —</option>' + opts + '</select>' +
-    '</div>';
+  if (!P.accounts.length) return '<div class="paccbar"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أرصدة متاحة — دوس «تحديث»</b></div></div>';
+  const need = 50;
+  const chosen = pickAccount(need);
+  if (!chosen) {
+    const list = P.accounts.map(a => a.alias + ' ' + (a.balance - (P.spent[a.alias] || 0))).join(' · ');
+    return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أكونت فيه ' + need + ' كريدت</b>' +
+      '<span class="pbal bad">' + esc(list) + '</span></div>' +
+      '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div>';
+  }
+  P.active = chosen.alias;
+  const left = chosen.balance - (P.spent[chosen.alias] || 0);
+  return '<div class="paccbar"><div class="pact"><span class="plabel">الأكونت النشط (اتختار لوحده)</span>' +
+    '<b>' + esc(chosen.alias) + '</b><span class="pbal ok">الرصيد ' + left + ' كريدت</span>' +
+    '<span class="pwhy">أول أكونت فيه ' + need + ' كريدت كاملة</span></div></div>';
 }
 
 function nextLocked(n) {
@@ -559,8 +566,8 @@ function bindProduction() {
     sheetImg.onload = () => { P.sheetBroken = false; };
   }
 
-  $('#pRefresh') && $('#pRefresh').addEventListener('click', async () => {
-    const btn = $('#pRefresh');
+  $$('#pRefresh,#pRefresh2').forEach(rb => rb.addEventListener('click', async () => {
+    const btn = rb;
     const y = window.scrollY;
     if (btn) { btn.disabled = true; btn.textContent = 'بيحدّث…'; }
     try {
@@ -574,25 +581,7 @@ function bindProduction() {
       showToast('مش قادر أجيب الأرصدة — جرّب تاني', 'bad');
       if (btn) { btn.disabled = false; btn.textContent = 'تحديث'; }
     }
-  });
-
-  $('#pActive') && $('#pActive').addEventListener('change', async e => {
-    const next = e.target.value || null;
-    const prev = P.active;
-    if (!next) { e.target.value = prev || ''; return; }
-    const apply = async () => {
-      P.active = next;
-      try { await pPut([{ key: 'production:active', value: { alias: next } }]); } catch (err) { }
-      renderProduction();
-      showToast('الأكونت النشط بقى ' + next, 'ok');
-    };
-    if (prev && prev !== next) {
-      e.target.value = prev;
-      askInline('الأكونت ' + prev + ' لسه شغال — تقفله وتفتح ' + next + '؟', 'أكّد التبديل', apply);
-      return;
-    }
-    apply();
-  });
+  }));
 
   $('#pChar') && $('#pChar').addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0];
@@ -628,17 +617,24 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    if (!P.active) { showToast('مفيش أكونت مفتوح — اختار الأكونت من الشريط فوق', 'bad'); return; }
-    const acc = P.accounts.find(a => a.alias === P.active);
-    if (!acc) { showToast('الأكونت النشط مش موجود في الأرصدة — اضغط «تحديث»', 'bad'); return; }
+    b.disabled = true; b.textContent = 'بيتأكد من الأرصدة…';
+    try {
+      const rows = await pGet('flow_public?select=alias,balance,read_at&order=alias');
+      P.accounts = rows.map(r => ({ alias: r.alias, balance: Number(r.balance || 0), read_at: r.read_at }));
+      P.readAt = rows.reduce((m, r) => (!m || (r.read_at || '') > m) ? (r.read_at || '') : m, '');
+    } catch (e) { showToast('مش قادر أتأكد من الأرصدة — جرّب تاني', 'bad'); b.disabled = false; b.textContent = 'ولّد المشهد ' + n; return; }
+    const prev = P.active;
+    const acc = pickAccount(10);
+    if (!acc) { renderProduction(); showToast('مفيش أكونت فيه ١٠ كريدت متاحين — حدّث الأرصدة', 'bad'); return; }
+    if (prev && prev !== acc.alias) (P.log = P.log || []).push({ at: new Date().toISOString(), msg: 'اتنقل من ' + prev + ' لـ ' + acc.alias + ' لأن ' + prev + ' مبقى فيه ١٠ كريدت' });
+    P.active = acc.alias;
     const left = acc.balance - (P.spent[acc.alias] || 0);
-    if (left < 10) { showToast('الأكونت ' + acc.alias + ' خلص كريدت — اقفله وافتح واحد تاني', 'bad'); return; }
     P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
     s.account = acc.alias; s.done = true;
     try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]); } catch (e) { }
     await saveEpisode();
     renderProduction();
-    showToast('المشهد ' + n + ' اتولّد على ' + acc.alias + ' — اتخصم ١٠ كريدت، فاضل ' + (acc.balance - P.spent[acc.alias]) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
+    showToast('المشهد ' + n + ' اتولّد على ' + acc.alias + ' — اتخصم ١٠، فاضل ' + (left - 10) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
   }));
 
 }

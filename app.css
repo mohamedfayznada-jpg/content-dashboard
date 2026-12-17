@@ -253,3 +253,7 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
   .paccbar .pact{width:100%}
   .pactsel{width:100%;max-width:none;margin-top:6px}
 }
+
+.paccbar .pwhy{font-size:10.5px;color:#7A797F}
+.paccbar.paccbad{background:#FBF1EF;border-color:rgba(192,57,43,.35)}
+.paccbar.paccbad b{color:#8E2B20}
