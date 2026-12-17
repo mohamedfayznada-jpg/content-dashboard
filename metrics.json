@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:09:49+00:00",
+  "updated_at": "2026-12-17T05:40:37+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 27,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -22,7 +22,7 @@
       "views": 507,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -31,10 +31,10 @@
       "url": "https://youtube.com/shorts/87HkjQ5oLj0",
       "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
       "published": "2026-12-15T16:30:01+00:00",
-      "views": 1053,
+      "views": 1054,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     }
   },
@@ -44,23 +44,23 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1623,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 3434,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "views_total": 3369,
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 5,
-      "views_total": 2106,
-      "fetched_at": "2026-12-17T05:09:49+00:00",
+      "views_total": 2110,
+      "fetched_at": "2026-12-17T05:40:37+00:00",
       "source": "youtube-rss"
     }
   },
