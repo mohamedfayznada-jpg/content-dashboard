@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:49:03+00:00",
+  "updated_at": "2026-12-17T11:24:26+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 27,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -19,10 +19,10 @@
       "url": "https://youtube.com/shorts/Heb1zbg3g6I",
       "title": "الألوان للأطفال | الكتكوت بيلوّن الدنيا",
       "published": "2026-12-15T13:13:30+00:00",
-      "views": 507,
+      "views": 515,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -31,10 +31,10 @@
       "url": "https://youtube.com/shorts/87HkjQ5oLj0",
       "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
       "published": "2026-12-15T16:30:01+00:00",
-      "views": 1301,
+      "views": 1302,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     }
   },
@@ -43,24 +43,24 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 1628,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "views_total": 1627,
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 3369,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "views_total": 3502,
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 5,
-      "views_total": 2358,
-      "fetched_at": "2026-12-17T10:49:03+00:00",
+      "views_total": 2360,
+      "fetched_at": "2026-12-17T11:24:26+00:00",
       "source": "youtube-rss"
     }
   },
