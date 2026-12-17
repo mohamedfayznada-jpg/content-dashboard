@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:13:04+00:00",
+  "updated_at": "2026-12-17T07:14:30+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -22,7 +22,7 @@
       "views": 507,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T05:40:37+00:00",
+      "fetched_at": "2026-12-17T07:14:30+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -44,7 +44,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-17T07:13:04+00:00",
+      "fetched_at": "2026-12-17T07:14:30+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -52,18 +52,20 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
       "views_total": 3380,
-      "fetched_at": "2026-12-17T07:13:04+00:00",
+      "fetched_at": "2026-12-17T07:14:30+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 5,
-      "views_total": 2357,
-      "fetched_at": "2026-12-17T07:13:04+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-17T07:14:30+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [],
+  "fresh": [
+    "yt-lise-2"
+  ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }

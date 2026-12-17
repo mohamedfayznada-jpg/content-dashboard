@@ -25,20 +25,28 @@ def main():
     cby = {c["task_id"]: c for c in cells}
 
     old_by = {a.get("id"): a for a in (m.get("accounts") or [])}
+    # رابط الفيديو مش مخزّن في Supabase (جدول tasks مفيهوش url)، فبنحافظ عليه من النسخة القديمة
+    old_tasks = {}
+    for a in (m.get("accounts") or []):
+        for t in a.get("tasks", []):
+            if t.get("id"):
+                old_tasks[t["id"]] = t
     out = []
     for a in accs:
         ts = []
         for t in [x for x in tasks if x["account_id"] == a["id"] and x.get("active") is not False]:
             c = cby.get(t["id"], {})
             st = c.get("status") or "pending"
+            ot = old_tasks.get(t["id"], {})
             ts.append({
                 "title": t["title"], "type": t.get("type"),
-                "done": st == "done", "url": c.get("url"),
+                "done": st == "done",
+                "url": c.get("url") or ot.get("url"),
                 "content_id": t["id"], "id": t["id"],
                 "status": st,
-                "scheduled_at": c.get("scheduled_label") or c.get("scheduled_at"),
+                "scheduled_at": c.get("scheduled_label") or c.get("scheduled_at") or ot.get("scheduled_at"),
                 "blocker": c.get("blocker"),
-                "link": c.get("url"),
+                "link": c.get("url") or ot.get("link"),
             })
         if not ts:
             continue
