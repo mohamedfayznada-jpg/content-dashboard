@@ -366,13 +366,6 @@ async function loadMedia() {
       if (h.ok) P.media.storyboard = { url: auto + '?v=' + Date.now(), auto: true };
     } catch (e) { }
   }
-  /* تسليمات الحلقة: هل الحلقة دي اتسلمت وظهرت في صفحة التسليمات؟ */
-  P.delivery = null;
-  try {
-    const dm = await fetch('./deliveries/index.json?x=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
-    const want = (P.series || '') + '-' + P.ep;
-    P.delivery = ((dm && dm.episodes) || []).find(function (e) { return e.id === want; }) || null;
-  } catch (e) { }
 }
 
 async function loadSheet() {
@@ -717,7 +710,7 @@ function renderProduction() {
       '</div>';
 
     /* ٤ج) التسليم — بينتقل لوحده لصفحة التسليمات وللمهام */
-    if (fUrl || P.delivery) {
+    if (fUrl) {
       html += '<div class="sec"><h2>٤) التسليم</h2><span class="small">بيمشي لوحده</span></div>' +
         '<div class="card acc" style="padding:14px">' +
         '<p class="hint">الفيديو والغلاف والكابشن في مكان واحد على صفحة التسليمات بزرار تحميل ونسخ، والتسليم ظاهر في مهام النهاردة بلينكه — مفيش حاجة تتنقل بإيدك.</p>' +
@@ -925,7 +918,7 @@ function refreshScene(n) {
   const chkBox = box.querySelector('.chk');
   if (chkBox) chkBox.outerHTML = checksHTML(chk);
   const btn = box.querySelector('.pGen');
-  const ok = chk.every(c => c.ok);
+  const ok = chk.every(c => c.state === 'ok');
   if (btn) btn.disabled = !ok;
   const cnt = box.querySelector('.cnt');
   if (cnt) cnt.textContent = ok ? 'جاهز' : 'مقفول';
