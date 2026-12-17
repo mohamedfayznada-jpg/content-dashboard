@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "updated_at": "2026-12-17T21:02:30+00:00",
+  "date": "2026-12-18",
+  "updated_at": "2026-12-17T22:08:08+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -572,6 +572,13 @@
   ],
   "published": [
     {
+      "title": "ورشة نون: حلقة الصوف 🧶 | من الصوف للبلوفر | قصص أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/uyrVFMwoE5w",
+      "content_id": null,
+      "date": "2026-12-18"
+    },
+    {
       "title": "المكنة تعطلت؟ التدهور القسري هو اللي بياكل مكنتك | الصيانة الذاتية",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/ej1jOoQTy24",
@@ -832,8 +839,8 @@
     }
   ],
   "prev": {
-    "date": "2026-12-16",
-    "total": 44,
-    "done": 7
+    "date": "2026-12-17",
+    "total": 41,
+    "done": 0
   }
 }
