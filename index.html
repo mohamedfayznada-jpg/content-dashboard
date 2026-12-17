@@ -248,6 +248,28 @@ function render(){
   [...$('#tabs').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
   const main=$('#main');
   if(view==='tasks'){
+    /* لو فيه شغل مسجّل للنهاردة: اعرضه هو — مش الـ٤١ خانة العامة اللي كلها «لم يتم» */
+    const cit=(state.content||[]).slice();
+    if(cit.length){
+      $('#chips').innerHTML='';
+      const g2={}; cit.forEach(x=>{ const g=(x.platform||'—').split('·')[0].trim(); (g2[g]=g2[g]||[]).push(x); });
+      let h='';
+      Object.keys(g2).forEach(g=>{
+        h+='<div class="sec"><h2>'+esc(g)+'</h2><span class="ln"></span></div><div class="grid">'+
+          g2[g].map(x=>{
+            const st=x.status||'pending';
+            const bad=(st==='failed'||st==='blocked');
+            const cls=st==='done'?'done':bad?'blocked':st==='scheduled'?'scheduled':'';
+            const col=st==='done'?'#3DD68C':bad?'#F2555A':st==='scheduled'?'#F5C542':'#4A4A55';
+            const lbl=st==='done'?'تم':bad?'واقفة':st==='scheduled'?'مجدولة':'مستنية';
+            return '<div class="tile '+cls+'"><div class="h"><span class="d" style="background:'+col+'"></span><span class="t">'+esc(x.title||'')+'</span></div>'+
+              '<div class="f"><span>'+lbl+' · '+esc(x.time||'')+(x.reason?' · '+esc(x.reason):'')+'</span>'+
+              (x.url?'<a class="n" href="'+esc(x.url)+'" target="_blank" rel="noopener">افتح</a>':'')+'</div></div>';
+          }).join('')+'</div>';
+      });
+      main.innerHTML=h;
+      return;
+    }
     $('#chips').innerHTML='<span class="chip'+(filterAcc?'':' on')+'" data-acc="">كل الحسابات</span>'+m.accounts.map(a=>'<span class="chip'+(filterAcc===a.id?' on':'')+'" data-acc="'+esc(a.id)+'">'+esc(a.name)+'</span>').join('');
     $('#chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ filterAcc=c.dataset.acc||null; render(); });
     let html='';
