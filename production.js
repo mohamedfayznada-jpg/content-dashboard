@@ -459,7 +459,7 @@ function hhmm(iso) {
   } catch (e) { return ''; }
 }
 
-const FRESH_MIN = 20;
+const FRESH_MIN = 60;
 function ageMin(a) {
   if (!a || !a.read_at) return Infinity;
   const d = new Date(a.read_at).getTime();
