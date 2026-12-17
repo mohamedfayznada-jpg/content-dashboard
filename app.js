@@ -384,8 +384,10 @@ function renderBalances(){
     catch(e){ btn.disabled=false; btn.textContent=old; const s=$('#pFlowStamp'); if(s) s.textContent='مش قادر أجيب الأرصدة — جرّب تاني'; }
   });
 }
+let __cellsAt=0;
 async function loadCells(){
   const day=dayStr();
+  __cellsAt=Date.now();
   const r=await fetch(SB_URL+'/rest/v1/task_cells?select=task_id,status,scheduled_at,scheduled_label,blocker,url,done_at,updated_at&day=eq.'+day,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
   if(!r.ok) throw new Error('cells '+r.status);
   const rows=await r.json();
@@ -410,6 +412,7 @@ function startTasksLive(){
 }
 document.addEventListener('visibilitychange',async()=>{
   if(document.hidden||document.body.dataset.page!=='tasks') return;
+  if(Date.now()-__cellsAt<5000) return;   /* لسه محمّلين من شوية — مفيش داعي لطلب تاني */
   const y=window.scrollY;
   try{ await loadCells(); renderTasks(); window.scrollTo(0,y); }catch(e){}
 });
