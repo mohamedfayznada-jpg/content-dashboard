@@ -169,6 +169,13 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
 }
 @media(max-width:899px){.chips{display:none}}
 @media(min-width:900px){#moblist{display:none}}
+@media(max-width:899px){
+  body.zoom3d .tools{display:none}
+  body.zoom3d .kpis{display:none}
+  body.zoom3d #moblist{display:none}
+  body.zoom3d footer .chips{display:none}
+  body.zoom3d #stage{min-height:56vh}
+}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
 /* ---------- v31: mobile fit (390 / 473) ---------- */
 html{overflow-x:hidden;max-width:100%}
@@ -3287,6 +3294,7 @@ function focusRoom(id){
   camState.az=Math.atan2(dx,dz);
   camState.pol=Math.asin(Math.max(0.06,Math.min(0.85,(camY-0.8)/rr)));
   placeCamera();
+  try{ if(window.innerWidth<900){ document.body.classList.add('zoom3d'); setTimeout(onResize,60); } }catch(e){}
   closeReports();
   const pnl=document.getElementById('panel'); if(pnl) pnl.classList.remove('on');
   const sc=document.getElementById('scrim'); if(sc) sc.classList.remove('on');
@@ -3425,7 +3433,7 @@ function bindInput(){
       else if(k==='rotr') camState.az-=0.22;
       else if(k==='zin') camState.rTarget=clampR(camState.rTarget*0.8);
       else if(k==='zout') camState.rTarget=clampR(camState.rTarget*1.25);
-      else if(k==='home') homeView();
+      else if(k==='home'){ if(document.body.classList.contains('zoom3d')){ document.body.classList.remove('zoom3d'); setTimeout(onResize,60); } homeView(); }
     };
     navEl.addEventListener('click',e=>{ const b=e.target.closest('button[data-nav]'); if(b) act(b.dataset.nav); });
     navEl.addEventListener('touchend',e=>{ const b=e.target.closest('button[data-nav]'); if(b){ e.preventDefault(); act(b.dataset.nav); } },{passive:false});
