@@ -1971,9 +1971,9 @@ function buildHRRoom(r){
       g.fillStyle=act?'rgba(61,214,140,.14)':'rgba(255,255,255,.045)'; g.fillRect(16,y,w-32,step-4);
       g.fillStyle=act?'#3DD68C':'#F5C542'; g.fillRect(w-22,y,5,step-4);
       g.fillStyle='#EDEDF4'; g.font='500 23px "Lemonada", system-ui'; g.textAlign='right';
-      g.fillText(String(x.name||'').slice(0,22),w-40,y+step-14);
+      g.fillText(deptLabel(x.department).slice(0,18),w-40,y+step-14);
       g.fillStyle='#9A9AAC'; g.font='400 19px "Lemonada", system-ui'; g.textAlign='left';
-      g.fillText(deptLabel(x.department).slice(0,18),26,y+step-14);
+      g.fillText(String(x.name||'').slice(0,22),26,y+step-14);
     });
   },cx+0.1,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
