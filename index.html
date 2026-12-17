@@ -415,7 +415,7 @@ function showLogin(msg){
   o.addEventListener('click',close);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   var v=new URLSearchParams(location.search).get('v')||'';
-  var cur=document.body.getAttribute('data-nav')|| (v==='accounts'?'accounts':v==='flow'?'balances':v==='tasks'?'tasks':'home');
+  var cur=document.body.getAttribute('data-nav')|| (location.pathname.indexOf('company')>=0?'company':v==='accounts'?'accounts':v==='flow'?'balances':v==='tasks'?'tasks':'home');
   d.querySelectorAll('a').forEach(function(a){ if(a.getAttribute('data-k')===cur) a.classList.add('on'); });
 })();
 </script>
