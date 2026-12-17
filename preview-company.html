@@ -4220,7 +4220,7 @@ window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
     blk:a&&a.rigTask?a.rigTask.blocker:null};});
 /* خطافات الاختبار بتتشال من النسخة العادية — بتفضل بس مع ?debug=1 */
 if(!/[?&]debug=1/.test(location.search)){
-  ['__T','__advance','__rigTest','__cam','__rigDept','__rigTick','__room','__clearLens','__camPos','__proj','__only','__legTest','__bones','__rigBox','__rigs']
+  ['__advance','__rigTest','__cam','__rigDept','__rigTick','__room','__clearLens','__camPos','__proj','__only','__legTest','__bones','__rigBox','__rigs']
     .forEach(function(k){ try{ delete window[k]; }catch(e){} });
 }
 </script></body></html>
