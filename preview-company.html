@@ -1031,9 +1031,9 @@ function signTexture(text,color,sub){
   g.fillStyle='#14141A'; g.fillRect(0,0,1024,256);
   g.fillStyle=color; g.fillRect(0,0,22,256);
   g.fillStyle='#F6F3EC'; g.textAlign='right'; g.textBaseline='middle';
-  g.font='600 92px "Lemonada", system-ui, sans-serif';
+  g.font='600 81px "Lemonada", system-ui, sans-serif';
   g.fillText(text, 968, sub?104:130);
-  if(sub){ g.fillStyle=color; g.font='500 44px "Lemonada", system-ui, sans-serif'; g.fillText(sub,968,186); }
+  if(sub){ g.fillStyle=color; g.font='500 39px "Lemonada", system-ui, sans-serif'; g.fillText(sub,968,186); }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
 }
 function addSign(text,color,x,y,z,ry,w,sub,h){
@@ -1750,12 +1750,12 @@ function buildDeptRoom(r){
   texPanel(2.4,1.35,(g,w,h)=>{
     g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#'+new THREE.Color(col).getHexString(); g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 44px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 39px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText(d.name,w-28,64);
-    g.font='500 30px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
-    g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,110);
+    g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
+    g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,116);
     const st=u.stages||{}; const keys=Object.keys(st);
-    g.font='500 24px "Lemonada", system-ui';
+    g.font='500 21px "Lemonada", system-ui';
     keys.forEach((k,i)=>{ const v=st[k]||0; const y=170+i*46;
       g.fillStyle='#26262F'; g.fillRect(w-520,y,420,22);
       g.fillStyle=(STAGE_BY_ID[k]||{}).color||'#8FB8FF'; g.fillRect(w-520,y,Math.min(420,v*46),22);
@@ -1780,9 +1780,9 @@ function buildFlowSection(r){
     g.fillStyle='#101017'; g.fillRect(0,0,w,h);
     g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,10);
     g.fillStyle='#F2F2F8'; g.textAlign='center';
-    g.font='600 52px "Lemonada", system-ui';
+    g.font='600 46px "Lemonada", system-ui';
     g.fillText((handle||'مفيش أكونت').slice(0,16),w/2,104);
-    g.font='600 62px "Lemonada", system-ui';
+    g.font='600 55px "Lemonada", system-ui';
     g.fillStyle=bal===null?'#B9B9C6':(low?'#FF8A8E':'#7FE3A8');
     g.fillText(bal===null?'مفيش بيانات':(bal+' وحدة'),w/2,h-56);
   },cx,1.34,Z(1.35),0);
@@ -1812,9 +1812,9 @@ function buildAccountsRoom(r){
       g.fillStyle='#101017'; g.fillRect(0,0,w,h);
       g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,7);
       g.fillStyle='#F2F2F8'; g.textAlign='center';
-      g.font='600 44px "Lemonada", system-ui';
+      g.font='600 39px "Lemonada", system-ui';
       g.fillText(handle.slice(0,14),w/2,84);
-      g.font='600 54px "Lemonada", system-ui';
+      g.font='600 48px "Lemonada", system-ui';
       g.fillStyle=low?'#FF8A8E':'#7FE3A8';
       g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-34);
     },x,1.3,z+s*0.36,0);
@@ -1825,7 +1825,7 @@ function buildAccountsRoom(r){
   texPanel(3.6,1.8,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#5AC8FA'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 42px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 37px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('أرصدة Flow — '+rows.length+' أكونت',w-26,58);
     const n=Math.max(1,rows.length), step=Math.round((h-90)/n);
     rows.forEach((f,i)=>{
@@ -1834,9 +1834,9 @@ function buildAccountsRoom(r){
       const handle=String(f.email||'').split('@')[0];
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
       g.fillStyle=low?'#F2555A':'#5AC8FA'; g.fillRect(w-26,y,6,step-8);
-      g.fillStyle='#E8E8F0'; g.font='500 30px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(handle,w-46,y+step-22);
-      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 30px "Lemonada", system-ui'; g.textAlign='left';
+      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
   },cx,1.5,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -1858,16 +1858,16 @@ function buildHRRoom(r){
   texPanel(2.9,1.9,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#F5C542'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 35px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('جدول التعيينات — '+hires.length+' نموذج',w-24,56);
     const per=Math.max(1,hires.length), step=(h-80)/per;
     hires.slice(0,14).forEach((x,i)=>{
       const y=70+i*step, act=String(x.status||'').toLowerCase()==='active';
       g.fillStyle=act?'rgba(61,214,140,.14)':'rgba(255,255,255,.045)'; g.fillRect(16,y,w-32,step-4);
       g.fillStyle=act?'#3DD68C':'#F5C542'; g.fillRect(w-22,y,5,step-4);
-      g.fillStyle='#EDEDF4'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#EDEDF4'; g.font='500 23px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(x.name||'').slice(0,22),w-40,y+step-14);
-      g.fillStyle='#9A9AAC'; g.font='400 22px "Lemonada", system-ui'; g.textAlign='left';
+      g.fillStyle='#9A9AAC'; g.font='400 19px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(deptLabel(x.department).slice(0,18),26,y+step-14);
     });
   },cx+0.1,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -1882,7 +1882,7 @@ function buildBlockedRoom(r){
   texPanel(W,H,(g,w,h)=>{
     g.fillStyle='#12121A'; g.fillRect(0,0,w,h);
     g.fillStyle='#F2555A'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 35px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('المهام المتعطلة — '+blocked.length,w-24,54);
     const n=Math.max(1,blocked.length), per=Math.ceil(n/2), cw=(w-60)/2;
     blocked.forEach((t,i)=>{
@@ -1890,11 +1890,11 @@ function buildBlockedRoom(r){
       const x=col===0?(w-30-cw):30, y=74+row*((h-90)/per), ch=(h-90)/per-8;
       g.fillStyle='rgba(242,85,90,.10)'; g.fillRect(x,y,cw,ch);
       g.strokeStyle='rgba(242,85,90,.35)'; g.lineWidth=2; g.strokeRect(x,y,cw,ch);
-      g.fillStyle='#F3D9DA'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#F3D9DA'; g.font='500 21px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(t.title||'').slice(0,34),x+cw-12,y+30);
-      g.fillStyle='#FF9EA2'; g.font='400 20px "Lemonada", system-ui';
+      g.fillStyle='#FF9EA2'; g.font='400 18px "Lemonada", system-ui';
       if(ch>62) g.fillText('واقف: '+String((t.cell&&t.cell.blocker)||'مفيش سبب مسجّل').slice(0,40),x+cw-12,y+56);
-      g.fillStyle='#8E8EA0'; g.font='400 18px "Lemonada", system-ui'; g.textAlign='left';
+      g.fillStyle='#8E8EA0'; g.font='400 16px "Lemonada", system-ui'; g.textAlign='left';
       const dep=(APP.model.depts.find(d=>d.id===t.dept)||{});
       g.fillText(String(dep.short||''),x+12,y+56);
     });
@@ -1916,11 +1916,11 @@ function buildLobby(r){
     g.fillStyle='#101017'; g.fillRect(0,0,w,h);
     g.fillStyle='#C9A227'; g.fillRect(0,0,w,14);
     g.textAlign='center'; g.fillStyle='#F7F3E8';
-    g.font='700 150px "Lemonada", system-ui';
+    g.font='700 132px "Lemonada", system-ui';
     g.fillText('COMMAND',w/2,180);
-    g.fillStyle='#C9A227'; g.font='500 42px "Lemonada", system-ui';
+    g.fillStyle='#C9A227'; g.font='500 37px "Lemonada", system-ui';
     g.fillText('شركة محمد إبراهيم — خط إنتاج المحتوى',w/2,246);
-    g.fillStyle='#8E8EA0'; g.font='400 28px "Lemonada", system-ui';
+    g.fillStyle='#8E8EA0'; g.font='400 25px "Lemonada", system-ui';
     g.fillText('مقر الشركة · القاهرة',w/2,300);
   },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   sofa(cx-1.8,Z(5.6),0,0x6E7891);
@@ -1928,7 +1928,7 @@ function buildLobby(r){
   table(cx-0.3,Z(5.6),0.42,0.42,0xB08D63);
   plant(cx-2.3,Z(1.0),1.1); plant(cx+2.1,Z(1.0),1.1);
   const fl=texPanel(2.4,0.62,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(201,162,39,.45)';
-    g.font='700 110px "Lemonada", system-ui'; g.textAlign='center'; g.fillText('COMMAND',w/2,h/2+40); },
+    g.font='700 97px "Lemonada", system-ui'; g.textAlign='center'; g.fillText('COMMAND',w/2,h/2+40); },
     cx,0.035,Z(1.9),0);
   fl.rotation.x=-Math.PI/2;
 }
@@ -1943,12 +1943,12 @@ function buildMeetRoom(r){
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(2.6,1.5,(g,w,h)=>{ g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#7C5CFF'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 38px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 33px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('اجتماع المديرين — كل ساعة',w-24,58);
-    g.fillStyle='#9A9AAC'; g.font='400 26px "Lemonada", system-ui';
+    g.fillStyle='#9A9AAC'; g.font='400 23px "Lemonada", system-ui';
     g.fillText('كل مدير يعرض المتعطل واللي خلص',w-24,102);
     const mm=meetingState();
-    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 34px "Lemonada", system-ui';
+    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 30px "Lemonada", system-ui';
     g.fillText(mm.active?'الاجتماع شغّال الآن':'الاجتماع بعد '+mm.left+' دقيقة',w-24,156);
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
@@ -1977,8 +1977,8 @@ function buildCorridor(){
   for(let x=B.x0+3;x<B.x1-2;x+=6){ plant(x,1.3,0.85); plant(x+3,-1.3,0.85); }
   bx(0.5,1.0,0.4,0xE8EDF0,-2.2,0.5,1.48); cy(0.16,0.16,0.3,10,0x9AD3E8,-2.2,1.15,1.48);
   texPanel(1.7,0.95,(g,w,h)=>{ g.fillStyle='#14141A'; g.fillRect(0,0,w,h);
-    g.fillStyle='#F4F1EA'; g.font='600 34px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText('الأقسام',w-16,42); g.font='400 24px "Lemonada", system-ui'; g.fillStyle='#9A9AAC';
+    g.fillStyle='#F4F1EA'; g.font='600 30px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillText('الأقسام',w-16,42); g.font='400 21px "Lemonada", system-ui'; g.fillStyle='#9A9AAC';
     ROOMS.filter(r=>r.kind==='dept').forEach((r,i)=>g.fillText(r.short,w-16,82+i*30));
   },B.x0+1.1,1.6,-B.ch+0.1,0);
 }
@@ -3659,9 +3659,9 @@ function buildTikTokOffice(r){
       const cx2=(i%2)?Math.round(w*0.25):Math.round(w*0.75), cy2=gy+Math.floor(i/2)*ch;
       g.fillStyle='#1C1C26'; g.fillRect(cx2-gx/2+10,cy2,gx-20,ch-10);
       g.fillStyle=row[2]; g.fillRect(cx2+gx/2-16,cy2,6,ch-10);
-      g.fillStyle='#CFCFDA'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#CFCFDA'; g.font='500 21px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(row[0],cx2+gx/2-28,cy2+42);
-      g.fillStyle=row[2]; g.font='600 46px "Lemonada", system-ui'; g.textAlign='left';
+      g.fillStyle=row[2]; g.font='600 40px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(row[1],cx2-gx/2+26,cy2+ch-34);
     });
   },cx,1.56,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -3672,16 +3672,16 @@ function buildTikTokOffice(r){
 function boardTitle(g,w,h,title,color,sub){
   g.fillStyle='#111119'; g.fillRect(0,0,w,h);
   g.fillStyle=color; g.fillRect(0,0,w,10);
-  g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
+  g.fillStyle='#F4F1EA'; g.font='600 35px "Lemonada", system-ui'; g.textAlign='right';
   g.fillText(title,w-24,58);
-  if(sub){ g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC'; g.fillText(sub,w-24,96); }
+  if(sub){ g.font='500 23px "Lemonada", system-ui'; g.fillStyle='#A9A9BC'; g.fillText(sub,w-24,96); }
 }
 function boardRow(g,w,y,h2,txt,right,left,color){
   g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,h2);
   g.fillStyle=color||'#5AC8FA'; g.fillRect(w-24,y,6,h2);
-  g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
+  g.fillStyle='#E8E8F0'; g.font='500 23px "Lemonada", system-ui'; g.textAlign='right';
   g.fillText(String(right||'').slice(0,26),w-38,y+h2-14);
-  if(left){ g.fillStyle='#8FE6B4'; g.font='600 24px "Lemonada", system-ui'; g.textAlign='left';
+  if(left){ g.fillStyle='#8FE6B4'; g.font='600 21px "Lemonada", system-ui'; g.textAlign='left';
     g.fillText(String(left).slice(0,14),30,y+h2-14); }
 }
 /* ---------- مكتب المونتاج ---------- */
@@ -3708,7 +3708,7 @@ function buildMontageRoom(r){
   texPanel(3.0,1.55,(g,w,h)=>{
     boardTitle(g,w,h,'مكتب المونتاج','#9B7BFF',list.length?(list.length+' مهمة مستنية'):'مفيش حاجة مستنية');
     if(!list.length){
-      g.fillStyle='#8FE6B4'; g.font='600 30px "Lemonada", system-ui'; g.textAlign='center';
+      g.fillStyle='#8FE6B4'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('كل حاجة خلصت اتعملها مونتاج',w/2,h/2+20); return;
     }
     const step=Math.round((h-120)/Math.max(1,list.length));
@@ -3734,7 +3734,7 @@ function buildPublishLine(r){
     boardTitle(g,w,h,'مكتب النشر','#3DD68C',
       'منشور: '+pub.length+' · مستني ميعاد: '+sched.length+' · متعطّل: '+chBlocked.length);
     if(!pub.length&&!sched.length){
-      g.fillStyle='#FF9A9E'; g.font='600 28px "Lemonada", system-ui'; g.textAlign='center';
+      g.fillStyle='#FF9A9E'; g.font='600 25px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('مفيش حاجة اتنشرت النهاردة',w/2,h/2+16); return;
     }
     const list=pub.concat(sched).slice(0,6);
@@ -3763,16 +3763,16 @@ function buildReportsRoom(r){
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(3.4,1.9,(g,w,h)=>{
     boardTitle(g,w,h,'التارجت — '+rows.length+' أكونت','#C9A23F','منجز '+done+' من '+tgt+' ('+(tgt?Math.round(done/tgt*100):0)+'%)');
-    if(!rows.length){ g.fillStyle='#B9B9C6'; g.font='600 28px "Lemonada", system-ui'; g.textAlign='center';
+    if(!rows.length){ g.fillStyle='#B9B9C6'; g.font='600 25px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('مفيش بيانات',w/2,h/2+16); return; }
     const list=rows.slice(0,7), step=Math.round((h-120)/Math.max(1,list.length));
     list.forEach((x,i)=>{
       const y=104+i*step, rh=step-8;
       g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,rh);
       g.fillStyle='#C9A23F'; g.fillRect(w-24,y,6,rh);
-      g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 23px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(x.name||x.id).slice(0,18),w-38,y+34);
-      g.fillStyle=x.pct>=100?'#8FE6B4':'#F5C26B'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
+      g.fillStyle=x.pct>=100?'#8FE6B4':'#F5C26B'; g.font='600 23px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(x.done+'/'+x.target,30,y+34);
       const bw=Math.round((w-90)*Math.min(1,x.pct/100));
       g.fillStyle='#2A2A34'; g.fillRect(30,y+rh-24,w-60,12);
