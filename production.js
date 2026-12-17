@@ -386,7 +386,7 @@ function sheetOk() { return !!sheetSrc() && !P.sheetBroken; }
 
 async function saveEpisode() {
   const payload = {
-    series: P.series, ep: P.ep, parsed: P.parsed,
+    series: P.series, ep: P.ep, parsed: P.parsed, detected: P.detected || null,
     raw_message: (P.parsed && P.parsed.raw) || '',
     story: { charOk: !!P.story.charOk },
     scenes: P.scenes.map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null, done: !!s.done })),
@@ -403,6 +403,7 @@ async function loadEpisode() {
     if (rows.length) {
       const v = rows[0].value || {};
       P.parsed = v.parsed || null;
+      P.detected = v.detected || (v.parsed && v.parsed.raw ? detectFromMessage(v.parsed.raw) : null);
       P.story = { charOk: !!(v.story || {}).charOk };
       P.scenes = (v.scenes || []).map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null, done: !!s.done, imgs: {} }));
     }
@@ -410,9 +411,40 @@ async function loadEpisode() {
 }
 
 /* ---------- الرسم ---------- */
+const EXTRA_SERIES = [{ id: 'mcoach', name: 'الكوتشينج' }];
+const SERIES_LABEL = { mcoach: 'الكوتشينج', 'yt-datum': 'Datum', 'yt-athar': 'أثر باقي', 'yt-lise': 'Lise world', 'yt-horror': 'رعب مصري' };
+function seriesLabel(id) { return SERIES_LABEL[id] || id || '—'; }
+function arNum(x) { return String(x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function detectFromMessage(raw) {
+  /* السلسلة والحلقة من نص الرسالة نفسها — مفيش تخمين: لو الرقم مش موجود بيرجع ep=null */
+  const t = String(raw || '');
+  let series = null, ep = null, ev = '';
+  let m = t.match(/project_episode["']?\s*[:=]\s*["']?([A-Za-z]{2,10})[_-]?EP[_-]?(\d{1,3})/i);
+  if (m) { series = m[1].toLowerCase(); ep = Number(m[2]); ev = 'project_episode: ' + m[0].replace(/["'\s]/g, '').slice(0, 40); }
+  if (!series) {
+    m = t.match(/\b([A-Za-z]{2,10})[_-]EP[_-]?(\d{1,3})\b/);
+    if (m) { series = m[1].toLowerCase(); ep = Number(m[2]); ev = m[0]; }
+  }
+  if (ep == null) {
+    m = t.match(/الحلقة\s*([0-9٠-٩]{1,3})\s*من\s*سلسلة\s*[«"']?([^»"'\n]{2,40})/);
+    if (m) {
+      ep = Number(String(m[1]).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }));
+      ev = 'الحلقة ' + m[1] + ' من سلسلة ' + m[2].trim();
+      if (!series) {
+        if (/كوتشينج|coach/i.test(m[2])) series = 'mcoach';
+        else if (/datum/i.test(m[2])) series = 'yt-datum';
+        else if (/أثر/i.test(m[2])) series = 'yt-athar';
+        else if (/lise/i.test(m[2])) series = 'yt-lise';
+      }
+    }
+  }
+  return { series: series, ep: ep, ev: ev };
+}
+
 function seriesOptions() {
   const list = (window.D && D.m && D.m.accounts) ? D.m.accounts.filter(a => (a.platform || '').match(/يوتيوب|تيك|فيسبوك/)) : [];
-  const base = list.length ? list : [{ id: 'yt-datum', name: 'Datum' }, { id: 'yt-athar', name: 'أثر باقي' }, { id: 'yt-lise', name: 'Lise world' }];
+  const base = list.length ? list.slice() : [{ id: 'yt-datum', name: 'Datum' }, { id: 'yt-athar', name: 'أثر باقي' }, { id: 'yt-lise', name: 'Lise world' }];
+  EXTRA_SERIES.forEach(function (x) { if (!base.some(function (a) { return a.id === x.id; })) base.push(x); });
   return base.map(a => '<option value="' + esc(a.id) + '">' + esc(a.name) + '</option>').join('');
 }
 
@@ -633,6 +665,12 @@ function renderProduction() {
   /* ٢) نتيجة التحليل */
   if (parsed) {
     const parts = parsed.parts || [];
+    const det = P.detected || null;
+    html += '<div class="pdetect ' + (det && det.ep != null ? 'okd' : 'badd') + '">' +
+      (det && det.ep != null
+        ? 'السلسلة والحلقة من الرسالة نفسها: <b>' + esc(seriesLabel(P.series)) + ' · حلقة ' + arNum(P.ep) + '</b>' + (det.ev ? ' <small>(' + esc(det.ev) + ')</small>' : '')
+        : 'مش لاقي رقم الحلقة في الرسالة — سيبتها زي ما هي (' + esc(seriesLabel(P.series)) + ' · حلقة ' + arNum(P.ep) + ')') +
+      '</div>';
     html += '<div class="sec"><h2>اللي اتقسم من الرسالة</h2><span class="small">' + (parsed.found && parsed.found.length ? 'لقيت: ' + esc(parsed.found.join(' · ')) : 'مفيش حاجة اتقسمت') + '</span></div><div class="card" style="padding:12px">' +
       parts.map(p => '<div class="ppart ' + (p.ok ? 'pok' : 'pbad') + '">' +
         '<div class="phead">' + (p.ok ? '✓' : '✕') + ' ' + esc(p.label) + ' <small>' + esc(p.note) + '</small></div>' +
@@ -784,9 +822,17 @@ function bindProduction() {
     if (!flat(raw)) { showToast('الصق رسالة جيميناي الأول', 'bad'); return; }
     P.parsed = parseGemini(raw);
     P.parsed.raw = raw;
+    const det = detectFromMessage(raw);
+    P.detected = det;
+    if (det.ep != null) {
+      if (det.series) P.series = det.series;
+      P.ep = det.ep;
+      P.parsed.raw = raw;
+    }
     P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: s.text || '', imgs: {} }));
     P.story = {};
     await saveEpisode();
+    saveLast();
     try { await registerContentItem(); } catch (e) { }
     renderProduction();
   });

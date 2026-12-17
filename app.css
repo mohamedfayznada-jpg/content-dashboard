@@ -365,3 +365,7 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .pact small.pold{color:#C0392B;font-weight:700}
 .pneed{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#FDF3DC;border:1px solid #EBD9A8;color:#6B5312;font-size:12px;line-height:1.7}
 .pneed bdi{font-family:inherit}
+.pdetect{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;border:1px solid}
+.pdetect.okd{background:#E8F3EE;border-color:#BFDCCB;color:#1E5C41}
+.pdetect.badd{background:#FDECEA;border-color:#F0C3BE;color:#8E2A22}
+.pdetect small{color:#55545A;font-weight:400}
