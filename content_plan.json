@@ -89,7 +89,7 @@
  {
   "date": "2026-12-18",
   "time": "١٠:٣٠ص",
-  "title": "الملابس — Lise world",
+  "title": "الملابس — الحلقة ١٠",
   "platform": "يوتيوب · Lise world",
   "status": "scheduled",
   "url": "https://youtube.com/shorts/XNej8BtGhbE"
@@ -169,6 +169,19 @@
   "time": "٢:٣٠م",
   "title": "ريل تيك توك — أثر باقي",
   "platform": "تيك توك · pixelbrain12",
+  "status": "scheduled"
+ },
+ {
+  "date": "2026-12-18",
+  "time": "٧:٣٠ص",
+  "title": "الفصول الأربعة — الحلقة ٩",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled"
+ },
+ {
+  "date": "2026-12-18",
+  "title": "بوستات صور — فيسبوك (الكوتة ١٠)",
+  "platform": "فيسبوك · الصفحتين",
   "status": "scheduled"
  }
 ]
