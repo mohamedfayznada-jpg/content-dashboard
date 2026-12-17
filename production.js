@@ -300,6 +300,14 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
+async function loadZero() {
+  P.zero = {};
+  try {
+    const z = await pGet('app_settings?select=key,value&key=like.zero:*' + today());
+    z.forEach(r => { const a = r.key.split(':')[1]; P.zero[a] = true; });
+  } catch (e) { }
+}
+
 async function loadSheet() {
   try {
     const r = await pGet('app_settings?select=key,value&key=eq.character_sheet');
@@ -382,24 +390,39 @@ function hhmm(iso) {
   } catch (e) { return ''; }
 }
 
+const FRESH_MIN = 20;
+function ageMin(a) {
+  if (!a || !a.read_at) return Infinity;
+  const d = new Date(a.read_at).getTime();
+  if (isNaN(d)) return Infinity;
+  return Math.max(0, Math.round((Date.now() - d) / 60000));
+}
+function ageText(m) {
+  if (!isFinite(m)) return 'من غير تاريخ';
+  if (m < 60) return 'من ' + m + ' دقيقة';
+  if (m < 1440) return 'من ' + Math.round(m / 60) + ' ساعة';
+  return 'من ' + Math.round(m / 1440) + ' يوم';
+}
+function isFresh(a) { return ageMin(a) <= FRESH_MIN; }
+function leftOf(a) { return a.balance - (P.spent[a.alias] || 0); }
+function isZeroToday(a) { return !!(P.zero && P.zero[a.alias]); }
 function pickAccount(min) {
-  return P.accounts.find(a => (a.balance - (P.spent[a.alias] || 0)) >= min) || null;
+  return P.accounts.find(a => !isZeroToday(a) && leftOf(a) >= min) || null;
 }
 function activeBar() {
-  if (!P.accounts.length) return '<div class="paccbar"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أرصدة متاحة — دوس «تحديث»</b></div></div>';
-  const need = 50;
-  const chosen = pickAccount(need);
+  if (!P.accounts.length) return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أرصدة — دوس «تحديث»</b></div></div>';
+  const chosen = pickAccount(50) || pickAccount(10);
   if (!chosen) {
-    const list = P.accounts.map(a => a.alias + ' ' + (a.balance - (P.spent[a.alias] || 0))).join(' · ');
-    return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أكونت فيه ' + need + ' كريدت</b>' +
-      '<span class="pbal bad">' + esc(list) + '</span></div>' +
+    return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span>' +
+      '<b>كل الأكونتات خلصت النهاردة</b><span class="pbal bad">مفيش أكونت فاضل فيه كريدت</span></div>' +
       '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div>';
   }
   P.active = chosen.alias;
-  const left = chosen.balance - (P.spent[chosen.alias] || 0);
+  const m = ageMin(chosen);
   return '<div class="paccbar"><div class="pact"><span class="plabel">الأكونت النشط (اتختار لوحده)</span>' +
-    '<b>' + esc(chosen.alias) + '</b><span class="pbal ok">الرصيد ' + left + ' كريدت</span>' +
-    '<span class="pwhy">أول أكونت فيه ' + need + ' كريدت كاملة</span></div></div>';
+    '<b>' + esc(chosen.alias) + '</b><span class="pbal ok">' + leftOf(chosen) + ' كريدت</span>' +
+    '<span class="pwhy ' + (m > FRESH_MIN ? 'old' : '') + '">مقروء ' + ageText(m) + (m > FRESH_MIN ? ' · قديم' : '') + '</span>' +
+    '<button id="pMarkZero" class="btn-ghost pZero" data-alias="' + esc(chosen.alias) + '">Flow قال نفدت؟</button></div></div>';
 }
 
 function nextLocked(n) {
@@ -413,8 +436,11 @@ function creditLine() {
   const rows = P.accounts.map(a => {
     const spent = P.spent[a.alias] || 0;
     const left = a.balance - spent;
-    const cls = left >= 50 ? 'ok' : left > 0 ? 'mid' : 'bad';
-    return '<div class="frow"><span class="e">' + esc(a.alias) + '<em>' + (left >= 50 ? '٥٠ كاملة — جاهز' : left > 0 ? 'فاضل ' + left : 'خلص') + '</em></span><span class="b">' + left + '</span></div>';
+    const m = ageMin(a);
+    const stale = m > FRESH_MIN;
+    const cls = stale ? 'bad' : (left >= 50 ? 'ok' : left > 0 ? 'mid' : 'bad');
+    const note = (left >= 50 ? '٥٠ كاملة — جاهز' : left > 0 ? 'فاضل ' + left : 'خلص') + ' · مقروء ' + ageText(m) + (stale ? ' · قديم' : '');
+    return '<div class="frow"><span class="e">' + esc(a.alias) + '<em class="' + (stale ? 'stale' : '') + '">' + esc(note) + '</em></span><span class="b ' + cls + '">' + left + '</span></div>';
   }).join('');
   return rows || '<div class="empty">مفيش أرصدة متاحة</div>';
 }
@@ -436,7 +462,12 @@ function sceneChecks(s) {
     { ok: match, label: 'صورة الستوري بورد مرفقة كمرجع', hint: match ? '' : 'بتتحسب من برومت الستوري بورد' },
     { ok: sheetOk(), label: 'كاركتر الشيت الثابت موجود' },
     { ok: true, label: 'الجودة 360 · رأسي · مشهد واحد' },
-    { ok: !!(P.active && accLeft() >= 10), label: '١٠ كريدت متاحين' + (P.active ? ' على ' + P.active : ' — مفيش أكونت نشط'), hint: (P.active && accLeft() < 10) ? 'الأكونت خلص — غيّره' : '' }
+    (function () {
+      const a = P.accounts.find(x => x.alias === P.active);
+      const okA = !!(a && leftOf(a) >= 10 && !isZeroToday(a));
+      const why = !a ? 'مفيش أكونت فاضل' : (leftOf(a) < 10 ? 'فاضل ' + leftOf(a) + ' بس' : '');
+      return { ok: okA, label: '١٠ كريدت متاحين' + (a ? ' على ' + a.alias + ' (' + leftOf(a) + ')' : ''), hint: why };
+    })()
   ];
 }
 
@@ -560,6 +591,16 @@ function bindProduction() {
     renderProduction();
   });
 
+  $('#pMarkZero') && $('#pMarkZero').addEventListener('click', async e => {
+    const alias = e.currentTarget.dataset.alias;
+    if (!alias) return;
+    P.zero = P.zero || {};
+    P.zero[alias] = true;
+    try { await pPut([{ key: 'zero:' + alias + ':' + today(), value: { at: new Date().toISOString() } }]); } catch (err) { }
+    renderProduction();
+    showToast('علّمت ' + alias + ' صفر النهاردة — هيتنقل لأكونت تاني', 'ok');
+  });
+
   const sheetImg = $('#pSheetImg');
   if (sheetImg) {
     sheetImg.onerror = () => { if (!P.sheetBroken) { P.sheetBroken = true; renderProduction(); showToast('رابط الكاركتر شيت مكسور — ارفعه من «تغيير»', 'bad'); } };
@@ -625,13 +666,18 @@ function bindProduction() {
     } catch (e) { showToast('مش قادر أتأكد من الأرصدة — جرّب تاني', 'bad'); b.disabled = false; b.textContent = 'ولّد المشهد ' + n; return; }
     const prev = P.active;
     const acc = pickAccount(10);
-    if (!acc) { renderProduction(); showToast('مفيش أكونت فيه ١٠ كريدت متاحين — حدّث الأرصدة', 'bad'); return; }
+    if (!acc) {
+      renderProduction();
+      showToast('كل الأكونتات خلصت النهاردة — مفيش أكونت فيه كريدت', 'bad');
+      return;
+    }
     if (prev && prev !== acc.alias) (P.log = P.log || []).push({ at: new Date().toISOString(), msg: 'اتنقل من ' + prev + ' لـ ' + acc.alias + ' لأن ' + prev + ' مبقى فيه ١٠ كريدت' });
     P.active = acc.alias;
     const left = acc.balance - (P.spent[acc.alias] || 0);
     P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
     s.account = acc.alias; s.done = true;
-    try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]); } catch (e) { }
+    P.confirmed = P.confirmed || {}; P.confirmed[acc.alias] = new Date().toISOString();
+    try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias], at: P.confirmed[acc.alias] } }]); } catch (e) { }
     await saveEpisode();
     renderProduction();
     showToast('المشهد ' + n + ' اتولّد على ' + acc.alias + ' — اتخصم ١٠، فاضل ' + (left - 10) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
@@ -659,6 +705,7 @@ function refreshScene(n) {
 (async function productionBoot() {
   await loadAccounts();
   await loadSheet();
+  await loadZero();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
   renderProduction();
