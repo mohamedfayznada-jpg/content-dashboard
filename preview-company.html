@@ -1047,6 +1047,7 @@ async function boot(){
   const M=buildModel(data);
   APP.model=M;
   renderKpis(M); renderChips(M); renderMobileList(M); renderMeetPill();
+  applyTodayKpis();
   setInterval(renderMeetPill,20000);
   bar(84);
   if(M.error){ const el=$('#lerr'); el.style.display='block'; el.textContent=M.error; }
@@ -4233,10 +4234,23 @@ function renderToday(root, model, opts){
   root.innerHTML = h;
 }
 
+/* الشريط العلوي بياخد أرقامه من نفس مصدر شاشة «النهاردة» */
+async function applyTodayKpis(){
+  try{
+    const c=await tdLoadContent();
+    const n=c.items.length;
+    let done=0, failed=0;
+    c.items.forEach(function(i){ if(i.status==='done') done++; else if(i.status==='failed') failed++; });
+    const pct=n?Math.round(done/n*100):0;
+    const set=function(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; };
+    set('k-tasks',String(n)); set('k-done',pct+'%'); set('k-blocked',String(failed));
+  }catch(e){}
+}
+
 async function renderTodayScreen(root){
   if (!root) return;
   root.innerHTML = '<p class="td-loading" dir="rtl">بيتحمّل…</p>';
-  try { renderToday(root, await tdLoadContent()); }
+  try { renderToday(root, await tdLoadContent()); applyTodayKpis(); }
   catch(e){ renderToday(root, {day:tdTodayStr(), key:'content:'+tdTodayStr(), exists:false, updated:null, items:[]}, {error:'الداتا مجابتش: '+e.message}); }
 }
 
