@@ -456,6 +456,29 @@ function mediaUrl(kind, n) {
 }
 function loaded(u) { return !!(u && P.loaded && P.loaded[u]); }
 
+function bestAccount() {
+  let best = null;
+  P.accounts.forEach(a => { const l = leftOf(a); if (!best || l > leftOf(best)) best = a; });
+  return best;
+}
+function creditState() {
+  const a = bestAccount();
+  if (!a) return { ok: false, why: 'مفيش أرصدة متاحة — دوس «تحديث»', acc: null };
+  if (leftOf(a) < 10) return { ok: false, why: 'أعلى رصيد ' + a.alias + ' = ' + leftOf(a) + ' كريدت — أقل من ١٠، ممنوع التوليد', acc: a };
+  return { ok: true, why: 'أعلى رصيد ' + a.alias + ' = ' + leftOf(a) + ' كريدت (مقروء ' + ageText(ageMin(a)) + ')', acc: a };
+}
+function pkgText(n) {
+  const s = (P.parsed.scenes || []).find(x => x.n === n) || {};
+  const st = P.scenes.find(x => x.n === n) || {};
+  return [
+    'المراجع: 1) صورة الستوري بورد (storyboard) · 2) كاركتر الشيت الثابت',
+    'الإعدادات: 360p · رأسي 9:16 · مشهد واحد · مدة ~10 ثواني',
+    'المشهد ' + n + (s.head ? ' — ' + s.head : ''),
+    '',
+    st.prompt || s.text || ''
+  ].join('\n');
+}
+
 function sceneChecks(s) {
   const expected = s.expected || '';
   const got = flat(s.prompt || '');
@@ -467,7 +490,8 @@ function sceneChecks(s) {
     { state: match ? 'ok' : 'bad', label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? 'اتقارن حرف بحرف' : 'النص اللي في الصندوق مختلف عن المستخرج' },
     { state: loaded(sh) ? 'ok' : (sh ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(sh) ? '' : (sh ? 'بيتحقق…' : 'مفيش شيت') },
     { state: loaded(sb) ? 'ok' : 'wait', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? 'بيتحقق…' : 'مفيش صورة ستوري بورد في النظام لسه') },
-    { state: loaded(vd) ? 'ok' : 'wait', label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') }
+    { state: loaded(vd) ? 'ok' : 'wait', label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') },
+    { state: creditState().ok ? 'ok' : 'bad', label: 'الرصيد يكفي (١٠ كريدت)', hint: creditState().why }
   ];
 }
 function scenePct(s) {
@@ -551,7 +575,8 @@ function renderProduction() {
         pbar(pct, 'تقدّم المشهد ' + s.n) +
         (s.spoken ? '<div class="spoken">🗣 ' + esc(s.spoken) + '</div>' : '') +
         '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="6" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
-        '<button class="btn-ghost pCopy" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ البرومت</button>' +
+        '<label class="fl">الباكدج كامل (مراجع + إعدادات + البرومت)<textarea rows="4" class="pPkg" data-scene="' + s.n + '">' + esc(pkgText(s.n)) + '</textarea></label>' +
+        '<button class="btn-ghost pCopyPkg" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ الباكدج</button>' +
         checksHTML(chk) +
         (vUrl ? '<video class="pmedia pVid" data-scene="' + s.n + '" src="' + esc(vUrl) + '" controls playsinline preload="metadata"></video>' +
           '<div class="prow"><a class="btn-ghost" href="' + esc(vUrl) + '" download>تحميل الفيديو</a>' +
@@ -720,6 +745,14 @@ function bindProduction() {
     catch (e) { box.select(); showToast('النسخ مش متاح — علّم النص وانسخه', 'bad'); }
   });
 
+  $$('.pCopyPkg').forEach(b => b.addEventListener('click', async () => {
+    const n = Number(b.dataset.scene);
+    const ta = document.querySelector('.pPkg[data-scene="' + n + '"]');
+    if (!ta) return;
+    try { await navigator.clipboard.writeText(ta.value); b.textContent = 'اتنسخ ✓'; setTimeout(() => { b.textContent = 'انسخ الباكدج'; }, 1600); }
+    catch (e) { ta.select(); }
+  }));
+
   $$('.pShare').forEach(b => b.addEventListener('click', async () => {
     const url = b.dataset.url;
     try {
@@ -731,10 +764,20 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    s.done = true; s.done_at = new Date().toISOString();
+    const before = creditState();
+    if (!before.ok) { showToast(before.why, 'bad'); return; }
+    try {
+      const rows = await pGet('flow_public?select=alias,balance,read_at&order=alias');
+      P.accounts = rows.map(r => ({ alias: r.alias, balance: Number(r.balance || 0), read_at: r.read_at }));
+      P.readAt = rows.reduce((m, r) => (!m || (r.read_at || '') > m) ? (r.read_at || '') : m, '');
+    } catch (e) { }
+    const nowState = creditState();
+    if (!nowState.ok) { renderProduction(); showToast(nowState.why, 'bad'); return; }
+    if (nowState.acc) P.spent[nowState.acc.alias] = (P.spent[nowState.acc.alias] || 0) + 10;
+    s.done = true; s.done_at = new Date().toISOString(); s.account = nowState.acc ? nowState.acc.alias : null;
     await saveEpisode();
     renderProduction();
-    showToast('المشهد ' + n + ' خلص — المشهد ' + (n + 1) + ' اتفتح', 'ok');
+    showToast('المشهد ' + n + ' خلص — المشهد ' + (n + 1) + ' اتفتح · اتخصم ١٠ من ' + ((nowState.acc && nowState.acc.alias) || '—'), 'ok');
   }));
 
 }
