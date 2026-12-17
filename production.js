@@ -314,6 +314,14 @@ async function loadMedia() {
     const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('media:' + (P.series || 'x') + '-' + P.ep));
     if (r.length) P.media = Object.assign(P.media, r[0].value || {});
   } catch (e) { }
+  /* مسار تلقائي: لو مفيش رابط مسجل، دور على صورة بالاسم الثابت في Storage */
+  if (!(P.media.storyboard && P.media.storyboard.url)) {
+    const auto = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/storyboard-' + (P.series || 'x') + '-' + P.ep + '.jpg';
+    try {
+      const h = await fetch(auto, { method: 'HEAD', cache: 'no-store' });
+      if (h.ok) P.media.storyboard = { url: auto + '?v=' + Date.now(), auto: true };
+    } catch (e) { }
+  }
 }
 
 async function loadSheet() {
