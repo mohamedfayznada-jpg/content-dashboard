@@ -411,9 +411,16 @@ table.tbl tr:last-child td{border-bottom:0}
       <a href="./index.html?v=tasks">مهام</a>
       <a href="./index.html?v=accounts">حسابات</a>
       <a href="./index.html?v=flow">أرصدة</a>
+      <button id="todaybtn" type="button" style="font-family:inherit;font-size:12px;font-weight:700;color:#1C1C1E;background:#EFE7D2;border:1px solid #D8D2C6;border-radius:999px;padding:4px 10px;cursor:pointer">النهاردة</button>
     </nav>
     <div class="count" id="meetpill">—</div>
     <div class="pill" id="daypill">…</div>
+  </div>
+  <div id="todaypanel" style="display:none;position:fixed;inset:0;z-index:9997;overflow:auto;background:#fff">
+    <div style="position:sticky;top:0;background:#fff;border-bottom:1px solid #E5E0D6;padding:10px 12px;display:flex;justify-content:flex-start">
+      <button id="todayclose" type="button" style="font-family:inherit;font-size:13px;font-weight:700;background:#1C1C1E;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer">رجوع للمقر</button>
+    </div>
+    <div id="today-root"></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="k">مهام اليوم</div><div class="v" id="k-tasks">—</div></div>
@@ -3248,104 +3255,23 @@ async function doAssign(){
     toast('مقدرتش أحفظ في Supabase: '+String(e.message||e));
   }
 }
-/* ---------- v61: دخول Supabase Auth — الكتابة بحساب محمد، القراءة بالـanon ---------- */
-const AUTH_KEY='cd_auth_v1';
-let SESSION=null;
-try{ const _s=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); if(_s&&_s.access_token) SESSION=_s; }catch(e){}
-function saveSession(s){ SESSION=s; try{ s?localStorage.setItem(AUTH_KEY,JSON.stringify(s)):localStorage.removeItem(AUTH_KEY); }catch(e){} }
-function sessionEmail(){ return (SESSION&&SESSION.email)?SESSION.email:null; }
-async function sbSignIn(email,password){
-  let r;
-  try{ r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',
-    headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}); }
-  catch(netErr){ throw new Error('مش قادر أوصل للسيرفر — اتأكد من النت وجرب تاني'); }
-  const j=await r.json().catch(function(){return {};});
-  if(!r.ok){ const msg=String(j.error_description||j.msg||j.error||'');
-    const ar=/invalid login credentials/i.test(msg)?'الإيميل أو الباسورد غلط'
-      :/email not confirmed/i.test(msg)?'الإيميل لسه مش متأكد — افتح رسالة التأكيد الأول'
-      :/rate limit|too many/i.test(msg)?'محاولات كتير — استنى شوية وجرب تاني'
-      :('فشل الدخول ('+r.status+')'+(msg?': '+msg:''));
-    throw new Error(ar); }
-  saveSession({access_token:j.access_token,refresh_token:j.refresh_token,
-    expires_at:Date.now()+((j.expires_in||3600)*1000)-60000,email:(j.user&&j.user.email)||email});
-  renderAuthChip(); return SESSION;
-}
-async function sbToken(){
-  if(!SESSION) return null;
-  if(Date.now()<SESSION.expires_at) return SESSION.access_token;
-  try{
-    const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
-      headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESSION.refresh_token})});
-    const j=await r.json().catch(function(){return {};});
-    if(!r.ok||!j.access_token) throw new Error('انتهت الجلسة');
-    saveSession({access_token:j.access_token,refresh_token:j.refresh_token||SESSION.refresh_token,
-      expires_at:Date.now()+((j.expires_in||3600)*1000)-60000,email:SESSION.email});
-    return SESSION.access_token;
-  }catch(e){ saveSession(null); renderAuthChip(); return null; }
-}
-function sbSignOut(){ saveSession(null); renderAuthChip(); try{toast('خرجت — الكتابة رجعت للـanon');}catch(e){} }
-async function writeHeaders(extra){
-  const t=await sbToken();
-  const h={apikey:SB_KEY,Authorization:'Bearer '+(t||SB_KEY),'Content-Type':'application/json'};
+/* الكتابة بالـanon key مباشرة (زي الأصل) */
+function writeHeaders(extra){
+  const h={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
   if(extra) Object.keys(extra).forEach(function(k){h[k]=extra[k];});
   return h;
 }
-function authModalEl(){
-  let m=document.getElementById('authm');
-  if(m) return m;
-  m=document.createElement('div'); m.id='authm';
-  m.style.cssText='position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(20,20,24,.42)';
-  m.innerHTML='<div style="background:#fff;border:1px solid #E5E0D6;border-radius:16px;padding:18px;width:min(92vw,360px);direction:rtl;font-family:Lemonada,system-ui;box-shadow:0 12px 40px rgba(0,0,0,.18)">'
-    +'<div style="font-weight:700;font-size:15px;margin-bottom:8px">دخول بحساب محمد</div>'
-    +'<div style="font-size:11px;color:#6B6B70;margin-bottom:10px">الدخول مطلوب للكتابة في Supabase. القراءة شغالة من غير دخول.</div>'
-    +'<input id="auth-email" type="email" placeholder="الإيميل" autocomplete="username" dir="ltr" style="width:100%;padding:9px 10px;margin-bottom:8px;border:1px solid #D8D2C6;border-radius:10px;font-family:inherit;font-size:13px">'
-    +'<input id="auth-pass" type="password" placeholder="الباسورد" autocomplete="current-password" dir="ltr" style="width:100%;padding:9px 10px;margin-bottom:8px;border:1px solid #D8D2C6;border-radius:10px;font-family:inherit;font-size:13px">'
-    +'<div id="auth-msg" style="font-size:11px;color:#C0392B;min-height:16px"></div>'
-    +'<div style="display:flex;gap:8px;margin-top:6px">'
-    +'<button id="auth-go" style="flex:1;padding:10px;border:0;border-radius:10px;background:#C9A23F;color:#1C1C1E;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer">دخول</button>'
-    +'<button id="auth-cancel" style="padding:10px 14px;border:1px solid #D8D2C6;border-radius:10px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer">إلغاء</button>'
-    +'</div></div>';
-  document.body.appendChild(m);
-  m.addEventListener('click',function(e){ if(e.target===m) m.style.display='none'; });
-  m.querySelector('#auth-cancel').onclick=function(){ m.style.display='none'; };
-  m.querySelector('#auth-go').onclick=async function(){
-    const em=m.querySelector('#auth-email').value.trim(), pw=m.querySelector('#auth-pass').value;
-    const msg=m.querySelector('#auth-msg'); msg.textContent='';
-    if(!em||!pw){ msg.textContent='اكتب الإيميل والباسورد'; return; }
-    this.disabled=true; this.textContent='بيدخل…';
-    try{ await sbSignIn(em,pw); m.style.display='none'; m.querySelector('#auth-pass').value='';
-      try{toast('دخلت — الكتابة بقت بحسابك');}catch(e){}
-    }catch(e){ msg.textContent=e.message||'فشل الدخول'; }
-    finally{ this.disabled=false; this.textContent='دخول'; }
-  };
-  return m;
-}
-function openAuthModal(){ const m=authModalEl(); m.style.display='flex';
-  const em=sessionEmail(); if(em) m.querySelector('#auth-email').value=em;
-  setTimeout(function(){ const f=m.querySelector(em?'#auth-pass':'#auth-email'); if(f) f.focus(); },50); }
-function renderAuthChip(){
-  let b=document.getElementById('authbtn');
-  if(!b){ const row=document.querySelector('.brandrow'); if(!row) return;
-    b=document.createElement('button'); b.id='authbtn'; b.className='pill'; b.style.cursor='pointer';
-    row.appendChild(b);
-    b.onclick=function(){ sessionEmail()?sbSignOut():openAuthModal(); };
-  }
-  const em=sessionEmail();
-  b.textContent = em? ('خروج · '+String(em).split('@')[0]) : 'دخول';
-  b.title = em? 'مسجّل دخول — اضغط للخروج' : 'دخول بحساب محمد للكتابة في Supabase';
-}
-try{ renderAuthChip(); }catch(e){}
 
 async function sbPatch(table,qs,body){
   const r=await fetch(SB_URL+'/rest/v1/'+table+'?'+qs,{method:'PATCH',
-    headers:await writeHeaders({Prefer:'return=minimal'}),
+    headers:writeHeaders({Prefer:'return=minimal'}),
     body:JSON.stringify(body)});
   if(!r.ok) throw new Error('PATCH '+table+' → '+r.status);
   return true;
 }
 async function sbSetSetting(key,value){
   const r=await fetch(SB_URL+'/rest/v1/app_settings?on_conflict=key',{method:'POST',
-    headers:await writeHeaders({Prefer:'resolution=merge-duplicates,return=minimal'}),
+    headers:writeHeaders({Prefer:'resolution=merge-duplicates,return=minimal'}),
     body:JSON.stringify([{key:key,value:value}])});
   if(!r.ok) throw new Error('app_settings → '+r.status);
   return true;
@@ -4220,6 +4146,243 @@ window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
   return {id:a?a.id:null,mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
     task:a&&a.rigTask?a.rigTask.title:null,st:a&&a.rigTask?a.rigTask.status:null,
     blk:a&&a.rigTask?a.rigTask.blocker:null};});
+const TD_STATUS = {
+  blocked:   { label: "متعطلة",           cls: "td-st-blocked",   rank: 0 },
+  pending:   { label: "بانتظار التنفيذ",   cls: "td-st-pending",   rank: 1 },
+  none:      { label: "لم يبدأ اليوم",     cls: "td-st-none",      rank: 2 },
+  scheduled: { label: "مجدولة",            cls: "td-st-scheduled", rank: 3 },
+  done:      { label: "تمت",               cls: "td-st-done",      rank: 4 }
+};
+
+function tdPad(n) { return String(n).padStart(2, "0"); }
+
+function tdTodayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + tdPad(d.getMonth() + 1) + "-" + tdPad(d.getDate());
+}
+
+function tdHoursSince(ts) {
+  if (!ts) return Infinity;
+  const t = new Date(ts).getTime();
+  if (isNaN(t)) return Infinity;
+  return (Date.now() - t) / 3600000;
+}
+
+function tdStatusOf(cell) {
+  if (!cell || !cell.status) return "none";
+  return TD_STATUS[cell.status] ? cell.status : "none";
+}
+
+/* ---------- جلب الداتا: 5 قراءات مستقلة، من غير أي embedding ---------- */
+async function tdLoadModel() {
+  const day = tdTodayStr();
+
+  const results = await Promise.all([
+    sbGet("tasks?select=id,account_id,title,type,position,active&active=is.true&order=position.asc"),
+    sbGet("accounts?select=id,name,platform,section,position&order=position.asc"),
+    sbGet("task_cells?select=task_id,day,status,blocker,scheduled_at,scheduled_label,done_at,updated_at&day=eq." + day),
+    sbGet("views?select=task_id,views,fetched_at&order=fetched_at.desc&limit=1000"),
+    sbGet("flow_public?select=alias,balance,read_at")
+  ]);
+
+  const tasks = results[0] || [];
+  const accounts = results[1] || [];
+  const cells = results[2] || [];
+  const views = results[3] || [];
+  const flow = results[4] || [];
+
+  const accById = new Map();
+  accounts.forEach(function (a) { accById.set(a.id, a); });
+
+  const cellByTask = new Map();
+  cells.forEach(function (c) { cellByTask.set(c.task_id, c); });
+
+  const latestView = new Map();
+  views.forEach(function (v) { if (!latestView.has(v.task_id)) latestView.set(v.task_id, v); });
+
+  const flowByAlias = new Map();
+  flow.forEach(function (f) { if (f.alias) flowByAlias.set(f.alias, f); });
+
+  const items = tasks.map(function (t) {
+    const acc = accById.get(t.account_id) || {};
+    const cell = cellByTask.get(t.id) || null;
+    const v = latestView.get(t.id) || null;
+    const fl = acc.name ? flowByAlias.get(acc.name) : null;
+
+    return {
+      id: t.id,
+      title: t.title || "(بدون اسم)",
+      type: t.type || "",
+      accountName: acc.name || "—",
+      section: acc.section || "بدون قسم",
+      platform: acc.platform || "",
+      taskPosition: t.position == null ? 9999 : t.position,
+      accPosition: acc.position == null ? 9999 : acc.position,
+      status: tdStatusOf(cell),
+      blocker: cell && cell.blocker ? String(cell.blocker) : "",
+      scheduleLabel: cell && (cell.scheduled_label || cell.scheduled_at) ? String(cell.scheduled_label || cell.scheduled_at) : "",
+      views: v && v.views != null ? v.views : null,
+      viewsAt: v ? v.fetched_at : null,
+      flowBalance: fl && fl.balance != null ? fl.balance : null,
+      flowReadAt: fl ? fl.read_at : null,
+      flowStale: fl && fl.read_at ? tdHoursSince(fl.read_at) > 24 : false
+    };
+  });
+
+  /* الترتيب: الحالة، وبعدين القسم، وبعدين ترتيب الحساب، وبعدين ترتيب المهمة */
+  items.sort(function (a, b) {
+    const r = TD_STATUS[a.status].rank - TD_STATUS[b.status].rank;
+    if (r !== 0) return r;
+    if (a.section !== b.section) return a.section < b.section ? -1 : 1;
+    if (a.accPosition !== b.accPosition) return a.accPosition - b.accPosition;
+    return a.taskPosition - b.taskPosition;
+  });
+
+  const counts = { blocked: 0, pending: 0, none: 0, scheduled: 0, done: 0 };
+  items.forEach(function (i) { counts[i.status]++; });
+
+  return { day: day, items: items, counts: counts };
+}
+
+/* ---------- الرسم ---------- */
+function tdEsc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function tdCard(it) {
+  const st = TD_STATUS[it.status];
+  const parts = [];
+
+  parts.push('<article class="td-card ' + st.cls + '">');
+  parts.push('<h3 class="td-title">' + tdEsc(it.title) + '</h3>');
+  parts.push('<p class="td-sub">' + tdEsc(it.accountName) +
+             (it.platform ? ' · ' + tdEsc(it.platform) : '') +
+             (it.type ? ' · ' + tdEsc(it.type) : '') + '</p>');
+  parts.push('<span class="td-badge">' + st.label + '</span>');
+
+  if (it.blocker) parts.push('<p class="td-blocker">عائق: ' + tdEsc(it.blocker) + '</p>');
+  if (it.scheduleLabel) parts.push('<p class="td-meta">موعد: ' + tdEsc(it.scheduleLabel) + '</p>');
+
+  if (it.views != null) {
+    parts.push('<p class="td-meta">مشاهدات: ' + tdEsc(it.views) +
+               (it.viewsAt ? ' · آخر تحديث ' + tdEsc(String(it.viewsAt).slice(0, 16).replace("T", " ")) : '') + '</p>');
+  } else {
+    parts.push('<p class="td-meta td-muted">لا توجد بيانات مشاهدات</p>');
+  }
+
+  if (it.flowBalance != null) {
+    parts.push('<p class="td-meta">Flow: ' + tdEsc(it.flowBalance) +
+               (it.flowStale ? ' <span class="td-stale">بيانات قديمة</span>' : '') + '</p>');
+  } else {
+    parts.push('<p class="td-meta td-muted">Flow: غير متاح</p>');
+  }
+
+  parts.push('</article>');
+  return parts.join("");
+}
+
+function renderToday(root, model, opts) {
+  const options = opts || {};
+  const c = model.counts;
+
+  let html = "";
+  html += '<section class="td-wrap" dir="rtl">';
+  html += '<header class="td-head">';
+  html += '<h2 class="td-h2">النهاردة</h2>';
+  html += '<p class="td-date">' + tdEsc(model.day) + '</p>';
+  html += '</header>';
+
+  html += '<div class="td-summary">';
+  html += '<span class="td-pill td-st-blocked">متعطل ' + c.blocked + '</span>';
+  html += '<span class="td-pill td-st-pending">منتظر ' + c.pending + '</span>';
+  html += '<span class="td-pill td-st-none">لسه ' + c.none + '</span>';
+  html += '<span class="td-pill td-st-done">خلص ' + c.done + '</span>';
+  html += '</div>';
+
+  if (options.error) {
+    html += '<p class="td-error" role="alert">' + tdEsc(options.error) + '</p>';
+  }
+
+  if (model.items.length === 0) {
+    html += '<p class="td-muted">مفيش مهام نشطة.</p>';
+  } else {
+    html += '<div class="td-list">';
+    model.items.forEach(function (it) { html += tdCard(it); });
+    html += '</div>';
+  }
+
+  html += '</section>';
+  root.innerHTML = html;
+}
+
+/* ---------- نقطة الدخول ---------- */
+async function renderTodayScreen(root) {
+  if (!root) return;
+  root.innerHTML = '<p class="td-loading" dir="rtl">بيتحمّل…</p>';
+  try {
+    const model = await tdLoadModel();
+    renderToday(root, model);
+  } catch (e) {
+    renderToday(root, { day: tdTodayStr(), items: [], counts: { blocked: 0, pending: 0, none: 0, scheduled: 0, done: 0 } },
+      { error: "الداتا مجابتش: " + e.message });
+  }
+}
+
+/* ---------- CSS ---------- */
+function tdInjectStyle() {
+  if (document.getElementById("td-style")) return;
+  const s = document.createElement("style");
+  s.id = "td-style";
+  s.textContent = `
+  .td-wrap{font-family:inherit;color:#111;background:#fff;padding:16px;direction:rtl;max-width:1100px;margin:0 auto}
+  .td-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .td-h2{margin:0;font-size:20px}
+  .td-date{margin:0;font-size:13px;color:#555}
+  .td-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .td-pill{font-size:12px;line-height:1;padding:8px 10px;border-radius:999px;border:1px solid currentColor}
+  .td-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .td-card{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px;border-inline-start:4px solid #999}
+  .td-title{margin:0 0 6px;font-size:16px;line-height:1.35}
+  .td-sub{margin:0 0 8px;font-size:13px;color:#555}
+  .td-badge{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid currentColor;margin-bottom:8px}
+  .td-meta{margin:4px 0 0;font-size:13px;color:#333}
+  .td-blocker{margin:6px 0 0;font-size:13px;color:#8a1c1c}
+  .td-muted{color:#6b6b6b}
+  .td-stale{font-size:12px;color:#8a5a00;border:1px solid #8a5a00;border-radius:999px;padding:2px 6px}
+  .td-error{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fdecec;color:#8a1c1c;font-size:13px}
+  .td-loading{font-size:14px;color:#555;padding:16px}
+  /* الحالات */
+  .td-st-blocked{color:#b3261e;border-color:#b3261e}
+  .td-st-pending{color:#0b5cad;border-color:#0b5cad}
+  .td-st-scheduled{color:#6b3fa0;border-color:#6b3fa0}
+  .td-st-done{color:#1b7a3d;border-color:#1b7a3d}
+  .td-st-none{color:#5a5a5a;border-color:#5a5a5a}
+  .td-card.td-st-blocked{border-inline-start-color:#b3261e}
+  .td-card.td-st-pending{border-inline-start-color:#0b5cad}
+  .td-card.td-st-scheduled{border-inline-start-color:#6b3fa0}
+  .td-card.td-st-done{border-inline-start-color:#1b7a3d}
+  .td-card.td-st-none{border-inline-start-color:#9a9a9a}
+  @media (max-width:430px){
+    .td-wrap{padding:12px}
+    .td-list{grid-template-columns:1fr}
+    .td-card{padding:12px}
+    .td-title{font-size:16px}
+    .td-sub,.td-meta,.td-blocker{font-size:13px}
+    .td-pill,.td-badge,.td-stale{font-size:12px}
+  }`;
+  document.head.appendChild(s);
+}
+
+tdInjectStyle();
+
+/* ---------- ربط شاشة «النهاردة» بالواجهة ---------- */
+(function(){
+  var btn=document.getElementById('todaybtn'), p=document.getElementById('todaypanel'), close=document.getElementById('todayclose');
+  if(btn&&p){ btn.onclick=function(){ p.style.display='block'; renderTodayScreen(document.getElementById('today-root')); }; }
+  if(close&&p){ close.onclick=function(){ p.style.display='none'; }; }
+})();
 /* خطافات الاختبار بتتشال من النسخة العادية — بتفضل بس مع ?debug=1 */
 if(!/[?&]debug=1/.test(location.search)){
   ['__advance','__rigTest','__cam','__rigDept','__rigTick','__room','__clearLens','__camPos','__proj','__only','__legTest','__bones','__rigBox','__rigs']
