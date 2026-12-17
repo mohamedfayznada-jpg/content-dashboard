@@ -6,7 +6,7 @@
 const P_SB_URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
 const P_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
 
-const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null, sheet: null, sheetBroken: false, media: { storyboard: null, scenes: {}, final: null }, loaded: {} };
+const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null, sheet: null, sheetBroken: false, media: { storyboard: null, scenes: {}, final: null }, loaded: {}, loadErr: {} };
 
 /* ---------- أدوات ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -452,7 +452,7 @@ function mediaUrl(kind, n) {
   const s = (m.scenes || {})[n];
   return (s && s.url) || '';
 }
-function loaded(u) { return !!(u && P.loaded && P.loaded[u]); }
+function loaded(u) { return !!(u && P.loaded && P.loaded[u] === true); }
 
 function bestAccount() {
   let best = null;
@@ -487,7 +487,7 @@ function sceneChecks(s) {
   return [
     { state: match ? 'ok' : 'bad', label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? 'اتقارن حرف بحرف' : 'النص اللي في الصندوق مختلف عن المستخرج' },
     { state: loaded(sh) ? 'ok' : (sh ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(sh) ? '' : (sh ? 'بيتحقق…' : 'مفيش شيت') },
-    { state: loaded(sb) ? 'ok' : 'wait', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? 'بيتحقق…' : 'مفيش صورة ستوري بورد في النظام لسه') },
+    { state: loaded(sb) ? 'ok' : 'bad', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? ((P.loadErr && P.loadErr[sb]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي') },
     { state: loaded(vd) ? 'ok' : 'wait', label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') },
     { state: creditState().ok ? 'ok' : 'bad', label: 'الرصيد يكفي (١٠ كريدت)', hint: creditState().why }
   ];
@@ -541,9 +541,12 @@ function renderProduction() {
       checksHTML([
         { state: parsed.storyboard ? 'ok' : 'bad', label: 'برومت الستوري بورد مستخرج', hint: parsed.storyboard ? '' : 'مفيش قسم ستوري بورد' },
         { state: loaded(shUrl) ? 'ok' : (shUrl ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(shUrl) ? '' : 'بيتحقق…' },
-        { state: loaded(sbUrl) ? 'ok' : 'wait', label: 'صورة الستوري بورد ظاهرة', hint: loaded(sbUrl) ? '' : (sbUrl ? 'بتتحمّل…' : 'مفيش صورة ستوري بورد في النظام لسه') }
+        { state: loaded(sbUrl) ? 'ok' : 'bad', label: 'صورة الستوري بورد ظاهرة', hint: loaded(sbUrl) ? '' : (sbUrl ? ((P.loadErr && P.loadErr[sbUrl]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي — لازم حد يحط رابطها') }
       ]) +
       (sbUrl ? '<img class="pmedia pStoryImg" src="' + esc(sbUrl) + '" alt="ستوري بورد">' : '') +
+      '<details class="pop"><summary>للمشرف: رابط صورة الستوري بورد</summary>' +
+      '<input id="pSbUrl" class="popin" dir="ltr" placeholder="https://.../storyboard.jpg" value="' + esc(sbUrl) + '">' +
+      '<button class="btn-ghost" id="pSbSave">حفظ الرابط</button></details>' +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn-ghost" id="pCopyStory">انسخ برومت الستوري بورد</button>' +
       '<button class="btn-ghost" id="pCoverBtn" disabled>ولّد صورة الغلاف — مستني ستايل الغلاف</button></div>' +
@@ -664,7 +667,16 @@ function bindProduction() {
     if (el.tagName === 'IMG') {
       if (el.complete && el.naturalWidth) { done(); }
       else el.addEventListener('load', done);
-      el.addEventListener('error', () => { P.loaded[u] = 'err'; if (el.id === 'pSheetImg') P.sheetBroken = true; });
+      el.addEventListener('error', async () => {
+        P.loaded[u] = 'err';
+        try {
+          const r = await fetch(u, { method: 'HEAD', cache: 'no-store' });
+          P.loadErr = P.loadErr || {};
+          P.loadErr[u] = 'الرابط رجع ' + r.status + ' — الصورة مش بتحمّل';
+        } catch (e) { P.loadErr = P.loadErr || {}; P.loadErr[u] = 'الصورة مش بتحمّل (شبكة أو رابط غلط)'; }
+        if (el.id === 'pSheetImg') P.sheetBroken = true;
+        renderProduction();
+      });
     } else {
       if (el.readyState >= 1) done();
       el.addEventListener('loadeddata', done);
@@ -732,6 +744,18 @@ function bindProduction() {
       box.value = 'Render this exact Arabic text on the image, right-aligned at the top, gold (#E9B949) for the episode number and title, white for the subtitle and the parenthetical line, and the production credit centered at the bottom. Do not translate, do not reorder, do not add any other text.\n\n' + txt + '\n\n' + ((P.parsed && P.parsed.cover) || '');
     });
   });
+  $('#pSbSave') && $('#pSbSave').addEventListener('click', async () => {
+    const u = ($('#pSbUrl') || {}).value || '';
+    P.media = P.media || { storyboard: null, scenes: {}, final: null };
+    P.media.storyboard = u.trim() ? { url: u.trim() } : null;
+    if (u.trim()) { delete P.loaded[u.trim()]; if (P.loadErr) delete P.loadErr[u.trim()]; }
+    try {
+      await pPut([{ key: 'media:' + (P.series || 'x') + '-' + P.ep, value: P.media }]);
+      renderProduction();
+      showToast(u.trim() ? 'الرابط اتحفظ — بيتحقق منه دلوقتي' : 'الرابط اتشال', 'ok');
+    } catch (e) { showToast('مش قادر أحفظ الرابط', 'bad'); }
+  });
+
   $('#pCvCopy') && $('#pCvCopy').addEventListener('click', async () => {
     const box = $('#pCvBox');
     if (!box) return;
