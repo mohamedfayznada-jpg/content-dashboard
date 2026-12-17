@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:37:20+00:00",
+  "updated_at": "2026-12-17T04:08:06+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 27,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     },
     "yt-lise-2": {
@@ -22,7 +22,7 @@
       "views": 507,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     },
     "yt-athar-1": {
@@ -34,7 +34,7 @@
       "views": 1051,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     }
   },
@@ -44,15 +44,15 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1623,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 3429,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "views_total": 3427,
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -60,7 +60,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 5,
       "views_total": 2104,
-      "fetched_at": "2026-12-17T03:37:20+00:00",
+      "fetched_at": "2026-12-17T04:08:06+00:00",
       "source": "youtube-rss"
     }
   },
