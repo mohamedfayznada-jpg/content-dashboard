@@ -314,6 +314,18 @@ async function loadMedia() {
     const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('media:' + (P.series || 'x') + '-' + P.ep));
     if (r.length) P.media = Object.assign(P.media, r[0].value || {});
   } catch (e) { }
+  /* مسار تلقائي للمشاهد: scene-<series>-<ep>-<n>.mp4 */
+  const SB_ASSETS = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/';
+  P.media.scenes = P.media.scenes || {};
+  for (let i = 1; i <= 5; i++) {
+    if (P.media.scenes[i] && P.media.scenes[i].url) continue;
+    const u = SB_ASSETS + 'scene-' + (P.series || 'x') + '-' + P.ep + '-' + i + '.mp4';
+    try {
+      const h = await fetch(u, { method: 'HEAD', cache: 'no-store' });
+      if (h.ok) P.media.scenes[i] = { url: u + '?v=' + Date.now(), auto: true };
+    } catch (e) { }
+  }
+
   /* مسار تلقائي: لو مفيش رابط مسجل، دور على صورة بالاسم الثابت في Storage */
   if (!(P.media.storyboard && P.media.storyboard.url)) {
     const auto = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/storyboard-' + (P.series || 'x') + '-' + P.ep + '.jpg';
