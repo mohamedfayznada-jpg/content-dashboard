@@ -1,5 +1,5 @@
 
-:root{--bg:#F7F5F0;--ink:#1C1C1E;--ink2:#6B6B70;--card:#FFFFFF;--line:#E5E0D6;
+:root{--bg:#EFEAE1;--ink:#151518;--ink2:#55545A;--card:#FFFFFF;--line:#D6CEBC;
 --mint:#EEF3EC;--lav:#F0EDF6;--snow:#EDF1F5;--peach:#F8EDE5;--gold:#C9A23F;--gold2:#B08A2E;
 --teal:#2E7D5B;--ok:#2E7D5B;--bad:#C0392B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -7,7 +7,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lemonada",
 body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 55%),radial-gradient(90% 45% at 0 8%,#F6F1E6 0,transparent 50%);background-attachment:fixed}
 .app{width:390px;max-width:100%;margin:0 auto;padding:0 0 92px;position:relative}
 /* هيدر */
-.top{position:sticky;top:0;z-index:20;padding:14px 16px 12px;background:rgba(247,245,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;padding:14px 16px 12px;background:rgba(239,234,225,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .me{display:flex;align-items:center;gap:11px}
 .ava{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #fff;box-shadow:0 6px 16px rgba(28,28,30,.14)}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
@@ -137,3 +137,45 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .door .dtx b{font-size:13px;font-weight:600}
 .door .dtx small{font-size:10.5px;color:var(--ink2);margin-top:2px}
 .door .dgo{font-size:20px;color:var(--gold);flex:none}
+
+/* ===== ديسكتوب: عرض كامل وخط أكبر وتباين أوضح ===== */
+@media (min-width:860px){
+  .app{width:auto;max-width:1400px;padding:0 0 34px}
+  .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0 28px;align-items:start}
+  .wrap>.sum,.wrap>.sec,.wrap>.ptitle,.wrap>.door,.wrap>.feed,.wrap>.hint,.wrap>.card:not(.acc){grid-column:1/-1}
+  .feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .top{padding:18px 28px 14px}
+  .me h1{font-size:22px}.me p{font-size:15px}
+  .ava{width:56px;height:56px}
+  .datebar{font-size:15px}.updline{font-size:13.5px}
+  .ico{width:44px;height:44px;font-size:18px}
+  .sum{padding:22px 24px}
+  .sum{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:10px 30px;align-items:center}
+  .sum>.k,.sum>.prevline{grid-column:1/-1}
+  .sum>.big{grid-row:span 2;text-align:center}
+  .sum .bar{margin-top:0}
+  .sum .k{font-size:15.5px}.sum .k b{font-size:15px;padding:5px 12px}
+  .big b{font-size:60px}.big span{font-size:16px}
+  .mini b{font-size:22px}.mini span{font-size:13px}
+  .sec h2{font-size:19px}.sec a{font-size:14px}
+  .card.acc,.acc{padding:20px 22px;margin-top:0}
+  .acc .ah .t b{font-size:17px}.acc .ah .t span{font-size:13px}.acc .ah .cnt{font-size:14.5px}
+  .ring b{font-size:11px}
+  .task .tt{font-size:16px}.task .tt small{font-size:12.5px}.task .st{font-size:12px}
+  .frow .e{font-size:15px}.frow .e em{font-size:12.5px}.frow .b{font-size:18px}
+  .total b{font-size:26px}.total span{font-size:13px}
+  .post .head .n b{font-size:16px}.post .head .n span{font-size:12.5px}
+  .badge{font-size:11.5px;padding:4px 10px}
+  .post .ttl{font-size:16px;padding:12px 16px 0}.post .meta{font-size:12.5px}
+  .thumb .views{font-size:13px}
+  .acts a,.acts button{font-size:14.5px;padding:13px}
+  .kv{font-size:15px;padding:13px 0}
+  .trow .tx b{font-size:15px}.trow .tx span{font-size:12.5px}
+  .chip{font-size:14px;padding:9px 14px}
+  .ptitle h2{font-size:20px}.ptitle span{font-size:13px}
+  .small{font-size:13px}.hint{font-size:12.5px}.empty{font-size:14px}.prevline{font-size:13px}
+  .door .dtx b{font-size:17px}.door .dtx small{font-size:13px}
+  .nav{width:100%;max-width:1400px;padding:12px 40px calc(12px + env(safe-area-inset-bottom));gap:10px}
+  .nav a{max-width:220px}
+  .nav a{font-size:12px}.nav a i{font-size:19px}
+}

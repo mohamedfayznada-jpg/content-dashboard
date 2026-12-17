@@ -1,6 +1,6 @@
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL = [
-  './', './index.html', './styles.css?v=8', './app.js?v=9', './app.css?v=4', './fonts.css?v=1', './db.js?v=1',
+  './', './index.html', './styles.css?v=8', './app.js?v=10', './app.css?v=5', './fonts.css?v=1', './db.js?v=1',
   './manifest.webmanifest', './logo-gold.png', './card.jpg', './icon-192.png', './icon-512.png'
 ];
 
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   // الصفحة: من الشبكة الأول عشان أي تحديث يوصل فورًا، والكاش لو مفيش نت
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req,{cache:'no-store'}).then(res => {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put('./index.html', copy));
         return res;
@@ -36,7 +36,7 @@ self.addEventListener('fetch', e => {
   // بيانات JSON: شبكة الأول، وكاش احتياطي
   if (url.pathname.endsWith('.json')) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req,{cache:'no-store'}).then(res => {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put(req, copy));
         return res;
