@@ -500,9 +500,6 @@ const DEPTS=[
     accounts:['yt-lise'],
     execs:[{name:'كاتب الأغاني',short:'أغاني',role:'ريلز Lise world',type:'reel'},
            {name:'منتج الأنيميشن',short:'أنيميشن',role:'فيديوهات الأطفال',type:'video'}] },
-  { id:'wird', name:'قسم الورد اليومي', short:'ورد', color:'#5AC8FA', manager:'مسؤول الورد اليومي', managerShort:'ورد',
-    accounts:['wird-daily'],
-    execs:[{name:'قارئ الورد',short:'تلاوة',role:'تسجيل الربع اليومي',type:'daily'}] },
   { id:'publish', name:'قسم النشر والتفاعل', short:'نشر', color:'#7C5CFF', manager:'مسؤول النشر والتفاعل', managerShort:'نشر',
     accounts:null,
     execs:[{name:'مجدول النشر',short:'جدولة',role:'نشر على كل الحسابات',type:'reel'},
@@ -1064,8 +1061,7 @@ const ROOMS=[
   {id:'meet',kind:'meet',name:'قاعة الاجتماعات',color:0x7C5CFF,x0:7,x1:11.4,z0:-10,z1:-1.75},
   {id:'hr',kind:'hr',name:'مكتب التوظيف',color:0xF5C542,x0:11.4,x1:17,z0:-10,z1:-1.75},
   {id:'kids',kind:'dept',di:3,x0:-17,x1:-11.6,z0:1.75,z1:10},
-  {id:'wird',kind:'dept',di:4,x0:-11.6,x1:-6.2,z0:1.75,z1:10},
-  {id:'publish',kind:'dept',di:5,x0:-6.2,x1:-0.8,z0:1.75,z1:10},
+  {id:'publish',kind:'dept',di:4,x0:-11.6,x1:-0.8,z0:1.75,z1:10},
   {id:'accounts',kind:'accounts',name:'مكتب أرصدة Flow',color:0x5AC8FA,x0:-0.8,x1:6.6,z0:1.75,z1:10},
   {id:'blocked',kind:'blocked',name:'غرفة المتعطلات',color:0xF2555A,x0:6.6,x1:10.6,z0:1.75,z1:10},
   {id:'lounge',kind:'lounge',name:'الاستراحة',color:0x8C8FA6,x0:10.6,x1:17,z0:1.75,z1:10},
@@ -2884,12 +2880,6 @@ function openDeptReport(deptId){
       +' · خلص في: '+(t.cell&&t.cell.done_at?fmtStamp(t.cell.done_at):'مش متاح')+'</div></div>').join('')
     : '<div class="empty2">مفيش مهام خلصت في القسم ده لحد دلوقتي</div>';
   h+='</div>';
-  if(deptId==='wird'){
-    const w=ts.map(t=>'<div class="item"><div class="t">'+esc(t.title)+'</div><div class="m">'+ST_AR[t.status]
-      +(t.cell&&t.cell.blocker?' · '+esc(t.cell.blocker):'')+'</div></div>').join('')||'<div class="empty2">مفيش صفوف للورد في الداتا</div>';
-    h+='<div class="sect"><h3>الورد اليومي — الحالة الحقيقية</h3>'+w
-     +'<div class="empty2">حالة «الصفحة اتبعتت النهاردة» و«التذكير» و«السؤال» و«حلقة الفيديو» مش موجودة كحقول في Supabase — مكتوب «مش متاح» لحد ما تتسجل.</div></div>';
-  }
   h+='<div class="sect"><h3>مين شغال عليه</h3>'
    +'<div class="item"><div class="t">'+esc(d.manager||'مدير القسم')+'</div><div class="m">مدير القسم — مسؤول عن '+(d.accounts?d.accounts.length:0)+' أكونت</div></div>'
    +(d.execs||[]).map(e=>'<div class="item"><div class="t">'+esc(e.name)+'</div><div class="m">'+esc(e.role||'')+'</div></div>').join('')
