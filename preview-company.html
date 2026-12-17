@@ -4373,9 +4373,13 @@ tdInjectStyle();
 
 /* ---------- ربط شاشة «النهاردة» بالواجهة ---------- */
 (function(){
-  var btn=document.getElementById('todaybtn'), p=document.getElementById('todaypanel'), close=document.getElementById('todayclose');
-  if(btn&&p){ btn.onclick=function(){ p.style.display='block'; renderTodayScreen(document.getElementById('today-root')); }; }
-  if(close&&p){ close.onclick=function(){ p.style.display='none'; }; }
+  function wire(){
+    var btn=document.getElementById('todaybtn'), p=document.getElementById('todaypanel'), close=document.getElementById('todayclose');
+    if(!btn||!p) return;
+    btn.onclick=function(){ p.style.display='block'; renderTodayScreen(document.getElementById('today-root')); };
+    if(close){ close.onclick=function(){ p.style.display='none'; }; }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
 })();
 /* خطافات الاختبار بتتشال من النسخة العادية — بتفضل بس مع ?debug=1 */
 if(!/[?&]debug=1/.test(location.search)){
