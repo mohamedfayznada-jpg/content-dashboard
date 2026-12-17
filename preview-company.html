@@ -606,7 +606,7 @@ async function loadData(){
 }
 
 /* ---------- الموديل ---------- */
-const ST_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل'};
+const ST_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل',none:'مفيش بيانات'};
 function taskScore(t){ return t.status==='blocked'?3:t.status==='scheduled'?2:t.status==='pending'?1:0; }
 function levDist(a,b){
   a=String(a||''); b=String(b||''); const m=a.length,n=b.length;
@@ -643,7 +643,7 @@ function buildModel(data){
   (data.accounts||[]).forEach(a=>accById[a.id]=a);
   const all=(data.tasks||[]).filter(t=>t.active!==false).map(t=>({...t,
     cell:cellBy[t.id]||null, view:viewBy[t.id]||null,
-    status:(cellBy[t.id]&&cellBy[t.id].status)||'pending', account:accById[t.account_id]||null}));
+    status:(cellBy[t.id]&&cellBy[t.id].status)?cellBy[t.id].status:'none', account:accById[t.account_id]||null}));
 
   const depts=DEPTS.map(D=>{
     const accIds=D.accounts===null?Object.keys(accById):D.accounts;
@@ -750,8 +750,7 @@ function meetingState(){
 }
 function renderMeetPill(){
   const s=meetingState(), el=$('#meetpill');
-  if(s.active){ el.textContent='اجتماع المديرين شغّال الآن'; el.classList.add('live'); }
-  else { el.textContent='اجتماع المديرين بعد '+s.left+' د'; el.classList.remove('live'); }
+  el.style.display='none';
 }
 
 /* ---------- الشرائط ---------- */
@@ -841,7 +840,7 @@ function stageBadge(stage){
   return '<span class="stagechip" style="color:var(--fg);border-color:'+s.color+'66;background:'+s.color+'22">'
     +'<i style="background:'+s.color+'"></i>'+s.ar+'</span>';
 }
-const ST_COL={done:'#2E7D5B',pending:'#B8791F',scheduled:'#8A6A16',blocked:'#C0392B'};
+const ST_COL={done:'#2E7D5B',pending:'#B8791F',scheduled:'#8A6A16',blocked:'#C0392B',none:'#8A8A90'};
 function statusBadge(st){
   if(!st||ST_AR[st]===undefined) return '<span class="stagechip" style="color:var(--muted);border-color:#D8D2C6;background:rgba(0,0,0,.03)">مش مسجل</span>';
   const c=ST_COL[st]||'#6B6B70';
@@ -2052,12 +2051,11 @@ function buildMeetRoom(r){
   texPanel(2.6,1.5,(g,w,h)=>{ g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#7C5CFF'; g.fillRect(0,0,w,10);
     g.fillStyle='#F4F1EA'; g.font='600 33px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText('اجتماع المديرين — كل ساعة',w-24,58);
+    g.fillText('قاعة الاجتماعات',w-24,58);
     g.fillStyle='#9A9AAC'; g.font='400 23px "Lemonada", system-ui';
-    g.fillText('كل مدير يعرض المتعطل واللي خلص',w-24,102);
-    const mm=meetingState();
-    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 30px "Lemonada", system-ui';
-    g.fillText(mm.active?'الاجتماع شغّال الآن':'الاجتماع بعد '+mm.left+' دقيقة',w-24,156);
+    g.fillText('مفيش اجتماع مجدول في الداتا',w-24,102);
+    g.fillStyle='#9A9AAC'; g.font='400 21px "Lemonada", system-ui';
+    g.fillText('الاجتماعات بتتسجّل لما تتحط مواعيد فعلية',w-24,150);
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
 }
@@ -2582,7 +2580,7 @@ function findPath(from,to){
 
 /* ===== الوكلاء ===== */
 const AGENTS=[], AG_BY_ID={};
-const STAT_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل'};
+const STAT_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل',none:'مفيش بيانات'};
 function mkLabel(a,text,color){
   const d=document.createElement('div'); d.className='lbl'; d.dataset.person=a.id;
   d.innerHTML='<i style="background:'+color+'"></i>'+esc(text);
@@ -2878,11 +2876,13 @@ function deptReply(step){
   if(step.kind==='accounts'){
     const f=(M.specials.find(s=>s.id==='flow')||{}).flow||[];
     const low=f.filter(x=>Number(x.balance||0)<=0).map(x=>String(x.email||'').split('@')[0]);
-    return low.length? 'الأرصدة الصفر: '+low.slice(0,4).join('، ')+' — هبعت تجديد حالًا.' : 'كل الأرصدة فيها رصيد.';
+    return low.length? 'الأرصدة الصفر: '+low.slice(0,4).join('، ')+' — محتاجة تجديد من محمد.' : 'كل الأرصدة فيها رصيد.';
   }
-  if(step.kind==='hr') return 'هعيّن الجاي حالًا وأجهّز له مكتب في القسم اللي محتاجه.';
+  if(step.kind==='hr'){ const hs=(M.specials.find(s=>s.id==='hr')||{}).hires||[];
+    const act=hs.filter(h=>String(h.status||'').toLowerCase()==='active').length;
+    return 'في جدول hires '+hs.length+' نموذج، '+act+' منهم شغّال. التعيين محتاج قرار من محمد.'; }
   if(step.kind==='blocked') return 'بنشتغل على العوائق بالترتيب، وكل واحدة ليها سبب مكتوب.';
-  return 'تمام، هنعرض الأرقام في الاجتماع.';
+  return 'مفيش حاجة مسجّلة على المرحلة دي في الداتا.';
 }
 function updateCeo(dt){
   if(!CEO) return;
@@ -3161,12 +3161,16 @@ function openReports(){
   h+='<div class="card"><h3>مكتب تيك توك — @pixelbrain12</h3><div class="grid3">'
    +'<div class="cell"><div class="k">المهام</div><div class="v">'+(ttU.total||0)+'</div></div>'
    +'<div class="cell"><div class="k">خلص</div><div class="v" style="color:#2E7D5B">'+(ttU.done||0)+'</div></div>'
-   +'<div class="cell"><div class="k">شغال عليه</div><div class="v" style="color:#B8791F">'+(ttU.pending||0)+'</div></div>'
+   +'<div class="cell"><div class="k">لسه</div><div class="v" style="color:#B8791F">'+(ttU.pending||0)+'</div></div>'
    +'</div><div class="hint">حساب واحد لكل المحتوى (هندسي + أطفال + رعب + أثر باقي) بدل حسابات منفصلة. المتابعين: مفيش بيانات في Supabase.</div></div>';
   // 4) الأقسام
+  const _drows=(M.depts||[]).concat(ttU.total?[{name:'مكتب تيك توك',total:ttU.total,done:ttU.done||0,pct:ttU.pct||0,blocked:ttU.blocked||0}]:[]);
+  const _sum=_drows.reduce((a,d)=>({total:a.total+(d.total||0),done:a.done+(d.done||0),blocked:a.blocked+(d.blocked||0)}),{total:0,done:0,blocked:0});
   h+='<div class="card"><h3>الأقسام</h3><table class="tbl"><tr><th>القسم</th><th>مهام</th><th>خلص</th><th>%</th><th>متعطّل</th></tr>'
-   +(M.depts||[]).map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+d.total+'</td><td class="num">'+d.done+'</td>'
+   +_drows.map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+d.total+'</td><td class="num">'+d.done+'</td>'
       +'<td class="num">'+d.pct+'%</td><td class="num" style="color:'+(d.blocked?'#C0392B':'#6B6B70')+'">'+d.blocked+'</td></tr>').join('')
+   +'<tr><td><b>الإجمالي</b></td><td class="num"><b>'+_sum.total+'</b></td><td class="num"><b>'+_sum.done+'</b></td>'
+   +'<td class="num"><b>'+(_sum.total?Math.round(_sum.done/_sum.total*100):0)+'%</b></td><td class="num"><b>'+_sum.blocked+'</b></td></tr>'
    +'</table></div>';
   // 5) أرصدة Flow
   h+='<div class="card"><h3>أرصدة Flow ('+flow.length+' أكونت · '+flowTotal+' وحدة)</h3>';
@@ -4026,13 +4030,13 @@ async function rigDepartment(roomId){
   let walkers=0;
   let pool=[];
   try{ pool=(typeof deptTasksOf==='function'?deptTasksOf(roomId):[]).slice(); }catch(e){ pool=[]; }
-  const RIGNAMES=['أحمد','محمود','كريم','مصطفى','طارق','يوسف','شريف','هشام'];
   for(let i=0;i<n;i++){
     const a=pick[i];
-    if(RIGNAMES[i]){ a.name=RIGNAMES[i]; a.short=RIGNAMES[i]; }
+    if(!a.short){ try{ const h0=(typeof personById==='function')?personById(a.id):null;
+      if(h0&&h0.p){ a.short=h0.p.short||h0.p.name; a.name=h0.p.name||a.short; } }catch(e){} }
     const tk=pool.length?pool[i%pool.length]:null;
     const st=tk?tk.status:null;
-    const mode = (st==='blocked')?'stand':(i<nSit?'sit':'stand');   // المشي متأجل لحد ما الوضعية تتعاير
+    const mode = (!tk || st==='blocked' || st==='done') ? 'stand' : (i<nSit?'sit':'stand'); // واقف لو متعطل/خلص/مفيش مهمة
     a.rigTask=tk?{id:tk.id,title:tk.title,status:st,blocker:(tk.cell&&tk.cell.blocker)||'',
                   account:(tk.account&&tk.account.name)||''}:null;
     if(tk){ try{ const hit=(typeof personById==='function')?personById(a.id):null;
