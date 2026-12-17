@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C5CFF'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Emf%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F7F5F0; --glass:rgba(255,255,255,.94); --line:#E5E0D6;
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);margin:0;height:100%;background:var(--bg);color:var(--fg);
-  font-family:"Cairo","Reem Kufi",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;overscroll-behavior:none}
+  font-family:"Lemonada",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:15px;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;
   background-image:radial-gradient(90% 45% at 50% -8%,rgba(124,92,255,.20),transparent 60%),
                    radial-gradient(70% 40% at 100% 100%,rgba(245,197,66,.07),transparent 60%);
@@ -62,7 +62,7 @@ header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
 .lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;
   display:flex;align-items:center;gap:4px;padding:2.5px 7px;border-radius:99px;white-space:nowrap;
   background:rgba(255,255,255,.96);border:1px solid var(--line);backdrop-filter:blur(8px);
-  font-family:"Cairo","Reem Kufi",system-ui,sans-serif;font-weight:600;
+  font-family:"Lemonada",system-ui,sans-serif;font-weight:600;
   font-size:12px;line-height:1.25;max-width:170px;overflow:hidden;text-overflow:ellipsis;
   color:#1C1C1E;box-shadow:var(--shadow);transition:opacity .18s}
 .lbl i{width:5px;height:5px;border-radius:99px;background:var(--idle);flex:0 0 auto}
@@ -456,9 +456,9 @@ const METRICS_URL='./metrics.json';
 const TZ='Africa/Cairo';
 const $=(s)=>document.querySelector(s);
 
-const AR_D=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',timeZone:TZ});
-const AR_T=new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
-const AR_DT=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const AR_D=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',timeZone:TZ});
+const AR_T=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const AR_DT=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
 function cairoDayKey(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
 function fmtDay(k){ if(!k)return'—'; const p=k.split('-'); return AR_D.format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12))); }
 function fmtStamp(v){ if(!v)return'—'; const d=new Date(v); return isNaN(d)?'—':AR_DT.format(d); }
@@ -661,7 +661,7 @@ function renderKpis(M){
   $('#k-tasks').textContent=k.total?String(k.total):'مفيش بيانات';
   $('#k-done').innerHTML=k.total?k.pct+'<small>%</small>':'—';
   $('#k-blocked').textContent=k.total?String(k.blocked):'—';
-  $('#k-upd').textContent=(k.updated?fmtStamp(k.updated):'—')+' · اتقرأ '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  $('#k-upd').textContent=(k.updated?fmtStamp(k.updated):'—')+' · اتقرأ '+new Date().toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
   $('#k-upd').title='التاريخ الأول هو آخر تعديل حقيقي على البيانات في Supabase، والتاني وقت قراءة الصفحة لها';
   $('#daypill').textContent=k.total?(k.isToday?'مهام النهاردة':'آخر يوم مسجّل · '+fmtDay(M.day)):'مفيش بيانات';
 }
@@ -895,7 +895,7 @@ function deptPrompt(deptId){
   let q='أنا مدير '+u.name+' في شركة محتوى. عندنا '+u.total+' مهمة: خلص '+u.done+'، شغال '+u.pending+'، مستني مراجعة '+u.scheduled+'، متعطل '+u.blocked+'.';
   if(b.length) q+='\nأهم العوائق:\n'+b.map(x=>'• '+x).join('\n');
   if(blocked.length) q+='\nأول مهمة متعطلة: '+blocked[0].title+' ('+((blocked[0].cell&&blocked[0].cell.blocker)||'من غير سبب مسجّل')+').';
-  q+='\nإيه أهم ٣ خطوات عملية أحل بيها التعطيل وأرجّع القسم يشتغل النهاردة؟';
+  q+='\nإيه أهم 3 خطوات عملية أحل بيها التعطيل وأرجّع القسم يشتغل النهاردة؟';
   return q;
 }
 function openAsk(who,deptId){
@@ -949,7 +949,8 @@ async function boot(){
   if(M.error){ const el=$('#lerr'); el.style.display='block'; el.textContent=M.error; }
   $('#loading').classList.add('gone');
   if(!M.hasData) $('#hint').textContent='مفيش مهام مسجّلة في لوحة المهام';
-  const start=()=>init3D().catch(e=>{ console.error(e); showFallback(e.message||'فشل تحميل المشهد'); });
+  const start=async()=>{ try{ if(document.fonts&&document.fonts.load){ await document.fonts.load('700 24px Lemonada'); await document.fonts.load('700 44px Lemonada'); await document.fonts.ready; } }catch(_){}
+    init3D().catch(e=>{ console.error(e); showFallback(e.message||'فشل تحميل المشهد'); }); };
   if('requestIdleCallback' in window) requestIdleCallback(start,{timeout:1200}); else setTimeout(start,120);
 }
 
@@ -1030,9 +1031,9 @@ function signTexture(text,color,sub){
   g.fillStyle='#14141A'; g.fillRect(0,0,1024,256);
   g.fillStyle=color; g.fillRect(0,0,22,256);
   g.fillStyle='#F6F3EC'; g.textAlign='right'; g.textBaseline='middle';
-  g.font='600 92px "Reem Kufi", system-ui, sans-serif';
+  g.font='600 92px "Lemonada", system-ui, sans-serif';
   g.fillText(text, 968, sub?104:130);
-  if(sub){ g.fillStyle=color; g.font='500 44px "Reem Kufi", system-ui, sans-serif'; g.fillText(sub,968,186); }
+  if(sub){ g.fillStyle=color; g.font='500 44px "Lemonada", system-ui, sans-serif'; g.fillText(sub,968,186); }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
 }
 function addSign(text,color,x,y,z,ry,w,sub,h){
@@ -1749,12 +1750,12 @@ function buildDeptRoom(r){
   texPanel(2.4,1.35,(g,w,h)=>{
     g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#'+new THREE.Color(col).getHexString(); g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 44px "Reem Kufi", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 44px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText(d.name,w-28,64);
-    g.font='500 30px "Reem Kufi", system-ui'; g.fillStyle='#A9A9BC';
+    g.font='500 30px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
     g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,110);
     const st=u.stages||{}; const keys=Object.keys(st);
-    g.font='500 24px "Reem Kufi", system-ui';
+    g.font='500 24px "Lemonada", system-ui';
     keys.forEach((k,i)=>{ const v=st[k]||0; const y=170+i*46;
       g.fillStyle='#26262F'; g.fillRect(w-520,y,420,22);
       g.fillStyle=(STAGE_BY_ID[k]||{}).color||'#8FB8FF'; g.fillRect(w-520,y,Math.min(420,v*46),22);
@@ -1779,9 +1780,9 @@ function buildFlowSection(r){
     g.fillStyle='#101017'; g.fillRect(0,0,w,h);
     g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,10);
     g.fillStyle='#F2F2F8'; g.textAlign='center';
-    g.font='600 52px "Reem Kufi", system-ui';
+    g.font='600 52px "Lemonada", system-ui';
     g.fillText((handle||'مفيش أكونت').slice(0,16),w/2,104);
-    g.font='600 62px "Reem Kufi", system-ui';
+    g.font='600 62px "Lemonada", system-ui';
     g.fillStyle=bal===null?'#B9B9C6':(low?'#FF8A8E':'#7FE3A8');
     g.fillText(bal===null?'مفيش بيانات':(bal+' وحدة'),w/2,h-56);
   },cx,1.34,Z(1.35),0);
@@ -1811,9 +1812,9 @@ function buildAccountsRoom(r){
       g.fillStyle='#101017'; g.fillRect(0,0,w,h);
       g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,7);
       g.fillStyle='#F2F2F8'; g.textAlign='center';
-      g.font='600 44px "Reem Kufi", system-ui';
+      g.font='600 44px "Lemonada", system-ui';
       g.fillText(handle.slice(0,14),w/2,84);
-      g.font='600 54px "Reem Kufi", system-ui';
+      g.font='600 54px "Lemonada", system-ui';
       g.fillStyle=low?'#FF8A8E':'#7FE3A8';
       g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-34);
     },x,1.3,z+s*0.36,0);
@@ -1824,7 +1825,7 @@ function buildAccountsRoom(r){
   texPanel(3.6,1.8,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#5AC8FA'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 42px "Reem Kufi", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 42px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('أرصدة Flow — '+rows.length+' أكونت',w-26,58);
     const n=Math.max(1,rows.length), step=Math.round((h-90)/n);
     rows.forEach((f,i)=>{
@@ -1833,9 +1834,9 @@ function buildAccountsRoom(r){
       const handle=String(f.email||'').split('@')[0];
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
       g.fillStyle=low?'#F2555A':'#5AC8FA'; g.fillRect(w-26,y,6,step-8);
-      g.fillStyle='#E8E8F0'; g.font='500 30px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 30px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(handle,w-46,y+step-22);
-      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 30px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
   },cx,1.5,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -1857,16 +1858,16 @@ function buildHRRoom(r){
   texPanel(2.9,1.9,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#F5C542'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 40px "Reem Kufi", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('جدول التعيينات — '+hires.length+' نموذج',w-24,56);
     const per=Math.max(1,hires.length), step=(h-80)/per;
     hires.slice(0,14).forEach((x,i)=>{
       const y=70+i*step, act=String(x.status||'').toLowerCase()==='active';
       g.fillStyle=act?'rgba(61,214,140,.14)':'rgba(255,255,255,.045)'; g.fillRect(16,y,w-32,step-4);
       g.fillStyle=act?'#3DD68C':'#F5C542'; g.fillRect(w-22,y,5,step-4);
-      g.fillStyle='#EDEDF4'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillStyle='#EDEDF4'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(x.name||'').slice(0,22),w-40,y+step-14);
-      g.fillStyle='#9A9AAC'; g.font='400 22px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillStyle='#9A9AAC'; g.font='400 22px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(deptLabel(x.department).slice(0,18),26,y+step-14);
     });
   },cx+0.1,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -1881,7 +1882,7 @@ function buildBlockedRoom(r){
   texPanel(W,H,(g,w,h)=>{
     g.fillStyle='#12121A'; g.fillRect(0,0,w,h);
     g.fillStyle='#F2555A'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 40px "Reem Kufi", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('المهام المتعطلة — '+blocked.length,w-24,54);
     const n=Math.max(1,blocked.length), per=Math.ceil(n/2), cw=(w-60)/2;
     blocked.forEach((t,i)=>{
@@ -1889,11 +1890,11 @@ function buildBlockedRoom(r){
       const x=col===0?(w-30-cw):30, y=74+row*((h-90)/per), ch=(h-90)/per-8;
       g.fillStyle='rgba(242,85,90,.10)'; g.fillRect(x,y,cw,ch);
       g.strokeStyle='rgba(242,85,90,.35)'; g.lineWidth=2; g.strokeRect(x,y,cw,ch);
-      g.fillStyle='#F3D9DA'; g.font='500 24px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillStyle='#F3D9DA'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(t.title||'').slice(0,34),x+cw-12,y+30);
-      g.fillStyle='#FF9EA2'; g.font='400 20px "Reem Kufi", system-ui';
+      g.fillStyle='#FF9EA2'; g.font='400 20px "Lemonada", system-ui';
       if(ch>62) g.fillText('واقف: '+String((t.cell&&t.cell.blocker)||'مفيش سبب مسجّل').slice(0,40),x+cw-12,y+56);
-      g.fillStyle='#8E8EA0'; g.font='400 18px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillStyle='#8E8EA0'; g.font='400 18px "Lemonada", system-ui'; g.textAlign='left';
       const dep=(APP.model.depts.find(d=>d.id===t.dept)||{});
       g.fillText(String(dep.short||''),x+12,y+56);
     });
@@ -1915,11 +1916,11 @@ function buildLobby(r){
     g.fillStyle='#101017'; g.fillRect(0,0,w,h);
     g.fillStyle='#C9A227'; g.fillRect(0,0,w,14);
     g.textAlign='center'; g.fillStyle='#F7F3E8';
-    g.font='700 150px "Reem Kufi", system-ui';
+    g.font='700 150px "Lemonada", system-ui';
     g.fillText('COMMAND',w/2,180);
-    g.fillStyle='#C9A227'; g.font='500 42px "Reem Kufi", system-ui';
+    g.fillStyle='#C9A227'; g.font='500 42px "Lemonada", system-ui';
     g.fillText('شركة محمد إبراهيم — خط إنتاج المحتوى',w/2,246);
-    g.fillStyle='#8E8EA0'; g.font='400 28px "Reem Kufi", system-ui';
+    g.fillStyle='#8E8EA0'; g.font='400 28px "Lemonada", system-ui';
     g.fillText('مقر الشركة · القاهرة',w/2,300);
   },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   sofa(cx-1.8,Z(5.6),0,0x6E7891);
@@ -1927,7 +1928,7 @@ function buildLobby(r){
   table(cx-0.3,Z(5.6),0.42,0.42,0xB08D63);
   plant(cx-2.3,Z(1.0),1.1); plant(cx+2.1,Z(1.0),1.1);
   const fl=texPanel(2.4,0.62,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(201,162,39,.45)';
-    g.font='700 110px "Reem Kufi", system-ui'; g.textAlign='center'; g.fillText('COMMAND',w/2,h/2+40); },
+    g.font='700 110px "Lemonada", system-ui'; g.textAlign='center'; g.fillText('COMMAND',w/2,h/2+40); },
     cx,0.035,Z(1.9),0);
   fl.rotation.x=-Math.PI/2;
 }
@@ -1942,12 +1943,12 @@ function buildMeetRoom(r){
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(2.6,1.5,(g,w,h)=>{ g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#7C5CFF'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 38px "Reem Kufi", system-ui'; g.textAlign='right';
+    g.fillStyle='#F4F1EA'; g.font='600 38px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('اجتماع المديرين — كل ساعة',w-24,58);
-    g.fillStyle='#9A9AAC'; g.font='400 26px "Reem Kufi", system-ui';
+    g.fillStyle='#9A9AAC'; g.font='400 26px "Lemonada", system-ui';
     g.fillText('كل مدير يعرض المتعطل واللي خلص',w-24,102);
     const mm=meetingState();
-    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 34px "Reem Kufi", system-ui';
+    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 34px "Lemonada", system-ui';
     g.fillText(mm.active?'الاجتماع شغّال الآن':'الاجتماع بعد '+mm.left+' دقيقة',w-24,156);
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
@@ -1976,8 +1977,8 @@ function buildCorridor(){
   for(let x=B.x0+3;x<B.x1-2;x+=6){ plant(x,1.3,0.85); plant(x+3,-1.3,0.85); }
   bx(0.5,1.0,0.4,0xE8EDF0,-2.2,0.5,1.48); cy(0.16,0.16,0.3,10,0x9AD3E8,-2.2,1.15,1.48);
   texPanel(1.7,0.95,(g,w,h)=>{ g.fillStyle='#14141A'; g.fillRect(0,0,w,h);
-    g.fillStyle='#F4F1EA'; g.font='600 34px "Reem Kufi", system-ui'; g.textAlign='right';
-    g.fillText('الأقسام',w-16,42); g.font='400 24px "Reem Kufi", system-ui'; g.fillStyle='#9A9AAC';
+    g.fillStyle='#F4F1EA'; g.font='600 34px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillText('الأقسام',w-16,42); g.font='400 24px "Lemonada", system-ui'; g.fillStyle='#9A9AAC';
     ROOMS.filter(r=>r.kind==='dept').forEach((r,i)=>g.fillText(r.short,w-16,82+i*30));
   },B.x0+1.1,1.6,-B.ch+0.1,0);
 }
@@ -2567,7 +2568,7 @@ function buildTeam(){
         why:'شغال على مهامه في القسم'});
     });
   });
-  // مدير الأرصدة + ٨ أصحاب أكونتات
+  // مدير الأرصدة + 8 أصحاب أكونتات
   const accRoom=ROOM_BY_ID.accounts;
   if(accRoom){
     const flowU=(M.specials||[]).find(x=>x.id==='flow');
@@ -2922,7 +2923,7 @@ function openAccountPanel(st){
 /* ================= v46: خط الإنتاج + HR + التقارير والتارجت =================
    كل الأرقام هنا من Supabase الحقيقي (tasks / task_cells / views / flow_public / hires / app_settings)
    وأي حقل مش موجود في الداتا بيتكتب «مش مسجّل» بدل ما نتألفه. ================= */
-const FLOW_UNIT_PER_SCENE=10; // تقديري: مشهد ١٠ ثواني ≈ ١٠ وحدات (من قراءات أرصدة Flow)
+const FLOW_UNIT_PER_SCENE=10; // تقديري: مشهد 10 ثواني ≈ 10 وحدات (من قراءات أرصدة Flow)
 function pctOf(a,b){ return b?Math.round(a/b*100):0; }
 function flowRows(){ const M=APP.model; if(!M) return []; const u=(M.specials||[]).find(s=>s.id==='flow')||{}; return u.flow||[]; }
 function pipeModel(){
@@ -2963,18 +2964,18 @@ function openPipelinePanel(){
   };
   let h='<div class="why"><b>خط الإنتاج:</b> Flow (إنشاء) ← مونتاج ← نشر. كل رقم من جدول <b>task_cells</b> بتاع النهاردة، والحالة بتتحدد من حالة المهمة واللينك المسجّل.</div>';
   h+='<div class="pipewrap">';
-  h+=stageCard({name:'١) Flow — إنشاء',color:'#5AC8FA',n:P.flow.length,unit:'أكونت',
+  h+=stageCard({name:'1) Flow — إنشاء',color:'#5AC8FA',n:P.flow.length,unit:'أكونت',
     state:P.flow.length?(P.low.length?'فيه أكونت فاضي':'شغّال'):'مفيش بيانات',
     bad:P.low.length>0, ok:P.flow.length>0&&!P.low.length,
     sub:'أرصدة حقيقية من <b>flow_public</b> (أسماء مستعارة). الأكونت اللي رصيده صفر مش هينتج حاجة.',
     list:flowLow, room:'accounts',
-    lbl:'تقديري: '+P.flow.reduce((a,f)=>a+Math.floor(Number(f.balance||0)/FLOW_UNIT_PER_SCENE),0)+' مشهد متاح من إجمالي الأرصدة (١٠ وحدات/مشهد).'});
-  h+=stageCard({name:'٢) مونتاج',color:'#9B7BFF',n:P.mont.length,unit:'مهمة مستنية',
+    lbl:'تقديري: '+P.flow.reduce((a,f)=>a+Math.floor(Number(f.balance||0)/FLOW_UNIT_PER_SCENE),0)+' مشهد متاح من إجمالي الأرصدة (10 وحدات/مشهد).'});
+  h+=stageCard({name:'2) مونتاج',color:'#9B7BFF',n:P.mont.length,unit:'مهمة مستنية',
     state:P.mont.length?'مستنية مونتاج':'فاضي', bad:P.mont.length>6,
     sub:'مهام خلصت ولسه <b>من غير لينك نشر</b> مسجّل — يعني متولّدة ومستنية المونتاج والرفع.',
     list:P.mont.slice(0,4).map(t=>esc(t.title)+' — '+esc(t.account?t.account.name:'')),
     lbl:'مفيش جدول مونتاج في Supabase — الرقم ده مشتق من حالة المهمة واللينك.'});
-  h+=stageCard({name:'٣) نشر',color:'#3DD68C',n:P.pub.length,unit:'منشور',
+  h+=stageCard({name:'3) نشر',color:'#3DD68C',n:P.pub.length,unit:'منشور',
     state:P.pub.length?'بيتنشر':'مفيش نشر النهاردة', ok:P.pub.length>0,
     sub:'مهام خلصت ومعاها لينك. مستني ميعاد: <b>'+P.sched.length+'</b> · متعطّل: <b>'+blkFor('publish').length+'</b>.',
     list:P.pub.slice(0,4).map(t=>esc(t.title)+' — '+(t.cell&&t.cell.url?'<span style="color:#2E7D5B">لينك مسجّل</span>':'')),
@@ -3018,14 +3019,14 @@ function openReports(){
   let h='<div class="rh"><div class="logo">mf</div><h2>تقارير الشركة والتارجت</h2>'
    +'<div class="stamp">'+(k.updated?'آخر تعديل في الداتا: '+fmtStamp(k.updated):'آخر تعديل: مش مسجّل')+'</div>'
    +'<button class="x" id="rpt-close">✕</button></div><div class="rb"><div class="cards">';
-  // ١) ملخص
+  // 1) ملخص
   h+='<div class="card"><h3>ملخص اليوم — '+fmtDay(M.day)+'</h3><div class="grid2">'
    +'<div class="cell"><div class="k">مهام النهاردة</div><div class="v">'+(k.total||'مفيش بيانات')+'</div></div>'
    +'<div class="cell"><div class="k">نسبة الإنجاز</div><div class="v" style="color:#2E7D5B">'+(k.total?k.pct+'%':'—')+'</div></div>'
    +'<div class="cell"><div class="k">متعطّل</div><div class="v" style="color:#C0392B">'+(k.total?k.blocked:'—')+'</div></div>'
    +'<div class="cell"><div class="k">مستني قرار</div><div class="v" style="color:#B8791F">'+(k.total?k.scheduled:'—')+'</div></div>'
    +'</div><div class="hint">المصدر: task_cells ليوم '+esc(M.day)+' — مفيش أي رقم محسوب بالتقدير هنا.</div></div>';
-  // ٢) التارجت
+  // 2) التارجت
   h+='<div class="card"><h3>التارجت — كل أكونت عليه كام مهمة والمنجز كام</h3>';
   if(rows.length){
     h+='<table class="tbl"><tr><th>الأكونت</th><th>التارجت</th><th>خلص</th><th>%</th><th>متعطّل</th><th>مشاهدات</th></tr>'
@@ -3038,7 +3039,7 @@ function openReports(){
      +'<div class="hint">التارجت = عدد المهام النشطة المسجّلة على الأكونت في جدول tasks. المنجز = مهام حالتها «خلّص» النهاردة في task_cells. المشاهدات من views.</div>';
   } else h+='<div class="empty2">مفيش بيانات</div>';
   h+='</div>';
-  // ٣) خط الإنتاج
+  // 3) خط الإنتاج
   h+='<div class="card"><h3>خط الإنتاج النهاردة</h3><table class="tbl">'
    +'<tr><th>المرحلة</th><th>العدد</th><th>الحالة</th></tr>'
    +'<tr><td>Flow — إنشاء (شغّال عليه)</td><td class="num">'+P.pending.length+'</td><td>'+(P.pending.length?'شغّال':'مفيش')+'</td></tr>'
@@ -3047,42 +3048,42 @@ function openReports(){
    +'<tr><td>مستني ميعاد</td><td class="num">'+P.sched.length+'</td><td>—</td></tr>'
    +'<tr><td>متعطّل</td><td class="num" style="color:#C0392B">'+P.blocked.length+'</td><td>سبب مكتوب لكل واحدة</td></tr>'
    +'</table><div class="hint">مفيش جدول مونتاج منفصل في Supabase؛ مرحلة المونتاج مشتقة من «خلص ومن غير لينك».</div></div>';
-  // ٣-ب) مكتب تيك توك
+  // 3-ب) مكتب تيك توك
   const ttU=(M.specials||[]).find(x=>x.id==='tiktok')||{};
   h+='<div class="card"><h3>مكتب تيك توك — @pixelbrain12</h3><div class="grid3">'
    +'<div class="cell"><div class="k">المهام</div><div class="v">'+(ttU.total||0)+'</div></div>'
    +'<div class="cell"><div class="k">خلص</div><div class="v" style="color:#2E7D5B">'+(ttU.done||0)+'</div></div>'
    +'<div class="cell"><div class="k">شغال عليه</div><div class="v" style="color:#B8791F">'+(ttU.pending||0)+'</div></div>'
    +'</div><div class="hint">حساب واحد لكل المحتوى (هندسي + أطفال + رعب + أثر باقي) بدل حسابات منفصلة. المتابعين 1586 (من محمد).</div></div>';
-  // ٤) الأقسام
+  // 4) الأقسام
   h+='<div class="card"><h3>الأقسام</h3><table class="tbl"><tr><th>القسم</th><th>مهام</th><th>خلص</th><th>%</th><th>متعطّل</th></tr>'
    +(M.depts||[]).map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+d.total+'</td><td class="num">'+d.done+'</td>'
       +'<td class="num">'+d.pct+'%</td><td class="num" style="color:'+(d.blocked?'#C0392B':'#6B6B70')+'">'+d.blocked+'</td></tr>').join('')
    +'</table></div>';
-  // ٥) أرصدة Flow
+  // 5) أرصدة Flow
   h+='<div class="card"><h3>أرصدة Flow ('+flow.length+' أكونت · '+flowTotal+' وحدة)</h3>';
   h+=flow.length?'<table class="tbl"><tr><th>الأكونت</th><th>الرصيد</th><th>يتجدد</th><th>مشاهد تقديرية</th></tr>'
     +flow.map(f=>{ const b=Number(f.balance||0); return '<tr><td>'+esc(String(f.email||'').split('@')[0])+'</td>'
       +'<td class="num" style="color:'+(b<=0?'#C0392B':'#1C1C1E')+'">'+b+'</td>'
       +'<td class="num" style="font-size:9px">'+fmtStamp(f.next_renewal)+'</td>'
       +'<td class="num">'+Math.floor(b/FLOW_UNIT_PER_SCENE)+'</td></tr>'; }).join('')+'</table>'
-    +'<div class="hint">الرصيد مقروء من flow_public (أسماء مستعارة — الجدول الأصلي مقفول للـanon). المشاهد التقديرية = الرصيد ÷ ١٠ (تقدير من قراءات الأرصدة، مش رقم رسمي من جوجل).</div>'
+    +'<div class="hint">الرصيد مقروء من flow_public (أسماء مستعارة — الجدول الأصلي مقفول للـanon). المشاهد التقديرية = الرصيد ÷ 10 (تقدير من قراءات الأرصدة، مش رقم رسمي من جوجل).</div>'
     :'<div class="empty2">مفيش بيانات</div>';
   h+='</div>';
-  // ٦) HR
+  // 6) HR
   h+='<div class="card"><h3>التوظيف — '+hires.length+' نموذج · '+actH+' شغّال</h3>';
   h+=hires.length?'<table class="tbl"><tr><th>النموذج</th><th>القسم</th><th>الحالة</th></tr>'
     +hires.slice(0,20).map(x=>'<tr><td>'+esc(x.name||'')+'<div style="font-size:8.5px;color:#6B6B70">'+esc(x.vendor||'')+'</div></td>'
       +'<td>'+esc(deptLabel(x.department)||'—')+'</td><td><span class="tag">'+esc(x.status||'—')+'</span></td></tr>').join('')+'</table>'
     :'<div class="empty2">مفيش بيانات</div>';
   h+='</div>';
-  // ٧) المتعطل وسببه
+  // 7) المتعطل وسببه
   h+='<div class="card"><h3>المتعطّل وسببه ('+P.blocked.length+')</h3>';
   h+=P.blocked.length?P.blocked.slice(0,12).map(t=>'<div class="item bad"><div class="t">'+esc(t.title)+'</div>'
       +'<div class="m">'+esc(t.account?t.account.name:'')+' · '+(t.cell&&t.cell.blocker?'سبب التعطيل: '+esc(t.cell.blocker):'سبب التعطيل مش مسجّل')+'</div></div>').join('')
     :'<div class="empty2">مفيش مهام متعطلة</div>';
   h+='</div>';
-  h+='</div><div class="hint" style="text-align:center;padding:6px 0 0">اتقرأ من Supabase الساعة '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+' · metrics.json للأداء</div></div>';
+  h+='</div><div class="hint" style="text-align:center;padding:6px 0 0">اتقرأ من Supabase الساعة '+new Date().toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+' · metrics.json للأداء</div></div>';
   el.innerHTML=h;
   el.classList.add('on');
   document.getElementById('rpt-close').onclick=closeReports;
@@ -3102,12 +3103,12 @@ function openHRPanel(){
   let h='<div class="why"><b>التوظيف:</b> النماذج من جدول <b>hires</b> في Supabase. التعيين بيتحفظ في نفس الجدول (status + department) وفي <b>app_settings</b> بمفتاح assignments.</div>';
   h+='<div class="mrow"><div class="mbox"><div class="k">نماذج متاحة</div><div class="v">'+hires.length+'</div></div>'
    +'<div class="mbox"><div class="k">اتعيّنوا</div><div class="v" style="color:var(--ok)">'+ASS.length+'</div></div></div>';
-  h+='<div class="sect"><h3>١) اختار موظف</h3>';
+  h+='<div class="sect"><h3>1) اختار موظف</h3>';
   h+=hires.length?hires.map(x=>'<div class="hrrow'+(HR_SEL.hire===x.id?' sel2':'')+'" onclick="pickHire('+x.id+')">'
       +'<div class="nm">'+esc(x.name||'')+'<div class="vd">'+esc(x.vendor||'')+' · '+esc(x.role||'').slice(0,60)+'</div></div>'
       +'<span class="tag">'+esc(x.status||'—')+'</span></div>').join(''):'<div class="empty2">مفيش نماذج في جدول hires</div>';
   h+='</div>';
-  h+='<div class="sect"><h3>٢) اختار المهمة</h3>';
+  h+='<div class="sect"><h3>2) اختار المهمة</h3>';
   h+=open.length?'<select class="sel" id="hr-task"><option value="">— اختار مهمة —</option>'
     +open.map(t=>'<option value="'+esc(t.id)+'" data-dept="'+esc((t.account&&t.account.section)||'')+'">'
       +esc(t.title)+' — '+esc(t.account?t.account.name:'')+'</option>').join('')+'</select>'
@@ -3215,7 +3216,7 @@ function placeCamera(){
   camera.lookAt(camState.tx,camState.ty===undefined?0.35:camState.ty,camState.tz);
 }
 function fitCamera(){
-  // الافتتاحية: جوّه قسم المحتوى الهندسي بزاوية ٣/٤ — مكاتب وموظفين في الكادر
+  // الافتتاحية: جوّه قسم المحتوى الهندسي بزاوية 3/4 — مكاتب وموظفين في الكادر
   const r=ROOM_BY_ID.eng||ROOMS.filter(x=>x.kind==='dept')[0];
   const portrait=window.innerWidth/window.innerHeight<0.85;
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
@@ -3658,9 +3659,9 @@ function buildTikTokOffice(r){
       const cx2=(i%2)?Math.round(w*0.25):Math.round(w*0.75), cy2=gy+Math.floor(i/2)*ch;
       g.fillStyle='#1C1C26'; g.fillRect(cx2-gx/2+10,cy2,gx-20,ch-10);
       g.fillStyle=row[2]; g.fillRect(cx2+gx/2-16,cy2,6,ch-10);
-      g.fillStyle='#CFCFDA'; g.font='500 24px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillStyle='#CFCFDA'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(row[0],cx2+gx/2-28,cy2+42);
-      g.fillStyle=row[2]; g.font='600 46px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillStyle=row[2]; g.font='600 46px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(row[1],cx2-gx/2+26,cy2+ch-34);
     });
   },cx,1.56,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -3671,16 +3672,16 @@ function buildTikTokOffice(r){
 function boardTitle(g,w,h,title,color,sub){
   g.fillStyle='#111119'; g.fillRect(0,0,w,h);
   g.fillStyle=color; g.fillRect(0,0,w,10);
-  g.fillStyle='#F4F1EA'; g.font='600 40px "Reem Kufi", system-ui'; g.textAlign='right';
+  g.fillStyle='#F4F1EA'; g.font='600 40px "Lemonada", system-ui'; g.textAlign='right';
   g.fillText(title,w-24,58);
-  if(sub){ g.font='500 26px "Reem Kufi", system-ui'; g.fillStyle='#A9A9BC'; g.fillText(sub,w-24,96); }
+  if(sub){ g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC'; g.fillText(sub,w-24,96); }
 }
 function boardRow(g,w,y,h2,txt,right,left,color){
   g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,h2);
   g.fillStyle=color||'#5AC8FA'; g.fillRect(w-24,y,6,h2);
-  g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+  g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
   g.fillText(String(right||'').slice(0,26),w-38,y+h2-14);
-  if(left){ g.fillStyle='#8FE6B4'; g.font='600 24px "Reem Kufi", system-ui'; g.textAlign='left';
+  if(left){ g.fillStyle='#8FE6B4'; g.font='600 24px "Lemonada", system-ui'; g.textAlign='left';
     g.fillText(String(left).slice(0,14),30,y+h2-14); }
 }
 /* ---------- مكتب المونتاج ---------- */
@@ -3707,7 +3708,7 @@ function buildMontageRoom(r){
   texPanel(3.0,1.55,(g,w,h)=>{
     boardTitle(g,w,h,'مكتب المونتاج','#9B7BFF',list.length?(list.length+' مهمة مستنية'):'مفيش حاجة مستنية');
     if(!list.length){
-      g.fillStyle='#8FE6B4'; g.font='600 30px "Reem Kufi", system-ui'; g.textAlign='center';
+      g.fillStyle='#8FE6B4'; g.font='600 30px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('كل حاجة خلصت اتعملها مونتاج',w/2,h/2+20); return;
     }
     const step=Math.round((h-120)/Math.max(1,list.length));
@@ -3733,7 +3734,7 @@ function buildPublishLine(r){
     boardTitle(g,w,h,'مكتب النشر','#3DD68C',
       'منشور: '+pub.length+' · مستني ميعاد: '+sched.length+' · متعطّل: '+chBlocked.length);
     if(!pub.length&&!sched.length){
-      g.fillStyle='#FF9A9E'; g.font='600 28px "Reem Kufi", system-ui'; g.textAlign='center';
+      g.fillStyle='#FF9A9E'; g.font='600 28px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('مفيش حاجة اتنشرت النهاردة',w/2,h/2+16); return;
     }
     const list=pub.concat(sched).slice(0,6);
@@ -3762,16 +3763,16 @@ function buildReportsRoom(r){
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(3.4,1.9,(g,w,h)=>{
     boardTitle(g,w,h,'التارجت — '+rows.length+' أكونت','#C9A23F','منجز '+done+' من '+tgt+' ('+(tgt?Math.round(done/tgt*100):0)+'%)');
-    if(!rows.length){ g.fillStyle='#B9B9C6'; g.font='600 28px "Reem Kufi", system-ui'; g.textAlign='center';
+    if(!rows.length){ g.fillStyle='#B9B9C6'; g.font='600 28px "Lemonada", system-ui'; g.textAlign='center';
       g.fillText('مفيش بيانات',w/2,h/2+16); return; }
     const list=rows.slice(0,7), step=Math.round((h-120)/Math.max(1,list.length));
     list.forEach((x,i)=>{
       const y=104+i*step, rh=step-8;
       g.fillStyle='#1C1C26'; g.fillRect(18,y,w-36,rh);
       g.fillStyle='#C9A23F'; g.fillRect(w-24,y,6,rh);
-      g.fillStyle='#E8E8F0'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(String(x.name||x.id).slice(0,18),w-38,y+34);
-      g.fillStyle=x.pct>=100?'#8FE6B4':'#F5C26B'; g.font='600 26px "Reem Kufi", system-ui'; g.textAlign='left';
+      g.fillStyle=x.pct>=100?'#8FE6B4':'#F5C26B'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(x.done+'/'+x.target,30,y+34);
       const bw=Math.round((w-90)*Math.min(1,x.pct/100));
       g.fillStyle='#2A2A34'; g.fillRect(30,y+rh-24,w-60,12);
