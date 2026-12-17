@@ -60,12 +60,7 @@ async function boot(){
     D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
-    try{
-      const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
-      if(r.ok){const rows=await r.json();
-        if(rows.length)D.f={accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),total:rows.reduce((s,x)=>s+Number(x.balance||0),0),updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop()};
-      }
-    }catch(e){}
+    try{ await loadFlow(); }catch(e){}
     try{
       const rv=await fetch(SB_URL+'/rest/v1/views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=400',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
       if(rv.ok){const rows=await rv.json();
@@ -79,6 +74,26 @@ async function boot(){
   }catch(e){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
   }
+}
+async function loadFlow(){
+  const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+  if(!r.ok) throw new Error('flow '+r.status);
+  const rows=await r.json();
+  if(rows.length){
+    D.f={accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),
+         total:rows.reduce((s,x)=>s+Number(x.balance||0),0),
+         updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop(),
+         fetched_at:new Date().toISOString()};
+    window.__flowFetchedAt=D.f.fetched_at;
+  }
+  return D.f;
+}
+const FLOW_STALE_MIN=60;
+function flowStamp(){
+  const u=D.f&&D.f.updated_at;
+  if(!u) return 'مفيش قراءة مسجلة';
+  const m=Math.round((Date.now()-new Date(iso(u)))/60000);
+  return (m>FLOW_STALE_MIN ? 'آخر تحديث من ' : 'آخر تحديث ') + hm(u) + ' · ' + age(u);
 }
 const SB_URL='https://vfxuclytapxjgxgbnprp.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
@@ -216,12 +231,31 @@ function renderAccounts(){
 /* ===== الأرصدة ===== */
 function renderBalances(){
   const accs=D.f.accounts||[];
+  const stale=(()=>{const u=D.f&&D.f.updated_at;if(!u)return true;return (Date.now()-new Date(iso(u)))/60000>FLOW_STALE_MIN;})();
   $('#page').innerHTML='<div class="wrap">'+
+    '<div class="ptitle"><h2>الأرصدة</h2><button id="pRefFlow" class="btn-ghost pRefreshBtn">تحديث الأرصدة</button></div>'+
     '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
     '<div class="big"><b>'+ar(D.f.total)+'</b><span>كريدت متاح</span></div>'+
-    '<div class="small" style="margin-top:6px">آخر قراءة '+hm(D.f.updated_at)+' · '+ar(accs.length)+' حساب</div></section>'+
+    '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+' · '+ar(accs.length)+' حساب</div>'+
+    (stale?'<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>':'')+
+    '</section>'+
     '<div class="card" style="margin-top:12px"><div class="flow">'+accs.map(flowRow).join('')+'</div></div>'+
-    '<p class="hint">'+esc(D.f.note||'')+'</p></div>';
+    '<p class="hint">'+esc(D.f.note||'')+' · تحديث تلقائي كل ٣٠ دقيقة</p></div>';
+  const btn=$('#pRefFlow');
+  if(btn) btn.addEventListener('click',async()=>{
+    const old=btn.textContent; btn.disabled=true; btn.textContent='بيحدّث…';
+    try{ await loadFlow(); renderBalances(); const s=$('#pFlowStamp'); if(s) s.textContent=flowStamp()+' · '+ar((D.f.accounts||[]).length)+' حساب'; }
+    catch(e){ btn.disabled=false; btn.textContent=old; const s=$('#pFlowStamp'); if(s) s.textContent='مش قادر أجيب الأرصدة — جرّب تاني'; }
+  });
+}
+function autoRefreshFlow(){
+  setInterval(async()=>{
+    try{
+      await loadFlow();
+      if(document.body.dataset.page==='balances') renderBalances();
+      else if(document.body.dataset.page==='home'&&window.__routes) window.__routes.home();
+    }catch(e){}
+  },30*60*1000);
 }
 
-document.addEventListener('DOMContentLoaded',boot);
+document.addEventListener('DOMContentLoaded',()=>{boot();autoRefreshFlow();});

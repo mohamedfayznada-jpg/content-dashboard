@@ -406,12 +406,10 @@ function ageText(m) {
 function isFresh(a) { return ageMin(a) <= FRESH_MIN; }
 function leftOf(a) { return a.balance - (P.spent[a.alias] || 0); }
 function activeBar() {
-  if (!P.accounts.length) return '<div class="paccbar"><div class="pact"><span class="plabel">الأرصدة</span><b>مفيش أرصدة متاحة — دوس «تحديث»</b></div></div>';
-  const rows = P.accounts.map(a => {
-    const m = ageMin(a), stale = m > FRESH_MIN;
-    return '<span class="pbal ' + (stale ? 'bad' : 'ok') + '">' + esc(a.alias) + ' ' + leftOf(a) + ' · ' + ageText(m) + (stale ? ' · قديم' : '') + '</span>';
-  }).join('');
-  return '<div class="paccbar"><div class="pact"><span class="plabel">أرصدة الأكونتات — معلومات للقراءة بس</span>' + rows + '</div></div>';
+  const a = bestAccount();
+  if (!a) return '<div class="paccbar"><div class="pact"><b>الأكونت: — مفيش أرصدة متاحة</b></div></div>';
+  return '<div class="paccbar"><div class="pact"><b>الأكونت: ' + esc(a.alias) + ' — ' + leftOf(a) + ' كريدت</b>' +
+    '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div></div>';
 }
 
 function nextLocked(n) {
@@ -620,11 +618,7 @@ function renderProduction() {
         : '<button class="btn-main" disabled>المونتاج — مستني الفيديوهات</button>') +
       '</div>';
 
-    /* ٥) الأرصدة */
-    const stamp = P.readAt ? 'آخر تحديث: ' + hhmm(P.readAt) : 'لسه محصلش تحديث';
-    html += '<div class="sec"><h2>أرصدة الأكونتات</h2><span class="small">' + esc(stamp) + '</span>' +
-      '<button id="pRefresh" class="btn-ghost pRefresh">تحديث</button></div>' +
-      '<div class="card" style="padding:6px 13px">' + creditLine() + '</div>';
+
   }
   html += '</div>';
   page.innerHTML = html;
