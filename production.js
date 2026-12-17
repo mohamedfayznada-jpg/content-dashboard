@@ -34,7 +34,8 @@ const RE_STORY = /(ستوري\s*بورد|ستوريبورد|story\s*board|storyb
 const RE_DOC = /(وثيقة\s*الإخراج|وثيقه\s*الاخراج|وثيقة\s*الاخراج|production\s*(doc|document|sheet)|وثيقة\s*إنتاج|خطة\s*الإخراج)/i;
 const RE_COVER = /(غلاف|كوفر|cover)/i;
 const RE_CAPTION = /(كابشن|caption|وصف\s*المنشور|نص\s*المنشور|social\s*(caption|copy))/i;
-const RE_SCENE = /(?:^|\n)[^\n]{0,12}?(?:المشهد|مشهد|scene)\s*[#:：\-\u2013]?\s*([0-9٠-٩]{1,2})/i;
+const ORD = { 'الأول':1,'الاول':1,'أول':1,'اول':1,'one':1,'الثاني':2,'التاني':2,'ثاني':2,'two':2,'الثالث':3,'تالت':3,'ثالث':3,'three':3,'الرابع':4,'رابع':4,'four':4,'الخامس':5,'خامس':5,'five':5,'السادس':6,'six':6 };
+const RE_SCENE = /(?:^|\n)[^\n]{0,14}?(?:المشهد|مشهد|scene)\s*[#:：\-\u2013]?\s*(?:رقم\s*)?([0-9٠-٩]{1,2}|الأول|الاول|أول|اول|الثاني|التاني|ثاني|الثالث|تالت|ثالث|الرابع|رابع|الخامس|خامس|السادس|one|two|three|four|five|six)/i;
 
 function arDigits(s) {
   return String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -60,18 +61,22 @@ function parseGemini(raw) {
     const line = lines[i];
     const bare = line.replace(/[*#_`]/g, '').trim();
     const sceneM = bare.match(RE_SCENE);
-    const isSceneLine = sceneM && bare.length < 90;
+    // عنوان = سطر قصير، يا بينتهي بنقطتين يا من غير نقطة آخر الجملة (عشان سطر المحتوى اللي فيه الكلمة مايتحسبش عنوان)
+    const endsColon = /[:：]\s*$/.test(bare);
+    const words = bare.split(/\s+/).filter(Boolean).length;
+    const looksHeading = bare.length <= 90 && words <= 8 && (endsColon || !/[.!؟?،,]\s*$/.test(bare));
+    const isSceneLine = sceneM && looksHeading;
     let next = null;
     if (isSceneLine) next = 'scene';
-    else if (bare.length < 90 && RE_STORY.test(bare) && !RE_DOC.test(bare)) next = 'storyboard';
-    else if (bare.length < 90 && RE_DOC.test(bare)) next = 'doc';
-    else if (bare.length < 90 && RE_COVER.test(bare) && !RE_CAPTION.test(bare)) next = 'cover';
-    else if (bare.length < 90 && RE_CAPTION.test(bare)) next = 'caption';
+    else if (looksHeading && RE_STORY.test(bare) && !RE_DOC.test(bare)) next = 'storyboard';
+    else if (looksHeading && RE_DOC.test(bare)) next = 'doc';
+    else if (looksHeading && RE_COVER.test(bare) && !RE_CAPTION.test(bare)) next = 'cover';
+    else if (looksHeading && RE_CAPTION.test(bare)) next = 'caption';
 
     if (next) {
       flush();
       mode = next;
-      if (next === 'scene') { sceneNo = Number(arDigits(sceneM[1])); }
+      if (next === 'scene') { const raw = String(sceneM[1] || '').toLowerCase(); sceneNo = ORD[raw] || Number(arDigits(raw)) || null; }
       const rest = line.split(/[:：]/).slice(1).join(':').trim();
       if (rest) buf.push(rest);
     } else if (mode) {
@@ -176,7 +181,7 @@ function renderProduction() {
   const parsed = P.parsed;
   const scenes = (parsed && parsed.scenes) || [];
 
-  let html = '<div class="wrap">' +
+  let html = '<div class="wrap pwrap">' +
     '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>';
 
   /* ١) اللصق والتحليل */
@@ -212,12 +217,13 @@ function renderProduction() {
       '</div>';
 
     /* ٤) المشاهد */
-    html += '<div class="sec"><h2>٢) المشاهد الخمسة</h2><span class="small">١٠ كريدت للمشهد · ٥٠ للأكونت</span></div>';
+    html += '<div class="sec"><h2>٢) المشاهد الخمسة</h2><span class="small">١٠ كريدت للمشهد · ٥٠ للأكونت</span></div><div id="pScenes">';
+    let scenesHTML = '';
     scenes.forEach(s => {
       const st = P.scenes.find(x => x.n === s.n) || { n: s.n, prompt: '', quality: '', aspect: '', shots: '', imgs: {} };
       const chk = sceneChecks(Object.assign({ expected: s.text }, st));
       const allOk = chk.every(c => c.ok);
-      html += '<div class="card acc" style="padding:14px">' +
+      scenesHTML += '<div class="card acc" style="padding:14px">' +
         '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(flat(s.text).slice(0, 60)) + '…</span></div>' +
         '<span class="cnt">' + (allOk ? 'جاهز' : 'مقفول') + '</span></div>' +
         '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="3" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
@@ -230,6 +236,7 @@ function renderProduction() {
         '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>أكّد التوليد — خصم 10 كريدت</button>' +
         '</div>';
     });
+    html += scenesHTML + '</div>';
 
     /* ٥) الأرصدة */
     html += '<div class="sec"><h2>أرصدة الأكونتات</h2><span class="small">بعد الخصم النهاردة</span></div><div class="card" style="padding:6px 13px">' + creditLine() + '</div>';
@@ -243,9 +250,21 @@ function bindProduction() {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
 
-  if ($('#pSeries')) { $('#pSeries').value = P.series || $('#pSeries').value; P.series = $('#pSeries').value; }
-  $('#pSeries') && $('#pSeries').addEventListener('change', e => { P.series = e.target.value; saveEpisode(); });
-  $('#pEp') && $('#pEp').addEventListener('change', e => { P.ep = Number(e.target.value) || 1; saveEpisode(); });
+  if ($('#pSeries')) {
+    $('#pSeries').value = P.series || $('#pSeries').value;
+    if (!P.series) {
+      P.series = $('#pSeries').value;
+      loadEpisode().then(renderProduction);
+    }
+  }
+  $('#pSeries') && $('#pSeries').addEventListener('change', async e => {
+    P.series = e.target.value; P.parsed = null; P.scenes = []; P.story = {};
+    await loadEpisode(); renderProduction();
+  });
+  $('#pEp') && $('#pEp').addEventListener('change', async e => {
+    P.ep = Number(e.target.value) || 1; P.parsed = null; P.scenes = []; P.story = {};
+    await loadEpisode(); renderProduction();
+  });
 
   $('#pParse') && $('#pParse').addEventListener('click', async () => {
     const raw = ($('#pRaw') || {}).value || '';
@@ -332,6 +351,7 @@ function refreshScene(n) {
 (async function productionBoot() {
   await loadAccounts();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
+  await loadEpisode();
   renderProduction();
 })();
 
