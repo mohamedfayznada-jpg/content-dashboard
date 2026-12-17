@@ -593,7 +593,7 @@ async function loadData(){
 }
 
 /* ---------- الموديل ---------- */
-const ST_AR={done:'خلّص',pending:'شغال عليه',scheduled:'مستني مراجعة',blocked:'متعطل'};
+const ST_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل'};
 function taskScore(t){ return t.status==='blocked'?3:t.status==='scheduled'?2:t.status==='pending'?1:0; }
 function levDist(a,b){
   a=String(a||''); b=String(b||''); const m=a.length,n=b.length;
@@ -2562,7 +2562,7 @@ function findPath(from,to){
 
 /* ===== الوكلاء ===== */
 const AGENTS=[], AG_BY_ID={};
-const STAT_AR={done:'خلّص',pending:'شغال عليه',scheduled:'مستني مراجعة',blocked:'متعطل'};
+const STAT_AR={done:'خلّص',pending:'لسه',scheduled:'مستني مراجعة',blocked:'متعطل'};
 function mkLabel(a,text,color){
   const d=document.createElement('div'); d.className='lbl'; d.dataset.person=a.id;
   d.innerHTML='<i style="background:'+color+'"></i>'+esc(text);
@@ -2954,7 +2954,7 @@ function openDeptReport(deptId){
    +'<div class="mbox"><div class="k">متعطّل</div><div class="v" style="color:var(--bad)">'+blocked.length+'</div></div>'
    +'</div><div class="mrow">'
    +'<div class="mbox"><div class="k">خلص</div><div class="v" style="color:var(--ok)">'+done.length+'</div></div>'
-   +'<div class="mbox"><div class="k">مستني قرار</div><div class="v" style="color:var(--wait)">'+wait.length+'</div></div>'
+   +'<div class="mbox"><div class="k">مستني مراجعة</div><div class="v" style="color:var(--wait)">'+wait.length+'</div></div>'
    +'</div>';
   h+='<div class="sect"><h3>المتعطّل وسببه ('+blocked.length+')</h3>';
   h+=blocked.length? blocked.slice(0,10).map(t=>'<div class="item" style="border-color:var(--bad)44;background:rgba(242,85,90,.07)">'
@@ -3142,7 +3142,7 @@ function openReports(){
    +'<div class="cell"><div class="k">المهام</div><div class="v">'+(ttU.total||0)+'</div></div>'
    +'<div class="cell"><div class="k">خلص</div><div class="v" style="color:#2E7D5B">'+(ttU.done||0)+'</div></div>'
    +'<div class="cell"><div class="k">شغال عليه</div><div class="v" style="color:#B8791F">'+(ttU.pending||0)+'</div></div>'
-   +'</div><div class="hint">حساب واحد لكل المحتوى (هندسي + أطفال + رعب + أثر باقي) بدل حسابات منفصلة. المتابعين 1586 (من محمد).</div></div>';
+   +'</div><div class="hint">حساب واحد لكل المحتوى (هندسي + أطفال + رعب + أثر باقي) بدل حسابات منفصلة. المتابعين: مفيش بيانات في Supabase.</div></div>';
   // 4) الأقسام
   h+='<div class="card"><h3>الأقسام</h3><table class="tbl"><tr><th>القسم</th><th>مهام</th><th>خلص</th><th>%</th><th>متعطّل</th></tr>'
    +(M.depts||[]).map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+d.total+'</td><td class="num">'+d.done+'</td>'
@@ -3737,7 +3737,7 @@ function buildTikTokOffice(r){
   monitor(cx,0.86,Z(2.0)-0.06,Math.PI,0x22333A);
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   texPanel(3.0,1.2,(g,w,h)=>{
-    boardTitle(g,w,h,'مكتب تيك توك','#25F4EE','@pixelbrain12 · 1586 متابع');
+    boardTitle(g,w,h,'مكتب تيك توك','#25F4EE','@pixelbrain12');
     const rows2=[
       ['إجمالي المهام',String(tasks.length),'#8FE6B4'],
       ['خلص',String(U.done||0),'#3DD68C'],
