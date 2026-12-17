@@ -73,14 +73,17 @@
   "time": "٩:٣٠م",
   "title": "بوست Datum التاني",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled"
+  "status": "done",
+  "url": "https://www.facebook.com/122106698859572024",
+  "at": "2026-12-17T19:30:00Z"
  },
  {
   "date": "2026-12-17",
-  "time": "١١:٣٤ص",
+  "time": "٥:٥٥م",
   "title": "الرعب (فيسبوك)",
   "platform": "فيسبوك · الرواية الأخيرة",
-  "status": "failed",
-  "reason": "فيسبوك حظر النشر على الحساب (rate limit) من ١١:٣٤ص — الاستئناف ٥:٣٥م"
+  "status": "done",
+  "url": "https://www.facebook.com/reel/1180856864360384/",
+  "at": "2026-12-17T15:55:00Z"
  }
 ]
