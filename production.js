@@ -307,7 +307,7 @@ async function registerContentItem() {
     const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('content:' + day));
     if (r.length) items = ((r[0].value || {}).items) || [];
   } catch (e) { }
-  const title = 'Flow · ' + (P.series || '') + ' حلقة ' + P.ep;
+  const title = 'Flow · ' + seriesLabel(P.series) + ' حلقة ' + P.ep;
   if (items.some(x => x.key === 'flow-' + P.series + '-' + P.ep)) return;
   items.push({
     key: 'flow-' + (P.series || 'x') + '-' + P.ep,
@@ -647,7 +647,7 @@ function renderProduction() {
   const scenes = (parsed && parsed.scenes) || [];
 
   let html = '<div class="wrap pwrap">' +
-    '<div class="ptitle"><h2>إنتاج Flow</h2><button id="pNewProj" class="btn-ghost pNew">+ مشروع جديد</button><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
+    '<div class="ptitle"><h2>إنتاج Flow</h2><button id="pNewProj" class="btn-ghost pNew">+ مشروع جديد</button><span class="small">' + (parsed ? esc(seriesLabel(P.series)) + ' · حلقة ' + arNum(P.ep) : 'لسه مفيش رسالة') + '</span></div>' +
     activeBar() +
     pipelineBar() +
     '<div class="sec"><h2>الكاركتر الشيت الثابت</h2><span class="small">' + (sheetOk() ? 'بيتحط تلقائي في الستوري بورد وكل مشهد' : (P.sheetBroken ? 'الرابط مكسور' : 'لسه مفيش شيت')) + '</span></div>' +

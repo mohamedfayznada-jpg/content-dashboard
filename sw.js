@@ -1,6 +1,6 @@
 /* service worker: شبكة الأول للصفحة والبيانات، وكاش احتياطي لو مفيش نت.
    أي نسخة جديدة بتاخد السيطرة فورًا وتمسح كاش النسخ القديمة. */
-const VERSION = 'cd-v65-2026-12-17';
+const VERSION = 'cd-v66-2026-12-17';
 const SHELL = [
   './', './index.html', './app.css?v=38', './app.js?v=28', './db.js?v=1',
   './fonts.css?v=1', './fonts/lemonada-bold-arabic.woff2', './fonts/lemonada-bold-latin.woff2',
