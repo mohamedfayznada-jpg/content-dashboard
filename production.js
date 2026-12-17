@@ -456,7 +456,9 @@ function renderProduction() {
         '<label class="fl">الاتجاه<select class="pA" data-scene="' + s.n + '"><option value="">—</option><option value="vertical">رأسي</option><option value="horizontal">أفقي</option></select></label>' +
         '<label class="fl">عدد المشاهد<select class="pS" data-scene="' + s.n + '"><option value="">—</option><option value="1">1</option><option value="2">2</option></select></label></div>' +
         checksHTML(chk) +
-        '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>أكّد التوليد — خصم 10 كريدت</button>' +
+        (st.done
+          ? '<div class="pdone">✓ المشهد ده اتولّد على ' + esc(st.account || P.active || '') + ' — اتخصم ١٠ كريدت</div>'
+          : '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>أكّد التوليد — خصم 10 كريدت</button>') +
         '</div>';
     });
     html += scenesHTML + '</div>';
