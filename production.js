@@ -405,6 +405,7 @@ function renderProduction() {
         '<span class="cnt">' + (allOk ? 'جاهز' : 'مقفول') + '</span></div>' +
         (s.spoken ? '<div class="spoken">🗣 ' + esc(s.spoken) + '</div>' : '') +
         '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="6" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
+        '<button class="btn-ghost pCopy" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ البرومت</button>' +
         '<div class="row2"><label class="fl">ستوري بورد<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="story"></label>' +
         '<label class="fl">كاركتر شيت<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="char"></label></div>' +
         '<div class="row3"><label class="fl">الجودة<select class="pQ" data-scene="' + s.n + '"><option value="">—</option><option value="360">360</option><option value="720">720</option></select></label>' +
@@ -449,7 +450,7 @@ function bindProduction() {
     if (!flat(raw)) { alert('الصق رسالة جيميناي الأول'); return; }
     P.parsed = parseGemini(raw);
     P.parsed.raw = raw;
-    P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: '', imgs: {} }));
+    P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: s.text || '', imgs: {} }));
     P.story = {};
     await saveEpisode();
     renderProduction();
@@ -494,6 +495,14 @@ function bindProduction() {
       refreshScene(n);
     }));
   });
+
+  $$('.pCopy').forEach(b => b.addEventListener('click', async () => {
+    const n = Number(b.dataset.scene);
+    const ta = document.querySelector('.pPrompt[data-scene="' + n + '"]');
+    if (!ta) return;
+    try { await navigator.clipboard.writeText(ta.value); b.textContent = 'اتنسخ ✓'; setTimeout(() => { b.textContent = 'انسخ البرومت'; }, 1600); }
+    catch (e) { ta.select(); }
+  }));
 
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
