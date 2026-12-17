@@ -556,7 +556,7 @@ function pipelineStages() {
     { k: 'parse', label: 'تحليل وتقسيم البرومبتات', ok: !!(P.parsed && (P.parsed.scenes || []).length === 5), part: P.parsed ? ((P.parsed.scenes || []).length + '/5') : '' },
     { k: 'acc', label: 'أكونت عليه رصيد', ok: creditState().ok, part: creditState().acc ? creditState().acc.alias : '' },
     { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '', who: 'agent' },
-    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5', who: 'agent' },
+    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5 || loaded(fn), part: vids === 5 ? '5/5' : (loaded(fn) ? 'خلصت' : vids + '/5'), who: 'agent' },
     { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '', who: 'agent' },
     { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '', who: 'agent' },
     { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '', who: 'agent' }
@@ -620,6 +620,7 @@ function mediaUrl(kind, n) {
   const m = P.media || {};
   if (kind === 'storyboard') return (m.storyboard && m.storyboard.url) || '';
   if (kind === 'final') return (m.final && m.final.url) || '';
+  if (kind === 'cover') return (m.cover && m.cover.url) || '';
   const s = (m.scenes || {})[n];
   return (s && s.url) || '';
 }
