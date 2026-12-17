@@ -23,7 +23,7 @@ function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
-const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
+const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليمات','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
@@ -167,7 +167,7 @@ function counts(){
 }
 
 /* ===== الرئيسية ===== */
-window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();}};
+window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
 function renderHome(){
   const {all,c,done,pct}=counts();
   const items=[];D.m.accounts.forEach(a=>a.tasks.forEach(t=>{const vv=viewsFor(t);if(vv&&vv.views!=null)items.push({a,t,vv});}));
@@ -386,4 +386,90 @@ document.addEventListener('DOMContentLoaded',async()=>{
   autoRefreshFlow();
   startTasksLive();
   if(document.body.dataset.page==='tasks'){ try{ await loadCells(); renderTasks(); }catch(e){} }
+});
+
+/* ===== تسليمات الحلقة ===== */
+function dlSize(b){ if(!b) return ''; return b>=1048576 ? (b/1048576).toFixed(1)+' ميجا' : Math.round(b/1024)+' كيلو'; }
+function dlDur(s){ if(!s) return ''; const m=Math.floor(s/60), ss=Math.round(s%60); return (m?ar(m)+' د ':'' )+ar(ss)+' ث'; }
+function dlUrl(f){ return './'+String(f||'').replace(/^\.?\//,''); }
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{
+    const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0,t.length);
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+function dlCard(e,cap){
+  const v=e.video||{}, cv=e.cover||{}, cp=e.caption||{};
+  const info=[dlDur(v.duration), (v.w&&v.h)?(v.w+'×'+v.h):'', dlSize(v.size)].filter(Boolean).join(' · ');
+  const badge=e.published_at?('<span class="dlst">اتنشرت '+hm(e.published_at)+'</span>'):'<span class="dlst wait">جاهزة · مستنية النشر</span>';
+  const head='<div class="dlrow"><span class="dlep">الحلقة '+ar(e.ep)+'</span>'+badge+'</div>'+
+    '<div class="dlname">'+esc(e.title||e.series||'')+(e.series?'<small>'+esc(e.series)+'</small>':'')+'</div>';
+  const vid=v.file?('<div class="dlsec">الفيديو النهائي</div>'+
+    '<video class="dlvid" id="dlv-'+esc(e.id)+'" controls playsinline preload="metadata" poster="'+dlUrl(cv.thumb||cv.file)+'">'+
+    '<source src="'+dlUrl(v.file)+'" type="'+esc(v.mime||'video/mp4')+'"></video>'+
+    '<div class="dlmeta"><span>'+esc(info)+'</span><span id="dlvs-'+esc(e.id)+'">بيتحقق…</span></div>'+
+    '<div class="dlbtns"><a class="dlbtn" href="'+dlUrl(v.file)+'" download="'+esc(v.name||'final.mp4')+'" type="'+esc(v.mime||'video/mp4')+'">⤓ تحميل الفيديو</a></div>'):'';
+  const cov=cv.file?('<div class="dlsec">الغلاف</div>'+
+    '<div class="dlcover"><img id="dlc-'+esc(e.id)+'" src="'+dlUrl(cv.thumb||cv.file)+'" alt="غلاف الحلقة '+esc(e.ep)+'" loading="lazy"></div>'+
+    '<div class="dlmeta"><span>'+esc((cv.w&&cv.h?cv.w+'×'+cv.h:'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
+    '<div class="dlbtns"><a class="dlbtn line" href="'+dlUrl(cv.file)+'" download="'+esc(cv.name||'cover.png')+'" type="image/png">⤓ تحميل الغلاف</a></div>'):'';
+  const caption=cp.file?('<div class="dlcap"><div class="dlcaph"><b>الكابشن</b>'+
+    (cap?('<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'">نسخ الكابشن</button>'):'<span class="small">مفيش كابشن لسه</span>')+'</div>'+
+    (cap?('<div class="dlcapb" dir="auto" id="cap-'+esc(e.id)+'">'+esc(cap)+'</div>'):'')+
+    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+dlUrl(cp.file)+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
+    '</div>'):'';
+  const links=(e.links&&Object.keys(e.links).length)?('<div class="dlbtns">'+Object.keys(e.links).map(k=>'<a class="dlbtn line" href="'+esc(e.links[k])+'" target="_blank" rel="noopener">'+esc(k)+' ↗</a>').join('')+'</div>'):'';
+  return '<div class="dlcard" id="'+esc(e.id)+'">'+head+vid+cov+caption+links+'</div>';
+}
+function dlVerify(eps){
+  eps.forEach(e=>{
+    const vid=document.getElementById('dlv-'+e.id), vs=document.getElementById('dlvs-'+e.id);
+    if(vid&&vs){
+      const ok=()=>{vs.textContent='الفيديو اتقرأ ✓';vs.className='ok';};
+      const bad=()=>{vs.textContent='مش قادر أقرا الفيديو';vs.className='bad';};
+      if(vid.readyState>=2) ok(); else { vid.addEventListener('loadeddata',ok); vid.addEventListener('error',bad); }
+    }
+    const im=document.getElementById('dlc-'+e.id), cs=document.getElementById('dlcs-'+e.id);
+    if(im&&cs){
+      const ok=()=>{cs.textContent='الصورة ظاهرة ✓';cs.className='ok';};
+      const bad=()=>{cs.textContent='الصورة مش بتتحمل';cs.className='bad';};
+      if(im.complete&&im.naturalWidth>0) ok(); else { im.addEventListener('load',ok); im.addEventListener('error',bad); }
+    }
+  });
+}
+async function renderDeliveries(){
+  const page=$('#page');
+  page.innerHTML='<div class="wrap"><div class="ptitle" style="margin-bottom:0"><h2>تسليمات الحلقة</h2></div>'+
+    '<div class="small" id="dlStamp" style="margin:2px 0 10px">بيحمّل…</div>'+
+    '<div id="dlBody"><div class="card"><div class="empty">بيحمّل التسليمات…</div></div></div></div>';
+  let man=null;
+  try{ const r=await fetch('./deliveries/index.json?x='+Date.now(),{cache:'no-store'}); if(r.ok) man=await r.json(); }catch(e){}
+  const eps=((man&&man.episodes)||[]).slice().sort((a,b)=>String(b.added_at||'').localeCompare(String(a.added_at||'')));
+  if(!eps.length){
+    $('#dlBody').innerHTML='<div class="card"><div class="empty">مفيش تسليمات منشورة لسه — أول حلقة تخلص وتتحط في مجلد التسليمات هتظهر هنا لوحدها</div></div>';
+    $('#dlStamp').textContent='مفيش ملف'; return;
+  }
+  const caps={};
+  await Promise.all(eps.map(async e=>{
+    if(e.caption&&e.caption.file){
+      try{ const r=await fetch(dlUrl(e.caption.file)+'?x='+Date.now(),{cache:'no-store'}); caps[e.id]=r.ok?await r.text():''; }catch(_){ caps[e.id]=''; }
+    }
+  }));
+  window.__dlCaps=caps;
+  $('#dlBody').innerHTML=eps.map(e=>dlCard(e,caps[e.id])).join('');
+  $('#dlStamp').textContent=ar(eps.length)+' حلقة · آخر إضافة '+age(eps[0].added_at);
+  dlVerify(eps);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return;
+  const id=b.getAttribute('data-copy'); const t=(window.__dlCaps||{})[id]||'';
+  if(!t) return;
+  const ok=await copyText(t);
+  const old=b.textContent;
+  b.textContent=ok?'اتنسخ ✓':'مش قادر أنسخ';
+  b.classList.toggle('done',ok);
+  setTimeout(()=>{ b.textContent=old; b.classList.remove('done'); },1800);
 });

@@ -318,3 +318,28 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .citem .ct small{color:#7A797F;font-size:10.5px;display:block;margin-top:2px;line-height:1.5}
 .citem .cl{flex:none;font-size:11px;color:#8A6A1F;text-decoration:none;border:1px solid #E4DCCA;border-radius:99px;padding:5px 10px}
 .citem .cl.muted{color:#9A98A0;border-color:#EDE7DA}
+
+/* ===== تسليمات الحلقة ===== */
+.dlcard{background:#fff;border:1px solid #D6CEBC;border-radius:16px;padding:12px;margin:0 0 14px}
+.dlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.dlep{background:#151518;color:#C9A23F;font-weight:700;border-radius:10px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.dlname{font-weight:700;font-size:14.5px;color:#151518;line-height:1.45;margin-bottom:4px}
+.dlname small{display:block;color:#55545A;font-weight:400;font-size:11px;margin-top:2px}
+.dlst{font-size:11px;border-radius:999px;padding:3px 9px;background:#E8F3EE;color:#2E7D5B;font-weight:700;white-space:nowrap}
+.dlst.wait{background:#FDF3DC;color:#8A6A16}
+.dlsec{margin:12px 0 6px;font-size:12px;color:#55545A;font-weight:700}
+.dlvid{width:100%;max-height:470px;border-radius:12px;background:#0B0B0C;display:block}
+.dlcover{border-radius:12px;overflow:hidden;border:1px solid #E3DCCB;background:#F4F0E8}
+.dlcover img{width:100%;display:block;max-height:430px;object-fit:contain}
+.dlbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:12px;background:#151518;color:#fff;font-weight:700;font-size:13px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.dlbtn.gold{background:#C9A23F;color:#151518}
+.dlbtn.line{background:#fff;color:#151518;border:1px solid #D6CEBC}
+.dlbtn.done{background:#2E7D5B;color:#fff}
+.dlbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dlmeta{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#55545A;margin-top:8px}
+.dlmeta .ok{color:#2E7D5B;font-weight:700}
+.dlmeta .bad{color:#C0392B;font-weight:700}
+.dlcap{margin-top:12px;border:1px solid #E3DCCB;border-radius:12px;overflow:hidden;background:#fff}
+.dlcaph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#F7F3EA;border-bottom:1px solid #E3DCCB}
+.dlcaph b{font-size:13px;color:#151518}
+.dlcapb{padding:10px;font-size:13px;line-height:1.8;color:#151518;white-space:pre-wrap;unicode-bidi:plaintext;max-height:340px;overflow:auto}

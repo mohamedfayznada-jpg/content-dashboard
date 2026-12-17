@@ -709,6 +709,15 @@ function renderProduction() {
         : '<button class="btn-main" disabled>المونتاج — مستني الفيديوهات</button>') +
       '</div>';
 
+    /* ٤ج) التسليم — بينتقل لوحده لصفحة التسليمات وللمهام */
+    if (fUrl) {
+      html += '<div class="sec"><h2>٤) التسليم</h2><span class="small">بيمشي لوحده</span></div>' +
+        '<div class="card acc" style="padding:14px">' +
+        '<p class="hint">الفيديو والغلاف والكابشن في مكان واحد على صفحة التسليمات بزرار تحميل ونسخ، والتسليم ظاهر في مهام النهاردة بلينكه — مفيش حاجة تتنقل بإيدك.</p>' +
+        '<div class="prow"><a class="btn-main" href="./deliveries.html#' + esc((P.series || '') + '-' + P.ep) + '">افتح تسليمات الحلقة</a></div>' +
+        '</div>';
+    }
+
 
   }
   html += '</div>';

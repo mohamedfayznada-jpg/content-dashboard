@@ -54,6 +54,7 @@ def feed(channel_id):
 
 SECRETS = "/tmp/.secrets/sb_keys.json"
 SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
+DELIVERIES_URL = "https://mohamedfayznada-jpg.github.io/content-dashboard/deliveries.html"
 
 
 def push_db(matrix, views):
@@ -281,6 +282,32 @@ def write_content(matrix, views):
             item["at"] = published[u]
             item.pop("reason", None)
         items.append(item)
+
+    # 3) تسليمات الحلقة: أي حلقة في مجلد التسليمات بتظهر «تمت» بلينك صفحة التسليمات
+    try:
+        man = _json.load(open("deliveries/index.json", encoding="utf-8"))
+    except Exception:
+        man = {}
+    for e in (man.get("episodes") or []):
+        added = e.get("added_at") or ""
+        try:
+            local = datetime.fromisoformat(added.replace("Z", "+00:00"))
+            if local.tzinfo and cairo:
+                local = local.astimezone(cairo)
+        except Exception:
+            continue
+        if local.date().isoformat() != today:
+            continue
+        if any(i.get("url") == DELIVERIES_URL + "#" + str(e.get("id")) for i in items):
+            continue
+        items.append({
+            "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م"),
+            "title": "تسليم الحلقة %s — %s" % (e.get("ep"), e.get("title") or e.get("series") or ""),
+            "platform": "تسليمات · فيديو + غلاف + كابشن",
+            "status": "done",
+            "url": DELIVERIES_URL + "#" + str(e.get("id")),
+            "at": added,
+        })
 
     items.sort(key=lambda x: str(x.get("time") or ""))
     payload = {"items": items, "updated_at": datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()}

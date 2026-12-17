@@ -1,0 +1,34 @@
+{
+  "updated_at": "2026-12-17T13:22:00+00:00",
+  "keep": 2,
+  "episodes": [
+    {
+      "id": "yt-datum-21",
+      "ep": 21,
+      "series": "الصيانة الذاتية (Jishu Hozen)",
+      "series_en": "Jishu Hozen",
+      "title": "الخطوة 3: معايير التنظيف والتزييت والتربيط",
+      "added_at": "2026-12-17T13:22:00+00:00",
+      "video": {
+        "file": "deliveries/yt-datum-21/final.mp4",
+        "size": 13793923,
+        "mime": "video/mp4",
+        "duration": 45.25,
+        "w": 1080,
+        "h": 1920,
+        "name": "TPM-EP21-v3.mp4"
+      },
+      "cover": {
+        "file": "deliveries/yt-datum-21/cover.png",
+        "thumb": "deliveries/yt-datum-21/cover.jpg",
+        "size": 1725470,
+        "thumb_size": 263603,
+        "name": "cover_ep21.png"
+      },
+      "caption": {
+        "file": "deliveries/yt-datum-21/caption.txt",
+        "size": 2356
+      }
+    }
+  ]
+}
