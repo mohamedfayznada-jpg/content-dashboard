@@ -1846,12 +1846,14 @@ function buildDeptRoom(r){
     g.fillText(d.name,w-28,56);
     g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
     g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,116);
-    const st=u.stages||{}; const keys=Object.keys(st);
+    const rows=[['خلص',u.done||0,'#2E7D5B'],['لسه',u.pending||0,'#B8791F'],
+                ['مستني مراجعة',u.scheduled||0,'#8A6A16'],['متعطل',u.blocked||0,'#C0392B']];
+    const tot=Math.max(1,u.total||1);
     g.font='500 21px "Lemonada", system-ui';
-    keys.forEach((k,i)=>{ const v=st[k]||0; const y=170+i*46;
+    rows.forEach(([ar,v,c],i)=>{ const y=170+i*46;
       g.fillStyle='#26262F'; g.fillRect(w-520,y,420,22);
-      g.fillStyle=(STAGE_BY_ID[k]||{}).color||'#8FB8FF'; g.fillRect(w-520,y,Math.min(420,v*46),22);
-      g.fillStyle='#D8D8E2'; g.fillText(((STAGE_BY_ID[k]||{}).ar||k)+' · '+v,w-540,y+18);
+      g.fillStyle=c; g.fillRect(w-520,y,Math.round(420*v/tot),22);
+      g.fillStyle='#D8D8E2'; g.fillText(ar+' · '+v,w-540,y+18);
     });
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   cabinet(r.x0+0.85,Z(6.6),1.1,0.5,1.1,PAL.deskPanel);
@@ -2022,7 +2024,7 @@ function buildLobby(r){
     g.font='700 132px "Lemonada", system-ui';
     g.fillText('COMMAND',w/2,180);
     g.fillStyle='#C9A227'; g.font='500 37px "Lemonada", system-ui';
-    g.fillText('شركة محمد إبراهيم — خط إنتاج المحتوى',w/2,246);
+    g.fillText('شركة محمد فايز — خط إنتاج المحتوى',w/2,246);
     g.fillStyle='#8E8EA0'; g.font='400 25px "Lemonada", system-ui';
     g.fillText('مقر الشركة · القاهرة',w/2,300);
   },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -2768,7 +2770,7 @@ function buildTeam(){
   }
   // مدير الشركة: محمد
   const dirRoom=ROOM_BY_ID.lobby;
-  const moh=addAgent({id:'ceo',name:'محمد إبراهيم',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
+  const moh=addAgent({id:'ceo',name:'محمد فايز',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
     seat:{x:dirRoom.cx-0.6,z:dirRoom.doorZ+(dirRoom.north?-3.9:3.9)},face:dirRoom.north?Math.PI:0,
     label:true,labelText:'محمد — المدير',shirt:0x24303F,suit:0x1B2430,tie:0xC9A227,height:1.8,
     why:'المدير بيتابع الأقسام بنفسه'});
@@ -2899,9 +2901,9 @@ function updateCeo(dt){
     const step=CEO.pendingStep;
     if(tourT<=0){
       const u=step.kind==='dept'?unitById(DEPTS[step.room.di].id):null;
-      say(CEO,'محمد إبراهيم — المدير',dirLine(step),'dir',9000);
+      say(CEO,'محمد فايز — المدير',dirLine(step),'dir',9000);
       if(u&&u.manager) setTimeout(()=>{ const m=AG_BY_ID[u.manager.id]; if(m) say(m,'مدير '+u.short,deptReply(step),'dept',7000); },2600);
-      else setTimeout(()=>{ say(CEO,'محمد إبراهيم — المدير',deptReply(step),'dept',6000); },2600);
+      else setTimeout(()=>{ say(CEO,'محمد فايز — المدير',deptReply(step),'dept',6000); },2600);
       tourPhase='done'; tourT=7.5;
     }
     return;
@@ -3008,7 +3010,7 @@ function openCeoPanel(){
       +'<button class="ask" onclick="openDeptReport(\''+d.id+'\')">تقرير الإدارة</button></div>';
   });
   h+='</div>';
-  openPanelHTML('م','محمد إبراهيم','المدير التنفيذي — Command','#C9A227',h);
+  openPanelHTML('م','محمد فايز','المدير التنفيذي — Command','#C9A227',h);
 }
 function openAccountPanel(st){
   const M=APP.model;
