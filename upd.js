@@ -40,6 +40,13 @@
     reg.update().catch(function(){});
   }).catch(function(){});
 
-  // مفيش إعادة تحميل تلقائية: الصفحة مش هتترمى من تحت إيد محمد وهو شغال.
-  // النسخة الجديدة بتشتغل مع أول تنقّل طبيعي، ولو فيه تحديث مهم بيظهر البانر ويستنى ضغطته.
+  // أول ما نسخة جديدة تاخد السيطرة: تحديث الصفحة مرة واحدة أوتوماتيك (بحاجز 15 ثانية يمنع أي لوب).
+  var GUARD = 'sw_reloaded_at';
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    var last = 0;
+    try { last = Number(sessionStorage.getItem(GUARD) || 0); } catch (e) { }
+    if (Date.now() - last < 15000) return;
+    try { sessionStorage.setItem(GUARD, String(Date.now())); } catch (e) { }
+    location.reload();
+  });
 })();

@@ -1,8 +1,8 @@
 /* service worker: شبكة الأول للصفحة والبيانات، وكاش احتياطي لو مفيش نت.
    أي نسخة جديدة بتاخد السيطرة فورًا وتمسح كاش النسخ القديمة. */
-const VERSION = 'cd-v69-2026-12-17';
+const VERSION = 'cd-v70-2026-12-17';
 const SHELL = [
-  './', './index.html', './app.css?v=40', './app.js?v=29', './db.js?v=1',
+  './', './index.html', './app.css?v=41', './app.js?v=30', './upd.js?v=3', './production.js?v=40', './db.js?v=1',
   './fonts.css?v=1', './fonts/lemonada-bold-arabic.woff2', './fonts/lemonada-bold-latin.woff2',
   './manifest.webmanifest', './logo-gold.png', './card.jpg', './icon-192.png', './icon-512.png'
 ];
@@ -57,7 +57,19 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // بقية الملفات (css/js/صور): كاش الأول، وبعدين الشبكة
+  // الكود (js/css): شبكة الأول — عشان أي نسخة جديدة توصل فورًا مش تعلق على كاش قديم
+  if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
+    e.respondWith(
+      fetch(req, {cache:'no-store'}).then(res => {
+        const copy = res.clone();
+        caches.open(VERSION).then(c => c.put(req, copy)).catch(()=>{});
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // الصور والخطوط والوسائط: كاش الأول (سريع ومش بيتغيّر)
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)).catch(()=>{}); }
