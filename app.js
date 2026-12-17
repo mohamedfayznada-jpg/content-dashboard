@@ -66,33 +66,41 @@ function viewLine(vv){return vv&&vv.views!=null?(ar(vv.views)+' مشاهدة · 
 async function boot(){
   document.body.insertAdjacentHTML('afterbegin','<div class="app">'+topHTML()+'<div id="page"></div></div>');
   document.body.insertAdjacentHTML('beforeend',navHTML(document.body.dataset.page));
+  /* هيكل فوري: الصفحة مبقتش تفضل فاضية وهي مستنية الشبكة */
+  $('#page').innerHTML='<div class="wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   fetch('./company.html',{method:'GET'}).then(r=>{if(!r.ok)$$('#dlDrawer a[href="./company.html"]').forEach(a=>a.remove());}).catch(()=>{});
+  const page=document.body.dataset.page;
   try{
-    const [m,v,mt,c,f]=await Promise.all([
+    const [m,v,mt,c]=await Promise.all([
       fetch('./matrix.json?x='+Date.now()).then(r=>r.json()),
       fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
       fetch('./metrics.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
-      fetch('./comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]})),
-      Promise.resolve({})
+      fetch('./comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]}))
     ]);
-    D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
+    D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{}};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
-    try{ await withTimeout(loadFlow(),12000); }catch(e){ D.flowErr=true; }
-    try{
-      const rv=await fetch(SB_URL+'/rest/v1/views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=400',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
-      if(rv.ok){const rows=await rv.json();
-        if(rows.length){D.mt=D.mt||{items:{}};D.mt.items=D.mt.items||{};
-          rows.forEach(x=>{const k=x.task_id,cur=D.mt.items[k];
-            if(!cur||!cur.fetched_at||new Date(iso(x.fetched_at))>new Date(iso(cur.fetched_at)))
-              D.mt.items[k]={views:x.views,fetched_at:x.fetched_at,url:x.url,source:x.platform};});
-        }}
-    }catch(e){}
-    try{ await withTimeout(loadCells(),12000); }catch(e){ D.cells=D.cells||{}; }
-    (window.__routes[document.body.dataset.page]||renderHome)();
+    /* أول رسم فورًا من الملفات المحلية */
+    (window.__routes[page]||renderHome)();
+    /* بعدين الشبكة — الثلاثة مع بعض، مش واحد ورا التاني */
+    await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000)]);
+    /* إعادة الرسم للصفحات اللي أرقامها من الشبكة بس */
+    if(['home','tasks','accounts','balances'].indexOf(page)>=0) (window.__routes[page]||renderHome)();
   }catch(e){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
   }
+}
+async function loadViewsTable(){
+  try{
+    const rv=await fetch(SB_URL+'/rest/v1/views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=400',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(!rv.ok) return;
+    const rows=await rv.json();
+    if(!rows.length) return;
+    D.mt=D.mt||{items:{}}; D.mt.items=D.mt.items||{};
+    rows.forEach(x=>{const k=x.task_id,cur=D.mt.items[k];
+      if(!cur||!cur.fetched_at||new Date(iso(x.fetched_at))>new Date(iso(cur.fetched_at)))
+        D.mt.items[k]={views:x.views,fetched_at:x.fetched_at,url:x.url,source:x.platform};});
+  }catch(e){}
 }
 async function loadFlow(){
   const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
@@ -454,9 +462,9 @@ function dlCard(e,cap){
     '<div class="dlmeta"><span>'+esc((cv.w&&cv.h?cv.w+'×'+cv.h:'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
     '<div class="dlbtns"><a class="dlbtn line" href="'+esc(dlUrl(cv.file))+'" download="'+esc(cv.name||'cover.png')+'" type="image/png">⤓ تحميل الغلاف</a></div>'):'';
   const caption=cp.file?('<div class="dlcap"><div class="dlcaph"><b>الكابشن</b>'+
-    (cap?('<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'">نسخ الكابشن</button>'):'<span class="small">مفيش كابشن لسه</span>')+'</div>'+
-    (cap?('<div class="dlcapb" dir="auto" id="cap-'+esc(e.id)+'">'+esc(cap)+'</div>'):'')+
-    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+esc(dlUrl(cp.file))+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
+    '<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'"'+(cap?'':' disabled')+'>نسخ الكابشن</button></div>'+
+    '<div class="dlcapb" dir="auto" id="cap-'+esc(e.id)+'">'+(cap?esc(cap):'بيحمّل الكابشن…')+'</div>'+
+    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+dlUrl(cp.file)+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
     '</div>'):'';
   const links=(e.links&&Object.keys(e.links).length)?('<div class="dlbtns">'+Object.keys(e.links).map(k=>'<a class="dlbtn line" href="'+esc(safeUrl(e.links[k]))+'" target="_blank" rel="noopener">'+esc(k)+' ↗</a>').join('')+'</div>'):'';
   return '<div class="dlcard" id="'+esc(e.id)+'">'+head+vid+cov+caption+links+'</div>';
@@ -489,16 +497,22 @@ async function renderDeliveries(){
     $('#dlBody').innerHTML='<div class="card"><div class="empty">مفيش تسليمات منشورة لسه — أول حلقة تخلص وتتحط في مجلد التسليمات هتظهر هنا لوحدها</div></div>';
     $('#dlStamp').textContent='مفيش ملف'; return;
   }
-  const caps={};
-  await Promise.all(eps.map(async e=>{
-    if(e.caption&&e.caption.file){
-      try{ const r=await fetch(dlUrl(e.caption.file)+'?x='+Date.now(),{cache:'no-store'}); caps[e.id]=r.ok?await r.text():''; }catch(_){ caps[e.id]=''; }
-    }
-  }));
-  window.__dlCaps=caps;
-  $('#dlBody').innerHTML=eps.map(e=>dlCard(e,caps[e.id])).join('');
+  /* الكروت بتترسم فورًا — الكابشن بيوصل بعدها ويملا مكانه */
+  $('#dlBody').innerHTML=eps.map(e=>dlCard(e,null)).join('');
   $('#dlStamp').textContent=ar(eps.length)+' حلقة · آخر إضافة '+age(eps[0].added_at);
   dlVerify(eps);
+  const caps={}; window.__dlCaps=caps;
+  eps.forEach(e=>{
+    if(!e.caption||!e.caption.file) return;
+    fetch(dlUrl(e.caption.file)+'?x='+Date.now(),{cache:'no-store'})
+      .then(r=>r.ok?r.text():'')
+      .then(t=>{
+        if(!t) return;
+        caps[e.id]=t;
+        const box=document.getElementById('cap-'+e.id); if(box) box.textContent=t;
+        const btn=document.querySelector('[data-copy="'+e.id+'"]'); if(btn){ btn.disabled=false; }
+      }).catch(function(){});
+  });
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-copy]'); if(!b) return;

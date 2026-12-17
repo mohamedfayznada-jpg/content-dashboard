@@ -40,10 +40,6 @@
     reg.update().catch(function(){});
   }).catch(function(){});
 
-  // أول ما النسخة الجديدة تاخد السيطرة: إعادة تحميل مرة واحدة عشان الصفحة تبقى على الكود الجديد
-  var done = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function(){
-    if(done) return; done = true;
-    if(document.visibilityState === 'visible') location.reload();
-  });
+  // مفيش إعادة تحميل تلقائية: الصفحة مش هتترمى من تحت إيد محمد وهو شغال.
+  // النسخة الجديدة بتشتغل مع أول تنقّل طبيعي، ولو فيه تحديث مهم بيظهر البانر ويستنى ضغطته.
 })();
