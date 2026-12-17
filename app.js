@@ -188,7 +188,7 @@ function renderTasks(){
       const d=a.tasks.filter(t=>stOf(t)==='done').length,p=Math.round(d/a.tasks.length*100);
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
         '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · نسبة التحقيق</span></div>'+
-        '<span class="cnt">'+ar(d)+' / '+ar(a.tasks.length)+'</span></div>'+
+        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
         a.tasks.map(taskRow).join('')+'</div>';
     }).join('')+
     '<p class="hint">أي خانة غير معلّمة معناها «لم يتم» · آخر تحديث للجدول '+hm(D.m.updated_at)+'</p></div>';
@@ -205,7 +205,7 @@ function renderAccounts(){
       const last=vs.map(v=>v.fetched_at).sort().pop();
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
         '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · '+ar(a.tasks.length)+' مهمة</span></div>'+
-        '<span class="cnt">'+ar(d)+' / '+ar(a.tasks.length)+'</span></div>'+
+        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
         '<div class="kv"><span>مشاهدات الحساب</span><b>'+(vs.length?ar(total)+' · '+age(last):'مش متاح')+'</b></div>'+
         '<div class="kv"><span>حالة المهام</span><b>'+ar(d)+' تم · '+ar(a.tasks.length-d)+' لسه</b></div>'+
         '</div>';

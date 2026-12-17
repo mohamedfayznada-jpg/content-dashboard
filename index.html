@@ -103,7 +103,8 @@ html[data-accent="gold"] .arow .ring{background:conic-gradient(#F5C542 var(--p),
 html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--p),#E5E0D6 0)}
 /* تفصيل كارت التقدّم */
 .brk{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:14px}
-.brk .b{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.brk .b{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted)}
+.brk .b .lb{flex:none;display:flex;align-items:center;gap:5px;white-space:nowrap}
 .brk .b i{height:4px;border-radius:99px;flex:1;background:rgba(28,28,30,.10);overflow:hidden;position:relative}
 .brk .b i s{position:absolute;inset:0 auto 0 0;display:block;border-radius:99px}
 .brk .b b{font-size:11px;color:var(--fg);font-variant-numeric:tabular-nums;min-width:14px;text-align:left}
@@ -225,7 +226,7 @@ function render(){
   const cnt={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>{cnt[stOf(t)]=(cnt[stOf(t)]||0)+1;});
   const brk=$('#brk');
   if(brk) brk.innerHTML=[['تم',cnt.done,'#3DD68C'],['متجدول',cnt.scheduled,'#F5C542'],['متعطّل',cnt.blocked,'#F2555A'],['لم يتم',cnt.pending,'#6B6B78']]
-    .map(([lbl,n,c])=>'<div class="b"><b>'+ar(n)+'</b><i><s style="width:'+Math.round(n/all.length*100)+'%;background:'+c+'"></s></i><span>'+lbl+'</span></div>').join('');
+    .map(([lbl,n,c])=>'<div class="b"><span class="lb">'+lbl+' <b>'+ar(n)+'</b></span><i><s style="width:'+Math.round(n/all.length*100)+'%;background:'+c+'"></s></i></div>').join('');
   $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
   $('#dn').textContent=ar(done); $('#tt').textContent=ar(all.length);
   $('#pb').style.width=pct+'%'; $('#pct').textContent=pct+'%';

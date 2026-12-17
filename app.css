@@ -5,7 +5,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lemonada",system-ui,-apple-system,sans-serif;line-height:1.9}
 body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 55%),radial-gradient(90% 45% at 0 8%,#F6F1E6 0,transparent 50%);background-attachment:fixed}
-.app{width:390px;max-width:100%;margin:0 auto;padding:0 0 92px;position:relative}
+.app{width:390px;max-width:100%;margin:0 auto;padding:0 0 118px;position:relative}
 /* هيدر */
 .top{position:sticky;top:0;z-index:20;padding:14px 16px 12px;background:rgba(239,234,225,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .me{display:flex;align-items:center;gap:11px}
@@ -140,7 +140,7 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 
 /* ===== ديسكتوب: عرض كامل وخط أكبر وتباين أوضح ===== */
 @media (min-width:860px){
-  .app{width:auto;max-width:1400px;padding:0 0 34px}
+  .app{width:auto;max-width:1400px;padding:0 0 132px}
   .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0 28px;align-items:start}
   .wrap>.sum,.wrap>.sec,.wrap>.ptitle,.wrap>.door,.wrap>.feed,.wrap>.hint,.wrap>.card:not(.acc){grid-column:1/-1}
   .feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
