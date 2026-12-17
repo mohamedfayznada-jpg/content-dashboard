@@ -142,6 +142,10 @@ html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--
   .arow .nm{font-size:15px}
   .arow .pc{font-size:15px}
 }
+@media(min-width:900px){
+  .hero{max-width:none}
+  .hero .k{justify-content:space-between}
+}
 </style></head><body>
 <div id="login" class="login" hidden>
   <form id="loginForm" class="login-card">
@@ -162,7 +166,7 @@ html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--
 <div class="cmd"><img src="./logo-gold.png" alt=""><span class="inp">المهام اليومية</span><span class="kbd" id="date">—</span></div>
 <div class="hero">
   <div class="k"><span>التقدّم النهاردة</span><span id="pct">0%</span></div>
-  <div class="v"><span id="dn">0</span> <span style="font-size:15px;color:#6B6B70;letter-spacing:0">/ <span id="tt">41</span></span></div>
+  <div class="v" dir="ltr"><span id="dn">0</span> <span style="font-size:15px;color:#6B6B70;letter-spacing:0">/ <span id="tt">41</span></span></div>
   <div class="s">خطة اتنفذت من إجمالي اليوم</div>
   <div class="bar"><i id="pb" style="width:0%"></i></div>
   <div class="brk" id="brk"></div>
