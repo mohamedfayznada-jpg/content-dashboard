@@ -265,3 +265,12 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 
 .paccbar .pact{flex-wrap:wrap;gap:6px}
 .paccbar .pbal{font-size:10.5px}
+
+.c-wait{border-color:#D6CEBC!important;background:#F7F5F0!important;color:#6B6A70!important}
+.pbar{margin:8px 0 10px}
+.pbar-t{display:flex;justify-content:space-between;font-size:10.5px;color:#6B6A70;margin-bottom:4px}
+.pbar-b{height:7px;background:#EDE7DA;border-radius:99px;overflow:hidden}
+.pbar-b i{display:block;height:100%;background:#C9A23F;border-radius:99px;transition:width .4s ease}
+.pmedia{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid #E4DCCA;background:#000;margin-top:10px}
+.prow{display:flex;gap:8px;margin-top:8px}
+.prow a,.prow button{flex:1;text-align:center;padding:11px;border-radius:11px;font-size:12.5px;text-decoration:none}

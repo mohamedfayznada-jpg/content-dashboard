@@ -6,7 +6,7 @@
 const P_SB_URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
 const P_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
 
-const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null, sheet: null, sheetBroken: false };
+const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null, sheet: null, sheetBroken: false, media: { storyboard: null, scenes: {}, final: null }, loaded: {} };
 
 /* ---------- أدوات ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -300,6 +300,14 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
+async function loadMedia() {
+  P.media = { storyboard: null, scenes: {}, final: null };
+  try {
+    const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('media:' + (P.series || 'x') + '-' + P.ep));
+    if (r.length) P.media = Object.assign(P.media, r[0].value || {});
+  } catch (e) { }
+}
+
 async function loadSheet() {
   try {
     const r = await pGet('app_settings?select=key,value&key=eq.character_sheet');
@@ -427,23 +435,47 @@ function creditLine() {
 }
 
 function checksHTML(list) {
-  return '<div class="chk">' + list.map(c => '<div class="' + (c.ok ? 'c-ok' : 'c-bad') + '">' + (c.ok ? '✓' : '✕') + ' ' + esc(c.label) + (c.hint ? ' <small>' + esc(c.hint) + '</small>' : '') + '</div>').join('') + '</div>';
+  return '<div class="chk">' + list.map(c => {
+    const st = c.state || (c.ok ? 'ok' : 'bad');
+    const icon = st === 'ok' ? '✓' : st === 'bad' ? '✕' : '…';
+    const cls = st === 'ok' ? 'c-ok' : st === 'bad' ? 'c-bad' : 'c-wait';
+    return '<div class="' + cls + '">' + icon + ' ' + esc(c.label) + (c.hint ? ' <small>' + esc(c.hint) + '</small>' : '') + '</div>';
+  }).join('') + '</div>';
 }
+function pbar(pct, label) {
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  return '<div class="pbar"><div class="pbar-t"><span>' + esc(label || '') + '</span><b>' + v + '%</b></div>' +
+    '<div class="pbar-b"><i style="width:' + v + '%"></i></div></div>';
+}
+function mediaUrl(kind, n) {
+  const m = P.media || {};
+  if (kind === 'storyboard') return (m.storyboard && m.storyboard.url) || '';
+  if (kind === 'final') return (m.final && m.final.url) || '';
+  const s = (m.scenes || {})[n];
+  return (s && s.url) || '';
+}
+function loaded(u) { return !!(u && P.loaded && P.loaded[u]); }
 
-function accLeft() {
-  const a = P.accounts.find(x => x.alias === P.active);
-  return a ? a.balance - (P.spent[a.alias] || 0) : 0;
-}
 function sceneChecks(s) {
   const expected = s.expected || '';
   const got = flat(s.prompt || '');
   const match = !!(expected && got && flat(expected) === got);
+  const sh = sheetSrc();
+  const sb = mediaUrl('storyboard');
+  const vd = mediaUrl('video', s.n);
   return [
-    { ok: match, label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? '' : 'النص اللي في الصندوق مختلف عن المستخرج' },
-    { ok: match, label: 'صورة الستوري بورد مرفقة كمرجع', hint: match ? '' : 'بتتحسب من برومت الستوري بورد' },
-    { ok: sheetOk(), label: 'كاركتر الشيت الثابت موجود' },
-    { ok: true, label: 'الجودة 360 · رأسي · مشهد واحد' }
+    { state: match ? 'ok' : 'bad', label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? 'اتقارن حرف بحرف' : 'النص اللي في الصندوق مختلف عن المستخرج' },
+    { state: loaded(sh) ? 'ok' : (sh ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(sh) ? '' : (sh ? 'بيتحقق…' : 'مفيش شيت') },
+    { state: loaded(sb) ? 'ok' : 'wait', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? 'بيتحقق…' : 'مفيش صورة ستوري بورد في النظام لسه') },
+    { state: loaded(vd) ? 'ok' : 'wait', label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') }
   ];
+}
+function scenePct(s) {
+  const c = sceneChecks(s);
+  const pts = [30, 15, 15, 40];
+  let v = 0;
+  c.forEach((x, i) => { if (x.state === 'ok') v += pts[i]; else if (x.state === 'wait' && i > 0) v += 0; });
+  return v;
 }
 
 function renderProduction() {
@@ -480,17 +512,19 @@ function renderProduction() {
       '</div>';
 
     /* ٣) ستوري بورد */
-    const charOk = sheetOk();
-    const storyReady = charOk && !!parsed.storyboard;
-    html += '<div class="sec"><h2>١) توليد الستوري بورد</h2></div><div class="card acc" style="padding:14px">' +
-      '<div class="hint2">مفيش رفع ولا اختيار — برومت الستوري بورد والشيت الثابت بيتحطوا كمرجع لوحدهم.</div>' +
+    const shUrl = sheetSrc(), sbUrl = mediaUrl('storyboard');
+    const sbPct = (parsed.storyboard ? 30 : 0) + (loaded(shUrl) ? 20 : 0) + (loaded(sbUrl) ? 50 : 0);
+    html += '<div class="sec"><h2>١) الستوري بورد</h2></div><div class="card acc" style="padding:14px">' +
+      pbar(sbPct, 'تقدّم الستوري بورد') +
       checksHTML([
-        { ok: !!parsed.storyboard, label: 'برومت الستوري بورد موجود' },
-        { ok: charOk, label: 'كاركتر الشيت الثابت مرفق' }
+        { state: parsed.storyboard ? 'ok' : 'bad', label: 'برومت الستوري بورد مستخرج', hint: parsed.storyboard ? '' : 'مفيش قسم ستوري بورد' },
+        { state: loaded(shUrl) ? 'ok' : (shUrl ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(shUrl) ? '' : 'بيتحقق…' },
+        { state: loaded(sbUrl) ? 'ok' : 'wait', label: 'صورة الستوري بورد ظاهرة', hint: loaded(sbUrl) ? '' : (sbUrl ? 'بتتحمّل…' : 'مفيش صورة ستوري بورد في النظام لسه') }
       ]) +
+      (sbUrl ? '<img class="pmedia pStoryImg" src="' + esc(sbUrl) + '" alt="ستوري بورد">' : '') +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn-ghost" id="pCopyStory">انسخ برومت الستوري بورد</button>' +
-      '<button class="btn-main" id="pStoryDone" ' + (storyReady ? '' : 'disabled') + '>تم توليد الستوري بورد</button></div>' +
+      '<button class="btn-ghost" id="pCoverBtn" disabled>ولّد صورة الغلاف — مستني ستايل الغلاف</button></div>' +
       '</div>';
 
     /* ٤) المشاهد */
@@ -508,20 +542,58 @@ function renderProduction() {
         return;
       }
       const chk = sceneChecks(Object.assign({ expected: s.text }, st));
-      const allOk = chk.every(c => c.ok);
+      const allOk = chk.every(c => c.state === 'ok');
+      const pct = scenePct(Object.assign({ expected: s.text }, st));
+      const vUrl = mediaUrl('video', s.n);
       scenesHTML += '<div class="card acc" style="padding:14px">' +
         '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(s.head || flat(s.text).slice(0, 60)) + '</span></div>' +
-        '<span class="cnt">' + (st.done ? 'خلص' : (allOk ? 'جاهز' : 'مقفول')) + '</span></div>' +
+        '<span class="cnt">' + (loaded(vUrl) ? 'خلص' : 'لسه') + '</span></div>' +
+        pbar(pct, 'تقدّم المشهد ' + s.n) +
         (s.spoken ? '<div class="spoken">🗣 ' + esc(s.spoken) + '</div>' : '') +
         '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="6" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
         '<button class="btn-ghost pCopy" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ البرومت</button>' +
         checksHTML(chk) +
-        (st.done
-          ? '<div class="pdone">✓ المشهد ده خلص</div>'
+        (vUrl ? '<video class="pmedia pVid" data-scene="' + s.n + '" src="' + esc(vUrl) + '" controls playsinline preload="metadata"></video>' +
+          '<div class="prow"><a class="btn-ghost" href="' + esc(vUrl) + '" download>تحميل الفيديو</a>' +
+          '<button class="btn-ghost pShare" data-url="' + esc(vUrl) + '">مشاركة</button></div>'
           : '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>ولّد المشهد ' + s.n + '</button>') +
         '</div>';
     });
     html += scenesHTML + '</div>';
+
+    /* ٤أ) الغلاف */
+    const cvUrl = (P.media.cover && P.media.cover.url) || '';
+    const cvText = ['الحلقة ' + P.ep, (P.cover && P.cover.title) || '<العنوان>', (P.cover && P.cover.en) || '', (P.cover && P.cover.sub) || '<العنوان الفرعي>', '(' + ((P.cover && P.cover.detail) || '<السطر التفصيلي>') + ')', 'ENG. MOHAMED FAYEZ PRODUCTION :من إنتاج', 'ناس أفضل .. مصانع أقوى .. مستقبل أجمل'].filter(Boolean).join('\n');
+    const cvBox = 'Render this exact Arabic text on the image, right-aligned at the top, gold (#E9B949) for the episode number and title, white for the subtitle and the parenthetical line, and the production credit centered at the bottom. Do not translate, do not reorder, do not add any other text.\n\n' + cvText + '\n\n' + (parsed.cover || '');
+    html += '<div class="sec"><h2>٤) صورة الغلاف</h2><span class="small">' + (cvUrl ? 'جاهزة' : 'بيتولّد في Flow') + '</span></div>' +
+      '<div class="card acc" style="padding:14px">' +
+      '<div class="row2"><label class="fl">العنوان<input id="pCvTitle" value="' + esc((P.cover && P.cover.title) || '') + '" placeholder="زي: الصيانة الذاتية"></label>' +
+      '<label class="fl">الاسم الإنجليزي (اختياري)<input id="pCvEn" value="' + esc((P.cover && P.cover.en) || '') + '" placeholder="Jishu Hozen"></label></div>' +
+      '<label class="fl">العنوان الفرعي<input id="pCvSub" value="' + esc((P.cover && P.cover.sub) || '') + '"></label>' +
+      '<label class="fl">السطر التفصيلي بين قوسين<input id="pCvDetail" value="' + esc((P.cover && P.cover.detail) || '') + '"></label>' +
+      '<label class="fl">المربع اللي هيتلصق في Flow<textarea id="pCvBox" rows="8">' + esc(cvBox) + '</textarea></label>' +
+      '<button class="btn-ghost" id="pCvCopy">انسخ المربع كامل</button>' +
+      (cvUrl ? '<img class="pmedia" src="' + esc(cvUrl) + '" alt="غلاف">' + '<div class="prow"><a class="btn-ghost" href="' + esc(cvUrl) + '" download>تحميل الغلاف</a></div>'
+        : '<button class="btn-main" disabled>ولّد صورة الغلاف — بيتولّد في Flow</button>') +
+      '</div>';
+
+    /* ٤ب) المونتاج */
+    const fUrl = mediaUrl('final');
+    const allVids = scenes.every(s => loaded(mediaUrl('video', s.n)));
+    const fPct = (allVids ? 40 : 0) + (loaded(fUrl) ? 60 : 0);
+    html += '<div class="sec"><h2>٣) المونتاج النهائي</h2><span class="small">' + (allVids ? 'الخمس مشاهد جاهزة' : 'مستني فيديوهات المشاهد') + '</span></div>' +
+      '<div class="card acc" style="padding:14px">' +
+      pbar(fPct, 'تقدّم المونتاج') +
+      checksHTML([
+        { state: allVids ? 'ok' : 'wait', label: 'الخمس فيديوهات اتعرضوا', hint: allVids ? '' : 'لسه ناقص' },
+        { state: loaded(fUrl) ? 'ok' : 'wait', label: 'الفيديو النهائي اتعرض', hint: loaded(fUrl) ? '' : 'مستني المونتاج' }
+      ]) +
+      '<label class="fl">الجودة<select id="pQFinal"><option value="1080x1920">1080×1920</option><option value="720x1080">720×1080</option><option value="360">360</option></select></label>' +
+      (fUrl ? '<video class="pmedia" src="' + esc(fUrl) + '" controls playsinline preload="metadata"></video>' +
+        '<div class="prow"><a class="btn-ghost" href="' + esc(fUrl) + '" download>تحميل</a>' +
+        '<button class="btn-ghost pShare" data-url="' + esc(fUrl) + '">مشاركة</button></div>'
+        : '<button class="btn-main" disabled>المونتاج — مستني الفيديوهات</button>') +
+      '</div>';
 
     /* ٥) الأرصدة */
     const stamp = P.readAt ? 'آخر تحديث: ' + hhmm(P.readAt) : 'لسه محصلش تحديث';
@@ -566,11 +638,20 @@ function bindProduction() {
     renderProduction();
   });
 
-  const sheetImg = $('#pSheetImg');
-  if (sheetImg) {
-    sheetImg.onerror = () => { if (!P.sheetBroken) { P.sheetBroken = true; renderProduction(); showToast('رابط الكاركتر شيت مكسور — ارفعه من «تغيير»', 'bad'); } };
-    sheetImg.onload = () => { P.sheetBroken = false; };
-  }
+  $$('.pmedia, #pSheetImg').forEach(el => {
+    const u = el.getAttribute('src');
+    if (!u) return;
+    const done = () => { if (P.loaded[u] !== true) { P.loaded[u] = true; renderProduction(); } };
+    if (el.tagName === 'IMG') {
+      if (el.complete && el.naturalWidth) { done(); }
+      else el.addEventListener('load', done);
+      el.addEventListener('error', () => { P.loaded[u] = 'err'; if (el.id === 'pSheetImg') P.sheetBroken = true; });
+    } else {
+      if (el.readyState >= 1) done();
+      el.addEventListener('loadeddata', done);
+      el.addEventListener('error', () => { P.loaded[u] = 'err'; });
+    }
+  });
 
   $$('#pRefresh,#pRefresh2').forEach(rb => rb.addEventListener('click', async () => {
     const btn = rb;
@@ -620,6 +701,33 @@ function bindProduction() {
     catch (e) { ta.select(); }
   }));
 
+  [['#pCvTitle', 'title'], ['#pCvEn', 'en'], ['#pCvSub', 'sub'], ['#pCvDetail', 'detail']].forEach(([sel, k]) => {
+    const el = $(sel);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      P.cover = P.cover || {};
+      P.cover[k] = el.value;
+      const box = $('#pCvBox');
+      if (!box) return;
+      const txt = ['الحلقة ' + P.ep, P.cover.title || '<العنوان>', P.cover.en || '', P.cover.sub || '<العنوان الفرعي>', '(' + (P.cover.detail || '<السطر التفصيلي>') + ')', 'ENG. MOHAMED FAYEZ PRODUCTION :من إنتاج', 'ناس أفضل .. مصانع أقوى .. مستقبل أجمل'].filter(Boolean).join('\n');
+      box.value = 'Render this exact Arabic text on the image, right-aligned at the top, gold (#E9B949) for the episode number and title, white for the subtitle and the parenthetical line, and the production credit centered at the bottom. Do not translate, do not reorder, do not add any other text.\n\n' + txt + '\n\n' + ((P.parsed && P.parsed.cover) || '');
+    });
+  });
+  $('#pCvCopy') && $('#pCvCopy').addEventListener('click', async () => {
+    const box = $('#pCvBox');
+    if (!box) return;
+    try { await navigator.clipboard.writeText(box.value); showToast('المربع اتنسخ — الصقه في Flow مع الستوري بورد والشيت', 'ok'); }
+    catch (e) { box.select(); showToast('النسخ مش متاح — علّم النص وانسخه', 'bad'); }
+  });
+
+  $$('.pShare').forEach(b => b.addEventListener('click', async () => {
+    const url = b.dataset.url;
+    try {
+      if (navigator.share) await navigator.share({ url: url });
+      else { await navigator.clipboard.writeText(url); showToast('لينك الفيديو اتنسخ', 'ok'); }
+    } catch (e) { }
+  }));
+
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
@@ -651,6 +759,7 @@ function refreshScene(n) {
 (async function productionBoot() {
   await loadAccounts();
   await loadSheet();
+  await loadMedia();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
   renderProduction();
