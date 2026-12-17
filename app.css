@@ -113,7 +113,8 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 
 .nav a{font-size:9px}
 .nav a i{font-size:14px}
-.ptitle{display:flex;align-items:center;justify-content:space-between;margin:14px 0 2px}
+.ptitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:14px 0 2px}
+.ptitle>span{flex:1 1 100%;order:3}
 .ptitle h2{margin:0;font-size:15px}
 .ptitle span{font-size:10.5px;color:var(--ink2)}
 .small{font-size:10.5px;color:var(--ink2)}
