@@ -479,8 +479,8 @@ table.tbl tr:last-child td{border-bottom:0}
 <div id="toast"></div>
 
 <script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/build/three.module.js",
+            "three/addons/":"./vendor/examples/jsm/"}}
 </script>
 <script>
 "use strict";
@@ -1061,7 +1061,7 @@ const camState={az:-0.72,pol:0.97,r:52,rTarget:52,tx:0,tz:0};
 
 async function loadThree(){
   let err=null;
-  for(const base of ['https://unpkg.com/three@0.160.0/','https://cdn.jsdelivr.net/npm/three@0.160.0/']){
+  for(const base of ['./vendor/']){
     try{
       const T=await import(base+'build/three.module.js');
       const U=await import(base+'examples/jsm/utils/BufferGeometryUtils.js');
@@ -2194,7 +2194,7 @@ const BODY_PAL={ shirts:[0xEDEEF2,0x2B4C7E,0x7E2F2F,0x3F6B4A,0xD9A441,0x4A4A55,0
 let _GLTF=null;
 async function gltfLoader(){
   if(_GLTF) return _GLTF;
-  const m=await import('https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+  const m=await import('./vendor/examples/jsm/loaders/GLTFLoader.js');
   _GLTF=m.GLTFLoader; return _GLTF;
 }
 function flatAttrs(g){
@@ -3682,7 +3682,7 @@ boot();
 window.__rigTest=async(x,z,ry,mode)=>{
   const L=await gltfLoader();
   const ld=new L();
-  try{ const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+  try{ const MD=await import('./vendor/examples/jsm/libs/meshopt_decoder.module.js');
     ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){ console.warn('meshopt missing',e&&e.message); }
   const gl=await new Promise((res,rej)=>ld.load('./models/rb-business-male-01.glb',res,undefined,rej));
   const root=gl.scene;
@@ -3884,7 +3884,7 @@ const RIGPROTO={}, RIGS=[];
 async function loadRigProto(f){
   if(RIGPROTO[f]) return RIGPROTO[f];
   const L=await gltfLoader(); const ld=new L();
-  try{ const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+  try{ const MD=await import('./vendor/examples/jsm/libs/meshopt_decoder.module.js');
     ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){}
   const gl=await new Promise((res,rej)=>ld.load('./models/'+f,res,undefined,rej));
   const root=gl.scene; root.traverse(o=>{ if(o.isMesh){ o.castShadow=!LITE; o.frustumCulled=false; } });
@@ -3896,7 +3896,7 @@ async function loadRigProto(f){
 const RIGBUF={};
 async function newRig(file){
   const L=await gltfLoader(); const ld=new L();
-  try{ const MD=await import('https://unpkg.com/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
+  try{ const MD=await import('./vendor/examples/jsm/libs/meshopt_decoder.module.js');
     ld.setMeshoptDecoder(MD.MeshoptDecoder); }catch(e){}
   if(!RIGBUF[file]){ const r=await fetch('./models/'+file); RIGBUF[file]=await r.arrayBuffer(); }
   const gl=await new Promise((res,rej)=>ld.parse(RIGBUF[file].slice(0),'',res,rej));
@@ -4024,7 +4024,7 @@ async function rigDepartment(roomId){
       const proto=await loadRigProto(file);
       let inst;
       try{
-        const SU=await import('https://unpkg.com/three@0.160.0/examples/jsm/utils/SkeletonUtils.js');
+        const SU=await import('./vendor/examples/jsm/utils/SkeletonUtils.js');
         inst=SU.clone(proto.root);
       }catch(e){ inst=proto.root.clone(true); }
       const tint=RIGTINT[i%RIGTINT.length];
