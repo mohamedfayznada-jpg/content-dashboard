@@ -416,19 +416,20 @@ function checksHTML(list) {
   return '<div class="chk">' + list.map(c => '<div class="' + (c.ok ? 'c-ok' : 'c-bad') + '">' + (c.ok ? '✓' : '✕') + ' ' + esc(c.label) + (c.hint ? ' <small>' + esc(c.hint) + '</small>' : '') + '</div>').join('') + '</div>';
 }
 
+function accLeft() {
+  const a = P.accounts.find(x => x.alias === P.active);
+  return a ? a.balance - (P.spent[a.alias] || 0) : 0;
+}
 function sceneChecks(s) {
   const expected = s.expected || '';
   const got = flat(s.prompt || '');
-  const match = expected && got && flat(expected) === got;
-  const charImg = !!(s.imgs && s.imgs.char);
-  const storyImg = !!(s.imgs && s.imgs.story);
+  const match = !!(expected && got && flat(expected) === got);
   return [
-    { ok: match, label: 'البرومت مطابق للمشهد ' + s.n, hint: match ? '' : (got ? 'النص مختلف عن المستخرج' : 'لسه مفيش برومت') },
-    { ok: storyImg, label: 'صورة الستوري بورد مرفوعة' },
-    { ok: sheetOk(), label: 'الكاركتر الشيت الثابت موجود' },
-    { ok: s.quality === '360', label: 'الجودة 360', hint: s.quality && s.quality !== '360' ? 'مختار ' + s.quality : '' },
-    { ok: s.aspect === 'vertical', label: 'رأسي' },
-    { ok: String(s.shots) === '1', label: 'مشهد واحد' }
+    { ok: match, label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? '' : 'النص اللي في الصندوق مختلف عن المستخرج' },
+    { ok: match, label: 'صورة الستوري بورد مرفقة كمرجع', hint: match ? '' : 'بتتحسب من برومت الستوري بورد' },
+    { ok: sheetOk(), label: 'كاركتر الشيت الثابت موجود' },
+    { ok: true, label: 'الجودة 360 · رأسي · مشهد واحد' },
+    { ok: !!(P.active && accLeft() >= 10), label: '١٠ كريدت متاحين' + (P.active ? ' على ' + P.active : ' — مفيش أكونت نشط'), hint: (P.active && accLeft() < 10) ? 'الأكونت خلص — غيّره' : '' }
   ];
 }
 
@@ -444,7 +445,6 @@ function renderProduction() {
     '<div class="sec"><h2>الكاركتر الشيت الثابت</h2><span class="small">' + (sheetOk() ? 'بيتحط تلقائي في الستوري بورد وكل مشهد' : (P.sheetBroken ? 'الرابط مكسور' : 'لسه مفيش شيت')) + '</span></div>' +
     '<div class="card" style="padding:12px">' +
     (sheetOk() ? '<img id="pSheetImg" class="psheet" src="' + esc(sheetSrc()) + '" alt="الكاركتر شيت">' : '<div class="pbad2">' + (P.sheetBroken ? 'رابط الكاركتر شيت مكسور — ارفعه من «تغيير»' : 'مفيش كاركتر شيت محفوظ') + '</div>') +
-    '<div style="display:flex;gap:8px;margin-top:9px"><label class="btn-ghost" style="flex:1;text-align:center;cursor:pointer;padding:11px;border-radius:11px">' + (sheetOk() ? 'تغيير الشيت' : 'ارفع الكاركتر شيت') + '<input type="file" id="pSheetFile" accept="image/*" style="display:none"></label></div>' +
     '</div>';
 
   /* ١) اللصق والتحليل */
@@ -468,12 +468,16 @@ function renderProduction() {
 
     /* ٣) ستوري بورد */
     const charOk = sheetOk();
+    const storyReady = charOk && !!parsed.storyboard;
     html += '<div class="sec"><h2>١) توليد الستوري بورد</h2></div><div class="card acc" style="padding:14px">' +
-      '<div class="hint2">الشيت الثابت بيتحط تلقائي كـreference — مش محتاج ترفع حاجة هنا.</div>' +
-      checksHTML([{ ok: charOk, label: 'الكاركتر الشيت الثابت موجود' }]) +
+      '<div class="hint2">مفيش رفع ولا اختيار — برومت الستوري بورد والشيت الثابت بيتحطوا كمرجع لوحدهم.</div>' +
+      checksHTML([
+        { ok: !!parsed.storyboard, label: 'برومت الستوري بورد موجود' },
+        { ok: charOk, label: 'كاركتر الشيت الثابت مرفق' }
+      ]) +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn-ghost" id="pCopyStory">انسخ برومت الستوري بورد</button>' +
-      '<button class="btn-main" id="pStoryDone" ' + (charOk ? '' : 'disabled') + '>تم توليد الستوري بورد</button></div>' +
+      '<button class="btn-main" id="pStoryDone" ' + (storyReady ? '' : 'disabled') + '>تم توليد الستوري بورد</button></div>' +
       '</div>';
 
     /* ٤) المشاهد */
@@ -494,19 +498,14 @@ function renderProduction() {
       const allOk = chk.every(c => c.ok);
       scenesHTML += '<div class="card acc" style="padding:14px">' +
         '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(s.head || flat(s.text).slice(0, 60)) + '</span></div>' +
-        '<span class="cnt">' + (allOk ? 'جاهز' : 'مقفول') + '</span></div>' +
+        '<span class="cnt">' + (st.done ? 'خلص' : (allOk ? 'جاهز' : 'مقفول')) + '</span></div>' +
         (s.spoken ? '<div class="spoken">🗣 ' + esc(s.spoken) + '</div>' : '') +
         '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="6" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
         '<button class="btn-ghost pCopy" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ البرومت</button>' +
-        '<div class="row2"><label class="fl">ستوري بورد<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="story"></label>' +
-        '<label class="fl">كاركتر شيت<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="char"></label></div>' +
-        '<div class="row3"><label class="fl">الجودة<select class="pQ" data-scene="' + s.n + '"><option value="">—</option><option value="360">360</option><option value="720">720</option></select></label>' +
-        '<label class="fl">الاتجاه<select class="pA" data-scene="' + s.n + '"><option value="">—</option><option value="vertical">رأسي</option><option value="horizontal">أفقي</option></select></label>' +
-        '<label class="fl">عدد المشاهد<select class="pS" data-scene="' + s.n + '"><option value="">—</option><option value="1">1</option><option value="2">2</option></select></label></div>' +
         checksHTML(chk) +
         (st.done
           ? '<div class="pdone">✓ المشهد ده اتولّد على ' + esc(st.account || P.active || '') + ' — اتخصم ١٠ كريدت</div>'
-          : '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>أكّد التوليد — خصم 10 كريدت</button>') +
+          : '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>ولّد المشهد ' + s.n + '</button>') +
         '</div>';
     });
     html += scenesHTML + '</div>';
@@ -559,20 +558,6 @@ function bindProduction() {
     sheetImg.onerror = () => { if (!P.sheetBroken) { P.sheetBroken = true; renderProduction(); showToast('رابط الكاركتر شيت مكسور — ارفعه من «تغيير»', 'bad'); } };
     sheetImg.onload = () => { P.sheetBroken = false; };
   }
-
-  $('#pSheetFile') && $('#pSheetFile').addEventListener('change', e => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const rd = new FileReader();
-    rd.onload = async () => {
-      P.sheet = { data: String(rd.result || ''), name: f.name, updated_at: new Date().toISOString() };
-      P.sheetBroken = false;
-      renderProduction();
-      try { await pPut([{ key: 'character_sheet', value: P.sheet }]); showToast('اتحفظ الكاركتر الشيت — هيستخدم في كل المشاهد', 'ok'); }
-      catch (err) { showToast('الشيت اتحفظ في الصفحة بس مش في الداتابيز — جرّب تاني', 'bad'); }
-    };
-    rd.readAsDataURL(f);
-  });
 
   $('#pRefresh') && $('#pRefresh').addEventListener('click', async () => {
     const btn = $('#pRefresh');
@@ -632,23 +617,6 @@ function bindProduction() {
     s.prompt = t.value;
     refreshScene(n);
   }));
-  $$('.pImg').forEach(i => i.addEventListener('change', () => {
-    const n = Number(i.dataset.scene), kind = i.dataset.kind;
-    const s = P.scenes.find(x => x.n === n); if (!s) return;
-    s.imgs = s.imgs || {};
-    const f = i.files && i.files[0];
-    s.imgs[kind] = f ? f.name : null;
-    refreshScene(n);
-  }));
-  [['.pQ', 'quality'], ['.pA', 'aspect'], ['.pS', 'shots']].forEach(([sel, field]) => {
-    $$(sel).forEach(el => el.addEventListener('change', () => {
-      const n = Number(el.dataset.scene);
-      const s = P.scenes.find(x => x.n === n); if (!s) return;
-      s[field] = el.value;
-      refreshScene(n);
-    }));
-  });
-
   $$('.pCopy').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const ta = document.querySelector('.pPrompt[data-scene="' + n + '"]');
@@ -660,20 +628,19 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    if (!P.active) { showToast('مفيش أكونت مفتوح — اختار الأكونت اللي شغال عليه الأول', 'bad'); return; }
+    if (!P.active) { showToast('مفيش أكونت مفتوح — اختار الأكونت من الشريط فوق', 'bad'); return; }
     const acc = P.accounts.find(a => a.alias === P.active);
-    if (!acc) { showToast('الأكونت النشط مش موجود في الأرصدة — اختار أكونت تاني', 'bad'); return; }
+    if (!acc) { showToast('الأكونت النشط مش موجود في الأرصدة — اضغط «تحديث»', 'bad'); return; }
     const left = acc.balance - (P.spent[acc.alias] || 0);
-    if (left < 10) { showToast('الأكونت ' + acc.alias + ' خلص كريدت — اقفل الأكونت وافتح واحد تاني', 'bad'); return; }
-    askInline('خصم ١٠ كريدت من ' + acc.alias + ' للمشهد ' + n + ' — هيبقى فاضل ' + (left - 10) + ' كريدت.', 'أكّد الخصم', async () => {
-      P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
-      s.account = acc.alias; s.done = true;
-      try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]); } catch (e) { }
-      await saveEpisode();
-      renderProduction();
-      showToast('اتخصم ١٠ كريدت من ' + acc.alias + ' — فاضل ' + (acc.balance - P.spent[acc.alias]) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
-    });
+    if (left < 10) { showToast('الأكونت ' + acc.alias + ' خلص كريدت — اقفله وافتح واحد تاني', 'bad'); return; }
+    P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
+    s.account = acc.alias; s.done = true;
+    try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]); } catch (e) { }
+    await saveEpisode();
+    renderProduction();
+    showToast('المشهد ' + n + ' اتولّد على ' + acc.alias + ' — اتخصم ١٠ كريدت، فاضل ' + (acc.balance - P.spent[acc.alias]) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
   }));
+
 }
 
 function refreshScene(n) {
