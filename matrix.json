@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "updated_at": "2026-12-16T22:28:59+00:00",
+  "updated_at": "2026-12-17T06:42:14+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -27,7 +27,7 @@
           "id": "fb-story-1",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "blocker": null,
           "link": null
         },
         {
@@ -39,7 +39,7 @@
           "id": "fb-story-2",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "blocker": null,
           "link": null
         },
         {
@@ -51,7 +51,7 @@
           "id": "fb-story-3",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "blocker": null,
           "link": null
         },
         {
@@ -63,7 +63,7 @@
           "id": "fb-story-4",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "فيسبوك بيبلع البوستات — المنشور مش ظاهر على الصفحة",
+          "blocker": null,
           "link": null
         }
       ]
@@ -103,13 +103,13 @@
           "title": "TPM حلقة ١",
           "type": "episode",
           "done": false,
-          "url": "https://www.facebook.com/reel/1557526916231634",
+          "url": null,
           "content_id": "fb-datum-3",
           "id": "fb-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
-          "link": "https://www.facebook.com/reel/1557526916231634"
+          "link": null
         },
         {
           "title": "TPM حلقة ٢",
@@ -131,7 +131,7 @@
           "content_id": "fb-datum-5",
           "id": "fb-datum-5",
           "status": "pending",
-          "scheduled_at": "غدًا ١١:٠٠ ص",
+          "scheduled_at": null,
           "blocker": null,
           "link": null
         }
@@ -160,13 +160,13 @@
           "title": "ريل القصة الحقيقية",
           "type": "reel",
           "done": false,
-          "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+          "url": null,
           "content_id": "yt-horror-2",
           "id": "yt-horror-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
-          "link": "https://youtube.com/shorts/WtFFz-x9ef4"
+          "link": null
         },
         {
           "title": "فيديو عرضي ١ (مانوس)",
@@ -229,13 +229,13 @@
           "title": "TPM حلقة ١",
           "type": "episode",
           "done": false,
-          "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+          "url": null,
           "content_id": "yt-datum-3",
           "id": "yt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
-          "link": "https://youtube.com/shorts/7M5i7tw6u_I"
+          "link": null
         },
         {
           "title": "TPM حلقة ٢",
@@ -280,20 +280,20 @@
           "id": "yt-lise-1",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "قناة Lise world بترفض الرفع",
+          "blocker": null,
           "link": null
         },
         {
           "title": "ريل ٢",
           "type": "reel",
           "done": false,
-          "url": "https://youtube.com/shorts/Heb1zbg3g6I",
+          "url": null,
           "content_id": "yt-lise-2",
           "id": "yt-lise-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
-          "link": "https://youtube.com/shorts/Heb1zbg3g6I"
+          "link": null
         },
         {
           "title": "ريل ٣",
@@ -304,7 +304,7 @@
           "id": "yt-lise-3",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "قناة Lise world بترفض الرفع",
+          "blocker": null,
           "link": null
         },
         {
@@ -316,7 +316,7 @@
           "id": "yt-lise-4",
           "status": "pending",
           "scheduled_at": null,
-          "blocker": "قناة Lise world بترفض الرفع",
+          "blocker": null,
           "link": null
         },
         {
@@ -357,61 +357,16 @@
           "title": "فيديو اليوم",
           "type": "video",
           "done": false,
-          "url": "https://youtube.com/shorts/87HkjQ5oLj0",
+          "url": null,
           "content_id": "yt-athar-1",
           "id": "yt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
-          "link": "https://youtube.com/shorts/87HkjQ5oLj0"
+          "link": null
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
-    },
-    {
-      "id": "wird-daily",
-      "name": "الورد اليومي",
-      "platform": "داخلي",
-      "section": "الورد",
-      "url": null,
-      "tasks": [
-        {
-          "title": "صفحة القرآن — ربع الحزب",
-          "type": "daily",
-          "done": false,
-          "url": null,
-          "content_id": "wird-daily-1",
-          "id": "wird-daily-1",
-          "status": "pending",
-          "scheduled_at": "٩:٠٠ ص",
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "تذكير الورد",
-          "type": "daily",
-          "done": false,
-          "url": null,
-          "content_id": "wird-daily-2",
-          "id": "wird-daily-2",
-          "status": "pending",
-          "scheduled_at": "٩:١٥ ص",
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "سؤال الاختيارات",
-          "type": "daily",
-          "done": false,
-          "url": null,
-          "content_id": "wird-daily-3",
-          "id": "wird-daily-3",
-          "status": "pending",
-          "scheduled_at": "٩:٣٠ ص",
-          "blocker": null,
-          "link": null
-        }
-      ]
     },
     {
       "id": "tt-pixelbrain12",
