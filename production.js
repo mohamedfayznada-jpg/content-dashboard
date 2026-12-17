@@ -582,7 +582,7 @@ function sceneChecks(s) {
     { state: match ? 'ok' : 'bad', label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? 'اتقارن حرف بحرف' : 'النص اللي في الصندوق مختلف عن المستخرج' },
     { state: loaded(sh) ? 'ok' : (sh ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(sh) ? '' : (sh ? 'بيتحقق…' : 'مفيش شيت') },
     { state: loaded(sb) ? 'ok' : 'bad', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? ((P.loadErr && P.loadErr[sb]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي') },
-    { state: loaded(vd) ? 'ok' : 'wait', label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') },
+    { state: loaded(vd) ? 'ok' : 'wait', gate: false, label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') },
     { state: creditState().ok ? 'ok' : 'bad', label: 'الرصيد يكفي (١٠ كريدت)', hint: creditState().why }
   ];
 }
@@ -662,7 +662,7 @@ function renderProduction() {
         return;
       }
       const chk = sceneChecks(Object.assign({ expected: s.text }, st));
-      const allOk = chk.every(c => c.state === 'ok');
+      const allOk = chk.filter(c => c.gate !== false).every(c => c.state === 'ok');
       const pct = scenePct(Object.assign({ expected: s.text }, st));
       const vUrl = mediaUrl('video', s.n);
       scenesHTML += '<div class="card acc" style="padding:14px">' +
@@ -925,7 +925,7 @@ function refreshScene(n) {
   const chkBox = box.querySelector('.chk');
   if (chkBox) chkBox.outerHTML = checksHTML(chk);
   const btn = box.querySelector('.pGen');
-  const ok = chk.every(c => c.state === 'ok');
+  const ok = chk.filter(c => c.gate !== false).every(c => c.state === 'ok');
   if (btn) btn.disabled = !ok;
   const cnt = box.querySelector('.cnt');
   if (cnt) cnt.textContent = ok ? 'جاهز' : 'مقفول';
