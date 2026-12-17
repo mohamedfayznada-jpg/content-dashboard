@@ -4258,4 +4258,48 @@ if(!/[?&]debug=1/.test(location.search)){
     </div>
     <div id="today-root"></div>
   </div>
+<style id="mfnavcss">
+#mfBurger{position:fixed;top:12px;left:12px;z-index:100000;width:44px;height:44px;border-radius:50%;border:1px solid #D6CEBC;background:#fff;color:#151518;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(28,28,30,.12);font-family:inherit}
+#mfOvl{position:fixed;inset:0;background:rgba(20,20,22,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100001}
+#mfOvl.on{opacity:1;pointer-events:auto}
+#mfDrawer{position:fixed;top:0;right:0;height:100%;width:252px;max-width:82vw;background:#fff;border-left:1px solid #D6CEBC;
+ transform:translateX(105%);transition:transform .22s ease;z-index:100002;padding:16px 12px 26px;overflow-y:auto;
+ box-shadow:-12px 0 30px rgba(28,28,30,.10);font-family:"Lemonada",system-ui,sans-serif;direction:rtl}
+#mfDrawer.open{transform:translateX(0)}
+#mfDrawer .mfh{padding:4px 8px 12px;border-bottom:1px solid #EFEAE1;margin-bottom:8px}
+#mfDrawer .mfh b{display:block;font-size:15px;color:#151518}
+#mfDrawer .mfh small{display:block;font-size:11px;color:#55545A;margin-top:2px}
+#mfDrawer a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:12px;color:#151518;text-decoration:none;font-size:14px;font-weight:600}
+#mfDrawer a i{font-style:normal;font-size:17px;color:#8A8579;width:22px;text-align:center}
+#mfDrawer a.on{background:#F7F3EA}
+#mfDrawer a.on i{color:#C9A23F}
+</style>
+<button id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+<div id="mfOvl"></div>
+<aside id="mfDrawer" aria-hidden="true">
+  <div class="mfh"><b>محمد فايز</b><small>لوحة المهام</small></div>
+  <a href="./home.html" data-k="home"><i>▦</i><span>الرئيسية</span></a>
+  <a href="./content.html" data-k="content"><i>▶</i><span>المحتوى</span></a>
+  <a href="./tasks.html" data-k="tasks"><i>✓</i><span>المهام</span></a>
+  <a href="./production.html" data-k="production"><i>◈</i><span>الإنتاج</span></a>
+  <a href="./deliveries.html" data-k="deliveries"><i>⤓</i><span>التسليم</span></a>
+  <a href="./accounts.html" data-k="accounts"><i>◎</i><span>الحسابات</span></a>
+  <a href="./balances.html" data-k="balances"><i>◍</i><span>الأرصدة</span></a>
+  <a href="./company.html" data-k="company"><i>▤</i><span>الشركة</span></a>
+</aside>
+<script>
+(function(){
+  var b=document.getElementById('mfBurger'),d=document.getElementById('mfDrawer'),o=document.getElementById('mfOvl');
+  if(!b||!d||!o) return;
+  function open(){ d.classList.add('open'); o.classList.add('on'); b.setAttribute('aria-expanded','true'); d.setAttribute('aria-hidden','false'); }
+  function close(){ d.classList.remove('open'); o.classList.remove('on'); b.setAttribute('aria-expanded','false'); d.setAttribute('aria-hidden','true'); }
+  b.addEventListener('click',function(e){ e.preventDefault(); d.classList.contains('open')?close():open(); });
+  o.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var v=new URLSearchParams(location.search).get('v')||'';
+  var cur=document.body.getAttribute('data-nav')|| (v==='accounts'?'accounts':v==='flow'?'balances':v==='tasks'?'tasks':'home');
+  d.querySelectorAll('a').forEach(function(a){ if(a.getAttribute('data-k')===cur) a.classList.add('on'); });
+})();
+</script>
+
 </body></html>
