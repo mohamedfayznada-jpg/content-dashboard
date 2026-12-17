@@ -79,6 +79,7 @@ async function boot(){
     ]);
     const partial=!m;
     const mm=m||{date:new Date().toISOString().slice(0,10),accounts:[],updated_at:new Date().toISOString()};
+    if(!Array.isArray(mm.accounts)) mm.accounts=[];
     D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
@@ -148,23 +149,6 @@ function flash(msg){
 }
 function rerender(){
   (window.__routes[document.body.dataset.page]||renderHome)();
-}
-async function toggleDaily(id){
-  const t=(D.m.accounts||[]).flatMap(a=>a.tasks).find(x=>x.id===id); if(!t) return;
-  const next=stOf(t)==='done'?'pending':'done';
-  const prev=stOf(t);
-  const prevCell=(D.cells||{})[id]?Object.assign({},D.cells[id]):null;
-  /* الشاشة بتقرا من D.cells — فلازم الحالة تتكتب هناك وإلا التحديث مش بيبان */
-  D.cells=D.cells||{};
-  D.cells[id]=Object.assign({},prevCell||{task_id:id},{
-    status:next, done_at:next==='done'?new Date().toISOString():null, updated_at:new Date().toISOString()});
-  t.status=next; t.done=next==='done'; rerender();
-  try{ await setCell(id,next); }
-  catch(e){
-    t.status=prev; t.done=prev==='done';
-    if(prevCell) D.cells[id]=prevCell; else delete D.cells[id];
-    rerender(); flash('مش قادر أحفظ الحالة — جرّب تاني');
-  }
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-task]');
@@ -277,11 +261,6 @@ function taskRow(t){
   return '<div class="task '+r.k+' tap" data-task="'+esc(t.id)+'" role="button" tabindex="0"><span class="sd" style="background:'+r.color+'"></span>'+
     '<span class="tt">'+esc(t.title)+'<small>'+esc(r.sub)+'</small></span><span class="st">'+esc(r.label)+'</span></div>';
 }
-function oldTaskRow(t){
-  const s=stOf(t), daily=t.type==='daily';
-  const sub=s==='blocked'?('السبب: '+(t.blocker||'—')):s==='scheduled'?('مجدول '+(t.scheduled_at||'')):(daily&&s!=='done'&&t.scheduled_at?('ميعاد '+(t.scheduled_at)+' · دوس عشان تعلّم خلص'):'');
-  return '<div class="task '+s+' tap" data-daily="'+esc(t.id)+'" role="button" tabindex="0"><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
-}
 function flowCard(n){
   const accs=D.f.accounts||[];
   if(!accs.length&&D.flowErr) return '<div class="card"><div class="empty">مش قادر أقرأ أرصدة Flow دلوقتي — جرّب تحديث الصفحة</div></div>';
@@ -385,7 +364,7 @@ function renderAccounts(){
 /* ===== الأرصدة ===== */
 function renderBalances(){
   const accs=D.f.accounts||[];
-  const stale=(()=>{const u=D.f&&D.f.updated_at;if(!u)return true;return (Date.now()-new Date(iso(u)))/60000>FLOW_STALE_MIN;})();
+  const stale=(()=>{const u=D.f&&D.f.updated_at;if(!u)return true;return Math.round((Date.now()-new Date(iso(u)))/60000)>FLOW_STALE_MIN;})();
   const names=accs.map(a=>alias(a.email));
   const hasTwin=names.some(n=>n.replace(/[0-9]+$/,'')==='mohamedfayeznada'||n==='mohamedfayznada')&&names.includes('mohamedfayeznada')&&names.includes('mohamedfayznada');
   $('#page').innerHTML='<div class="wrap">'+
@@ -418,7 +397,7 @@ async function loadCells(){
   try{
     const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rc.ok){ const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{}; D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; }
-  }catch(e){ D.content=[]; }
+  }catch(e){ D.contentErr=true; }   /* منمسحش المحتوى اللي عندنا بسبب غلطة شبكة */
   return rows.length;
 }
 function startTasksLive(){
@@ -449,7 +428,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
   await boot();
   autoRefreshFlow();
   startTasksLive();
-  if(document.body.dataset.page==='tasks'){ try{ await loadCells(); renderTasks(); }catch(e){} }
 });
 
 /* ===== تسليمات الحلقة ===== */

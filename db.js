@@ -14,10 +14,35 @@ function sbLoadSession(){
     if(!raw) return null;
     const s = JSON.parse(raw);
     if(!s.access_token) return null;
-    if(s.expires_at && Date.now() > s.expires_at - 60000){ SB.session = null; return null; }
+    /* الجلسة المنتهية بتتجدد بالـrefresh token بدل ما تترمي */
+    if(s.expires_at && Date.now() > s.expires_at - 60000){
+      SB.session = s;
+      sbRefreshSession().catch(function(){});
+      return s;
+    }
     SB.session = s;
     return s;
   } catch(e){ return null; }
+}
+
+async function sbRefreshSession(){
+  const s = SB.session;
+  if(!s || !s.refresh_token) return null;
+  const res = await fetch(SB.url + '/auth/v1/token?grant_type=refresh_token', {
+    method:'POST',
+    headers:{'apikey':SB.key,'Content-Type':'application/json'},
+    body: JSON.stringify({refresh_token: s.refresh_token}),
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok || !data.access_token){ sbSaveSession(null); return null; }
+  const next = {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token || s.refresh_token,
+    expires_at: Date.now() + (data.expires_in||3600)*1000,
+    email: (data.user && data.user.email) || s.email,
+  };
+  sbSaveSession(next);
+  return next;
 }
 
 function sbSaveSession(s){
@@ -55,6 +80,10 @@ async function sbRest(path, opts={}){
     }, opts.headers || {}),
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
+  if(res.status === 401 && !opts._retried && SB.session && SB.session.refresh_token){
+    const fresh = await sbRefreshSession();
+    if(fresh) return sbRest(path, Object.assign({}, opts, {_retried:true}));
+  }
   if(!res.ok) throw new Error('rest ' + res.status);
   const txt = await res.text();
   return txt ? JSON.parse(txt) : null;
