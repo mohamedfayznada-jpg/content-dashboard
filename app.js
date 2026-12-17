@@ -7,6 +7,8 @@ const stOf=t=>t.status||(t.done?'done':'pending');
 const LBL={done:'تم',scheduled:'مجدول',blocked:'متعطّل',pending:'لم يتم'};
 const COL={done:'#2E9E6B',scheduled:'#E3B02A',blocked:'#E0574F',pending:'#B7C1CE'};
 const iso=s=>{if(!s)return null;s=String(s);return /[Zz]$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z';};
+function safeUrl(u){try{const x=new URL(String(u||''),location.href);return /^https?:$/.test(x.protocol)?x.href:'#';}catch(e){return '#';}}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
 const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
 function age(t){if(!t)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso(t)))/60000));
   if(m<2)return 'أقل من دقيقتين';if(m<60)return 'من '+ar(m)+' دقيقة';
@@ -17,21 +19,13 @@ function ytThumb(t,vv){
   const id=(vv&&vv.video_id)||(m&&m[1]);
   return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null;
 }
-function tmin(t){
-  const s=String(t||'').replace(/[\u0660-\u0669]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-  const m=s.match(/(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?/i); if(!m) return 9999;
-  let h=(+m[1])%12, mm=+m[2];
-  const p=(m[3]||'').toLowerCase();
-  if(p==='م'||p==='pm') h+=12;
-  return h*60+mm;
-}
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
-const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليم','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
+const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليمات','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
@@ -68,7 +62,7 @@ async function boot(){
     D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
-    try{ await loadFlow(); }catch(e){}
+    try{ await withTimeout(loadFlow(),12000); }catch(e){ D.flowErr=true; }
     try{
       const rv=await fetch(SB_URL+'/rest/v1/views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=400',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
       if(rv.ok){const rows=await rv.json();
@@ -78,6 +72,7 @@ async function boot(){
               D.mt.items[k]={views:x.views,fetched_at:x.fetched_at,url:x.url,source:x.platform};});
         }}
     }catch(e){}
+    try{ await withTimeout(loadCells(),12000); }catch(e){ D.cells=D.cells||{}; }
     (window.__routes[document.body.dataset.page]||renderHome)();
   }catch(e){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
@@ -140,13 +135,13 @@ function showTask(id){
   const c=cellOf(t)||{}, r=realState(t), shot=(D.shots||{})[id];
   const old=document.getElementById('taskSheet'); if(old) old.remove();
   const rows=[
-    ['الحالة', r.label],
-    ['التفاصيل', r.sub],
-    c.scheduled_at||c.scheduled_label?['ميعاد النشر', (c.scheduled_label||'')+' '+(c.scheduled_at?hm(c.scheduled_at):'')]:null,
-    c.done_at?['اتنشرت', hm(c.done_at)+' · '+age(c.done_at)]:null,
-    c.blocker?['سبب الوقفة', c.blocker]:null,
-    c.url?['اللينك','<a href="'+esc(c.url)+'" target="_blank" rel="noopener">افتح المحتوى</a>']:null,
-    c.updated_at?['آخر تحديث للحالة', hm(c.updated_at)+' · '+age(c.updated_at)]:null
+    ['الحالة', esc(r.label)],
+    ['التفاصيل', esc(r.sub)],
+    c.scheduled_at||c.scheduled_label?['ميعاد النشر', esc((c.scheduled_label||'')+' '+(c.scheduled_at?hm(c.scheduled_at):''))]:null,
+    c.done_at?['اتنشرت', esc(hm(c.done_at)+' · '+age(c.done_at))]:null,
+    c.blocker?['سبب الوقفة', esc(c.blocker)]:null,
+    c.url?['اللينك','<a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener">افتح المحتوى</a>']:null,
+    c.updated_at?['آخر تحديث للحالة', esc(hm(c.updated_at)+' · '+age(c.updated_at))]:null
   ].filter(Boolean).map(([k,v])=>'<div class="kv"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join('');
   document.body.insertAdjacentHTML('beforeend','<div id="taskSheet" class="sheet"><div class="sheetc">'+
     '<div class="sh"><b>'+esc(t.title)+'</b><button class="close" type="button">×</button></div>'+
@@ -155,7 +150,7 @@ function showTask(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-task]');if(el){e.preventDefault();showTask(el.getAttribute('data-task'));}}});
 function contentCard(){
-  const items=(D.content||[]).slice().sort((a,b)=>tmin(a.time)-tmin(b.time));
+  const items=(D.content||[]).slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
   if(!items.length) return '';
   const lbl={done:'نزلت',scheduled:'مجدولة',failed:'واقفة',pending:'لسه'};
   const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',pending:'#8A8A90'};
@@ -164,7 +159,7 @@ function contentCard(){
       const st=it.status||'pending';
       return '<div class="citem"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
         '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(it.platform||'')+(st==='failed'&&it.reason?' · '+it.reason:''))+'</small></span>'+
-        (it.url?'<a class="cl" href="'+esc(it.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+esc(lbl[st]||'')+'</span>')+
+        (it.url?'<a class="cl" href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+esc(lbl[st]||'')+'</span>')+
         '</div>';
     }).join('')+'</div>';
 }
@@ -207,7 +202,7 @@ function postCard(a,t,vv){
     '<div class="ttl">'+esc(t.title)+'</div>'+
     '<div class="meta"><span style="width:6px;height:6px;border-radius:50%;background:'+(vv&&vv.views!=null?'#2E9E6B':'#E0574F')+'"></span>'+
     (vv&&vv.fetched_at?'آخر قراءة '+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+
-    '<div class="acts"><a class="pri" href="'+esc(t.url||'#')+'" target="_blank" rel="noopener">افتح المحتوى ↗</a><a href="./tasks.html">المهمة</a></div></article>';
+    '<div class="acts"><a class="pri" href="'+esc(safeUrl(t.url))+'" target="_blank" rel="noopener">افتح المحتوى ↗</a><a href="./tasks.html">المهمة</a></div></article>';
 }
 function cellOf(t){ return (D.cells||{})[t.id] || null; }
 function realState(t){
@@ -232,20 +227,19 @@ function oldTaskRow(t){
 }
 function flowCard(n){
   const accs=D.f.accounts||[];
+  if(!accs.length&&D.flowErr) return '<div class="card"><div class="empty">مش قادر أقرأ أرصدة Flow دلوقتي — جرّب تحديث الصفحة</div></div>';
   return '<div class="card"><div class="flow">'+accs.slice(0,n).map(flowRow).join('')+
     (accs.length>n?'<div class="frow"><span class="e" style="direction:rtl">و'+ar(accs.length-n)+' حسابات تانية<em>آخر قراءة '+hm(D.f.updated_at)+' · '+age(D.f.updated_at)+'</em></span><span class="b">…</span></div>':'')+
     '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(accs.length)+' حسابات · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
 }
 function flowRow(a){
   let lbl='',cls='';
-  const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
-  if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
-  else if(!a.balance){cls='zero';lbl='مستني تجديد';}
+  if(!a.balance){cls='zero';lbl='مستني تجديد';}
   const nm=alias(a.email);
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
 }
 function todayRow(p){
-  return '<a class="trow" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
+  return '<a class="trow" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
     '<span class="tx"><b>'+esc(p.title)+'</b><span>'+esc(p.platform)+'</span></span><span class="go">↗</span></a>';
 }
 
@@ -274,7 +268,7 @@ function renderTasks(){
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','مفيش بيانات',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     D.m.accounts.map(a=>{
-      const d=a.tasks.filter(t=>stOf(t)==='done').length,p=Math.round(d/a.tasks.length*100);
+      const d=a.tasks.filter(t=>realState(t).k==='done').length,p=Math.round(d/a.tasks.length*100);
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
         '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · نسبة التحقيق</span></div>'+
         '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
@@ -300,11 +294,11 @@ function renderToday(items){
     '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
     keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
-      '<div class="card">'+groups[g].sort((a,b)=>tmin(a.time)-tmin(b.time)).map(it=>{
+      '<div class="card">'+groups[g].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).map(it=>{
         const st=it.status||'pending';
         return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
           '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
-          (it.url?'<a class="cl" href="'+esc(it.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+(lbl[st]||'')+'</span>')+
+          (it.url?'<a class="cl" href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+(lbl[st]||'')+'</span>')+
           '</div>';
       }).join('')+'</div>').join('')+
     '<p class="hint">الحالات دي من اللي اتنشر فعلًا واللي مجدول · أي حاجة ملهاش دليل مش بتظهر هنا</p></div>';
@@ -315,7 +309,7 @@ function renderAccounts(){
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
     D.m.accounts.map(a=>{
-      const d=a.tasks.filter(t=>stOf(t)==='done').length,p=Math.round(d/a.tasks.length*100);
+      const d=a.tasks.filter(t=>realState(t).k==='done').length,p=Math.round(d/a.tasks.length*100);
       const vs=a.tasks.map(t=>viewsFor(t)).filter(v=>v&&v.views!=null);
       const total=vs.reduce((s,v)=>s+v.views,0);
       const last=vs.map(v=>v.fetched_at).sort().pop();
@@ -413,26 +407,25 @@ async function copyText(t){
 }
 function dlCard(e,cap){
   const v=e.video||{}, cv=e.cover||{}, cp=e.caption||{};
-  const dims=(v.w&&v.h)?('<bdi dir="ltr">'+v.w+'×'+v.h+'</bdi>'):'';
-  const info=[dlDur(v.duration), dims, dlSize(v.size)].filter(Boolean).join(' · ');
+  const info=[dlDur(v.duration), (v.w&&v.h)?(v.w+'×'+v.h):'', dlSize(v.size)].filter(Boolean).join(' · ');
   const badge=e.published_at?('<span class="dlst">اتنشرت '+hm(e.published_at)+'</span>'):'<span class="dlst wait">جاهزة · مستنية النشر</span>';
   const head='<div class="dlrow"><span class="dlep">الحلقة '+ar(e.ep)+'</span>'+badge+'</div>'+
     '<div class="dlname">'+esc(e.title||e.series||'')+(e.series?'<small>'+esc(e.series)+'</small>':'')+'</div>';
   const vid=v.file?('<div class="dlsec">الفيديو النهائي</div>'+
-    '<video class="dlvid" id="dlv-'+esc(e.id)+'" controls playsinline preload="metadata" poster="'+dlUrl(cv.thumb||cv.file)+'">'+
-    '<source src="'+dlUrl(v.file)+'" type="'+esc(v.mime||'video/mp4')+'"></video>'+
+    '<video class="dlvid" id="dlv-'+esc(e.id)+'" controls playsinline preload="metadata" poster="'+esc(dlUrl(cv.thumb||cv.file))+'">'+
+    '<source src="'+esc(dlUrl(v.file))+'" type="'+esc(v.mime||'video/mp4')+'"></video>'+
     '<div class="dlmeta"><span>'+esc(info)+'</span><span id="dlvs-'+esc(e.id)+'">بيتحقق…</span></div>'+
-    '<div class="dlbtns"><a class="dlbtn" href="'+dlUrl(v.file)+'" download="'+esc(v.name||'final.mp4')+'" type="'+esc(v.mime||'video/mp4')+'">⤓ تحميل الفيديو</a></div>'):'';
+    '<div class="dlbtns"><a class="dlbtn" href="'+esc(dlUrl(v.file))+'" download="'+esc(v.name||'final.mp4')+'" type="'+esc(v.mime||'video/mp4')+'">⤓ تحميل الفيديو</a></div>'):'';
   const cov=cv.file?('<div class="dlsec">الغلاف</div>'+
-    '<div class="dlcover"><img id="dlc-'+esc(e.id)+'" src="'+dlUrl(cv.thumb||cv.file)+'" alt="غلاف الحلقة '+esc(e.ep)+'" loading="lazy"></div>'+
-    '<div class="dlmeta"><span>'+((cv.w&&cv.h?'<bdi dir="ltr">'+cv.w+'×'+cv.h+'</bdi>':'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
-    '<div class="dlbtns"><a class="dlbtn line" href="'+dlUrl(cv.file)+'" download="'+esc(cv.name||'cover.png')+'" type="image/png">⤓ تحميل الغلاف</a></div>'):'';
+    '<div class="dlcover"><img id="dlc-'+esc(e.id)+'" src="'+esc(dlUrl(cv.thumb||cv.file))+'" alt="غلاف الحلقة '+esc(e.ep)+'" loading="lazy"></div>'+
+    '<div class="dlmeta"><span>'+esc((cv.w&&cv.h?cv.w+'×'+cv.h:'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
+    '<div class="dlbtns"><a class="dlbtn line" href="'+esc(dlUrl(cv.file))+'" download="'+esc(cv.name||'cover.png')+'" type="image/png">⤓ تحميل الغلاف</a></div>'):'';
   const caption=cp.file?('<div class="dlcap"><div class="dlcaph"><b>الكابشن</b>'+
     (cap?('<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'">نسخ الكابشن</button>'):'<span class="small">مفيش كابشن لسه</span>')+'</div>'+
     (cap?('<div class="dlcapb" dir="auto" id="cap-'+esc(e.id)+'">'+esc(cap)+'</div>'):'')+
-    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+dlUrl(cp.file)+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
+    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+esc(dlUrl(cp.file))+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
     '</div>'):'';
-  const links=(e.links&&Object.keys(e.links).length)?('<div class="dlbtns">'+Object.keys(e.links).map(k=>'<a class="dlbtn line" href="'+esc(e.links[k])+'" target="_blank" rel="noopener">'+esc(k)+' ↗</a>').join('')+'</div>'):'';
+  const links=(e.links&&Object.keys(e.links).length)?('<div class="dlbtns">'+Object.keys(e.links).map(k=>'<a class="dlbtn line" href="'+esc(safeUrl(e.links[k]))+'" target="_blank" rel="noopener">'+esc(k)+' ↗</a>').join('')+'</div>'):'';
   return '<div class="dlcard" id="'+esc(e.id)+'">'+head+vid+cov+caption+links+'</div>';
 }
 function dlVerify(eps){
@@ -441,13 +434,13 @@ function dlVerify(eps){
     if(vid&&vs){
       const ok=()=>{vs.textContent='الفيديو اتقرأ ✓';vs.className='ok';};
       const bad=()=>{vs.textContent='مش قادر أقرا الفيديو';vs.className='bad';};
-      if(vid.readyState>=2) ok(); else { vid.addEventListener('loadeddata',ok); vid.addEventListener('error',bad); }
+      if(vid.readyState>=2) ok(); else { vid.addEventListener('loadeddata',ok,{once:true}); vid.addEventListener('error',bad,{once:true}); }
     }
     const im=document.getElementById('dlc-'+e.id), cs=document.getElementById('dlcs-'+e.id);
     if(im&&cs){
       const ok=()=>{cs.textContent='الصورة ظاهرة ✓';cs.className='ok';};
       const bad=()=>{cs.textContent='الصورة مش بتتحمل';cs.className='bad';};
-      if(im.complete&&im.naturalWidth>0) ok(); else { im.addEventListener('load',ok); im.addEventListener('error',bad); }
+      if(im.complete&&im.naturalWidth>0) ok(); else { im.addEventListener('load',ok,{once:true}); im.addEventListener('error',bad,{once:true}); }
     }
   });
 }
