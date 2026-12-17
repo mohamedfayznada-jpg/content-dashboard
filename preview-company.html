@@ -3074,7 +3074,7 @@ function openReports(){
   h+='<div class="card"><h3>التوظيف — '+hires.length+' نموذج · '+actH+' شغّال</h3>';
   h+=hires.length?'<table class="tbl"><tr><th>النموذج</th><th>القسم</th><th>الحالة</th></tr>'
     +hires.slice(0,20).map(x=>'<tr><td>'+esc(x.name||'')+'<div style="font-size:8.5px;color:#6B6B70">'+esc(x.vendor||'')+'</div></td>'
-      +'<td>'+esc(x.department||'—')+'</td><td><span class="tag">'+esc(x.status||'—')+'</span></td></tr>').join('')+'</table>'
+      +'<td>'+esc(deptLabel(x.department)||'—')+'</td><td><span class="tag">'+esc(x.status||'—')+'</span></td></tr>').join('')+'</table>'
     :'<div class="empty2">مفيش بيانات</div>';
   h+='</div>';
   // ٧) المتعطل وسببه
