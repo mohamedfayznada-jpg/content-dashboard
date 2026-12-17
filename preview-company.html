@@ -574,15 +574,18 @@ async function loadData(){
   ]);
   const val=(i)=>res[i].status==='fulfilled'?(res[i].value||[]):[];
   out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null})); out.settings=val(5);
-  if(res.slice(0,4).every(r=>r.status==='rejected')) out.error='تعذّر قراءة قاعدة البيانات: '+((res[0].reason&&res[0].reason.message)||'fetch failed');
+  const qn=['accounts','tasks','task_cells','views','flow_public','app_settings'];
+  const failed=qn.filter((n,i)=>res[i].status==='rejected');
+  if(failed.length){ out.failedQ=failed; out.error='تعذّر قراءة: '+failed.join(' · ')+' — الأرقام الناقصة ظاهرة كـ«مفيش بيانات»'; }
   bar(42);
   const res2=await Promise.allSettled([
     sbGet('advisor_notes?select=department,advisor,question,answer,created_at&order=created_at.desc&limit=300'),
-    sbGet('hires?select=name,vendor,role,department,status,hired_at&order=hired_at.desc&limit=200')
+    sbGet('hires?select=id,name,vendor,role,department,status,hired_at&order=hired_at.desc&limit=200')
   ]);
   out.notes=res2[0].status==='fulfilled'?(res2[0].value||[]):[];
+  if(res2[0].status==='rejected'){ out.failedQ=(out.failedQ||[]).concat('advisor_notes'); out.error=(out.error?out.error+' · ':'')+'تعذّر قراءة: advisor_notes'; }
   if(res2[1].status==='fulfilled') out.hires=res2[1].value||[];
-  else out.hiresMissing=true;
+  else { out.hiresMissing=true; out.failedQ=(out.failedQ||[]).concat('hires'); out.error=(out.error?out.error+' · ':'')+'تعذّر قراءة: hires'; }
   bar(62);
   try{ const r=await fetch(METRICS_URL+'?x='+Date.now(),{cache:'no-store'}); if(r.ok) out.metrics=await r.json(); }catch(e){}
   bar(74);
@@ -757,7 +760,9 @@ function renderMobileList(M){
     const b=document.createElement('button'); b.className='mrow2';
     const right=d.isSpecial
       ? '<span class="st2" style="color:var(--accent)">'+d.total+' '+(d.unit||'')+'</span>'
-      : '<span class="st2" style="color:'+(d.blocked?'var(--bad)':'var(--ok)')+'">'+(d.blocked?d.blocked+' متعطل':'تمام')+'</span>'
+      : '<span class="st2" style="color:'+(d.blocked?'var(--bad)':(d.total&&d.done>=d.total?'var(--ok)':'var(--muted)'))+'">'
+        +(d.blocked?d.blocked+' متعطل':(d.total===0?'مفيش مهام':(d.done>=d.total?'تمام':'شغال')))
+        +'</span>'
         +'<span class="pb2"><i style="width:'+d.pct+'%;background:'+d.color+'"></i></span>'
         +'<span class="st2" style="color:var(--muted)">'+d.done+'/'+d.total+'</span>';
     b.innerHTML='<span class="d" style="background:'+d.color+'"></span>'
@@ -984,9 +989,12 @@ $('#askcopy').onclick=async()=>{ (await copyAsk())?toast('السؤال اتنس�
 $('#asksend').onclick=async()=>{
   if(!advPick){ toast('اختار مستشار الأول'); return; }
   const q=$('#asktext').value.trim(); if(!q){ toast('السؤال فاضي'); return; }
-  const a=ADV[advPick]; const copied=await copyAsk();
-  const w=window.open(a.url(q),'_blank','noopener');
-  if(!w){ toast('المتصفح منع التاب'); return; }
+  const a=ADV[advPick];
+  const w=window.open('about:blank','_blank');
+  if(!w){ toast('المتصفح منع التاب — اسمح بالتابات من أيقونة العنوان وجرب تاني'); return; }
+  try{ w.opener=null; }catch(_){}
+  const copied=await copyAsk();
+  try{ w.location.href=a.url(q); }catch(_){ try{ w.location=a.url(q); }catch(__){} }
   toast(a.prefill?'اتفتح '+a.name+' بالسؤال':'اتفتح '+a.name+' — السؤال '+(copied?'متنسخ':'انسخه'));
 };
 
