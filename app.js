@@ -19,13 +19,21 @@ function ytThumb(t,vv){
   const id=(vv&&vv.video_id)||(m&&m[1]);
   return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null;
 }
+function tmin(t){
+  const s=String(t||'').replace(/[\u0660-\u0669]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const m=s.match(/(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?/i); if(!m) return 9999;
+  let h=(+m[1])%12, mm=+m[2];
+  const p=(m[3]||'').toLowerCase();
+  if(p==='م'||p==='pm') h+=12;
+  return h*60+mm;
+}
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
-const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليمات','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
+const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليم','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
@@ -150,7 +158,7 @@ function showTask(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-task]');if(el){e.preventDefault();showTask(el.getAttribute('data-task'));}}});
 function contentCard(){
-  const items=(D.content||[]).slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+  const items=(D.content||[]).slice().sort((a,b)=>tmin(a.time)-tmin(b.time));
   if(!items.length) return '';
   const lbl={done:'نزلت',scheduled:'مجدولة',failed:'واقفة',pending:'لسه'};
   const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',pending:'#8A8A90'};
@@ -173,19 +181,34 @@ function counts(){
 window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
 function renderHome(){
   const {all,c,done,pct}=counts();
+  const todays=(D.content||[]);
+  const cnt={done:0,scheduled:0,failed:0,pending:0};
+  let total=all.length, doneN=done, pctN=pct;
+  if(todays.length){
+    todays.forEach(x=>{const k=(x.status==='failed'||x.status==='blocked')?'failed':(x.status||'pending'); cnt[k]=(cnt[k]||0)+1;});
+    total=todays.length; doneN=cnt.done; pctN=total?Math.round(doneN/total*100):0;
+  }else{ cnt.done=c.done; cnt.scheduled=c.scheduled; cnt.failed=c.failed; cnt.pending=c.pending; }
+  const waitRows=todays.length
+    ? todays.filter(x=>x.status!=='done').sort((a,b)=>tmin(a.time)-tmin(b.time)).slice(0,4).map(x=>{
+        const bad=(x.status==='failed'||x.status==='blocked');
+        return '<div class="task '+(bad?'blocked':'scheduled')+'"><span class="sd" style="background:'+(bad?'#E0574F':'#E3B02A')+'"></span>'+
+          '<span class="tt">'+esc(x.title||'')+'<small>'+esc((x.time||'')+' · '+(x.platform||'')+(x.reason?' · '+x.reason:''))+'</small></span>'+
+          '<span class="st">'+(bad?'واقفة':'مجدولة')+'</span></div>';
+      }).join('')
+    : all.filter(t=>stOf(t)!=='done').slice(0,4).map(t=>taskRow(t)).join('');
   const items=[];D.m.accounts.forEach(a=>a.tasks.forEach(t=>{const vv=viewsFor(t);if(vv&&vv.views!=null)items.push({a,t,vv});}));
   items.sort((x,y)=>y.vv.views-x.vv.views);
   const pubs=pubsToday();
   $('#page').innerHTML='<div class="wrap">'+
-    '<section class="card sum"><div class="k"><span>خطة النهاردة</span><b>نسبة التحقيق '+ar(pct)+'٪</b></div>'+prevLine()+
-    '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+' خانة</span></div>'+
-    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','مفيش بيانات',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<section class="card sum"><div class="k"><span>'+(todays.length?'شغل النهاردة':'خطة النهاردة')+'</span><b>نسبة التحقيق '+ar(pctN)+'٪</b></div>'+prevLine()+
+    '<div class="big"><b>'+ar(doneN)+'</b><span>من '+ar(total)+' '+(todays.length?'عنصر':'خانة')+'</span></div>'+
+    '<div class="bar"><i style="width:'+pctN+'%"></i></div>'+
+    '<div class="mini">'+[['d','تم',cnt.done],['s','مجدولة',cnt.scheduled],['b','واقفة',cnt.failed],['p','مستنية',cnt.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     '<div class="sec"><h2>أعلى مشاهدات</h2><a href="./content.html">كل المحتوى ›</a></div>'+
     '<div class="feed">'+items.slice(0,2).map(({a,t,vv})=>postCard(a,t,vv)).join('')+'</div>'+
     '<a class="card door" href="./company.html"><span class="dic">▤</span><span class="dtx"><b>مقر الشركة</b><small>الأقسام الستة · الموظفين · المستشارين — شاشة 3D</small></span><span class="dgo">›</span></a>'+
     '<div class="sec"><h2>مهام مستنية</h2><a href="./tasks.html">كل المهام ›</a></div>'+
-    '<div class="card" style="padding:6px 13px">'+all.filter(t=>stOf(t)!=='done').slice(0,4).map(t=>taskRow(t)).join('')+'</div>'+
+    '<div class="card" style="padding:6px 13px">'+(waitRows||'<div class="empty">كل حاجة النهاردة خلصت</div>')+'</div>'+
     '<div class="sec"><h2>أرصدة Flow</h2><a href="./balances.html">التفاصيل ›</a></div>'+
     flowCard(3)+
     '<div class="sec"><h2>نزل النهاردة</h2><span class="small">'+ar(pubs.length)+' لينك</span></div>'+
@@ -234,7 +257,9 @@ function flowCard(n){
 }
 function flowRow(a){
   let lbl='',cls='';
-  if(!a.balance){cls='zero';lbl='مستني تجديد';}
+  const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
+  if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
+  else if(!a.balance){cls='zero';lbl='مستني تجديد';}
   const nm=alias(a.email);
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
 }
@@ -294,7 +319,7 @@ function renderToday(items){
     '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
     keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
-      '<div class="card">'+groups[g].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).map(it=>{
+      '<div class="card">'+groups[g].sort((a,b)=>tmin(a.time)-tmin(b.time)).map(it=>{
         const st=it.status||'pending';
         return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
           '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
