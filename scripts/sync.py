@@ -261,12 +261,26 @@ def write_content(matrix, views):
         plan = _json.load(open("content_plan.json", encoding="utf-8"))
     except Exception:
         plan = []
+    published = {}
+    for it in (views.get("items") or {}).values():
+        if it.get("url") and it.get("published"):
+            published[it["url"]] = it["published"]
+    for pub in (matrix.get("published") or []):
+        if pub.get("url") and pub.get("date") == today:
+            published.setdefault(pub["url"], None)
     for p in plan:
         if p.get("date") and p["date"] != today:
             continue
-        if p.get("url") and p["url"] in seen:
+        u = p.get("url")
+        if u and u in seen:
             continue
-        items.append({k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason") if p.get(k) is not None})
+        item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason") if p.get(k) is not None}
+        # الواقع بيغلب الخطة: لو الفيديو نزل فعلًا النهاردة يبقى «تمت» بوقت نشره
+        if u and u in published:
+            item["status"] = "done"
+            item["at"] = published[u]
+            item.pop("reason", None)
+        items.append(item)
 
     items.sort(key=lambda x: str(x.get("time") or ""))
     payload = {"items": items, "updated_at": datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()}
