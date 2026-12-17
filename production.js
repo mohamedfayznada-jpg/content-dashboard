@@ -6,7 +6,7 @@
 const P_SB_URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
 const P_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
 
-const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {} };
+const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null };
 
 /* ---------- أدوات ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -286,12 +286,18 @@ async function loadAccounts() {
   try {
     const rows = await pGet('flow_public?select=alias,balance,read_at&order=alias');
     P.accounts = rows.map(r => ({ alias: r.alias, balance: Number(r.balance || 0), read_at: r.read_at }));
+    P.readAt = rows.reduce((m, r) => (!m || (r.read_at || '') > m) ? (r.read_at || '') : m, '');
   } catch (e) { P.accounts = []; }
   try {
     const sp = await pGet('app_settings?select=key,value&key=like.credit:*' + today());
     P.spent = {};
     sp.forEach(r => { const a = r.key.split(':')[1]; P.spent[a] = Number((r.value || {}).spent || 0); });
   } catch (e) { P.spent = {}; }
+  try {
+    const ar = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('production:active'));
+    if (ar.length) P.active = (ar[0].value || {}).alias || null;
+  } catch (e) { }
+  if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
 async function saveEpisode() {
@@ -299,7 +305,7 @@ async function saveEpisode() {
     series: P.series, ep: P.ep, parsed: P.parsed,
     raw_message: (P.parsed && P.parsed.raw) || '',
     story: { charOk: !!P.story.charOk },
-    scenes: P.scenes.map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null })),
+    scenes: P.scenes.map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null, done: !!s.done })),
     saved_at: new Date().toISOString()
   };
   try { await pPut([{ key: epKey(), value: payload }]); return true; } catch (e) { return false; }
@@ -312,7 +318,7 @@ async function loadEpisode() {
       const v = rows[0].value || {};
       P.parsed = v.parsed || null;
       P.story = { charOk: !!(v.story || {}).charOk };
-      P.scenes = (v.scenes || []).map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null, imgs: {} }));
+      P.scenes = (v.scenes || []).map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null, done: !!s.done, imgs: {} }));
     }
   } catch (e) { }
 }
@@ -322,6 +328,34 @@ function seriesOptions() {
   const list = (window.D && D.m && D.m.accounts) ? D.m.accounts.filter(a => (a.platform || '').match(/يوتيوب|تيك|فيسبوك/)) : [];
   const base = list.length ? list : [{ id: 'yt-datum', name: 'Datum' }, { id: 'yt-athar', name: 'أثر باقي' }, { id: 'yt-lise', name: 'Lise world' }];
   return base.map(a => '<option value="' + esc(a.id) + '">' + esc(a.name) + '</option>').join('');
+}
+
+function hhmm(iso) {
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  } catch (e) { return ''; }
+}
+
+function activeBar() {
+  if (!P.accounts.length) return '<div class="paccbar"><div><span class="plabel">الأكونت النشط</span><b>مفيش أكونت متاح</b></div></div>';
+  const cur = P.accounts.find(a => a.alias === P.active);
+  const left = cur ? cur.balance - (P.spent[cur.alias] || 0) : null;
+  const opts = P.accounts.map(a => '<option value="' + esc(a.alias) + '"' + (a.alias === P.active ? ' selected' : '') + '>' + esc(a.alias) + ' — ' + (a.balance - (P.spent[a.alias] || 0)) + '</option>').join('');
+  return '<div class="paccbar">' +
+    '<div class="pact"><span class="plabel">الأكونت النشط دلوقتي</span>' +
+    (cur ? '<b>' + esc(cur.alias) + '</b><span class="pbal ' + (left >= 10 ? 'ok' : 'bad') + '">فاضل ' + left + ' كريدت</span>' : '<b>مفيش أكونت مفتوح</b>') +
+    '</div>' +
+    '<select id="pActive" class="pactsel"><option value="">— اختار أكونت —</option>' + opts + '</select>' +
+    '</div>';
+}
+
+function nextLocked(n) {
+  if (n <= 1) return null;
+  const prev = P.scenes.find(x => x.n === n - 1);
+  if (!prev || !prev.done) return 'لسه المشهد ' + (n - 1) + ' ما اتأكدش — متقفول لحد ما تدوس «أكّد التوليد» عليه.';
+  return null;
 }
 
 function creditLine() {
@@ -361,7 +395,8 @@ function renderProduction() {
   const scenes = (parsed && parsed.scenes) || [];
 
   let html = '<div class="wrap pwrap">' +
-    '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>';
+    '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
+    activeBar();
 
   /* ١) اللصق والتحليل */
   html += '<div class="card" style="padding:14px">' +
@@ -398,6 +433,15 @@ function renderProduction() {
     let scenesHTML = '';
     scenes.forEach(s => {
       const st = P.scenes.find(x => x.n === s.n) || { n: s.n, prompt: '', quality: '', aspect: '', shots: '', imgs: {} };
+      const lockWhy = nextLocked(s.n);
+      if (lockWhy) {
+        scenesHTML += '<div class="card acc plocked" style="padding:14px">' +
+          '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(s.head || '') + '</span></div>' +
+          '<span class="cnt">مقفول</span></div>' +
+          '<div class="plockwhy">🔒 ' + esc(lockWhy) + '</div>' +
+          '</div>';
+        return;
+      }
       const chk = sceneChecks(Object.assign({ expected: s.text }, st));
       const allOk = chk.every(c => c.ok);
       scenesHTML += '<div class="card acc" style="padding:14px">' +
@@ -418,7 +462,10 @@ function renderProduction() {
     html += scenesHTML + '</div>';
 
     /* ٥) الأرصدة */
-    html += '<div class="sec"><h2>أرصدة الأكونتات</h2><span class="small">بعد الخصم النهاردة</span></div><div class="card" style="padding:6px 13px">' + creditLine() + '</div>';
+    const stamp = P.readAt ? 'آخر تحديث: ' + hhmm(P.readAt) : 'لسه محصلش تحديث';
+    html += '<div class="sec"><h2>أرصدة الأكونتات</h2><span class="small">' + esc(stamp) + '</span>' +
+      '<button id="pRefresh" class="btn-ghost pRefresh">تحديث</button></div>' +
+      '<div class="card" style="padding:6px 13px">' + creditLine() + '</div>';
   }
   html += '</div>';
   page.innerHTML = html;
@@ -453,6 +500,36 @@ function bindProduction() {
     P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: s.text || '', imgs: {} }));
     P.story = {};
     await saveEpisode();
+    renderProduction();
+  });
+
+  $('#pRefresh') && $('#pRefresh').addEventListener('click', async () => {
+    const btn = $('#pRefresh');
+    const y = window.scrollY;
+    if (btn) { btn.disabled = true; btn.textContent = 'بيحدّث…'; }
+    try {
+      const rows = await pGet('flow_public?select=alias,balance,read_at&order=alias');
+      P.accounts = rows.map(r => ({ alias: r.alias, balance: Number(r.balance || 0), read_at: r.read_at }));
+      P.readAt = rows.reduce((m, r) => (!m || (r.read_at || '') > m) ? (r.read_at || '') : m, '');
+      if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
+      renderProduction();
+      window.scrollTo(0, y);
+    } catch (err) {
+      alert('مش قادر أجيب الأرصدة — جرّب تاني');
+      if (btn) { btn.disabled = false; btn.textContent = 'تحديث'; }
+    }
+  });
+
+  $('#pActive') && $('#pActive').addEventListener('change', async e => {
+    const next = e.target.value || null;
+    const prev = P.active;
+    if (!next) { e.target.value = prev || ''; return; }
+    if (prev && prev !== next) {
+      const ok = confirm('الأكونت ' + prev + ' لسه شغال — تقفله وتفتح ' + next + '؟');
+      if (!ok) { e.target.value = prev; return; }
+    }
+    P.active = next;
+    try { await pPut([{ key: 'production:active', value: { alias: next } }]); } catch (err) { }
     renderProduction();
   });
 
@@ -507,8 +584,10 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    const acc = P.accounts.find(a => (a.balance - (P.spent[a.alias] || 0)) >= 10);
-    if (!acc) { alert('مفيش أكونت فيه ١٠ كريدت متاحين'); return; }
+    if (!P.active) { alert('مفيش أكونت مفتوح — اختار الأكونت اللي شغال عليه الأول'); return; }
+    const acc = P.accounts.find(a => a.alias === P.active);
+    if (!acc) { alert('الأكونت النشط مش موجود في الأرصدة — اختار أكونت تاني'); return; }
+    if ((acc.balance - (P.spent[acc.alias] || 0)) < 10) { alert('الأكونت ' + acc.alias + ' خلص كريدت — اقفل الأكونت وافتح واحد تاني'); return; }
     P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
     s.account = acc.alias; s.done = true;
     await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]);
