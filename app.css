@@ -208,3 +208,13 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 @media (min-width:0px){
   #pRaw,.pPrompt{unicode-bidi:plaintext}
 }
+
+.ppart{border:1px solid #E4DCCA;border-radius:12px;padding:9px 11px;margin-bottom:7px;background:#fff}
+.ppart .phead{font-size:12.5px;font-weight:700}
+.ppart.pok .phead{color:#1F5B41}
+.ppart.pbad .phead{color:#8E2B20}
+.ppart .phead small{font-weight:500;color:#7A797F;margin-inline-start:6px}
+.pprev{margin-top:5px;font-size:11.5px;line-height:1.65;color:#55545A;background:#FAF7F1;border-radius:8px;padding:7px 9px;word-break:break-word}
+.ppart pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:11.5px;line-height:1.6;max-height:240px;overflow:auto;margin:6px 0 2px;color:#33323A}
+.pshow{cursor:pointer;font-size:11px;color:#8A6A1F;margin-top:4px;display:inline-block}
+.spoken{margin:6px 0 8px;font-size:11.5px;line-height:1.6;color:#1F5B41;background:#F1F7F3;border:1px solid rgba(46,125,91,.25);border-radius:9px;padding:7px 9px}

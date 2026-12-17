@@ -30,73 +30,251 @@ async function pPut(rows) {
 }
 
 /* ---------- المحلّل: رسالة جيميناي → ٥ حتت ---------- */
-const RE_STORY = /(ستوري\s*بورد|ستوريبورد|story\s*board|storyboard)/i;
-const RE_DOC = /(وثيقة\s*الإخراج|وثيقه\s*الاخراج|وثيقة\s*الاخراج|production\s*(doc|document|sheet)|وثيقة\s*إنتاج|خطة\s*الإخراج)/i;
-const RE_COVER = /(غلاف|كوفر|cover)/i;
-const RE_CAPTION = /(كابشن|caption|وصف\s*المنشور|نص\s*المنشور|social\s*(caption|copy))/i;
-const ORD = { 'الأول':1,'الاول':1,'أول':1,'اول':1,'one':1,'الثاني':2,'التاني':2,'ثاني':2,'two':2,'الثالث':3,'تالت':3,'ثالث':3,'three':3,'الرابع':4,'رابع':4,'four':4,'الخامس':5,'خامس':5,'five':5,'السادس':6,'six':6 };
-const RE_SCENE = /(?:^|\n)[^\n]{0,14}?(?:المشهد|مشهد|scene)\s*[#:：\-\u2013]?\s*(?:رقم\s*)?([0-9٠-٩]{1,2}|الأول|الاول|أول|اول|الثاني|التاني|ثاني|الثالث|تالت|ثالث|الرابع|رابع|الخامس|خامس|السادس|one|two|three|four|five|six)/i;
+const RE_STORY = /(ستوري\s*بورد|ستوريبورد|story\s*board|storyboard|لوحة\s*القصة|لوحة\s*المشاهد)/i;
+const RE_DOC = /(وثيقة\s*الإخراج|وثيقه\s*الاخراج|وثيقة\s*الاخراج|وثيقة\s*إنتاج|وثيقة\s*الانتاج|production\s*(doc|document|sheet)|خطة\s*الإخراج|مستند\s*الإنتاج|المونتاج|البرومبت\s*الموحّد|البرومبت\s*الموحد)/i;
+const RE_COVER = /(برومت\s*الغلاف|برومبت\s*الغلاف|برومبت\s*الكوفر|صورة\s*الغلاف|الغلاف|غلاف|كوفر|cover)/i;
+const RE_CAPTION = /(كابشن|caption|وصف\s*المنشور|نص\s*المنشور|social\s*(caption|copy)|هاشتاج|النشر)/i;
+const ORD = { 'الأول':1,'الاول':1,'أول':1,'اول':1,'one':1,'الثاني':2,'التاني':2,'ثاني':2,'two':2,'الثالث':3,'تالت':3,'ثالث':3,'three':3,'الرابع':4,'رابع':4,'four':4,'الخامس':5,'خامس':5,'five':5,'السادس':6,'سادس':6,'six':6,'السابع':7,'سابع':7,'seven':7,'الثامن':8,'ثامن':8,'eight':8,'التاسع':9,'تاسع':9,'nine':9,'العاشر':10,'عاشر':10,'ten':10 };
+const NUMW = Object.keys(ORD).join('|');
+const RE_SCENE_HEAD = new RegExp('(?:(?:^|[\\n\\r])[ \\t]*[-•*]?[ \\t]*|[.!?؟]\\s|\\|\\s|•\\s|»\\s)' + '(?:المشهد|مشهد|scene)\\s*(?:رقم\\s*)?[#:\\-]?\\s*(\\d{1,2}|' + NUMW + ')', 'gi');
+const RE_SCENE_NUM = /(?:^|\n)[ \t]*[-•*]?[ \t]*(\d{1,2})\s*[\)\.\-:]\s+/g;
 
-function arDigits(s) {
-  return String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+/* توحيد النص: أرقام عربية → لاتينية، شيل الماركداون، شرطات موحّدة */
+function cleanForParse(raw) {
+  return String(raw || '')
+    .replace(/\r/g, '')
+    .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 1632))
+    .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 1776))
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/^#{1,6}[ \t]*/gm, '')
+    .replace(/[\u2013\u2014\u2015]/g, '-');
+}
+function arDigits(s) { return cleanForParse(s); }
+
+/* ---------- ١) الأقسام المرقّمة في أول السطر ---------- */
+function classifySection(rest, num) {
+  if (RE_CAPTION.test(rest)) return 'caption';
+  if (RE_COVER.test(rest)) return 'cover';
+  if (/المشاهد|مشاهد|scenes/i.test(rest)) return 'scenes';
+  if (RE_STORY.test(rest)) return 'storyboard';
+  if (RE_DOC.test(rest)) return 'doc';
+  if (Number(num) === 0 || /سكريبت|script/i.test(rest)) return 'script';
+  return null;
+}
+function scanSections(text) {
+  const lines = text.split('\n');
+  const res = [];
+  const seen = {};
+  let pos = 0;
+  lines.forEach(line => {
+    const m = line.match(/^[ \t]*(\d{1,2})\s*[\.\)][ \t]*(.*)$/);
+    if (m) {
+      const type = classifySection(m[2] || '', m[1]);
+      if (type && !seen[type]) { seen[type] = 1; res.push({ type: type, start: pos, end: pos + line.length }); }
+    }
+    pos += line.length + 1;
+  });
+  return res;
 }
 
-function parseGemini(raw) {
-  const text = String(raw || '').replace(/\r/g, '');
-  const lines = text.split('\n');
-  const out = { storyboard: '', scenes: [], doc: '', cover: '', caption: '', warnings: [] };
-  let mode = null, buf = [], sceneNo = null;
-
-  const flush = () => {
-    const body = buf.join('\n').trim();
-    if (mode === 'storyboard') out.storyboard = body;
-    else if (mode === 'doc') out.doc = body;
-    else if (mode === 'cover') out.cover = body;
-    else if (mode === 'caption') out.caption = body;
-    else if (mode === 'scene' && sceneNo != null && body) out.scenes.push({ n: sceneNo, text: body });
-    buf = [];
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const bare = line.replace(/[*#_`]/g, '').trim();
-    const sceneM = bare.match(RE_SCENE);
-    // عنوان = سطر قصير، يا بينتهي بنقطتين يا من غير نقطة آخر الجملة (عشان سطر المحتوى اللي فيه الكلمة مايتحسبش عنوان)
-    const endsColon = /[:：]\s*$/.test(bare);
-    const words = bare.split(/\s+/).filter(Boolean).length;
-    const looksHeading = bare.length <= 90 && words <= 8 && (endsColon || !/[.!؟?،,]\s*$/.test(bare));
-    const isSceneLine = sceneM && looksHeading;
-    let next = null;
-    if (isSceneLine) next = 'scene';
-    else if (looksHeading && RE_STORY.test(bare) && !RE_DOC.test(bare)) next = 'storyboard';
-    else if (looksHeading && RE_DOC.test(bare)) next = 'doc';
-    else if (looksHeading && RE_COVER.test(bare) && !RE_CAPTION.test(bare)) next = 'cover';
-    else if (looksHeading && RE_CAPTION.test(bare)) next = 'caption';
-
-    if (next) {
-      flush();
-      mode = next;
-      if (next === 'scene') { const raw = String(sceneM[1] || '').toLowerCase(); sceneNo = ORD[raw] || Number(arDigits(raw)) || null; }
-      const rest = line.split(/[:：]/).slice(1).join(':').trim();
-      if (rest) buf.push(rest);
-    } else if (mode) {
-      buf.push(line);
+/* ---------- ٢) بلوك JSON كامل (مع احترام النصوص) ---------- */
+function extractJsonBlock(block) {
+  const i = block.indexOf('{');
+  if (i < 0) return null;
+  let depth = 0, inStr = false, esc2 = false, end = -1;
+  for (let k = i; k < block.length; k++) {
+    const c = block[k];
+    if (inStr) {
+      if (esc2) esc2 = false;
+      else if (c === '\\') esc2 = true;
+      else if (c === '"') inStr = false;
+      continue;
     }
+    if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}') { depth--; if (depth === 0) { end = k; break; } }
   }
-  flush();
+  if (end < 0) return { text: block.slice(i).trim(), json: null };
+  const txt = block.slice(i, end + 1);
+  try { return { text: txt, json: JSON.parse(txt) }; } catch (e) { return { text: txt, json: null }; }
+}
 
-  out.storyboard = norm(out.storyboard);
-  out.doc = norm(out.doc);
-  out.cover = norm(out.cover);
-  out.caption = norm(out.caption);
-  out.scenes = out.scenes.map(s => ({ n: s.n, text: norm(s.text) })).filter(s => s.text);
+/* ---------- ٣) المشاهد جوه قسم المشاهد ---------- */
+function parseSceneSection(body) {
+  const lines = body.split('\n');
+  const heads = [];
+  let pos = 0;
+  const RE = new RegExp('^[ \\t]*(?:[-•*][ \\t]*)?(?:المشهد|مشهد|scene)\\s*(?:رقم\\s*)?[#:\\-]?\\s*(\\d{1,2}|' + NUMW + ')\\b(.*)$', 'i');
+  lines.forEach(line => {
+    const m = line.match(RE);
+    if (m) {
+      const num = ORD[String(m[1]).toLowerCase()] || Number(m[1]) || null;
+      if (num) heads.push({ n: num, start: pos, headEnd: pos + line.length, tail: m[2] || '' });
+    }
+    pos += line.length + 1;
+  });
+  const out = [];
+  heads.forEach((h, i) => {
+    const stop = i + 1 < heads.length ? heads[i + 1].start : body.length;
+    const block = body.slice(h.headEnd, stop);
+    const jb = extractJsonBlock(block);
+    const meta = (jb && jb.json) || null;
+    const sm = (meta && meta.shot_meta) || {};
+    const dv = (meta && meta.dialogue_and_voice_lock) || {};
+    out.push({
+      n: h.n,
+      head: cleanSceneText(h.tail),
+      text: jb ? jb.text : norm(block),
+      json_ok: !!(jb && jb.json),
+      scene_ref: sm.scene != null ? sm.scene : null,
+      duration: sm.duration_seconds != null ? sm.duration_seconds : null,
+      spoken: dv.spoken_arabic_only || ''
+    });
+  });
+  return out;
+}
 
-  if (!out.storyboard) out.warnings.push('مفيش برومت ستوري بورد واضح — دور على عنوان فيه «ستوري بورد».');
-  if (!out.scenes.length) out.warnings.push('مفيش مشاهد متعرّفة — لازم عنوان لكل مشهد («المشهد ١» أو «Scene 1»).');
-  if (out.scenes.length && out.scenes.length !== 5) out.warnings.push('عدد المشاهد ' + out.scenes.length + ' مش ٥ — راجع الرسالة.');
-  if (!out.doc) out.warnings.push('مفيش وثيقة إخراج.');
-  if (!out.cover) out.warnings.push('مفيش برومت غلاف.');
-  if (!out.caption) out.warnings.push('مفيش كابشن.');
+/* ---------- ٤) السكريبت: «> [المشهد N | ...]» + سطر الحوار بعده ---------- */
+function parseScript(body) {
+  const lines = body.split('\n');
+  const map = {};
+  let cur = null;
+  lines.forEach(line => {
+    const t = line.replace(/^[ \t]*>+[ \t]*/, '').trim();
+    const m = t.match(/^\[?\s*المشهد\s*(\d{1,2})\s*\|/);
+    if (m) { cur = Number(m[1]); map[cur] = map[cur] || ''; return; }
+    if (cur && t && !/^\[/.test(t)) { map[cur] = map[cur] ? map[cur] + ' ' + t : t; cur = null; }
+  });
+  return map;
+}
+
+/* ---------- ٥) خطة احتياطية: عناوين بكلمات مفتاحية (لو مفيش أقسام مرقّمة) ---------- */
+function scanSceneHits(text) {
+  const hits = [];
+  let m;
+  RE_SCENE_HEAD.lastIndex = 0;
+  while ((m = RE_SCENE_HEAD.exec(text))) {
+    const kw = m[0].search(/(?:المشهد|مشهد|scene)/i);
+    const start = m.index + (kw < 0 ? 0 : kw);
+    const num = ORD[String(m[1] || '').toLowerCase()] || Number(m[1]) || null;
+    if (num) hits.push({ start: start, end: m.index + m[0].length, n: num });
+    RE_SCENE_HEAD.lastIndex = Math.max(RE_SCENE_HEAD.lastIndex, start + 2);
+  }
+  RE_SCENE_NUM.lastIndex = 0;
+  while ((m = RE_SCENE_NUM.exec(text))) {
+    const start = m.index + m[0].indexOf(m[1]);
+    hits.push({ start: start, end: m.index + m[0].length, n: Number(m[1]) });
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const out = [];
+  hits.forEach(h => { const l = out[out.length - 1]; if (l && h.start - l.start < 2) return; out.push(h); });
+  return out;
+}
+function findFrom(text, re, from) {
+  const s = text.slice(from);
+  const i = s.search(re);
+  if (i < 0) return null;
+  const m = s.slice(i).match(re);
+  return { start: from + i, end: from + i + (m ? m[0].length : 0) };
+}
+function cleanSceneText(t) {
+  let s = norm(t);
+  for (let k = 0; k < 3; k++) {
+    s = s.replace(/^[\s:،,\-]+/, '');
+    s = s.replace(/^[\(\[][^\)\]]{0,40}[\)\]]\s*/, '');
+  }
+  return s.trim();
+}
+function parseByHeadings(text, out) {
+  const hits = scanSceneHits(text);
+  const firstScene = hits.length ? hits[0].start : text.length;
+  const lastScene = hits.length ? hits[hits.length - 1].start : 0;
+  let storyHit = null;
+  const si = text.search(RE_STORY);
+  if (si >= 0 && si <= firstScene) { const m = text.slice(si).match(RE_STORY); storyHit = { start: si, end: si + (m ? m[0].length : 0) }; }
+  const docHit = findFrom(text, RE_DOC, hits.length ? lastScene + 1 : 0);
+  const afterDoc = docHit ? docHit.end : (hits.length ? lastScene + 1 : 0);
+  const coverHit = findFrom(text, RE_COVER, afterDoc);
+  const afterCover = coverHit ? coverHit.end : afterDoc;
+  const capHit = findFrom(text, RE_CAPTION, afterCover);
+
+  const bounds = [];
+  if (storyHit) bounds.push({ pos: storyHit.start, end: storyHit.end, type: 'storyboard' });
+  hits.forEach(h => bounds.push({ pos: h.start, end: h.end, type: 'scene', n: h.n }));
+  if (docHit) bounds.push({ pos: docHit.start, end: docHit.end, type: 'doc' });
+  if (coverHit) bounds.push({ pos: coverHit.start, end: coverHit.end, type: 'cover' });
+  if (capHit) bounds.push({ pos: capHit.start, end: capHit.end, type: 'caption' });
+  bounds.sort((a, b) => a.pos - b.pos);
+  const seen = [];
+  bounds.forEach(b => { const l = seen[seen.length - 1]; if (l && b.pos - l.pos < 2) return; seen.push(b); });
+
+  const scenes = {};
+  seen.forEach((b, i) => {
+    const stop = i + 1 < seen.length ? seen[i + 1].pos : text.length;
+    const body = text.slice(b.end, stop);
+    if (b.type === 'storyboard') out.storyboard = norm(body);
+    else if (b.type === 'doc') out.doc = norm(body);
+    else if (b.type === 'cover') out.cover = norm(body);
+    else if (b.type === 'caption') out.caption = norm(body);
+    else if (b.type === 'scene') {
+      const jb = extractJsonBlock(body);
+      const t = jb ? jb.text : cleanSceneText(body);
+      if (!t) return;
+      if (!scenes[b.n] || t.length > scenes[b.n].length) scenes[b.n] = t;
+    }
+  });
+  out.scenes = Object.keys(scenes).map(Number).sort((a, b) => a - b).map(n => ({ n: n, text: norm(scenes[n]) }));
+}
+
+/* ---------- ٦) المحلّل ---------- */
+function parseGemini(raw) {
+  const text = cleanForParse(raw);
+  const out = { raw: String(raw || ''), storyboard: '', scenes: [], doc: '', cover: '', caption: '', script: {}, warnings: [], parts: [], found: [], mode: 'sections' };
+
+  const secs = scanSections(text);
+  if (secs.length >= 3) {
+    secs.forEach((s, i) => {
+      const stop = i + 1 < secs.length ? secs[i + 1].start : text.length;
+      const body = text.slice(s.end, stop);
+      if (s.type === 'storyboard') out.storyboard = norm(body);
+      else if (s.type === 'scenes') out.scenes = parseSceneSection(body).map(x => ({ n: x.n, text: x.text, head: x.head, json_ok: x.json_ok, scene_ref: x.scene_ref, duration: x.duration, spoken: x.spoken }));
+      else if (s.type === 'doc') out.doc = norm(body);
+      else if (s.type === 'cover') out.cover = norm(body);
+      else if (s.type === 'caption') out.caption = norm(body);
+      else if (s.type === 'script') { out.scriptText = norm(body).split('\n').map(l => l.replace(/^[ \t]*>+[ \t]*/, '')).join('\n'); out.script = parseScript(body); }
+    });
+  } else {
+    out.mode = 'headings';
+    parseByHeadings(text, out);
+  }
+
+  /* اربط الجملة المنطوقة من السكريبت لو مش موجودة في JSON */
+  out.scenes = (out.scenes || []).map(s => {
+    if (!s.spoken && out.script && out.script[s.n]) s.spoken = out.script[s.n];
+    return s;
+  });
+
+  if (out.storyboard) out.found.push('ستوري بورد'); else out.warnings.push('مفيش ستوري بورد — لازم قسم فيه «ستوري بورد».');
+  if (out.scenes.length) out.found.push(out.scenes.length + ' مشاهد');
+  else out.warnings.push('مفيش ولا مشهد اتعرّف — لازم «المشهد 1» أو «Scene 1» أو سطر يبدأ بـ«1)».');
+  if (out.scenes.length && out.scenes.length !== 5) out.warnings.push('عدد المشاهد اللي لقيتها ' + out.scenes.length + ' مش ٥.');
+  if (out.doc) out.found.push('وثيقة الإخراج'); else out.warnings.push('مفيش وثيقة إخراج — لازم قسم «وثيقة الإخراج» أو «البرومبت الموحّد للمونتاج».');
+  if (out.cover) out.found.push('الغلاف'); else out.warnings.push('مفيش برومت غلاف — لازم قسم «برومبت صورة الغلاف».');
+  if (out.caption) out.found.push('الكابشن'); else out.warnings.push('مفيش كابشن — لازم قسم «كابشن النشر».');
+  const badJson = out.scenes.filter(s => s.json_ok === false);
+  if (badJson.length) out.warnings.push('المشاهد ' + badJson.map(s => s.n).join('، ') + ': بلوك JSON مش سليم — خدت النص زي ما هو.');
+
+  const cnt = t => (t ? t.split('\n').filter(Boolean).length : 0);
+  const prev = t => { const f = flat(t || ''); return f.length > 220 ? f.slice(0, 220) + '…' : f; };
+  out.parts = [
+    { key: 'storyboard', label: 'ستوري بورد', ok: !!out.storyboard, note: out.storyboard ? cnt(out.storyboard) + ' سطر' : 'مش لاقيه', preview: prev(out.storyboard), text: out.storyboard },
+    { key: 'scenes', label: 'المشاهد', ok: out.scenes.length > 0, note: out.scenes.length ? out.scenes.length + ' مشهد' : 'مش لاقي ولا مشهد', preview: prev(out.scenes.map(s => 'المشهد ' + s.n + ' — ' + (s.head || '') + ' :: ' + (s.spoken || '')).join('  ·  ')), text: out.scenes.map(s => 'المشهد ' + s.n + ':\n' + s.text).join('\n\n') },
+    { key: 'doc', label: 'وثيقة الإخراج', ok: !!out.doc, note: out.doc ? cnt(out.doc) + ' سطر' : 'مش لاقيها', preview: prev(out.doc), text: out.doc },
+    { key: 'cover', label: 'برومت الغلاف', ok: !!out.cover, note: out.cover ? cnt(out.cover) + ' سطر' : 'مش لاقيه', preview: prev(out.cover), text: out.cover },
+    { key: 'caption', label: 'الكابشن', ok: !!out.caption, note: out.caption ? cnt(out.caption) + ' سطر' : 'مش لاقيه', preview: prev(out.caption), text: out.caption }
+  ];
+  if (out.scriptText) out.parts.push({ key: 'script', label: 'سكريبت الحلقة (مرجع)', ok: true, note: cnt(out.scriptText) + ' سطر', preview: prev(out.scriptText), text: out.scriptText, ref: true });
   return out;
 }
 
@@ -119,6 +297,7 @@ async function loadAccounts() {
 async function saveEpisode() {
   const payload = {
     series: P.series, ep: P.ep, parsed: P.parsed,
+    raw_message: (P.parsed && P.parsed.raw) || '',
     story: { charOk: !!P.story.charOk },
     scenes: P.scenes.map(s => ({ n: s.n, prompt: s.prompt || '', checked: s.checked || null, account: s.account || null })),
     saved_at: new Date().toISOString()
@@ -193,15 +372,13 @@ function renderProduction() {
 
   /* ٢) نتيجة التحليل */
   if (parsed) {
-    const parts = [
-      ['ستوري بورد', parsed.storyboard ? 'جاهز' : 'ناقص', !!parsed.storyboard],
-      ['المشاهد', scenes.length + ' مشهد', scenes.length > 0],
-      ['وثيقة الإخراج', parsed.doc ? 'جاهزة' : 'ناقصة', !!parsed.doc],
-      ['الغلاف', parsed.cover ? 'جاهز' : 'ناقص', !!parsed.cover],
-      ['الكابشن', parsed.caption ? 'جاهز' : 'ناقص', !!parsed.caption]
-    ];
-    html += '<div class="sec"><h2>اللي اتقسم من الرسالة</h2></div><div class="card" style="padding:12px">' +
-      '<div class="chk">' + parts.map(p => '<div class="' + (p[2] ? 'c-ok' : 'c-bad') + '">' + (p[2] ? '✓' : '✕') + ' ' + p[0] + ' <small>' + p[1] + '</small></div>').join('') + '</div>' +
+    const parts = parsed.parts || [];
+    html += '<div class="sec"><h2>اللي اتقسم من الرسالة</h2><span class="small">' + (parsed.found && parsed.found.length ? 'لقيت: ' + esc(parsed.found.join(' · ')) : 'مفيش حاجة اتقسمت') + '</span></div><div class="card" style="padding:12px">' +
+      parts.map(p => '<div class="ppart ' + (p.ok ? 'pok' : 'pbad') + '">' +
+        '<div class="phead">' + (p.ok ? '✓' : '✕') + ' ' + esc(p.label) + ' <small>' + esc(p.note) + '</small></div>' +
+        '<div class="pprev">' + esc(p.preview || '—') + '</div>' +
+        (p.ok && p.text && p.text.length > (p.preview || '').length ? '<details><summary class="pshow">النص كامل</summary><pre>' + esc(p.text) + '</pre></details>' : '') +
+        '</div>').join('') +
       (parsed.warnings && parsed.warnings.length ? '<div class="warn">' + parsed.warnings.map(esc).join('<br>') + '</div>' : '') +
       '</div>';
 
@@ -224,9 +401,10 @@ function renderProduction() {
       const chk = sceneChecks(Object.assign({ expected: s.text }, st));
       const allOk = chk.every(c => c.ok);
       scenesHTML += '<div class="card acc" style="padding:14px">' +
-        '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(flat(s.text).slice(0, 60)) + '…</span></div>' +
+        '<div class="ah"><span class="ring"><b>' + s.n + '</b></span><div class="t"><b>المشهد ' + s.n + '</b><span>' + esc(s.head || flat(s.text).slice(0, 60)) + '</span></div>' +
         '<span class="cnt">' + (allOk ? 'جاهز' : 'مقفول') + '</span></div>' +
-        '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="3" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
+        (s.spoken ? '<div class="spoken">🗣 ' + esc(s.spoken) + '</div>' : '') +
+        '<label class="fl">البرومت اللي هتلصقه في Flow<textarea rows="6" data-scene="' + s.n + '" class="pPrompt">' + esc(st.prompt || '') + '</textarea></label>' +
         '<div class="row2"><label class="fl">ستوري بورد<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="story"></label>' +
         '<label class="fl">كاركتر شيت<input type="file" accept="image/*" class="pImg" data-scene="' + s.n + '" data-kind="char"></label></div>' +
         '<div class="row3"><label class="fl">الجودة<select class="pQ" data-scene="' + s.n + '"><option value="">—</option><option value="360">360</option><option value="720">720</option></select></label>' +
