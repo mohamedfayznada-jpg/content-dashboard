@@ -163,7 +163,7 @@ function renderHome(){
     '<section class="card sum"><div class="k"><span>خطة النهاردة</span><b>نسبة التحقيق '+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+' خانة</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدول',c.scheduled],['b','متعطّل',c.blocked],['p','لم يتم',c.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','مفيش بيانات',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     '<div class="sec"><h2>أعلى مشاهدات</h2><a href="./content.html">كل المحتوى ›</a></div>'+
     '<div class="feed">'+items.slice(0,2).map(({a,t,vv})=>postCard(a,t,vv)).join('')+'</div>'+
     '<a class="card door" href="./company.html"><span class="dic">▤</span><span class="dtx"><b>مقر الشركة</b><small>الأقسام الستة · الموظفين · المستشارين — شاشة 3D</small></span><span class="dgo">›</span></a>'+
@@ -243,10 +243,10 @@ function renderContent(){
 function renderTasks(){
   const {all,c,done,pct}=counts();
   $('#page').innerHTML='<div class="wrap">'+
-    '<section class="card sum"><div class="k"><span>كل مهام النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
+    '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدول',c.scheduled],['b','متعطّل',c.blocked],['p','لم يتم',c.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','مفيش بيانات',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     D.m.accounts.map(a=>{
       const d=a.tasks.filter(t=>stOf(t)==='done').length,p=Math.round(d/a.tasks.length*100);
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
@@ -254,7 +254,7 @@ function renderTasks(){
         '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
         a.tasks.map(taskRow).join('')+'</div>';
     }).join('')+
-    '<p class="hint">أي خانة غير معلّمة معناها «لم يتم» · آخر تحديث للجدول '+hm(D.m.updated_at)+'</p></div>';
+    '<p class="hint">الحالات دي مرآة للي الوكلاء بيسجلوه في النظام · «مفيش بيانات» معناها مفيش حالة متسجلة لسه · آخر قراءة '+hm(D.m.updated_at)+'</p></div>';
 }
 
 /* ===== الحسابات ===== */
