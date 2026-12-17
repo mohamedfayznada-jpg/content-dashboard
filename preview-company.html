@@ -79,6 +79,7 @@ header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
 #nav button:active{background:rgba(201,162,63,.18);border-color:var(--accent)}
 #nav button.home{color:#F5C542;font-size:18px}
 @media(max-width:899px){#nav{right:8px;bottom:calc(46vh + 12px);grid-template-columns:repeat(3,40px);grid-auto-rows:40px}}
+@media(max-width:899px){body.zoom3d #nav{bottom:10px;right:8px;grid-template-columns:repeat(3,36px);grid-auto-rows:36px;opacity:.92}}
 #hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);
   background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:99px;padding:4px 10px;backdrop-filter:blur(8px);white-space:nowrap}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.92);z-index:5;
@@ -3286,7 +3287,8 @@ function focusRoom(id){
   const isAcc=id==='accounts';
   const bt=Math.max(3.2, r.d-1.1);
   const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
-  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-3.05):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.62:(portrait?1.8:1.9);
+  const accBack=isAcc?(portrait?4.55:3.05):null;
+  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-accBack):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?(portrait?1.68:1.62):(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
