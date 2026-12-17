@@ -55,6 +55,19 @@ def feed(channel_id):
 SECRETS = "/tmp/.secrets/sb_keys.json"
 SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
 DELIVERIES_URL = "https://mohamedfayznada-jpg.github.io/content-dashboard/deliveries.html"
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def tmin(t):
+    """«٣:٢٢م» أو «3:22PM» → دقايق من أول اليوم، عشان الترتيب يبقى زمني مش نصي."""
+    s = "".join(str(int(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in str(t or ""))
+    m = re.search(r"(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?", s, re.I)
+    if not m:
+        return 9999
+    h, mm = int(m.group(1)) % 12, int(m.group(2))
+    if (m.group(3) or "").lower() in ("م", "pm"):
+        h += 12
+    return h * 60 + mm
 
 
 def push_db(matrix, views):
@@ -301,7 +314,7 @@ def write_content(matrix, views):
         if any(i.get("url") == DELIVERIES_URL + "#" + str(e.get("id")) for i in items):
             continue
         items.append({
-            "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م"),
+            "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م").translate(AR_DIGITS),
             "title": "تسليم الحلقة %s — %s" % (e.get("ep"), e.get("title") or e.get("series") or ""),
             "platform": "تسليمات · فيديو + غلاف + كابشن",
             "status": "done",
@@ -309,7 +322,7 @@ def write_content(matrix, views):
             "at": added,
         })
 
-    items.sort(key=lambda x: str(x.get("time") or ""))
+    items.sort(key=lambda x: tmin(x.get("time")))
     payload = {"items": items, "updated_at": datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()}
     key = _json.load(open(SECRETS))["service_role"]
     req = urllib.request.Request(

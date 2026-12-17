@@ -17,13 +17,21 @@ function ytThumb(t,vv){
   const id=(vv&&vv.video_id)||(m&&m[1]);
   return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null;
 }
+function tmin(t){
+  const s=String(t||'').replace(/[\u0660-\u0669]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const m=s.match(/(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?/i); if(!m) return 9999;
+  let h=(+m[1])%12, mm=+m[2];
+  const p=(m[3]||'').toLowerCase();
+  if(p==='م'||p==='pm') h+=12;
+  return h*60+mm;
+}
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
-const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليمات','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
+const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليم','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
@@ -147,7 +155,7 @@ function showTask(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-task]');if(el){e.preventDefault();showTask(el.getAttribute('data-task'));}}});
 function contentCard(){
-  const items=(D.content||[]).slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+  const items=(D.content||[]).slice().sort((a,b)=>tmin(a.time)-tmin(b.time));
   if(!items.length) return '';
   const lbl={done:'نزلت',scheduled:'مجدولة',failed:'واقفة',pending:'لسه'};
   const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',pending:'#8A8A90'};
@@ -290,7 +298,7 @@ function renderToday(items){
     '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
     keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
-      '<div class="card">'+groups[g].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).map(it=>{
+      '<div class="card">'+groups[g].sort((a,b)=>tmin(a.time)-tmin(b.time)).map(it=>{
         const st=it.status||'pending';
         return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
           '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
@@ -403,7 +411,8 @@ async function copyText(t){
 }
 function dlCard(e,cap){
   const v=e.video||{}, cv=e.cover||{}, cp=e.caption||{};
-  const info=[dlDur(v.duration), (v.w&&v.h)?(v.w+'×'+v.h):'', dlSize(v.size)].filter(Boolean).join(' · ');
+  const dims=(v.w&&v.h)?('<bdi dir="ltr">'+v.w+'×'+v.h+'</bdi>'):'';
+  const info=[dlDur(v.duration), dims, dlSize(v.size)].filter(Boolean).join(' · ');
   const badge=e.published_at?('<span class="dlst">اتنشرت '+hm(e.published_at)+'</span>'):'<span class="dlst wait">جاهزة · مستنية النشر</span>';
   const head='<div class="dlrow"><span class="dlep">الحلقة '+ar(e.ep)+'</span>'+badge+'</div>'+
     '<div class="dlname">'+esc(e.title||e.series||'')+(e.series?'<small>'+esc(e.series)+'</small>':'')+'</div>';
@@ -414,7 +423,7 @@ function dlCard(e,cap){
     '<div class="dlbtns"><a class="dlbtn" href="'+dlUrl(v.file)+'" download="'+esc(v.name||'final.mp4')+'" type="'+esc(v.mime||'video/mp4')+'">⤓ تحميل الفيديو</a></div>'):'';
   const cov=cv.file?('<div class="dlsec">الغلاف</div>'+
     '<div class="dlcover"><img id="dlc-'+esc(e.id)+'" src="'+dlUrl(cv.thumb||cv.file)+'" alt="غلاف الحلقة '+esc(e.ep)+'" loading="lazy"></div>'+
-    '<div class="dlmeta"><span>'+esc((cv.w&&cv.h?cv.w+'×'+cv.h:'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
+    '<div class="dlmeta"><span>'+((cv.w&&cv.h?'<bdi dir="ltr">'+cv.w+'×'+cv.h+'</bdi>':'')+(cv.size?' · '+dlSize(cv.size):''))+'</span><span id="dlcs-'+esc(e.id)+'">بيتحقق…</span></div>'+
     '<div class="dlbtns"><a class="dlbtn line" href="'+dlUrl(cv.file)+'" download="'+esc(cv.name||'cover.png')+'" type="image/png">⤓ تحميل الغلاف</a></div>'):'';
   const caption=cp.file?('<div class="dlcap"><div class="dlcaph"><b>الكابشن</b>'+
     (cap?('<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'">نسخ الكابشن</button>'):'<span class="small">مفيش كابشن لسه</span>')+'</div>'+
