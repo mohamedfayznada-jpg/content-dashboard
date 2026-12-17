@@ -699,7 +699,7 @@ function renderProduction() {
     const cvUrl = (P.media.cover && P.media.cover.url) || '';
     const cvText = ['الحلقة ' + P.ep, (P.cover && P.cover.title) || '<العنوان>', (P.cover && P.cover.en) || '', (P.cover && P.cover.sub) || '<العنوان الفرعي>', '(' + ((P.cover && P.cover.detail) || '<السطر التفصيلي>') + ')', 'ENG. MOHAMED FAYEZ PRODUCTION :من إنتاج', 'ناس أفضل .. مصانع أقوى .. مستقبل أجمل'].filter(Boolean).join('\n');
     const cvBox = 'Render this exact Arabic text on the image, right-aligned at the top, gold (#E9B949) for the episode number and title, white for the subtitle and the parenthetical line, and the production credit centered at the bottom. Do not translate, do not reorder, do not add any other text.\n\n' + cvText + '\n\n' + (parsed.cover || '');
-    html += '<div class="sec"><h2>٤) صورة الغلاف</h2><span class="small">' + (cvUrl ? 'جاهزة' : 'بيتولّد في Flow') + '</span></div>' +
+    html += '<div class="sec"><h2>٣) صورة الغلاف</h2><span class="small">' + (cvUrl ? 'جاهزة' : 'بيتولّد في Flow') + '</span></div>' +
       '<div class="card acc" style="padding:14px">' +
       '<div class="row2"><label class="fl">العنوان<input id="pCvTitle" value="' + esc((P.cover && P.cover.title) || '') + '" placeholder="زي: الصيانة الذاتية"></label>' +
       '<label class="fl">الاسم الإنجليزي (اختياري)<input id="pCvEn" value="' + esc((P.cover && P.cover.en) || '') + '" placeholder="Jishu Hozen"></label></div>' +
@@ -715,7 +715,7 @@ function renderProduction() {
     const fUrl = mediaUrl('final');
     const allVids = scenes.every(s => loaded(mediaUrl('video', s.n)));
     const fPct = (allVids ? 40 : 0) + (loaded(fUrl) ? 60 : 0);
-    html += '<div class="sec"><h2>٣) المونتاج النهائي</h2><span class="small">' + (allVids ? 'الخمس مشاهد جاهزة' : 'مستني فيديوهات المشاهد') + '</span></div>' +
+    html += '<div class="sec"><h2>٤) المونتاج النهائي</h2><span class="small">' + (allVids ? 'الخمس مشاهد جاهزة' : 'مستني فيديوهات المشاهد') + '</span></div>' +
       '<div class="card acc" style="padding:14px">' +
       pbar(fPct, 'تقدّم المونتاج') +
       checksHTML([
@@ -731,7 +731,7 @@ function renderProduction() {
 
     /* ٤ج) التسليم — بينتقل لوحده لصفحة التسليمات وللمهام */
     if (fUrl || P.delivery) {
-      html += '<div class="sec"><h2>٤) التسليم</h2><span class="small">بيمشي لوحده</span></div>' +
+      html += '<div class="sec"><h2>٥) التسليم</h2><span class="small">بيمشي لوحده</span></div>' +
         '<div class="card acc" style="padding:14px">' +
         '<p class="hint">الفيديو والغلاف والكابشن في مكان واحد على صفحة التسليمات بزرار تحميل ونسخ، والتسليم ظاهر في مهام النهاردة بلينكه — مفيش حاجة تتنقل بإيدك.</p>' +
         '<div class="prow"><a class="btn-main" href="./deliveries.html#' + esc((P.series || '') + '-' + P.ep) + '">افتح تسليمات الحلقة</a></div>' +
