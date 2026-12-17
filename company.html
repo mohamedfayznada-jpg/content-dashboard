@@ -343,6 +343,44 @@ table.tbl tr:last-child td{border-bottom:0}
 #rpt .empty2{font-size:10px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:9px;text-align:center}
 @media(min-width:900px){#rpt .rb{padding:16px 22px}#rpt .cards{column-count:2;column-gap:12px}#rpt .card{break-inside:avoid}}
 
+
+/* ---------- v55.3: تكبير واجهة الديسكتوب ---------- */
+@media(min-width:1200px){
+  body{font-size:17px}
+  header{padding:16px 24px 10px}
+  .brandrow{gap:10px;margin-bottom:12px}
+  .logo{width:34px;height:34px;border-radius:10px;font-size:15px}
+  .brandrow h1{font-size:20px}
+  .brandrow .sub{font-size:12.5px}
+  .pill{font-size:11.5px;padding:4px 11px}
+  .kpis{max-width:940px;gap:10px}
+  .kpi{padding:10px 12px;border-radius:14px}
+  .kpi .k{font-size:11.5px}
+  .kpi .v{font-size:28px}
+  .kpi .v small{font-size:12px}
+  .kpi.time .v{font-size:14px}
+  .tools{max-width:860px;gap:10px;padding:6px 24px 10px}
+  .tools button,.tools .tbtn{font-size:15px;padding:10px 16px;border-radius:12px}
+  .chip{font-size:13px;padding:7px 12px;gap:7px}
+  .chip i{width:8px;height:8px}
+  footer{padding:12px 24px 18px}
+  .adv{padding:10px 12px;border-radius:16px}
+  .advrow .t{font-size:12.5px}
+  .abtn{font-size:12.5px;padding:8px 12px}
+  .credit,.adv .credit,.advrow.credit{font-size:11px}
+  #panel{width:470px;top:132px}
+  .lbl{font-size:12.5px}
+}
+@media(min-width:1700px){
+  .kpis{max-width:1120px}
+  .kpi .k{font-size:12.5px}
+  .kpi .v{font-size:34px}
+  .kpi.time .v{font-size:15px}
+  .chip{font-size:14px}
+  .brandrow h1{font-size:22px}
+  #panel{width:520px}
+  .tools{max-width:1000px}
+}
 </style>
 </head>
 <body>
@@ -554,6 +592,26 @@ async function loadData(){
 /* ---------- الموديل ---------- */
 const ST_AR={done:'خلّص',pending:'شغال عليه',scheduled:'مستني مراجعة',blocked:'متعطل'};
 function taskScore(t){ return t.status==='blocked'?3:t.status==='scheduled'?2:t.status==='pending'?1:0; }
+function levDist(a,b){
+  a=String(a||''); b=String(b||''); const m=a.length,n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev=new Array(n+1); for(let j=0;j<=n;j++) prev[j]=j;
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++){
+    cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } prev=cur; }
+  return prev[n];
+}
+function aliasTwin(list,a){
+  a=String(a||''); let best=null,bd=99;
+  (list||[]).forEach(b=>{ b=String(b||''); if(!b||b===a) return;
+    const d=levDist(a,b); if(d<bd){bd=d;best=b;} });
+  return bd<=1?best:null;
+}
+function aliasDiff(a,b){ // [start,end) of the chars in a that differ from b
+  a=String(a||''); b=String(b||'');
+  let p=0; while(p<a.length&&p<b.length&&a[p]===b[p]) p++;
+  let s=0; while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s]) s++;
+  return [p,a.length-s];
+}
 function daysTo(iso){
   if(!iso) return null;
   const d=(new Date(iso).getTime()-Date.now())/86400000;
@@ -804,7 +862,14 @@ function renderPerson(p,u){
     flow.forEach(f=>{
       const d=f.days;
       const ren=d===null?'—':(d<0?'متأخر '+Math.abs(Math.round(d))+' ي':(d<1?'باقي '+Math.round(d*24)+' ساعة':'باقي '+Math.round(d)+' يوم'));
-      h+='<div class="flowrow '+(f.balance<=0?'low':'')+'"><span class="em">'+esc(f.email)+'</span>'
+      const _tw=aliasTwin(flow.map(x=>x.email),f.email);
+      let _nm=esc(f.email);
+      if(_tw && String(f.email||'').length>String(_tw).length){
+        const _d=aliasDiff(String(f.email),String(_tw));
+        const _add=String(f.email).slice(_d[0],_d[1]);
+        if(_add) _nm+='<b style="color:#B8860B;font-size:.8em"> +'+esc(_add)+'</b>';
+      }
+      h+='<div class="flowrow '+(f.balance<=0?'low':'')+'"><span class="em">'+_nm+'</span>'
         +'<span class="bal" style="color:'+(f.balance<=0?'var(--bad)':'var(--ok)')+'">'+f.balance+'</span>'
         +'<span class="ren">'+ren+'</span></div>';
     });
@@ -1796,6 +1861,7 @@ function buildAccountsRoom(r){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
   const flowU=(APP.model&&APP.model.specials||[]).find(x=>x.id==='flow');
   const rows=(flowU&&flowU.flow)||[];
+  const ALIASES=rows.map(r=>String(r.email||''));
   desk(cx,Z(1.9),0x5AC8FA,0); chair(cx,Z(0.95),Math.PI,0x3E5A66);
   addSign('مدير الأرصدة',0x5AC8FA,cx,1.56,Z(1.9)-0.02,0,1.2);
   const cols=[cx-2.55,cx-0.85,cx+0.85,cx+2.55];
@@ -1808,38 +1874,52 @@ function buildAccountsRoom(r){
     const color=low?0xF2555A:0x5AC8FA;
     desk(x,z,color,0); chair(x,z+s*0.95,Math.PI,0x3E5A66);
     const handle=String(f.email||'').split('@')[0];
-    texPanel(0.66,0.42,(g,w,h)=>{
+    texPanel(0.62,0.24,(g,w,h)=>{
       g.fillStyle='#101017'; g.fillRect(0,0,w,h);
       g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,7);
       g.fillStyle='#F2F2F8'; g.textAlign='center';
       g.font='600 39px "Lemonada", system-ui';
-      g.fillText(handle.slice(0,14),w/2,84);
+      g.fillText(handle.slice(0,16),w/2,h*0.42);
       g.font='600 48px "Lemonada", system-ui';
       g.fillStyle=low?'#FF8A8E':'#7FE3A8';
-      g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-34);
-    },x,1.3,z+s*0.36,0);
+      g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-18);
+    },x,0.88,z+s*0.30,0);
     ACCOUNT_SEATS.push({x,z,acc:f,handle,balance:bal});
     if(!LITE) plant(x+0.62,z+s*0.1,0.7);
   });
   const bz=r.north?r.z0+0.16:r.z1-0.16;
-  texPanel(3.6,1.8,(g,w,h)=>{
+  texPanel(3.05,1.28,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#5AC8FA'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 37px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText('أرصدة Flow — '+rows.length+' أكونت',w-26,58);
-    const n=Math.max(1,rows.length), step=Math.round((h-90)/n);
+    g.fillStyle='#F4F1EA'; g.font='600 31px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillText('أرصدة Flow',w-28,42);
+    g.font='700 24px "Lemonada", system-ui'; g.textAlign='left';
+    const cnt=rows.length+' أكونت', cw=g.measureText(cnt).width;
+    g.fillStyle='rgba(90,200,250,.18)'; g.fillRect(24,16,cw+22,34);
+    g.fillStyle='#5AC8FA'; g.fillText(cnt,34,42);
+    const n=Math.max(1,rows.length), step=Math.round((h-150)/n);
     rows.forEach((f,i)=>{
-      const y=76+i*step;
+      const y=104+i*step;
       const bal=Number(f.balance||0), low=bal<=0;
       const handle=String(f.email||'').split('@')[0].slice(0,17);
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
       g.fillStyle=low?'#F2555A':'#5AC8FA'; g.fillRect(w-26,y,6,step-8);
-      g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(handle,w-46,y+step-22);
-      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
+      const tw=aliasTwin(ALIASES,handle);
+      if(tw && handle.length>tw.length){
+        const dd=aliasDiff(handle,tw), add=handle.slice(dd[0],dd[1]);
+        if(add){ const wA=g.measureText(handle).width;
+          g.save(); g.font='700 19px "Lemonada", system-ui'; g.textAlign='right';
+          const bw=g.measureText('+'+add).width+14;
+          g.fillStyle='rgba(245,197,66,.22)';
+          g.fillRect(w-46-wA-14-bw,y+step-40,bw,30);
+          g.fillStyle='#F5C542'; g.fillText('+'+add,w-46-wA-20,y+step-22); g.restore();
+        } }
+      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 24px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
-  },cx,1.5,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
+  },cx,1.78,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
 
 /* ---------- غرفة HR ---------- */
@@ -3173,8 +3253,10 @@ function focusRoom(id){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
   const portrait=window.innerWidth/window.innerHeight<0.85;
   // نقف جوّه المكتب ونبص على لوحة الحالة اللي على الحيطة الخلفية
-  const tx=r.cx, tz=Z(Math.max(3.2, r.d-1.1)), ty=1.42;
-  const camX=r.cx+(portrait?0.2:0.95), camZ=Z(Math.min(3.6, r.d*0.46)), camY=portrait?1.8:1.9;
+  const isAcc=id==='accounts';
+  const bt=Math.max(3.2, r.d-1.1);
+  const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
+  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-3.05):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.62:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
