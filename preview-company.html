@@ -3272,7 +3272,12 @@ async function sbSignIn(email,password){
   const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',
     headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})});
   const j=await r.json().catch(function(){return {};});
-  if(!r.ok) throw new Error(j.error_description||j.msg||j.error||('فشل الدخول '+r.status));
+  if(!r.ok){ const msg=String(j.error_description||j.msg||j.error||'');
+    const ar=/invalid login credentials/i.test(msg)?'الإيميل أو الباسورد غلط'
+      :/email not confirmed/i.test(msg)?'الإيميل لسه مش متأكد — افتح رسالة التأكيد الأول'
+      :/rate limit|too many/i.test(msg)?'محاولات كتير — استنى شوية وجرب تاني'
+      :(msg||('فشل الدخول '+r.status));
+    throw new Error(ar); }
   saveSession({access_token:j.access_token,refresh_token:j.refresh_token,
     expires_at:Date.now()+((j.expires_in||3600)*1000)-60000,email:(j.user&&j.user.email)||email});
   renderAuthChip(); return SESSION;
