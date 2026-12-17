@@ -311,7 +311,7 @@ async function registerContentItem() {
   if (items.some(x => x.key === 'flow-' + P.series + '-' + P.ep)) return;
   items.push({
     key: 'flow-' + (P.series || 'x') + '-' + P.ep,
-    time: new Date().toTimeString().slice(0, 5),
+    time: new Date().toLocaleTimeString('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: true }).replace('AM', 'ص').replace('PM', 'م'),
     title: title,
     platform: 'إنتاج Flow',
     method: 'Flow',
@@ -1050,6 +1050,8 @@ function refreshScene(n) {
     if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); await loadMedia(); }
   }
   renderProduction();
+  /* المشروع المفتوح لازم يبان في مهام النهاردة — البند بيتكرر مرة واحدة بس بمفتاحه */
+  try { await registerContentItem(); } catch (e) { }
   /* الأرصدة: تحديث تلقائي كل ٣٠ دقيقة على صفحة الإنتاج كمان */
   setInterval(async function () {
     if (document.body.dataset.page !== 'production' || document.hidden) return;

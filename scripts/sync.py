@@ -1,6 +1,6 @@
 """مزامنة لوحة المهام: مشاهدات يوتيوب + اكتشاف أي فيديو جديد نزل على القنوات.
 يشتغل من غير أي مفاتيح (خلاصات يوتيوب الرسمية)."""
-import json, re, sys, datetime, urllib.request
+import json, re, sys, datetime, urllib.request, urllib.parse
 
 UA = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -321,6 +321,27 @@ def write_content(matrix, views):
             "url": DELIVERIES_URL + "#" + str(e.get("id")),
             "at": added,
         })
+
+    # 4) بنود الوكلاء (زي مشروع Flow اللي بيتفتح من صفحة الإنتاج) — منمسحهاش
+    try:
+        prev = urllib.request.Request(
+            SB_URL + "/rest/v1/app_settings?select=value&key=eq." + urllib.parse.quote("content:" + today, safe=""),
+            headers={"apikey": _json.load(open(SECRETS))["service_role"],
+                     "Authorization": "Bearer " + _json.load(open(SECRETS))["service_role"]})
+        with urllib.request.urlopen(prev, timeout=20) as r:
+            old = (_json.loads(r.read().decode() or "[]") or [{}])[0].get("value") or {}
+        kept = 0
+        for it in (old.get("items") or []):
+            if not it.get("key"):
+                continue
+            if any((x.get("title") == it.get("title")) or (it.get("url") and x.get("url") == it.get("url")) for x in items):
+                continue
+            items.append(it)
+            kept += 1
+        if kept:
+            print("content: kept %d agent items" % kept)
+    except Exception as e:
+        print("content: keep agent items skipped", type(e).__name__)
 
     items.sort(key=lambda x: tmin(x.get("time")))
     payload = {"items": items, "updated_at": datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()}
