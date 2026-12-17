@@ -809,7 +809,6 @@ function renderPerson(p,u){
         +'<span class="ren">'+ren+'</span></div>';
     });
     h+='</div>';
-    if(u.flowTotal) h+='<div class="note">الإجمالي المسجّل في إعدادات اللوحة: '+esc(String(u.flowTotal.total))+' — '+esc(u.flowTotal.note||'')+'</div>';
     $('#p-body').innerHTML=h; wirePanel(); return;
   }
   if(u.isSpecial==='hr'){
