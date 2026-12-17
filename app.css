@@ -295,3 +295,5 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .pstg.now{background:#FFF9E9;margin:0 -12px;padding:9px 12px}
 .pstg.now .pi{color:#C9A23F}.pstg.now .ps{color:#8A6A1F;font-weight:700}
 .pstg.wait{opacity:.65}
+
+.flashbar{position:fixed;left:12px;right:12px;bottom:76px;z-index:60;display:none;background:#FBF1EF;border:1px solid rgba(192,57,43,.35);color:#8E2B20;border-radius:12px;padding:11px 13px;font-size:12px;text-align:center}

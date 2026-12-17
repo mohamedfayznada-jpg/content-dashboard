@@ -104,6 +104,12 @@ async function setCell(taskId,status){
   const r=await fetch(SB_URL+'/rest/v1/task_cells?on_conflict=id',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
   if(!r.ok) throw new Error('supabase '+r.status);
 }
+function flash(msg){
+  let el=document.getElementById('flashBar');
+  if(!el){ el=document.createElement('div'); el.id='flashBar'; el.className='flashbar'; document.body.appendChild(el); }
+  el.textContent=msg; el.style.display='block';
+  clearTimeout(flash._t); flash._t=setTimeout(()=>{ el.style.display='none'; },4000);
+}
 function rerender(){
   (window.__routes[document.body.dataset.page]||renderHome)();
 }
@@ -113,7 +119,7 @@ async function toggleDaily(id){
   const prev=stOf(t);
   t.status=next; t.done=next==='done'; rerender();
   try{ await setCell(id,next); }
-  catch(e){ t.status=prev; t.done=prev==='done'; rerender(); alert('مش قادر أحفظ الحالة — جرّب تاني'); }
+  catch(e){ t.status=prev; t.done=prev==='done'; rerender(); flash('مش قادر أحفظ الحالة — جرّب تاني'); }
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-daily]');if(el)toggleDaily(el.getAttribute('data-daily'));});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-daily]');if(el){e.preventDefault();toggleDaily(el.getAttribute('data-daily'));}}});
@@ -160,7 +166,7 @@ function postCard(a,t,vv){
 function taskRow(t){
   const s=stOf(t), daily=t.type==='daily';
   const sub=s==='blocked'?('السبب: '+(t.blocker||'—')):s==='scheduled'?('مجدول '+(t.scheduled_at||'')):(daily&&s!=='done'&&t.scheduled_at?('ميعاد '+(t.scheduled_at)+' · دوس عشان تعلّم خلص'):'');
-  return '<div class="task '+s+(daily?' tap':'')+'"'+(daily?' data-daily="'+esc(t.id)+'" role="button" tabindex="0"':'')+'><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
+  return '<div class="task '+s+' tap" data-daily="'+esc(t.id)+'" role="button" tabindex="0"><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
 }
 function flowCard(n){
   const accs=D.f.accounts||[];
