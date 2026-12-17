@@ -750,8 +750,7 @@ function meetingState(){
 }
 function renderMeetPill(){
   const s=meetingState(), el=$('#meetpill');
-  if(s.active){ el.textContent='اجتماع المديرين شغّال الآن'; el.classList.add('live'); }
-  else { el.textContent='اجتماع المديرين بعد '+s.left+' د'; el.classList.remove('live'); }
+  el.style.display='none';
 }
 
 /* ---------- الشرائط ---------- */
@@ -1847,12 +1846,14 @@ function buildDeptRoom(r){
     g.fillText(d.name,w-28,56);
     g.font='500 26px "Lemonada", system-ui'; g.fillStyle='#A9A9BC';
     g.fillText('مهام: '+(u.total||0)+' · متعطل: '+(u.blocked||0)+' · خلص: '+(u.done||0),w-28,116);
-    const st=u.stages||{}; const keys=Object.keys(st);
+    const rows=[['خلص',u.done||0,'#2E7D5B'],['لسه',u.pending||0,'#B8791F'],
+                ['مستني مراجعة',u.scheduled||0,'#8A6A16'],['متعطل',u.blocked||0,'#C0392B']];
+    const tot=Math.max(1,u.total||1);
     g.font='500 21px "Lemonada", system-ui';
-    keys.forEach((k,i)=>{ const v=st[k]||0; const y=170+i*46;
+    rows.forEach(([ar,v,c],i)=>{ const y=170+i*46;
       g.fillStyle='#26262F'; g.fillRect(w-520,y,420,22);
-      g.fillStyle=(STAGE_BY_ID[k]||{}).color||'#8FB8FF'; g.fillRect(w-520,y,Math.min(420,v*46),22);
-      g.fillStyle='#D8D8E2'; g.fillText(((STAGE_BY_ID[k]||{}).ar||k)+' · '+v,w-540,y+18);
+      g.fillStyle=c; g.fillRect(w-520,y,Math.round(420*v/tot),22);
+      g.fillStyle='#D8D8E2'; g.fillText(ar+' · '+v,w-540,y+18);
     });
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   cabinet(r.x0+0.85,Z(6.6),1.1,0.5,1.1,PAL.deskPanel);
@@ -1956,11 +1957,7 @@ function buildHRRoom(r){
   desk(cx-1.4,Z(2.0),0xF5C542,0); chair(cx-1.4,Z(1.02),Math.PI,0x6A6040);
   addSign('التوظيف HR',0xF5C542,cx-1.4,1.56,Z(2.0)-0.02,0,1.25);
   HR_SEATS.length=0;
-  [[cx+0.9,Z(2.0)],[cx-1.4,Z(5.2)],[cx+0.9,Z(5.2)]].forEach(([x,z])=>{
-    desk(x,z,0xF5C542,0,true); chair(x,z+s*0.95,Math.PI,0x6A6040);
-    addSign('مكتب فاضي',0x8E8A84,x,1.34,z+s*0.36,0,0.95);
-    HR_SEATS.push({x,z});
-  });
+  [[cx+0.9,Z(2.0)],[cx-1.4,Z(5.2)],[cx+0.9,Z(5.2)]].forEach(([x,z])=>{ HR_SEATS.push({x,z}); });
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   const hires=((APP.model&&(APP.model.specials||[]).find(x=>x.id==='hr'))||{}).hires||[];
   texPanel(2.9,1.9,(g,w,h)=>{
@@ -2027,7 +2024,7 @@ function buildLobby(r){
     g.font='700 132px "Lemonada", system-ui';
     g.fillText('COMMAND',w/2,180);
     g.fillStyle='#C9A227'; g.font='500 37px "Lemonada", system-ui';
-    g.fillText('شركة محمد إبراهيم — خط إنتاج المحتوى',w/2,246);
+    g.fillText('شركة محمد فايز — خط إنتاج المحتوى',w/2,246);
     g.fillStyle='#8E8EA0'; g.font='400 25px "Lemonada", system-ui';
     g.fillText('مقر الشركة · القاهرة',w/2,300);
   },cx,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
@@ -2052,12 +2049,11 @@ function buildMeetRoom(r){
   texPanel(2.6,1.5,(g,w,h)=>{ g.fillStyle='#16161E'; g.fillRect(0,0,w,h);
     g.fillStyle='#7C5CFF'; g.fillRect(0,0,w,10);
     g.fillStyle='#F4F1EA'; g.font='600 33px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText('اجتماع المديرين — كل ساعة',w-24,58);
+    g.fillText('قاعة الاجتماعات',w-24,58);
     g.fillStyle='#9A9AAC'; g.font='400 23px "Lemonada", system-ui';
-    g.fillText('كل مدير يعرض المتعطل واللي خلص',w-24,102);
-    const mm=meetingState();
-    g.fillStyle=mm.active?'#3DD68C':'#F5C26B'; g.font='600 30px "Lemonada", system-ui';
-    g.fillText(mm.active?'الاجتماع شغّال الآن':'الاجتماع بعد '+mm.left+' دقيقة',w-24,156);
+    g.fillText('مفيش اجتماع مجدول في الداتا',w-24,102);
+    g.fillStyle='#9A9AAC'; g.font='400 21px "Lemonada", system-ui';
+    g.fillText('الاجتماعات بتتسجّل لما تتحط مواعيد فعلية',w-24,150);
   },cx,1.42,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
   plant(r.x0+0.6,Z(0.9),1); plant(r.x1-0.6,Z(0.9),1);
 }
@@ -2774,7 +2770,7 @@ function buildTeam(){
   }
   // مدير الشركة: محمد
   const dirRoom=ROOM_BY_ID.lobby;
-  const moh=addAgent({id:'ceo',name:'محمد إبراهيم',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
+  const moh=addAgent({id:'ceo',name:'محمد فايز',short:'محمد',color:'#C9A227',kind:'ceo',room:'lobby',
     seat:{x:dirRoom.cx-0.6,z:dirRoom.doorZ+(dirRoom.north?-3.9:3.9)},face:dirRoom.north?Math.PI:0,
     label:true,labelText:'محمد — المدير',shirt:0x24303F,suit:0x1B2430,tie:0xC9A227,height:1.8,
     why:'المدير بيتابع الأقسام بنفسه'});
@@ -2878,11 +2874,13 @@ function deptReply(step){
   if(step.kind==='accounts'){
     const f=(M.specials.find(s=>s.id==='flow')||{}).flow||[];
     const low=f.filter(x=>Number(x.balance||0)<=0).map(x=>String(x.email||'').split('@')[0]);
-    return low.length? 'الأرصدة الصفر: '+low.slice(0,4).join('، ')+' — هبعت تجديد حالًا.' : 'كل الأرصدة فيها رصيد.';
+    return low.length? 'الأرصدة الصفر: '+low.slice(0,4).join('، ')+' — محتاجة تجديد من محمد.' : 'كل الأرصدة فيها رصيد.';
   }
-  if(step.kind==='hr') return 'هعيّن الجاي حالًا وأجهّز له مكتب في القسم اللي محتاجه.';
+  if(step.kind==='hr'){ const hs=(M.specials.find(s=>s.id==='hr')||{}).hires||[];
+    const act=hs.filter(h=>String(h.status||'').toLowerCase()==='active').length;
+    return 'في جدول hires '+hs.length+' نموذج، '+act+' منهم شغّال. التعيين محتاج قرار من محمد.'; }
   if(step.kind==='blocked') return 'بنشتغل على العوائق بالترتيب، وكل واحدة ليها سبب مكتوب.';
-  return 'تمام، هنعرض الأرقام في الاجتماع.';
+  return 'مفيش حاجة مسجّلة على المرحلة دي في الداتا.';
 }
 function updateCeo(dt){
   if(!CEO) return;
@@ -2903,9 +2901,9 @@ function updateCeo(dt){
     const step=CEO.pendingStep;
     if(tourT<=0){
       const u=step.kind==='dept'?unitById(DEPTS[step.room.di].id):null;
-      say(CEO,'محمد إبراهيم — المدير',dirLine(step),'dir',9000);
+      say(CEO,'محمد فايز — المدير',dirLine(step),'dir',9000);
       if(u&&u.manager) setTimeout(()=>{ const m=AG_BY_ID[u.manager.id]; if(m) say(m,'مدير '+u.short,deptReply(step),'dept',7000); },2600);
-      else setTimeout(()=>{ say(CEO,'محمد إبراهيم — المدير',deptReply(step),'dept',6000); },2600);
+      else setTimeout(()=>{ say(CEO,'محمد فايز — المدير',deptReply(step),'dept',6000); },2600);
       tourPhase='done'; tourT=7.5;
     }
     return;
@@ -3012,7 +3010,7 @@ function openCeoPanel(){
       +'<button class="ask" onclick="openDeptReport(\''+d.id+'\')">تقرير الإدارة</button></div>';
   });
   h+='</div>';
-  openPanelHTML('م','محمد إبراهيم','المدير التنفيذي — Command','#C9A227',h);
+  openPanelHTML('م','محمد فايز','المدير التنفيذي — Command','#C9A227',h);
 }
 function openAccountPanel(st){
   const M=APP.model;
@@ -4030,13 +4028,13 @@ async function rigDepartment(roomId){
   let walkers=0;
   let pool=[];
   try{ pool=(typeof deptTasksOf==='function'?deptTasksOf(roomId):[]).slice(); }catch(e){ pool=[]; }
-  const RIGNAMES=['أحمد','محمود','كريم','مصطفى','طارق','يوسف','شريف','هشام'];
   for(let i=0;i<n;i++){
     const a=pick[i];
-    if(RIGNAMES[i]){ a.name=RIGNAMES[i]; a.short=RIGNAMES[i]; }
+    if(!a.short){ try{ const h0=(typeof personById==='function')?personById(a.id):null;
+      if(h0&&h0.p){ a.short=h0.p.short||h0.p.name; a.name=h0.p.name||a.short; } }catch(e){} }
     const tk=pool.length?pool[i%pool.length]:null;
     const st=tk?tk.status:null;
-    const mode = (st==='blocked')?'stand':(i<nSit?'sit':'stand');   // المشي متأجل لحد ما الوضعية تتعاير
+    const mode = (!tk || st==='blocked' || st==='done') ? 'stand' : (i<nSit?'sit':'stand'); // واقف لو متعطل/خلص/مفيش مهمة
     a.rigTask=tk?{id:tk.id,title:tk.title,status:st,blocker:(tk.cell&&tk.cell.blocker)||'',
                   account:(tk.account&&tk.account.name)||''}:null;
     if(tk){ try{ const hit=(typeof personById==='function')?personById(a.id):null;
