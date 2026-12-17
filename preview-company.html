@@ -416,12 +416,6 @@ table.tbl tr:last-child td{border-bottom:0}
     <div class="count" id="meetpill">—</div>
     <div class="pill" id="daypill">…</div>
   </div>
-  <div id="todaypanel" style="display:none;position:fixed;inset:0;z-index:9997;overflow:auto;background:#fff">
-    <div style="position:sticky;top:0;background:#fff;border-bottom:1px solid #E5E0D6;padding:10px 12px;display:flex;justify-content:flex-start">
-      <button id="todayclose" type="button" style="font-family:inherit;font-size:13px;font-weight:700;background:#1C1C1E;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer">رجوع للمقر</button>
-    </div>
-    <div id="today-root"></div>
-  </div>
   <div class="kpis">
     <div class="kpi"><div class="k">مهام اليوم</div><div class="v" id="k-tasks">—</div></div>
     <div class="kpi good"><div class="k">نسبة الإنجاز</div><div class="v" id="k-done">—</div></div>
@@ -4388,4 +4382,10 @@ if(!/[?&]debug=1/.test(location.search)){
   ['__advance','__rigTest','__cam','__rigDept','__rigTick','__room','__clearLens','__camPos','__proj','__only','__legTest','__bones','__rigBox','__rigs']
     .forEach(function(k){ try{ delete window[k]; }catch(e){} });
 }
-</script></body></html>
+</script>  <div id="todaypanel" style="display:none;position:fixed;inset:0;z-index:2147480000;overflow:auto;background:#fff">
+    <div style="position:sticky;top:0;background:#fff;border-bottom:1px solid #E5E0D6;padding:10px 12px;display:flex;justify-content:flex-start">
+      <button id="todayclose" type="button" style="font-family:inherit;font-size:13px;font-weight:700;background:#1C1C1E;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer">رجوع للمقر</button>
+    </div>
+    <div id="today-root"></div>
+  </div>
+</body></html>
