@@ -238,7 +238,9 @@ function flowCard(n){
 }
 function flowRow(a){
   let lbl='',cls='';
-  if(!a.balance){cls='zero';lbl='مستني تجديد';}
+  const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
+  if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
+  else if(!a.balance){cls='zero';lbl='مستني تجديد';}
   const nm=alias(a.email);
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
 }
