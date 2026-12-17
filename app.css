@@ -363,3 +363,5 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .drawer a.on i{color:#C9A23F}
 .pact small{font-size:10.5px;color:#55545A;display:block;margin-top:2px}
 .pact small.pold{color:#C0392B;font-weight:700}
+.pneed{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#FDF3DC;border:1px solid #EBD9A8;color:#6B5312;font-size:12px;line-height:1.7}
+.pneed bdi{font-family:inherit}

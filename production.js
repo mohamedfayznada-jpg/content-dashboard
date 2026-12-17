@@ -499,11 +499,11 @@ function pipelineStages() {
     { k: 'msg', label: 'استقبال رسالة الحلقة', ok: !!(P.parsed && P.parsed.raw), part: '' },
     { k: 'parse', label: 'تحليل وتقسيم البرومبتات', ok: !!(P.parsed && (P.parsed.scenes || []).length === 5), part: P.parsed ? ((P.parsed.scenes || []).length + '/5') : '' },
     { k: 'acc', label: 'أكونت عليه رصيد', ok: creditState().ok, part: creditState().acc ? creditState().acc.alias : '' },
-    { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '' },
-    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5' },
-    { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '' },
-    { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '' },
-    { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '' }
+    { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '', who: 'user', need: 'ولّد صورة الستوري بورد في Flow والصق رابطها في قسم ١) الستوري بورد' },
+    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5', who: 'user', need: 'ولّد فيديو كل مشهد في Flow — الأبلكيشن مش بيولّد' },
+    { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '', who: 'user', need: 'اعمل المونتاج في Flow وحط final-' + (P.series || 'x') + '-' + P.ep + '.mp4 في التخزين' },
+    { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '', who: 'user', need: 'ولّد صورة الغلاف في Flow' },
+    { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '', who: 'user', need: 'نزّل الفيديو والغلاف' }
   ];
 }
 function pipelineBar() {
@@ -512,10 +512,11 @@ function pipelineBar() {
   const html = st.map((s, i) => {
     const state = s.ok ? 'ok' : (cur && cur.k === s.k ? 'now' : 'wait');
     const icon = s.ok ? '✓' : (state === 'now' ? '●' : '○');
-    const txt = s.ok ? 'خلصت' : (state === 'now' ? 'شغالة دلوقتي' : 'مستنية');
+    const txt = s.ok ? 'خلصت' : (state === 'now' ? (s.who === 'user' ? 'مستنية منك' : 'شغالة دلوقتي') : 'مستنية');
     return '<div class="pstg ' + state + '"><span class="pi">' + icon + '</span><span class="pl">' + esc(s.label) + (s.part ? ' <small>(' + esc(s.part) + ')</small>' : '') + '</span><span class="ps">' + txt + '</span></div>';
   }).join('');
-  return '<div class="sec"><h2>خط الإنتاج</h2><span class="small">' + (cur ? 'المرحلة الحالية: ' + esc(cur.label) : 'كل المراحل خلصت') + '</span></div><div class="card ppipe">' + html + '</div>';
+  const head = !cur ? 'كل المراحل خلصت' : (cur.who === 'user' ? 'مستني منك: ' + esc(cur.need) : 'المرحلة الحالية: ' + esc(cur.label));
+  return '<div class="sec"><h2>خط الإنتاج</h2><span class="small">' + head + '</span></div><div class="card ppipe">' + html + '</div>';
 }
 
 function nextLocked(n) {
@@ -651,6 +652,7 @@ function renderProduction() {
         { state: loaded(shUrl) ? 'ok' : (shUrl ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(shUrl) ? '' : 'بيتحقق…' },
         { state: loaded(sbUrl) ? 'ok' : 'bad', label: 'صورة الستوري بورد ظاهرة', hint: loaded(sbUrl) ? '' : (sbUrl ? ((P.loadErr && P.loadErr[sbUrl]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي — لازم حد يحط رابطها') }
       ]) +
+      (sbUrl ? '' : '<div class="pneed">مستني منك: ولّد صورة الستوري بورد في Flow، وبعدين افتح «للمشرف: رابط صورة الستوري بورد» تحت والصق الرابط — أو حط الملف في التخزين باسم <bdi dir="ltr">storyboard-' + esc((P.series || 'x') + '-' + P.ep) + '.jpg</bdi> وهيلقطه لوحده.</div>') +
       (sbUrl ? '<img class="pmedia pStoryImg" src="' + esc(sbUrl) + '" alt="ستوري بورد">' : '') +
       '<details class="pop"><summary>للمشرف: رابط صورة الستوري بورد</summary>' +
       '<input id="pSbUrl" class="popin" dir="ltr" placeholder="https://.../storyboard.jpg" value="' + esc(sbUrl) + '">' +
