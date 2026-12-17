@@ -262,3 +262,6 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .frow .b.bad{color:#8E2B20}
 .paccbar .pwhy.old{color:#8E2B20}
 .paccbar .pZero{font-size:10.5px;padding:5px 9px;border-radius:99px}
+
+.paccbar .pact{flex-wrap:wrap;gap:6px}
+.paccbar .pbal{font-size:10.5px}

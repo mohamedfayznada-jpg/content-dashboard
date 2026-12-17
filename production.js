@@ -300,14 +300,6 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
-async function loadZero() {
-  P.zero = {};
-  try {
-    const z = await pGet('app_settings?select=key,value&key=like.zero:*' + today());
-    z.forEach(r => { const a = r.key.split(':')[1]; P.zero[a] = true; });
-  } catch (e) { }
-}
-
 async function loadSheet() {
   try {
     const r = await pGet('app_settings?select=key,value&key=eq.character_sheet');
@@ -405,24 +397,13 @@ function ageText(m) {
 }
 function isFresh(a) { return ageMin(a) <= FRESH_MIN; }
 function leftOf(a) { return a.balance - (P.spent[a.alias] || 0); }
-function isZeroToday(a) { return !!(P.zero && P.zero[a.alias]); }
-function pickAccount(min) {
-  return P.accounts.find(a => !isZeroToday(a) && leftOf(a) >= min) || null;
-}
 function activeBar() {
-  if (!P.accounts.length) return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span><b>مفيش أرصدة — دوس «تحديث»</b></div></div>';
-  const chosen = pickAccount(50) || pickAccount(10);
-  if (!chosen) {
-    return '<div class="paccbar paccbad"><div class="pact"><span class="plabel">الأكونت النشط</span>' +
-      '<b>كل الأكونتات خلصت النهاردة</b><span class="pbal bad">مفيش أكونت فاضل فيه كريدت</span></div>' +
-      '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div>';
-  }
-  P.active = chosen.alias;
-  const m = ageMin(chosen);
-  return '<div class="paccbar"><div class="pact"><span class="plabel">الأكونت النشط (اتختار لوحده)</span>' +
-    '<b>' + esc(chosen.alias) + '</b><span class="pbal ok">' + leftOf(chosen) + ' كريدت</span>' +
-    '<span class="pwhy ' + (m > FRESH_MIN ? 'old' : '') + '">مقروء ' + ageText(m) + (m > FRESH_MIN ? ' · قديم' : '') + '</span>' +
-    '<button id="pMarkZero" class="btn-ghost pZero" data-alias="' + esc(chosen.alias) + '">Flow قال نفدت؟</button></div></div>';
+  if (!P.accounts.length) return '<div class="paccbar"><div class="pact"><span class="plabel">الأرصدة</span><b>مفيش أرصدة متاحة — دوس «تحديث»</b></div></div>';
+  const rows = P.accounts.map(a => {
+    const m = ageMin(a), stale = m > FRESH_MIN;
+    return '<span class="pbal ' + (stale ? 'bad' : 'ok') + '">' + esc(a.alias) + ' ' + leftOf(a) + ' · ' + ageText(m) + (stale ? ' · قديم' : '') + '</span>';
+  }).join('');
+  return '<div class="paccbar"><div class="pact"><span class="plabel">أرصدة الأكونتات — معلومات للقراءة بس</span>' + rows + '</div></div>';
 }
 
 function nextLocked(n) {
@@ -461,13 +442,7 @@ function sceneChecks(s) {
     { ok: match, label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? '' : 'النص اللي في الصندوق مختلف عن المستخرج' },
     { ok: match, label: 'صورة الستوري بورد مرفقة كمرجع', hint: match ? '' : 'بتتحسب من برومت الستوري بورد' },
     { ok: sheetOk(), label: 'كاركتر الشيت الثابت موجود' },
-    { ok: true, label: 'الجودة 360 · رأسي · مشهد واحد' },
-    (function () {
-      const a = P.accounts.find(x => x.alias === P.active);
-      const okA = !!(a && leftOf(a) >= 10 && !isZeroToday(a));
-      const why = !a ? 'مفيش أكونت فاضل' : (leftOf(a) < 10 ? 'فاضل ' + leftOf(a) + ' بس' : '');
-      return { ok: okA, label: '١٠ كريدت متاحين' + (a ? ' على ' + a.alias + ' (' + leftOf(a) + ')' : ''), hint: why };
-    })()
+    { ok: true, label: 'الجودة 360 · رأسي · مشهد واحد' }
   ];
 }
 
@@ -542,7 +517,7 @@ function renderProduction() {
         '<button class="btn-ghost pCopy" data-scene="' + s.n + '" style="margin-bottom:8px">انسخ البرومت</button>' +
         checksHTML(chk) +
         (st.done
-          ? '<div class="pdone">✓ المشهد ده اتولّد على ' + esc(st.account || P.active || '') + ' — اتخصم ١٠ كريدت</div>'
+          ? '<div class="pdone">✓ المشهد ده خلص</div>'
           : '<button class="btn-main pGen" data-scene="' + s.n + '" ' + (allOk ? '' : 'disabled') + '>ولّد المشهد ' + s.n + '</button>') +
         '</div>';
     });
@@ -589,16 +564,6 @@ function bindProduction() {
     P.story = {};
     await saveEpisode();
     renderProduction();
-  });
-
-  $('#pMarkZero') && $('#pMarkZero').addEventListener('click', async e => {
-    const alias = e.currentTarget.dataset.alias;
-    if (!alias) return;
-    P.zero = P.zero || {};
-    P.zero[alias] = true;
-    try { await pPut([{ key: 'zero:' + alias + ':' + today(), value: { at: new Date().toISOString() } }]); } catch (err) { }
-    renderProduction();
-    showToast('علّمت ' + alias + ' صفر النهاردة — هيتنقل لأكونت تاني', 'ok');
   });
 
   const sheetImg = $('#pSheetImg');
@@ -658,29 +623,10 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    b.disabled = true; b.textContent = 'بيتأكد من الأرصدة…';
-    try {
-      const rows = await pGet('flow_public?select=alias,balance,read_at&order=alias');
-      P.accounts = rows.map(r => ({ alias: r.alias, balance: Number(r.balance || 0), read_at: r.read_at }));
-      P.readAt = rows.reduce((m, r) => (!m || (r.read_at || '') > m) ? (r.read_at || '') : m, '');
-    } catch (e) { showToast('مش قادر أتأكد من الأرصدة — جرّب تاني', 'bad'); b.disabled = false; b.textContent = 'ولّد المشهد ' + n; return; }
-    const prev = P.active;
-    const acc = pickAccount(10);
-    if (!acc) {
-      renderProduction();
-      showToast('كل الأكونتات خلصت النهاردة — مفيش أكونت فيه كريدت', 'bad');
-      return;
-    }
-    if (prev && prev !== acc.alias) (P.log = P.log || []).push({ at: new Date().toISOString(), msg: 'اتنقل من ' + prev + ' لـ ' + acc.alias + ' لأن ' + prev + ' مبقى فيه ١٠ كريدت' });
-    P.active = acc.alias;
-    const left = acc.balance - (P.spent[acc.alias] || 0);
-    P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
-    s.account = acc.alias; s.done = true;
-    P.confirmed = P.confirmed || {}; P.confirmed[acc.alias] = new Date().toISOString();
-    try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias], at: P.confirmed[acc.alias] } }]); } catch (e) { }
+    s.done = true; s.done_at = new Date().toISOString();
     await saveEpisode();
     renderProduction();
-    showToast('المشهد ' + n + ' اتولّد على ' + acc.alias + ' — اتخصم ١٠، فاضل ' + (left - 10) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
+    showToast('المشهد ' + n + ' خلص — المشهد ' + (n + 1) + ' اتفتح', 'ok');
   }));
 
 }
@@ -705,7 +651,6 @@ function refreshScene(n) {
 (async function productionBoot() {
   await loadAccounts();
   await loadSheet();
-  await loadZero();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
   renderProduction();
