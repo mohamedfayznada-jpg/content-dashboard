@@ -473,11 +473,22 @@ function ageText(m) {
   return 'من ' + Math.round(m / 1440) + ' يوم';
 }
 function isFresh(a) { return ageMin(a) <= FRESH_MIN; }
+const LAST_KEY = 'mf_prod_last';
+function saveLast() {
+  const v = { series: P.series, ep: P.ep, at: new Date().toISOString() };
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(v)); } catch (e) { }
+  try { pPut([{ key: 'production:last', value: v }]).catch(function () { }); } catch (e) { }
+}
+function readLastLocal() {
+  try { const v = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); return (v && v.series) ? v : null; } catch (e) { return null; }
+}
 function leftOf(a) { return a.balance - (P.spent[a.alias] || 0); }
 function activeBar() {
   const a = bestAccount();
   if (!a) return '<div class="paccbar"><div class="pact"><b>الأكونت: — مفيش أرصدة متاحة</b></div></div>';
+  const stale = !isFresh(a);
   return '<div class="paccbar"><div class="pact"><b>الأكونت: ' + esc(a.alias) + ' — ' + leftOf(a) + ' كريدت</b>' +
+    '<small class="' + (stale ? 'pold' : '') + '">' + (stale ? 'قراءة قديمة · ' : 'مقروء ') + ageText(ageMin(a)) + '</small>' +
     '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div></div>';
 }
 
@@ -748,11 +759,11 @@ function bindProduction() {
   }
   $('#pSeries') && $('#pSeries').addEventListener('change', async e => {
     P.series = e.target.value; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); await loadMedia(); renderProduction();
+    await loadEpisode(); await loadMedia(); saveLast(); renderProduction();
   });
   $('#pEp') && $('#pEp').addEventListener('change', async e => {
     P.ep = Number(e.target.value) || 1; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); await loadMedia(); renderProduction();
+    await loadEpisode(); await loadMedia(); saveLast(); renderProduction();
   });
 
   $('#pNewProj') && $('#pNewProj').addEventListener('click', async () => {
@@ -760,6 +771,7 @@ function bindProduction() {
     P.ep = (Number(P.ep) || 1) + 1;
     try { await saveEpisode(); } catch (e) { }
     await loadMedia();
+    saveLast();
     renderProduction();
     const raw = $('#pRaw'); if (raw) { raw.value = ''; raw.focus(); raw.scrollIntoView({ block: 'center' }); }
     showToast('مشروع جديد — حلقة ' + P.ep + '. الصق رسالة الحلقة وابدأ', 'ok');
@@ -937,12 +949,27 @@ function refreshScene(n) {
 (async function productionBoot() {
   await loadAccounts();
   await loadSheet();
-  await loadMedia();
+  let restored = readLastLocal();
+  if (!restored) {
+    try {
+      const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('production:last'));
+      if (r.length) { const v = r[0].value || {}; if (v.series) restored = { series: v.series, ep: v.ep || 1 }; }
+    } catch (e) { }
+  }
+  if (restored) { P.series = restored.series; P.ep = Number(restored.ep) || 1; }
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
+  await loadMedia();
   await loadEpisode();
-  const latest = await latestEpWithMedia(P.series || 'x');
-  if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); await loadMedia(); }
+  if (!restored) {
+    const latest = await latestEpWithMedia(P.series || 'x');
+    if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); await loadMedia(); }
+  }
   renderProduction();
+  /* الأرصدة: تحديث تلقائي كل ٣٠ دقيقة على صفحة الإنتاج كمان */
+  setInterval(async function () {
+    if (document.body.dataset.page !== 'production' || document.hidden) return;
+    try { await loadAccounts(); renderProduction(); } catch (e) { }
+  }, 30 * 60 * 1000);
 })();
 
 window.renderProduction = renderProduction;

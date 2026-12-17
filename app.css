@@ -343,3 +343,22 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .dlcaph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#F7F3EA;border-bottom:1px solid #E3DCCB}
 .dlcaph b{font-size:13px;color:#151518}
 .dlcapb{padding:10px;font-size:13px;line-height:1.8;color:#151518;white-space:pre-wrap;unicode-bidi:plaintext;max-height:340px;overflow:auto}
+
+/* ===== قائمة الجنب بدل الشريط السفلي ===== */
+.nav{display:none!important}
+.app{padding-bottom:26px}
+.ico.burger{border:0;background:#fff;cursor:pointer;font-size:17px;line-height:1;color:#151518;font-family:inherit}
+.drawer{position:fixed;top:0;right:0;height:100%;width:252px;max-width:82vw;background:#fff;border-left:1px solid #D6CEBC;
+  transform:translateX(105%);transition:transform .22s ease;z-index:60;padding:16px 12px 26px;overflow-y:auto;box-shadow:-12px 0 30px rgba(28,28,30,.10)}
+.drawer.open{transform:translateX(0)}
+.ovl{position:fixed;inset:0;background:rgba(20,20,22,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:55}
+.ovl.on{opacity:1;pointer-events:auto}
+.dhead{padding:4px 8px 12px;border-bottom:1px solid #EFEAE1;margin-bottom:8px}
+.dhead b{display:block;font-size:15px;color:#151518}
+.dhead small{display:block;font-size:11px;color:#55545A;margin-top:2px}
+.drawer a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:12px;color:#151518;text-decoration:none;font-size:14px;font-weight:600}
+.drawer a i{font-style:normal;font-size:17px;color:#8A8579;width:22px;text-align:center}
+.drawer a.on{background:#F7F3EA}
+.drawer a.on i{color:#C9A23F}
+.pact small{font-size:10.5px;color:#55545A;display:block;margin-top:2px}
+.pact small.pold{color:#C0392B;font-weight:700}

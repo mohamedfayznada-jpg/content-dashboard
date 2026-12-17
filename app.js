@@ -38,16 +38,24 @@ const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
 function navHTML(cur){
-  return '<nav class="nav">'+NAV.map(([k,l,i])=>{
+  const links=NAV.map(([k,l,i])=>{
     const href=k==='home'?'./home.html':k==='company'?'./company.html':'./'+k+'.html';
-    return '<a href="'+href+'" class="'+(k===cur?'on':'')+'"><i>'+i+'</i>'+l+'</a>';
-  }).join('')+'</nav>';
+    return '<a href="'+href+'" class="'+(k===cur?'on':'')+'"><i>'+i+'</i><span>'+l+'</span></a>';
+  }).join('');
+  return '<div class="ovl" id="dlOvl"></div><aside class="drawer" id="dlDrawer">'+
+    '<div class="dhead"><b>محمد فايز</b><small>لوحة المهام</small></div>'+links+'</aside>';
 }
+function openDrawer(){const d=document.getElementById('dlDrawer'),o=document.getElementById('dlOvl');if(d)d.classList.add('open');if(o)o.classList.add('on');}
+function closeDrawer(){const d=document.getElementById('dlDrawer'),o=document.getElementById('dlOvl');if(d)d.classList.remove('open');if(o)o.classList.remove('on');}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#burger')){ e.preventDefault(); openDrawer(); }
+  else if(e.target.closest('#dlOvl')||e.target.closest('#dlDrawer a')){ closeDrawer(); }
+});
 function topHTML(){
   return '<header class="top"><div class="me">'+
     '<span class="ava"><img src="./portrait.jpg" alt="محمد فايز"></span>'+
     '<div class="who"><h1>محمد فايز</h1><p>مدير إنتاج وصانع محتوى</p></div>'+
-    '<span class="ico">⌕</span><span class="ico">◔</span></div>'+
+    '<button class="ico burger" id="burger" type="button" aria-label="القائمة">☰</button></div>'+
     '<div class="datebar"><span class="dot"></span><span id="today">—</span></div>'+
     '<div class="updline">آخر تحديث للجدول: <b id="upd">—</b></div></header>';
 }
@@ -58,7 +66,7 @@ function viewLine(vv){return vv&&vv.views!=null?(ar(vv.views)+' مشاهدة · 
 async function boot(){
   document.body.insertAdjacentHTML('afterbegin','<div class="app">'+topHTML()+'<div id="page"></div></div>');
   document.body.insertAdjacentHTML('beforeend',navHTML(document.body.dataset.page));
-  fetch('./company.html',{method:'GET'}).then(r=>{if(!r.ok)$$('.nav a[href="./company.html"]').forEach(a=>a.remove());}).catch(()=>{});
+  fetch('./company.html',{method:'GET'}).then(r=>{if(!r.ok)$$('#dlDrawer a[href="./company.html"]').forEach(a=>a.remove());}).catch(()=>{});
   try{
     const [m,v,mt,c,f]=await Promise.all([
       fetch('./matrix.json?x='+Date.now()).then(r=>r.json()),
