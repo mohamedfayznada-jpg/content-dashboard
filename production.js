@@ -443,8 +443,9 @@ function activeBar() {
 function nextLocked(n) {
   if (n <= 1) return null;
   const prev = P.scenes.find(x => x.n === n - 1);
-  if (!prev || !prev.done) return 'لسه المشهد ' + (n - 1) + ' ما اتأكدش — متقفول لحد ما تدوس «أكّد التوليد» عليه.';
-  return null;
+  const prevVideo = loaded(mediaUrl('video', n - 1));
+  if (prevVideo || (prev && prev.done)) return null;
+  return 'لسه المشهد ' + (n - 1) + ' ما اتأكدش — مستني فيديوه أو تأكيد التوليد.';
 }
 
 function creditLine() {
@@ -522,7 +523,7 @@ function sceneChecks(s) {
 }
 function scenePct(s) {
   const c = sceneChecks(s);
-  const pts = [30, 15, 15, 40];
+  const pts = [30, 15, 15, 25, 15];
   let v = 0;
   c.forEach((x, i) => { if (x.state === 'ok') v += pts[i]; else if (x.state === 'wait' && i > 0) v += 0; });
   return v;
