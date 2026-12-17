@@ -573,7 +573,7 @@ async function loadData(){
     sbGet('app_settings?select=key,value')
   ]);
   const val=(i)=>res[i].status==='fulfilled'?(res[i].value||[]):[];
-  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=dedupeFlow(val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null}))); out.settings=val(5);
+  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null})); out.settings=val(5);
   if(res.slice(0,4).every(r=>r.status==='rejected')) out.error='تعذّر قراءة قاعدة البيانات: '+((res[0].reason&&res[0].reason.message)||'fetch failed');
   bar(42);
   const res2=await Promise.allSettled([
@@ -592,18 +592,25 @@ async function loadData(){
 /* ---------- الموديل ---------- */
 const ST_AR={done:'خلّص',pending:'شغال عليه',scheduled:'مستني مراجعة',blocked:'متعطل'};
 function taskScore(t){ return t.status==='blocked'?3:t.status==='scheduled'?2:t.status==='pending'?1:0; }
-function dedupeFlow(rows){
-  // flow_public بيرجّع صف لكل قراءة؛ لو نفس الإيميل اتكرر الـview بيضيف رقم في آخر الـalias.
-  // القاعدة: لو فيه alias = alias تاني + أرقام في آخره، يبقى نفس الحساب — ناخد الأحدث reading_at.
-  const keep=rows.filter(r=>{
-    const a=String(r.email||'');
-    const base=a.replace(/[0-9]+$/,'');
-    if(base===a) return true;                 // مفيش نسخة أساسية موجودة؟ نكمّل ونفحص تحت
-    const twin=rows.find(x=>String(x.email||'')===base);
-    if(!twin) return true;                    // مفيش نسخة مطابقة بالاسم الأساسي — حساب مستقل
-    return new Date(r.reading_at||0) > new Date(twin.reading_at||0);
-  });
-  return keep;
+function levDist(a,b){
+  a=String(a||''); b=String(b||''); const m=a.length,n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev=new Array(n+1); for(let j=0;j<=n;j++) prev[j]=j;
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++){
+    cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } prev=cur; }
+  return prev[n];
+}
+function aliasTwin(list,a){
+  a=String(a||''); let best=null,bd=99;
+  (list||[]).forEach(b=>{ b=String(b||''); if(!b||b===a) return;
+    const d=levDist(a,b); if(d<bd){bd=d;best=b;} });
+  return bd<=1?best:null;
+}
+function aliasDiff(a,b){ // [start,end) of the chars in a that differ from b
+  a=String(a||''); b=String(b||'');
+  let p=0; while(p<a.length&&p<b.length&&a[p]===b[p]) p++;
+  let s=0; while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s]) s++;
+  return [p,a.length-s];
 }
 function daysTo(iso){
   if(!iso) return null;
@@ -855,7 +862,14 @@ function renderPerson(p,u){
     flow.forEach(f=>{
       const d=f.days;
       const ren=d===null?'—':(d<0?'متأخر '+Math.abs(Math.round(d))+' ي':(d<1?'باقي '+Math.round(d*24)+' ساعة':'باقي '+Math.round(d)+' يوم'));
-      h+='<div class="flowrow '+(f.balance<=0?'low':'')+'"><span class="em">'+esc(f.email)+'</span>'
+      const _tw=aliasTwin(flow.map(x=>x.email),f.email);
+      let _nm=esc(f.email);
+      if(_tw && String(f.email||'').length>String(_tw).length){
+        const _d=aliasDiff(String(f.email),String(_tw));
+        const _add=String(f.email).slice(_d[0],_d[1]);
+        if(_add) _nm+='<b style="color:#B8860B;font-size:.8em"> +'+esc(_add)+'</b>';
+      }
+      h+='<div class="flowrow '+(f.balance<=0?'low':'')+'"><span class="em">'+_nm+'</span>'
         +'<span class="bal" style="color:'+(f.balance<=0?'var(--bad)':'var(--ok)')+'">'+f.balance+'</span>'
         +'<span class="ren">'+ren+'</span></div>';
     });
@@ -1847,6 +1861,7 @@ function buildAccountsRoom(r){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t, cx=r.cx;
   const flowU=(APP.model&&APP.model.specials||[]).find(x=>x.id==='flow');
   const rows=(flowU&&flowU.flow)||[];
+  const ALIASES=rows.map(r=>String(r.email||''));
   desk(cx,Z(1.9),0x5AC8FA,0); chair(cx,Z(0.95),Math.PI,0x3E5A66);
   addSign('مدير الأرصدة',0x5AC8FA,cx,1.56,Z(1.9)-0.02,0,1.2);
   const cols=[cx-2.55,cx-0.85,cx+0.85,cx+2.55];
@@ -1873,24 +1888,38 @@ function buildAccountsRoom(r){
     if(!LITE) plant(x+0.62,z+s*0.1,0.7);
   });
   const bz=r.north?r.z0+0.16:r.z1-0.16;
-  texPanel(3.4,1.32,(g,w,h)=>{
+  texPanel(3.05,1.28,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#5AC8FA'; g.fillRect(0,0,w,10);
-    g.fillStyle='#F4F1EA'; g.font='600 37px "Lemonada", system-ui'; g.textAlign='right';
-    g.fillText('أرصدة Flow — '+rows.length+' أكونت',w-26,58);
-    const n=Math.max(1,rows.length), step=Math.round((h-120)/n);
+    g.fillStyle='#F4F1EA'; g.font='600 31px "Lemonada", system-ui'; g.textAlign='right';
+    g.fillText('أرصدة Flow',w-28,42);
+    g.font='700 24px "Lemonada", system-ui'; g.textAlign='left';
+    const cnt=rows.length+' أكونت', cw=g.measureText(cnt).width;
+    g.fillStyle='rgba(90,200,250,.18)'; g.fillRect(24,16,cw+22,34);
+    g.fillStyle='#5AC8FA'; g.fillText(cnt,34,42);
+    const n=Math.max(1,rows.length), step=Math.round((h-150)/n);
     rows.forEach((f,i)=>{
-      const y=70+i*step;
+      const y=104+i*step;
       const bal=Number(f.balance||0), low=bal<=0;
       const handle=String(f.email||'').split('@')[0].slice(0,17);
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
       g.fillStyle=low?'#F2555A':'#5AC8FA'; g.fillRect(w-26,y,6,step-8);
-      g.fillStyle='#E8E8F0'; g.font='500 26px "Lemonada", system-ui'; g.textAlign='right';
+      g.fillStyle='#E8E8F0'; g.font='500 24px "Lemonada", system-ui'; g.textAlign='right';
       g.fillText(handle,w-46,y+step-22);
-      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
+      const tw=aliasTwin(ALIASES,handle);
+      if(tw && handle.length>tw.length){
+        const dd=aliasDiff(handle,tw), add=handle.slice(dd[0],dd[1]);
+        if(add){ const wA=g.measureText(handle).width;
+          g.save(); g.font='700 19px "Lemonada", system-ui'; g.textAlign='right';
+          const bw=g.measureText('+'+add).width+14;
+          g.fillStyle='rgba(245,197,66,.22)';
+          g.fillRect(w-46-wA-14-bw,y+step-40,bw,30);
+          g.fillStyle='#F5C542'; g.fillText('+'+add,w-46-wA-20,y+step-22); g.restore();
+        } }
+      g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 24px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
-  },cx,1.80,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
+  },cx,1.78,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
 
 /* ---------- غرفة HR ---------- */
@@ -3225,8 +3254,9 @@ function focusRoom(id){
   const portrait=window.innerWidth/window.innerHeight<0.85;
   // نقف جوّه المكتب ونبص على لوحة الحالة اللي على الحيطة الخلفية
   const isAcc=id==='accounts';
-  const tx=r.cx, tz=Z(Math.max(3.2, r.d-1.1)), ty=isAcc?1.80:1.42;
-  const camX=r.cx+(portrait?0.2:0.95), camZ=Z(isAcc?Math.min(2.2, r.d*0.30):Math.min(3.6, r.d*0.46)), camY=isAcc?1.85:(portrait?1.8:1.9);
+  const bt=Math.max(3.2, r.d-1.1);
+  const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
+  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-3.05):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.62:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
