@@ -463,6 +463,7 @@ function cairoDayKey(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,yea
 function fmtDay(k){ if(!k)return'—'; const p=k.split('-'); return AR_D.format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12))); }
 function fmtStamp(v){ if(!v)return'—'; const d=new Date(v); return isNaN(d)?'—':AR_DT.format(d); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function deptLabel(d){ const v=String(d==null?'':d).replace(/^قسم\s+/,'').trim(); if(!v) return ''; const ok=(typeof DEPTS!=='undefined'?DEPTS:[]).some(x=>String(x.name||'').replace(/^قسم\s+/,'').trim()===v||x.short===v); return ok?v:'غير محدد'; }
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
 
 /* ---------- خط الإنتاج ---------- */
@@ -822,7 +823,7 @@ function renderPerson(p,u){
     else if(!hires.length) h+='<div class="empty2">الجدول موجود ومفيهوش تعيينات لسه</div>';
     else hires.forEach(x=>{
       h+='<div class="hirerow"><span class="nm">'+esc(x.name||'—')+'</span>'
-        +'<span class="vd">'+esc(x.vendor||'')+' · '+esc(x.role||'')+' · '+esc(x.department||'')+'</span>'
+        +'<span class="vd">'+esc(x.vendor||'')+' · '+esc(x.role||'')+' · '+esc(deptLabel(x.department))+'</span>'
         +'<span class="vd" style="color:var(--accent)">'+esc(x.status||'')+'</span></div>';
     });
     h+='</div>';
@@ -1867,7 +1868,7 @@ function buildHRRoom(r){
       g.fillStyle='#EDEDF4'; g.font='500 26px "Reem Kufi", system-ui'; g.textAlign='right';
       g.fillText(String(x.name||'').slice(0,22),w-40,y+step-14);
       g.fillStyle='#9A9AAC'; g.font='400 22px "Reem Kufi", system-ui'; g.textAlign='left';
-      g.fillText(String(x.department||'').slice(0,18),26,y+step-14);
+      g.fillText(deptLabel(x.department).slice(0,18),26,y+step-14);
     });
   },cx+0.1,1.45,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
