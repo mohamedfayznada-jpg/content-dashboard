@@ -14,7 +14,8 @@ function sbLoadSession(){
     if(!raw) return null;
     const s = JSON.parse(raw);
     if(!s.access_token) return null;
-    if(s.expires_at && Date.now() > s.expires_at - 60000) return null;
+    if(s.expires_at && Date.now() > s.expires_at - 60000){ SB.session = null; return null; }
+    SB.session = s;
     return s;
   } catch(e){ return null; }
 }
