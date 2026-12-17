@@ -213,7 +213,7 @@ function realState(t){
   if(st==='scheduled') return {k:'scheduled', label:'مجدولة', sub:'هتنزل '+(c.scheduled_label||hm(c.scheduled_at)), color:'#E3B02A'};
   if(st==='failed'||st==='blocked') return {k:'failed', label:'واقفة', sub:c.blocker||'السبب مش مكتوب', color:'#E0574F'};
   if(c.scheduled_at||c.scheduled_label||c.url||c.blocker) return {k:'pending', label:'لسه', sub:c.blocker||(c.scheduled_label?('معاد '+c.scheduled_label):'لسه ما اتنشرتش'), color:'#8A8A90'};
-  return {k:'nodata', label:'لسه مفيش بيانات', sub:'الحالة متسجلة من غير تفاصيل', color:'#B7C1CE'};
+  return {k:'pending', label:'لسه', sub:'مسجّلة النهاردة — مفيش تفاصيل لسه', color:'#8A8A90'};
 }
 function taskRow(t){
   const r=realState(t);
