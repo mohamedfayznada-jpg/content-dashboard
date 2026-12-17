@@ -531,11 +531,11 @@ async function loadData(){
     sbGet('tasks?select=id,account_id,title,type,position,active&order=position.asc'),
     sbGet('task_cells?select=task_id,day,status,blocker,url,scheduled_at,done_at,updated_at&order=day.desc&limit=3000'),
     sbGet('views?select=task_id,platform,views,url,fetched_at&order=fetched_at.desc&limit=800'),
-    sbGet('flow_balances?select=email,balance,next_renewal,reading_at&order=balance.asc'),
+    sbGet('flow_public?select=alias,balance,read_at&order=balance.asc'),
     sbGet('app_settings?select=key,value')
   ]);
   const val=(i)=>res[i].status==='fulfilled'?(res[i].value||[]):[];
-  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=val(4); out.settings=val(5);
+  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null})); out.settings=val(5);
   if(res.slice(0,4).every(r=>r.status==='rejected')) out.error='تعذّر قراءة قاعدة البيانات: '+((res[0].reason&&res[0].reason.message)||'fetch failed');
   bar(42);
   const res2=await Promise.allSettled([
@@ -2921,7 +2921,7 @@ function openAccountPanel(st){
 }
 
 /* ================= v46: خط الإنتاج + HR + التقارير والتارجت =================
-   كل الأرقام هنا من Supabase الحقيقي (tasks / task_cells / views / flow_balances / hires / app_settings)
+   كل الأرقام هنا من Supabase الحقيقي (tasks / task_cells / views / flow_public / hires / app_settings)
    وأي حقل مش موجود في الداتا بيتكتب «مش مسجّل» بدل ما نتألفه. ================= */
 const FLOW_UNIT_PER_SCENE=10; // تقديري: مشهد ١٠ ثواني ≈ ١٠ وحدات (من قراءات أرصدة Flow)
 function pctOf(a,b){ return b?Math.round(a/b*100):0; }
@@ -2967,7 +2967,7 @@ function openPipelinePanel(){
   h+=stageCard({name:'١) Flow — إنشاء',color:'#5AC8FA',n:P.flow.length,unit:'أكونت',
     state:P.flow.length?(P.low.length?'فيه أكونت فاضي':'شغّال'):'مفيش بيانات',
     bad:P.low.length>0, ok:P.flow.length>0&&!P.low.length,
-    sub:'أرصدة حقيقية من <b>flow_balances</b>. الأكونت اللي رصيده صفر مش هينتج حاجة.',
+    sub:'أرصدة حقيقية من <b>flow_public</b> (أسماء مستعارة). الأكونت اللي رصيده صفر مش هينتج حاجة.',
     list:flowLow, room:'accounts',
     lbl:'تقديري: '+P.flow.reduce((a,f)=>a+Math.floor(Number(f.balance||0)/FLOW_UNIT_PER_SCENE),0)+' مشهد متاح من إجمالي الأرصدة (١٠ وحدات/مشهد).'});
   h+=stageCard({name:'٢) مونتاج',color:'#9B7BFF',n:P.mont.length,unit:'مهمة مستنية',
@@ -3067,7 +3067,7 @@ function openReports(){
       +'<td class="num" style="color:'+(b<=0?'#C0392B':'#1C1C1E')+'">'+b+'</td>'
       +'<td class="num" style="font-size:9px">'+fmtStamp(f.next_renewal)+'</td>'
       +'<td class="num">'+Math.floor(b/FLOW_UNIT_PER_SCENE)+'</td></tr>'; }).join('')+'</table>'
-    +'<div class="hint">الرصيد والتجديد مقروءين من flow_balances. المشاهد التقديرية = الرصيد ÷ ١٠ (تقدير من قراءات الأرصدة، مش رقم رسمي من جوجل).</div>'
+    +'<div class="hint">الرصيد مقروء من flow_public (أسماء مستعارة — الجدول الأصلي مقفول للـanon). المشاهد التقديرية = الرصيد ÷ ١٠ (تقدير من قراءات الأرصدة، مش رقم رسمي من جوجل).</div>'
     :'<div class="empty2">مفيش بيانات</div>';
   h+='</div>';
   // ٦) HR
