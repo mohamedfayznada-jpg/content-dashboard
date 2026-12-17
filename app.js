@@ -146,6 +146,20 @@ function showTask(id){
     '</div></div>');
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-task]');if(el){e.preventDefault();showTask(el.getAttribute('data-task'));}}});
+function contentCard(){
+  const items=(D.content||[]).slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+  if(!items.length) return '';
+  const lbl={done:'نزلت',scheduled:'مجدولة',failed:'واقفة',pending:'لسه'};
+  const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',pending:'#8A8A90'};
+  return '<div class="sec"><h2>محتوى النهاردة</h2><span class="small">'+ar(items.length)+' عنصر · باللينك الحقيقي</span></div>'+
+    '<div class="card">'+items.map(it=>{
+      const st=it.status||'pending';
+      return '<div class="citem"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
+        '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(it.platform||'')+(st==='failed'&&it.reason?' · '+it.reason:''))+'</small></span>'+
+        (it.url?'<a class="cl" href="'+esc(it.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+esc(lbl[st]||'')+'</span>')+
+        '</div>';
+    }).join('')+'</div>';
+}
 function counts(){
   const all=D.m.accounts.flatMap(a=>a.tasks), c={done:0,scheduled:0,failed:0,pending:0,nodata:0};
   all.forEach(t=>{ const k=realState(t).k; c[k]=(c[k]||0)+1; });
@@ -254,6 +268,7 @@ function renderTasks(){
         '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
         a.tasks.map(taskRow).join('')+'</div>';
     }).join('')+
+    contentCard()+
     '<p class="hint">الحالات دي مرآة للي الوكلاء بيسجلوه في النظام · «مفيش بيانات» معناها مفيش حالة متسجلة لسه · آخر قراءة '+hm(D.m.updated_at)+'</p></div>';
 }
 
@@ -308,6 +323,10 @@ async function loadCells(){
     const rs=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=like.shot:*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rs.ok){ const rr=await rs.json(); D.shots={}; rr.forEach(x=>{D.shots[x.key.replace('shot:','')]=(x.value||{}).url||null;}); }
   }catch(e){}
+  try{
+    const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(rc.ok){ const rr=await rc.json(); D.content=rr.length?(rr[0].value||{}).items||[]:[]; }
+  }catch(e){ D.content=[]; }
   return rows.length;
 }
 function startTasksLive(){
