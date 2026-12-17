@@ -293,7 +293,7 @@ function renderToday(items){
       '<div class="card">'+groups[g].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).map(it=>{
         const st=it.status||'pending';
         return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
-          '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
+          '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
           (it.url?'<a class="cl" href="'+esc(it.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+(lbl[st]||'')+'</span>')+
           '</div>';
       }).join('')+'</div>').join('')+

@@ -300,6 +300,27 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
+async function registerContentItem() {
+  const day = today();
+  let items = [];
+  try {
+    const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent('content:' + day));
+    if (r.length) items = ((r[0].value || {}).items) || [];
+  } catch (e) { }
+  const title = 'Flow · ' + (P.series || '') + ' حلقة ' + P.ep;
+  if (items.some(x => x.key === 'flow-' + P.series + '-' + P.ep)) return;
+  items.push({
+    key: 'flow-' + (P.series || 'x') + '-' + P.ep,
+    time: new Date().toTimeString().slice(0, 5),
+    title: title,
+    platform: 'إنتاج Flow',
+    method: 'Flow',
+    status: 'pending',
+    link: 'production.html'
+  });
+  await pPut([{ key: 'content:' + day, value: { items: items, updated_at: new Date().toISOString() } }]);
+}
+
 async function latestEpWithMedia(series) {
   try {
     const r = await pGet('app_settings?select=key&key=like.media:' + encodeURIComponent(series + '-') + '*');
@@ -734,6 +755,7 @@ function bindProduction() {
     P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: s.text || '', imgs: {} }));
     P.story = {};
     await saveEpisode();
+    try { await registerContentItem(); } catch (e) { }
     renderProduction();
   });
 
