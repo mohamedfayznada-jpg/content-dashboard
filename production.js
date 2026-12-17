@@ -650,11 +650,11 @@ function bindProduction() {
   }
   $('#pSeries') && $('#pSeries').addEventListener('change', async e => {
     P.series = e.target.value; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); renderProduction();
+    await loadEpisode(); await loadMedia(); renderProduction();
   });
   $('#pEp') && $('#pEp').addEventListener('change', async e => {
     P.ep = Number(e.target.value) || 1; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); renderProduction();
+    await loadEpisode(); await loadMedia(); renderProduction();
   });
 
   $('#pParse') && $('#pParse').addEventListener('click', async () => {
@@ -832,7 +832,7 @@ function refreshScene(n) {
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
   const latest = await latestEpWithMedia(P.series || 'x');
-  if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); }
+  if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); await loadMedia(); }
   renderProduction();
 })();
 
