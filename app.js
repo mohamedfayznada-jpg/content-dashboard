@@ -412,7 +412,7 @@ function startTasksLive(){
 }
 document.addEventListener('visibilitychange',async()=>{
   if(document.hidden||document.body.dataset.page!=='tasks') return;
-  if(Date.now()-__cellsAt<5000) return;   /* لسه محمّلين من شوية — مفيش داعي لطلب تاني */
+  if(Date.now()-__cellsAt<60000) return;   /* محمّلين من أقل من دقيقة — مفيش داعي لطلب تاني */
   const y=window.scrollY;
   try{ await loadCells(); renderTasks(); window.scrollTo(0,y); }catch(e){}
 });

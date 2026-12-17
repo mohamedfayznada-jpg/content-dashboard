@@ -1,8 +1,8 @@
 /* service worker: شبكة الأول للصفحة والبيانات، وكاش احتياطي لو مفيش نت.
    أي نسخة جديدة بتاخد السيطرة فورًا وتمسح كاش النسخ القديمة. */
-const VERSION = 'cd-v77-2026-12-17';
+const VERSION = 'cd-v78-2026-12-17';
 const SHELL = [
-  './', './index.html', './app.css?v=41', './app.js?v=33', './upd.js?v=3', './production.js?v=40', './db.js?v=2',
+  './', './index.html', './app.css?v=41', './app.js?v=34', './upd.js?v=3', './production.js?v=40', './db.js?v=2',
   './fonts.css?v=1', './fonts/lemonada-bold-arabic.woff2', './fonts/lemonada-bold-latin.woff2',
   './manifest.webmanifest', './logo-gold.png', './card.jpg', './icon-192.png', './icon-512.png'
 ];
