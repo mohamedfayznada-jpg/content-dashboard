@@ -369,3 +369,5 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .pdetect.okd{background:#E8F3EE;border-color:#BFDCCB;color:#1E5C41}
 .pdetect.badd{background:#FDECEA;border-color:#F0C3BE;color:#8E2A22}
 .pdetect small{color:#55545A;font-weight:400}
+.pneed.work{background:#EAF2FD;border-color:#C3D6F0;color:#1E3F66}
+.pneed.bad{background:#FDECEA;border-color:#F0C3BE;color:#8E2A22}

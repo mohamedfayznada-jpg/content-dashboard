@@ -375,6 +375,30 @@ async function loadMedia() {
   } catch (e) { }
 }
 
+async function loadJob() {
+  P.job = null;
+  try {
+    const k = 'flowjob:' + (P.series || 'x') + '-' + P.ep;
+    const r = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent(k));
+    if (r.length) P.job = r[0].value || null;
+  } catch (e) { }
+}
+function jobFor(stage) {
+  const j = P.job || null;
+  if (!j) return null;
+  if (j.stage && stage && j.stage !== stage) return null;   /* الحالة المسجلة لمرحلة تانية → دي لسه ما بدأتش */
+  return j;
+}
+function stageText(stage) {
+  const j = jobFor(stage);
+  if (!j) return { txt: 'في الطابور', sub: 'الوكيل هيبدأ لوحده' };
+  const m = j.updated_at ? Math.round((Date.now() - new Date(j.updated_at)) / 60000) : null;
+  if (j.state === 'working') return { txt: 'شغال عليها الوكيل', sub: m != null ? 'آخر تحديث ' + ageText(m) : '' };
+  if (j.state === 'stopped') return { txt: 'واقفة', sub: 'السبب: ' + (j.reason || 'مش مكتوب') };
+  if (j.state === 'done') return { txt: 'خلصت', sub: '' };
+  return { txt: 'في الطابور', sub: 'الوكيل هيبدأ لوحده' };
+}
+
 async function loadSheet() {
   try {
     const r = await pGet('app_settings?select=key,value&key=eq.character_sheet');
@@ -531,11 +555,11 @@ function pipelineStages() {
     { k: 'msg', label: 'استقبال رسالة الحلقة', ok: !!(P.parsed && P.parsed.raw), part: '' },
     { k: 'parse', label: 'تحليل وتقسيم البرومبتات', ok: !!(P.parsed && (P.parsed.scenes || []).length === 5), part: P.parsed ? ((P.parsed.scenes || []).length + '/5') : '' },
     { k: 'acc', label: 'أكونت عليه رصيد', ok: creditState().ok, part: creditState().acc ? creditState().acc.alias : '' },
-    { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '', who: 'user', need: 'ولّد صورة الستوري بورد في Flow والصق رابطها في قسم ١) الستوري بورد' },
-    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5', who: 'user', need: 'ولّد فيديو كل مشهد في Flow — الأبلكيشن مش بيولّد' },
-    { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '', who: 'user', need: 'اعمل المونتاج في Flow وحط final-' + (P.series || 'x') + '-' + P.ep + '.mp4 في التخزين' },
-    { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '', who: 'user', need: 'ولّد صورة الغلاف في Flow' },
-    { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '', who: 'user', need: 'نزّل الفيديو والغلاف' }
+    { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '', who: 'agent' },
+    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5', who: 'agent' },
+    { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '', who: 'agent' },
+    { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '', who: 'agent' },
+    { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '', who: 'agent' }
   ];
 }
 function pipelineBar() {
@@ -544,10 +568,17 @@ function pipelineBar() {
   const html = st.map((s, i) => {
     const state = s.ok ? 'ok' : (cur && cur.k === s.k ? 'now' : 'wait');
     const icon = s.ok ? '✓' : (state === 'now' ? '●' : '○');
-    const txt = s.ok ? 'خلصت' : (state === 'now' ? (s.who === 'user' ? 'مستنية منك' : 'شغالة دلوقتي') : 'مستنية');
+    let txt;
+    if (s.ok) txt = 'خلصت';
+    else if (state === 'now') { const st = stageText(s.k); txt = st.txt + (st.sub ? ' · ' + st.sub : ''); }
+    else txt = 'في الطابور';
     return '<div class="pstg ' + state + '"><span class="pi">' + icon + '</span><span class="pl">' + esc(s.label) + (s.part ? ' <small>(' + esc(s.part) + ')</small>' : '') + '</span><span class="ps">' + txt + '</span></div>';
   }).join('');
-  const head = !cur ? 'كل المراحل خلصت' : (cur.who === 'user' ? 'مستني منك: ' + esc(cur.need) : 'المرحلة الحالية: ' + esc(cur.label));
+  let head = 'كل المراحل خلصت';
+  if (cur) {
+    const st = stageText(cur.k);
+    head = (st.txt === 'واقفة' ? 'واقفة — ' + esc(st.sub.replace(/^السبب: /, 'السبب: ')) : st.txt + (st.sub ? ' · ' + esc(st.sub) : '')) + ' — ' + esc(cur.label);
+  }
   return '<div class="sec"><h2>خط الإنتاج</h2><span class="small">' + head + '</span></div><div class="card ppipe">' + html + '</div>';
 }
 
@@ -628,7 +659,7 @@ function sceneChecks(s) {
     { state: match ? 'ok' : 'bad', label: 'البرومت مطابق نصًا للمشهد ' + s.n, hint: match ? 'اتقارن حرف بحرف' : 'النص اللي في الصندوق مختلف عن المستخرج' },
     { state: loaded(sh) ? 'ok' : (sh ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(sh) ? '' : (sh ? 'بيتحقق…' : 'مفيش شيت') },
     { state: loaded(sb) ? 'ok' : 'bad', label: 'صورة الستوري بورد متحمّلة', hint: loaded(sb) ? '' : (sb ? ((P.loadErr && P.loadErr[sb]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي') },
-    { state: loaded(vd) ? 'ok' : 'wait', gate: false, label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : 'مستني الفيديو من Flow') },
+    { state: loaded(vd) ? 'ok' : 'wait', gate: false, label: 'فيديو المشهد اتعرض', hint: loaded(vd) ? '' : (vd ? 'بيتحقق…' : stageText('scenes').txt + (stageText('scenes').sub ? ' · ' + stageText('scenes').sub : '')) },
     { state: creditState().ok ? 'ok' : 'bad', label: 'الرصيد يكفي (١٠ كريدت)', hint: creditState().why }
   ];
 }
@@ -690,7 +721,12 @@ function renderProduction() {
         { state: loaded(shUrl) ? 'ok' : (shUrl ? 'wait' : 'bad'), label: 'كاركتر الشيت محمّل فعلًا', hint: loaded(shUrl) ? '' : 'بيتحقق…' },
         { state: loaded(sbUrl) ? 'ok' : 'bad', label: 'صورة الستوري بورد ظاهرة', hint: loaded(sbUrl) ? '' : (sbUrl ? ((P.loadErr && P.loadErr[sbUrl]) || 'بتتحمّل…') : 'مفيش صورة مسجلة للحلقة دي — لازم حد يحط رابطها') }
       ]) +
-      (sbUrl ? '' : '<div class="pneed">مستني منك: ولّد صورة الستوري بورد في Flow، وبعدين افتح «للمشرف: رابط صورة الستوري بورد» تحت والصق الرابط — أو حط الملف في التخزين باسم <bdi dir="ltr">storyboard-' + esc((P.series || 'x') + '-' + P.ep) + '.jpg</bdi> وهيلقطه لوحده.</div>') +
+      (sbUrl ? '' : (function () {
+        const st = stageText('story');
+        const cls = st.txt === 'واقفة' ? 'pneed bad' : (st.txt === 'شغال عليها الوكيل' ? 'pneed work' : 'pneed');
+        return '<div class="' + cls + '">' + esc(st.txt) + (st.sub ? ' — ' + esc(st.sub) : '') +
+          '<br><small>صورة الستوري بورد بتتعمل في Flow ومش محتاجة منك حاجة. لو حبيت تحطها بإيدك: <bdi dir="ltr">storyboard-' + esc((P.series || 'x') + '-' + P.ep) + '.jpg</bdi> في التخزين، أو الصق رابطها تحت.</small></div>';
+      })()) +
       (sbUrl ? '<img class="pmedia pStoryImg" src="' + esc(sbUrl) + '" alt="ستوري بورد">' : '') +
       '<details class="pop"><summary>للمشرف: رابط صورة الستوري بورد</summary>' +
       '<input id="pSbUrl" class="popin" dir="ltr" placeholder="https://.../storyboard.jpg" value="' + esc(sbUrl) + '">' +
@@ -748,7 +784,7 @@ function renderProduction() {
       '<label class="fl">المربع اللي هيتلصق في Flow<textarea id="pCvBox" rows="8">' + esc(cvBox) + '</textarea></label>' +
       '<button class="btn-ghost" id="pCvCopy">انسخ المربع كامل</button>' +
       (cvUrl ? '<img class="pmedia" src="' + esc(cvUrl) + '" alt="غلاف">' + '<div class="prow"><a class="btn-ghost" href="' + esc(cvUrl) + '" download>تحميل الغلاف</a></div>'
-        : '<button class="btn-main" disabled>ولّد صورة الغلاف — بيتولّد في Flow</button>') +
+        : '<button class="btn-main" disabled>الغلاف — ' + esc(stageText('cover').txt) + '</button>') +
       '</div>';
 
     /* ٤ب) المونتاج */
@@ -766,7 +802,7 @@ function renderProduction() {
       (fUrl ? '<video class="pmedia" src="' + esc(fUrl) + '" controls playsinline preload="metadata"></video>' +
         '<div class="prow"><a class="btn-ghost" href="' + esc(fUrl) + '" download>تحميل</a>' +
         '<button class="btn-ghost pShare" data-url="' + esc(fUrl) + '">مشاركة</button></div>'
-        : '<button class="btn-main" disabled>المونتاج — مستني الفيديوهات</button>') +
+        : '<button class="btn-main" disabled>المونتاج — ' + esc(stageText('edit').txt) + '</button>') +
       '</div>';
 
     /* ٤ج) التسليم — بينتقل لوحده لصفحة التسليمات وللمهام */
@@ -799,11 +835,11 @@ function bindProduction() {
   }
   $('#pSeries') && $('#pSeries').addEventListener('change', async e => {
     P.series = e.target.value; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); await loadMedia(); saveLast(); renderProduction();
+    await loadEpisode(); await loadMedia(); await loadJob(); saveLast(); renderProduction();
   });
   $('#pEp') && $('#pEp').addEventListener('change', async e => {
     P.ep = Number(e.target.value) || 1; P.parsed = null; P.scenes = []; P.story = {};
-    await loadEpisode(); await loadMedia(); saveLast(); renderProduction();
+    await loadEpisode(); await loadMedia(); await loadJob(); saveLast(); renderProduction();
   });
 
   $('#pNewProj') && $('#pNewProj').addEventListener('click', async () => {
@@ -1008,6 +1044,7 @@ function refreshScene(n) {
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadMedia();
   await loadEpisode();
+  await loadJob();
   if (!restored) {
     const latest = await latestEpWithMedia(P.series || 'x');
     if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); await loadMedia(); }
