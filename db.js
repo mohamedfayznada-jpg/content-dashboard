@@ -67,7 +67,7 @@ async function sbSnapshot(day){
     sbRest('task_cells?select=*&day=eq.' + day),
     sbRest('views?select=*&order=fetched_at.desc'),
     sbRest('comments?select=*&order=created_at.desc&limit=200'),
-    sbRest('flow_balances?select=*&order=id.asc'),
+    sbRest('flow_public?select=alias,balance,read_at&order=alias'),
     sbRest('app_settings?select=*'),
   ]);
   const cellBy = {};
@@ -96,10 +96,10 @@ async function sbSnapshot(day){
     views: { items: viewBy, checked_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     comments: { items: (comments||[]).map(c=>({task_id:c.task_id, task_title:c.task_title, text:c.body, at:c.created_at, author:c.author, status:'read'})) },
     flow: {
-      updated_at: (flow&&flow[0]&&flow[0].reading_at) || null,
-      total: flowTotal ? flowTotal.value.total : (flow||[]).reduce((s,a)=>s+Number(a.balance||0),0),
-      note: flowTotal ? flowTotal.value.note : null,
-      accounts: (flow||[]).map(a=>({email:a.email, balance:Number(a.balance), next_renewal:a.next_renewal, reading_at:a.reading_at})),
+      updated_at: ((flow||[]).map(a=>a.read_at).filter(Boolean).sort().pop()) || null,
+      total: (flow||[]).reduce((s,a)=>s+Number(a.balance||0),0),
+      note: null,
+      accounts: (flow||[]).map(a=>({email:a.alias, balance:Number(a.balance), next_renewal:null, reading_at:a.read_at})),
     },
   };
 }
