@@ -247,3 +247,9 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 
 .psheet{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:11px;border:1px solid #E4DCCA;background:#fff}
 .pbad2{font-size:12px;line-height:1.7;color:#8E2B20;background:#FBF1EF;border:1px solid rgba(192,57,43,.3);border-radius:11px;padding:10px 11px}
+
+@media (max-width:520px){
+  .paccbar{flex-wrap:wrap}
+  .paccbar .pact{width:100%}
+  .pactsel{width:100%;max-width:none;margin-top:6px}
+}
