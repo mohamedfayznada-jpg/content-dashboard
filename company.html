@@ -79,6 +79,7 @@ header{padding:10px 12px 8px;flex:0 0 auto;z-index:6}
 #nav button:active{background:rgba(201,162,63,.18);border-color:var(--accent)}
 #nav button.home{color:#F5C542;font-size:18px}
 @media(max-width:899px){#nav{right:8px;bottom:calc(46vh + 12px);grid-template-columns:repeat(3,40px);grid-auto-rows:40px}}
+@media(max-width:899px){body.zoom3d #nav{bottom:10px;right:8px;grid-template-columns:repeat(3,36px);grid-auto-rows:36px;opacity:.92}}
 #hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);
   background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:99px;padding:4px 10px;backdrop-filter:blur(8px);white-space:nowrap}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.92);z-index:5;
@@ -169,6 +170,13 @@ footer{flex:0 0 auto;z-index:6;padding:7px 10px calc(8px + env(safe-area-inset-b
 }
 @media(max-width:899px){.chips{display:none}}
 @media(min-width:900px){#moblist{display:none}}
+@media(max-width:899px){
+  body.zoom3d .tools{display:none}
+  body.zoom3d .kpis{display:none}
+  body.zoom3d #moblist{display:none}
+  body.zoom3d footer .chips{display:none}
+  body.zoom3d #stage{min-height:56vh}
+}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
 /* ---------- v31: mobile fit (390 / 473) ---------- */
 html{overflow-x:hidden;max-width:100%}
@@ -1915,7 +1923,7 @@ function buildAccountsRoom(r){
       g.font='600 48px "Lemonada", system-ui';
       g.fillStyle=low?'#FF8A8E':'#7FE3A8';
       g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-18);
-    },x,0.88,z+s*0.30,0);
+    },x,0.63,z+s*0.30,0);
     ACCOUNT_SEATS.push({x,z,acc:f,handle,balance:bal});
     if(!LITE) plant(x+0.62,z+s*0.1,0.7);
   });
@@ -3279,7 +3287,9 @@ function focusRoom(id){
   const isAcc=id==='accounts';
   const bt=Math.max(3.2, r.d-1.1);
   const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
-  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-3.05):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.62:(portrait?1.8:1.9);
+  const accR=3.05;
+  if(typeof camera!=='undefined' && camera && camera.fov!==42){ camera.fov=42; camera.updateProjectionMatrix(); }
+  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-accR):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.66:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
@@ -3287,10 +3297,36 @@ function focusRoom(id){
   camState.az=Math.atan2(dx,dz);
   camState.pol=Math.asin(Math.max(0.06,Math.min(0.85,(camY-0.8)/rr)));
   placeCamera();
+  try{ if(window.innerWidth<900){ document.body.classList.add('zoom3d'); setTimeout(onResize,60); if(id==='accounts') setTimeout(showAccList,120); } }catch(e){}
   closeReports();
   const pnl=document.getElementById('panel'); if(pnl) pnl.classList.remove('on');
   const sc=document.getElementById('scrim'); if(sc) sc.classList.remove('on');
 }
+/* ---------- على الموبايل: قائمة الأرصدة المقروءة فوق المشهد ---------- */
+function showAccList(){
+  let box=document.getElementById('acclist');
+  if(!box){
+    box=document.createElement('div'); box.id='acclist';
+    box.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:2147480000;direction:rtl;'
+      +'background:#fff;border:1px solid #E5E0D6;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22);'
+      +'font-family:inherit;max-height:46vh;overflow:auto;display:none';
+    document.body.appendChild(box);
+  }
+  const rows=(typeof ACCOUNT_SEATS!=='undefined'?ACCOUNT_SEATS:[]).slice()
+    .sort(function(a,b){ const A=(a.balance===null?1e9:a.balance), B=(b.balance===null?1e9:b.balance); return A-B; });
+  let h='<div style="position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid #EFEAE0;display:flex;justify-content:space-between;align-items:center">'
+    +'<b style="font-size:13px">أرصدة Flow — '+rows.length+' أكونت</b>'
+    +'<button id="accclose" style="font-family:inherit;font-size:12px;font-weight:700;background:#1C1C1E;color:#fff;border:0;border-radius:999px;padding:5px 12px">قفل</button></div>';
+  rows.forEach(function(r){
+    const low=(r.balance!==null&&r.balance<=0);
+    h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #F4F1EA;font-size:13px">'
+      +'<span style="font-weight:600;direction:ltr;unicode-bidi:plaintext">'+String(r.handle).replace(/[<>&]/g,'')+'</span>'
+      +'<span style="font-weight:700;color:'+(low?'#B3261E':'#1B7A3D')+'">'+(r.balance===null?'مفيش قراءة':(r.balance+' وحدة'))+'</span></div>';
+  });
+  box.innerHTML=h; box.style.display='block';
+  const c=document.getElementById('accclose'); if(c) c.onclick=function(){ box.style.display='none'; };
+}
+
 /* ---------- الأزرار ---------- */
 function wireNewUI(){
   const t=document.getElementById('btn-pipe'); if(t) t.onclick=openPipelinePanel;
@@ -3425,7 +3461,7 @@ function bindInput(){
       else if(k==='rotr') camState.az-=0.22;
       else if(k==='zin') camState.rTarget=clampR(camState.rTarget*0.8);
       else if(k==='zout') camState.rTarget=clampR(camState.rTarget*1.25);
-      else if(k==='home') homeView();
+      else if(k==='home'){ if(document.body.classList.contains('zoom3d')){ document.body.classList.remove('zoom3d'); setTimeout(onResize,60); } homeView(); }
     };
     navEl.addEventListener('click',e=>{ const b=e.target.closest('button[data-nav]'); if(b) act(b.dataset.nav); });
     navEl.addEventListener('touchend',e=>{ const b=e.target.closest('button[data-nav]'); if(b){ e.preventDefault(); act(b.dataset.nav); } },{passive:false});
@@ -4258,48 +4294,4 @@ if(!/[?&]debug=1/.test(location.search)){
     </div>
     <div id="today-root"></div>
   </div>
-<style id="mfnavcss">
-#mfBurger{position:fixed;top:12px;left:12px;z-index:100000;width:44px;height:44px;border-radius:50%;border:1px solid #D6CEBC;background:#fff;color:#151518;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(28,28,30,.12);font-family:inherit}
-#mfOvl{position:fixed;inset:0;background:rgba(20,20,22,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100001}
-#mfOvl.on{opacity:1;pointer-events:auto}
-#mfDrawer{position:fixed;top:0;right:0;height:100%;width:252px;max-width:82vw;background:#fff;border-left:1px solid #D6CEBC;
- transform:translateX(105%);transition:transform .22s ease;z-index:100002;padding:16px 12px 26px;overflow-y:auto;
- box-shadow:-12px 0 30px rgba(28,28,30,.10);font-family:"Lemonada",system-ui,sans-serif;direction:rtl}
-#mfDrawer.open{transform:translateX(0)}
-#mfDrawer .mfh{padding:4px 8px 12px;border-bottom:1px solid #EFEAE1;margin-bottom:8px}
-#mfDrawer .mfh b{display:block;font-size:15px;color:#151518}
-#mfDrawer .mfh small{display:block;font-size:11px;color:#55545A;margin-top:2px}
-#mfDrawer a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:12px;color:#151518;text-decoration:none;font-size:14px;font-weight:600}
-#mfDrawer a i{font-style:normal;font-size:17px;color:#8A8579;width:22px;text-align:center}
-#mfDrawer a.on{background:#F7F3EA}
-#mfDrawer a.on i{color:#C9A23F}
-</style>
-<button id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
-<div id="mfOvl"></div>
-<aside id="mfDrawer" aria-hidden="true">
-  <div class="mfh"><b>محمد فايز</b><small>لوحة المهام</small></div>
-  <a href="./home.html" data-k="home"><i>▦</i><span>الرئيسية</span></a>
-  <a href="./content.html" data-k="content"><i>▶</i><span>المحتوى</span></a>
-  <a href="./tasks.html" data-k="tasks"><i>✓</i><span>المهام</span></a>
-  <a href="./production.html" data-k="production"><i>◈</i><span>الإنتاج</span></a>
-  <a href="./deliveries.html" data-k="deliveries"><i>⤓</i><span>التسليم</span></a>
-  <a href="./accounts.html" data-k="accounts"><i>◎</i><span>الحسابات</span></a>
-  <a href="./balances.html" data-k="balances"><i>◍</i><span>الأرصدة</span></a>
-  <a href="./company.html" data-k="company"><i>▤</i><span>الشركة</span></a>
-</aside>
-<script>
-(function(){
-  var b=document.getElementById('mfBurger'),d=document.getElementById('mfDrawer'),o=document.getElementById('mfOvl');
-  if(!b||!d||!o) return;
-  function open(){ d.classList.add('open'); o.classList.add('on'); b.setAttribute('aria-expanded','true'); d.setAttribute('aria-hidden','false'); }
-  function close(){ d.classList.remove('open'); o.classList.remove('on'); b.setAttribute('aria-expanded','false'); d.setAttribute('aria-hidden','true'); }
-  b.addEventListener('click',function(e){ e.preventDefault(); d.classList.contains('open')?close():open(); });
-  o.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  var v=new URLSearchParams(location.search).get('v')||'';
-  var cur=document.body.getAttribute('data-nav')|| (location.pathname.indexOf('company')>=0?'company':v==='accounts'?'accounts':v==='flow'?'balances':v==='tasks'?'tasks':'home');
-  d.querySelectorAll('a').forEach(function(a){ if(a.getAttribute('data-k')===cur) a.classList.add('on'); });
-})();
-</script>
-
 </body></html>
