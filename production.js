@@ -733,7 +733,7 @@ function renderProduction() {
       '<button class="btn-ghost" id="pSbSave">حفظ الرابط</button></details>' +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn-ghost" id="pCopyStory">انسخ برومت الستوري بورد</button>' +
-      '<button class="btn-ghost" id="pCoverBtn" disabled>ولّد صورة الغلاف — مستني ستايل الغلاف</button></div>' +
+      '<button class="btn-ghost" id="pCoverBtn" disabled>الغلاف — ' + (parsed.cover ? 'الوكيل هيعمله' : 'مفيش قسم ستايل الغلاف في الرسالة') + '</button></div>' +
       '</div>';
 
     /* ٤) المشاهد */
