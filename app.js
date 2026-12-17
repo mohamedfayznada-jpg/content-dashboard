@@ -72,22 +72,31 @@ async function boot(){
   const page=document.body.dataset.page;
   try{
     const [m,v,mt,c]=await Promise.all([
-      fetch('./matrix.json?x='+Date.now()).then(r=>r.json()),
+      fetch('./matrix.json?x='+Date.now()).then(r=>r.json()).catch(()=>null),
       fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
       fetch('./metrics.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
       fetch('./comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]}))
     ]);
-    D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{}};
+    const partial=!m;
+    const mm=m||{date:new Date().toISOString().slice(0,10),accounts:[],updated_at:new Date().toISOString()};
+    D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
     /* أول رسم فورًا من الملفات المحلية */
     (window.__routes[page]||renderHome)();
+    if(partial) flash('مصفوفة المهام مش محمّلة — الصفحة بتعرض اللي متاح');
     /* بعدين الشبكة — الثلاثة مع بعض، مش واحد ورا التاني */
     await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000)]);
     /* إعادة الرسم للصفحات اللي أرقامها من الشبكة بس */
     if(['home','tasks','accounts','balances'].indexOf(page)>=0) (window.__routes[page]||renderHome)();
   }catch(e){
-    $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
+    /* منرميش الصفحة: لو فيه حاجة اترسمت نسيبها وننبّه، ولو مفيش نكتب رسالة واضحة */
+    const pgEl=$('#page');
+    if(pgEl&&!pgEl.innerText.trim()){
+      pgEl.innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
+    }else{
+      try{ flash('جزء من البيانات مش محمّل — الصفحة بتعرض اللي متاح'); }catch(_){}
+    }
   }
 }
 async function loadViewsTable(){
@@ -144,9 +153,18 @@ async function toggleDaily(id){
   const t=(D.m.accounts||[]).flatMap(a=>a.tasks).find(x=>x.id===id); if(!t) return;
   const next=stOf(t)==='done'?'pending':'done';
   const prev=stOf(t);
+  const prevCell=(D.cells||{})[id]?Object.assign({},D.cells[id]):null;
+  /* الشاشة بتقرا من D.cells — فلازم الحالة تتكتب هناك وإلا التحديث مش بيبان */
+  D.cells=D.cells||{};
+  D.cells[id]=Object.assign({},prevCell||{task_id:id},{
+    status:next, done_at:next==='done'?new Date().toISOString():null, updated_at:new Date().toISOString()});
   t.status=next; t.done=next==='done'; rerender();
   try{ await setCell(id,next); }
-  catch(e){ t.status=prev; t.done=prev==='done'; rerender(); flash('مش قادر أحفظ الحالة — جرّب تاني'); }
+  catch(e){
+    t.status=prev; t.done=prev==='done';
+    if(prevCell) D.cells[id]=prevCell; else delete D.cells[id];
+    rerender(); flash('مش قادر أحفظ الحالة — جرّب تاني');
+  }
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-task]');
@@ -267,6 +285,7 @@ function oldTaskRow(t){
 function flowCard(n){
   const accs=D.f.accounts||[];
   if(!accs.length&&D.flowErr) return '<div class="card"><div class="empty">مش قادر أقرأ أرصدة Flow دلوقتي — جرّب تحديث الصفحة</div></div>';
+  if(!accs.length) return '<div class="card"><div class="empty">مفيش أرصدة مقروءة لسه</div></div>';
   return '<div class="card"><div class="flow">'+accs.slice(0,n).map(flowRow).join('')+
     (accs.length>n?'<div class="frow"><span class="e" style="direction:rtl">و'+ar(accs.length-n)+' حسابات تانية<em>آخر قراءة '+hm(D.f.updated_at)+' · '+age(D.f.updated_at)+'</em></span><span class="b">…</span></div>':'')+
     '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(accs.length)+' حسابات · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
