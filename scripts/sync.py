@@ -210,7 +210,101 @@ def main():
     json.dump(views, open("views.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(matrix, open("matrix.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     push_db(matrix, views)
+    try:
+        write_content(matrix, views)
+    except Exception as e:
+        print("content write failed:", e)
     print("changed" if changed else "nochange")
+
+
+
+# ---------- محتوى النهاردة: من اللي اتنشر فعلًا + الخطة ----------
+def write_content(matrix, views):
+    """يبني app_settings[content:<today>] من الفيديوهات المنشورة النهاردة + ملف الخطة،
+    ويكتب task_cells بس لما اللينك يطابق خانة موجودة بالحرف."""
+    import json as _json
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        cairo = ZoneInfo("Africa/Cairo")
+    except Exception:
+        cairo = None
+    today = datetime.now(cairo).date().isoformat() if cairo else datetime.now().date().isoformat()
+    items = []
+
+    # 1) المنشور فعلًا على يوتيوب (من views.json اللي لسه اتكتب)
+    seen = set()
+    for it in (views.get("items") or {}).values():
+        if not it.get("published") or not it.get("url"):
+            continue
+        try:
+            pub = datetime.fromisoformat(it["published"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        local = pub.astimezone(cairo) if cairo else pub
+        if local.date().isoformat() != today:
+            continue
+        acc = it.get("account") or ""
+        name = next((a["name"] for a in matrix.get("accounts", []) if a.get("id") == acc), acc)
+        items.append({
+            "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م"),
+            "title": it.get("title") or it.get("video_id"),
+            "platform": "يوتيوب · " + name,
+            "status": "done",
+            "url": it["url"],
+            "at": it["published"],
+        })
+        seen.add(it["url"])
+
+    # 2) الخطة اليدوية (مجدول/واقف/منصات تانية) — ملف content_plan.json لو موجود
+    try:
+        plan = _json.load(open("content_plan.json", encoding="utf-8"))
+    except Exception:
+        plan = []
+    for p in plan:
+        if p.get("date") and p["date"] != today:
+            continue
+        if p.get("url") and p["url"] in seen:
+            continue
+        items.append({k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason") if p.get(k) is not None})
+
+    items.sort(key=lambda x: str(x.get("time") or ""))
+    payload = {"items": items, "updated_at": datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()}
+    key = _json.load(open(SECRETS))["service_role"]
+    req = urllib.request.Request(
+        SB_URL + "/rest/v1/app_settings?on_conflict=key",
+        method="POST",
+        data=_json.dumps([{"key": "content:" + today, "value": payload}], ensure_ascii=False).encode(),
+        headers={"apikey": key, "Authorization": "Bearer " + key,
+                 "Content-Type": "application/json",
+                 "Prefer": "resolution=merge-duplicates,return=minimal"},
+    )
+    urllib.request.urlopen(req)
+
+    # 3) task_cells: مطابقة اللينك بالحرف بس
+    slots = {t.get("url"): t["id"] for a in matrix.get("accounts", []) for t in a.get("tasks", []) if t.get("url")}
+    rows = []
+    now = datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()
+    for it in items:
+        tid = slots.get(it.get("url"))
+        if not tid:
+            continue
+        rows.append({"id": "%s@%s" % (tid, today), "task_id": tid, "day": today,
+                     "status": it["status"], "url": it.get("url"),
+                     "done_at": it.get("at") if it["status"] == "done" else None,
+                     "scheduled_label": it.get("time") if it["status"] == "scheduled" else None,
+                     "blocker": it.get("reason") if it["status"] in ("failed", "blocked") else None,
+                     "updated_at": now})
+    if rows:
+        req = urllib.request.Request(
+            SB_URL + "/rest/v1/task_cells?on_conflict=id", method="POST",
+            data=_json.dumps(rows, ensure_ascii=False).encode(),
+            headers={"apikey": key, "Authorization": "Bearer " + key,
+                     "Content-Type": "application/json",
+                     "Prefer": "resolution=merge-duplicates,return=minimal"})
+        urllib.request.urlopen(req)
+    print("content:", len(items), "items ·", len(rows), "slot matches")
+
 
 if __name__ == "__main__":
     main()
