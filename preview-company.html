@@ -3287,8 +3287,16 @@ function focusRoom(id){
   const isAcc=id==='accounts';
   const bt=Math.max(3.2, r.d-1.1);
   const tx=r.cx, tz=Z(bt), ty=isAcc?1.62:1.42;
-  const accBack=isAcc?(portrait?4.55:3.05):null;
-  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-accBack):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?(portrait?1.68:1.62):(portrait?1.8:1.9);
+  let accR=3.05;
+  if(isAcc){
+    const stEl=document.getElementById('stage');
+    const stH=Math.max(120,(stEl?stEl.clientHeight:window.innerHeight*0.5));
+    const aspect=window.innerWidth/stH;
+    const fov=(typeof camera!=='undefined'&&camera)?(camera.fov*Math.PI/180):(50*Math.PI/180);
+    const hfov=2*Math.atan(Math.tan(fov/2)*aspect);
+    accR=Math.max(2.4,(3.05*1.22/2)/Math.tan(hfov/2));
+  }
+  const camX=isAcc?r.cx:(r.cx+(portrait?0.2:0.95)), camZ=isAcc?Z(bt-accR):Z(Math.min(3.6, r.d*0.46)), camY=isAcc?1.66:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
