@@ -179,3 +179,24 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
   .nav a{max-width:220px}
   .nav a{font-size:12px}.nav a i{font-size:19px}
 }
+
+/* ===== شاشة إنتاج Flow ===== */
+.fl{display:block;font-size:11.5px;color:var(--ink2);margin:10px 0 0}
+.fl input,.fl select,.fl textarea{width:100%;margin-top:5px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fl textarea{resize:vertical;line-height:1.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn-main{width:100%;margin-top:12px;padding:12px;border-radius:13px;border:1px solid var(--gold);background:var(--gold);color:#1C1C1E;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.btn-main:disabled{background:#EDE8DC;border-color:var(--line);color:#9A968C;cursor:not-allowed}
+.btn-ghost{width:100%;margin-top:12px;padding:12px;border-radius:13px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+.chk{display:grid;gap:6px;margin-top:10px}
+.chk>div{font-size:12px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:#fff}
+.chk>div small{color:var(--ink2);font-size:11px}
+.c-ok{border-color:rgba(46,125,91,.35)!important;background:#F1F7F3!important;color:#1F5B41!important}
+.c-bad{border-color:rgba(192,57,43,.35)!important;background:#FBF1EF!important;color:#8E2B20!important}
+.warn{margin-top:10px;font-size:11.5px;color:#8E2B20;background:#FBF1EF;border:1px solid rgba(192,57,43,.3);border-radius:11px;padding:9px 11px}
+.hint2{font-size:11px;color:var(--ink2);margin-bottom:4px}
+@media (min-width:860px){
+  .fl{font-size:13px}.fl input,.fl select,.fl textarea{font-size:15px}
+  .chk>div{font-size:14px}.btn-main,.btn-ghost{font-size:15px;padding:14px}
+}

@@ -23,7 +23,7 @@ function prevLine(){
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
-const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
+const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
 
@@ -75,7 +75,7 @@ async function boot(){
               D.mt.items[k]={views:x.views,fetched_at:x.fetched_at,url:x.url,source:x.platform};});
         }}
     }catch(e){}
-    ({home:renderHome,content:renderContent,tasks:renderTasks,accounts:renderAccounts,balances:renderBalances}[document.body.dataset.page]||renderHome)();
+    (window.__routes[document.body.dataset.page]||renderHome)();
   }catch(e){
     $('#page').innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
   }
@@ -90,7 +90,7 @@ async function setCell(taskId,status){
   if(!r.ok) throw new Error('supabase '+r.status);
 }
 function rerender(){
-  ({home:renderHome,content:renderContent,tasks:renderTasks,accounts:renderAccounts,balances:renderBalances}[document.body.dataset.page]||renderHome)();
+  (window.__routes[document.body.dataset.page]||renderHome)();
 }
 async function toggleDaily(id){
   const t=(D.m.accounts||[]).flatMap(a=>a.tasks).find(x=>x.id===id); if(!t) return;
@@ -108,6 +108,7 @@ function counts(){
 }
 
 /* ===== الرئيسية ===== */
+window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();}};
 function renderHome(){
   const {all,c,done,pct}=counts();
   const items=[];D.m.accounts.forEach(a=>a.tasks.forEach(t=>{const vv=viewsFor(t);if(vv&&vv.views!=null)items.push({a,t,vv});}));
