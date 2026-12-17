@@ -573,7 +573,7 @@ async function loadData(){
     sbGet('app_settings?select=key,value')
   ]);
   const val=(i)=>res[i].status==='fulfilled'?(res[i].value||[]):[];
-  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null})); out.settings=val(5);
+  out.accounts=val(0); out.tasks=val(1); out.cells=val(2); out.views=val(3); out.flow=dedupeFlow(val(4).map(f=>({email:f.alias,balance:f.balance,reading_at:f.read_at,next_renewal:null}))); out.settings=val(5);
   if(res.slice(0,4).every(r=>r.status==='rejected')) out.error='تعذّر قراءة قاعدة البيانات: '+((res[0].reason&&res[0].reason.message)||'fetch failed');
   bar(42);
   const res2=await Promise.allSettled([
@@ -592,6 +592,19 @@ async function loadData(){
 /* ---------- الموديل ---------- */
 const ST_AR={done:'خلّص',pending:'شغال عليه',scheduled:'مستني مراجعة',blocked:'متعطل'};
 function taskScore(t){ return t.status==='blocked'?3:t.status==='scheduled'?2:t.status==='pending'?1:0; }
+function dedupeFlow(rows){
+  // flow_public بيرجّع صف لكل قراءة؛ لو نفس الإيميل اتكرر الـview بيضيف رقم في آخر الـalias.
+  // القاعدة: لو فيه alias = alias تاني + أرقام في آخره، يبقى نفس الحساب — ناخد الأحدث reading_at.
+  const keep=rows.filter(r=>{
+    const a=String(r.email||'');
+    const base=a.replace(/[0-9]+$/,'');
+    if(base===a) return true;                 // مفيش نسخة أساسية موجودة؟ نكمّل ونفحص تحت
+    const twin=rows.find(x=>String(x.email||'')===base);
+    if(!twin) return true;                    // مفيش نسخة مطابقة بالاسم الأساسي — حساب مستقل
+    return new Date(r.reading_at||0) > new Date(twin.reading_at||0);
+  });
+  return keep;
+}
 function daysTo(iso){
   if(!iso) return null;
   const d=(new Date(iso).getTime()-Date.now())/86400000;
