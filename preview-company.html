@@ -343,6 +343,44 @@ table.tbl tr:last-child td{border-bottom:0}
 #rpt .empty2{font-size:10px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:9px;text-align:center}
 @media(min-width:900px){#rpt .rb{padding:16px 22px}#rpt .cards{column-count:2;column-gap:12px}#rpt .card{break-inside:avoid}}
 
+
+/* ---------- v55.3: تكبير واجهة الديسكتوب ---------- */
+@media(min-width:1200px){
+  body{font-size:17px}
+  header{padding:16px 24px 10px}
+  .brandrow{gap:10px;margin-bottom:12px}
+  .logo{width:34px;height:34px;border-radius:10px;font-size:15px}
+  .brandrow h1{font-size:20px}
+  .brandrow .sub{font-size:12.5px}
+  .pill{font-size:11.5px;padding:4px 11px}
+  .kpis{max-width:940px;gap:10px}
+  .kpi{padding:10px 12px;border-radius:14px}
+  .kpi .k{font-size:11.5px}
+  .kpi .v{font-size:28px}
+  .kpi .v small{font-size:12px}
+  .kpi.time .v{font-size:14px}
+  .tools{max-width:860px;gap:10px;padding:6px 24px 10px}
+  .tools button,.tools .tbtn{font-size:15px;padding:10px 16px;border-radius:12px}
+  .chip{font-size:13px;padding:7px 12px;gap:7px}
+  .chip i{width:8px;height:8px}
+  footer{padding:12px 24px 18px}
+  .adv{padding:10px 12px;border-radius:16px}
+  .advrow .t{font-size:12.5px}
+  .abtn{font-size:12.5px;padding:8px 12px}
+  .credit,.adv .credit,.advrow.credit{font-size:11px}
+  #panel{width:470px;top:132px}
+  .lbl{font-size:12.5px}
+}
+@media(min-width:1700px){
+  .kpis{max-width:1120px}
+  .kpi .k{font-size:12.5px}
+  .kpi .v{font-size:34px}
+  .kpi.time .v{font-size:15px}
+  .chip{font-size:14px}
+  .brandrow h1{font-size:22px}
+  #panel{width:520px}
+  .tools{max-width:1000px}
+}
 </style>
 </head>
 <body>
@@ -1808,28 +1846,28 @@ function buildAccountsRoom(r){
     const color=low?0xF2555A:0x5AC8FA;
     desk(x,z,color,0); chair(x,z+s*0.95,Math.PI,0x3E5A66);
     const handle=String(f.email||'').split('@')[0];
-    texPanel(0.66,0.42,(g,w,h)=>{
+    texPanel(0.62,0.24,(g,w,h)=>{
       g.fillStyle='#101017'; g.fillRect(0,0,w,h);
       g.fillStyle='#'+new THREE.Color(color).getHexString(); g.fillRect(0,0,w,7);
       g.fillStyle='#F2F2F8'; g.textAlign='center';
       g.font='600 39px "Lemonada", system-ui';
-      g.fillText(handle.slice(0,14),w/2,84);
+      g.fillText(handle.slice(0,16),w/2,h*0.42);
       g.font='600 48px "Lemonada", system-ui';
       g.fillStyle=low?'#FF8A8E':'#7FE3A8';
-      g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-34);
-    },x,1.3,z+s*0.36,0);
+      g.fillText(bal===null?'مفيش قراءة':(bal+' وحدة'),w/2,h-18);
+    },x,0.88,z+s*0.30,0);
     ACCOUNT_SEATS.push({x,z,acc:f,handle,balance:bal});
     if(!LITE) plant(x+0.62,z+s*0.1,0.7);
   });
   const bz=r.north?r.z0+0.16:r.z1-0.16;
-  texPanel(3.6,1.8,(g,w,h)=>{
+  texPanel(3.4,1.32,(g,w,h)=>{
     g.fillStyle='#111119'; g.fillRect(0,0,w,h);
     g.fillStyle='#5AC8FA'; g.fillRect(0,0,w,10);
     g.fillStyle='#F4F1EA'; g.font='600 37px "Lemonada", system-ui'; g.textAlign='right';
     g.fillText('أرصدة Flow — '+rows.length+' أكونت',w-26,58);
-    const n=Math.max(1,rows.length), step=Math.round((h-90)/n);
+    const n=Math.max(1,rows.length), step=Math.round((h-120)/n);
     rows.forEach((f,i)=>{
-      const y=76+i*step;
+      const y=70+i*step;
       const bal=Number(f.balance||0), low=bal<=0;
       const handle=String(f.email||'').split('@')[0].slice(0,17);
       g.fillStyle='#1C1C26'; g.fillRect(20,y,w-40,step-8);
@@ -1839,7 +1877,7 @@ function buildAccountsRoom(r){
       g.fillStyle=low?'#FF9A9E':'#8FE6B4'; g.font='600 26px "Lemonada", system-ui'; g.textAlign='left';
       g.fillText(bal+' وحدة',34,y+step-22);
     });
-  },cx,1.5,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
+  },cx,1.80,bz+(r.north?0.30:-0.30),r.north?0:Math.PI);
 }
 
 /* ---------- غرفة HR ---------- */
@@ -3173,8 +3211,9 @@ function focusRoom(id){
   const s=r.north?1:-1, Z=(t)=>r.doorZ-s*t;
   const portrait=window.innerWidth/window.innerHeight<0.85;
   // نقف جوّه المكتب ونبص على لوحة الحالة اللي على الحيطة الخلفية
-  const tx=r.cx, tz=Z(Math.max(3.2, r.d-1.1)), ty=1.42;
-  const camX=r.cx+(portrait?0.2:0.95), camZ=Z(Math.min(3.6, r.d*0.46)), camY=portrait?1.8:1.9;
+  const isAcc=id==='accounts';
+  const tx=r.cx, tz=Z(Math.max(3.2, r.d-1.1)), ty=isAcc?1.80:1.42;
+  const camX=r.cx+(portrait?0.2:0.95), camZ=Z(isAcc?Math.min(2.2, r.d*0.30):Math.min(3.6, r.d*0.46)), camY=isAcc?1.85:(portrait?1.8:1.9);
   const dx=camX-tx, dz=camZ-tz, rr=Math.max(2.2,Math.hypot(dx,dz));
   camState.follow=false;
   camState.tx=tx; camState.tz=tz; camState.ty=ty; camState.tyTarget=ty;
