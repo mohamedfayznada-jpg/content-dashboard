@@ -171,7 +171,8 @@ function flowCard(n){
 function flowRow(a){
   let lbl='',cls='';
   if(!a.balance){cls='zero';lbl='مستني تجديد';}
-  return '<div class="frow"><span class="e">'+esc(alias(a.email))+'<em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
+  const nm=alias(a.email);
+  return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
 }
 function todayRow(p){
   return '<a class="trow" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
@@ -232,6 +233,8 @@ function renderAccounts(){
 function renderBalances(){
   const accs=D.f.accounts||[];
   const stale=(()=>{const u=D.f&&D.f.updated_at;if(!u)return true;return (Date.now()-new Date(iso(u)))/60000>FLOW_STALE_MIN;})();
+  const names=accs.map(a=>alias(a.email));
+  const hasTwin=names.some(n=>n.replace(/[0-9]+$/,'')==='mohamedfayeznada'||n==='mohamedfayznada')&&names.includes('mohamedfayeznada')&&names.includes('mohamedfayznada');
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الأرصدة</h2><button id="pRefFlow" class="btn-ghost pRefreshBtn">تحديث الأرصدة</button></div>'+
     '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
@@ -240,7 +243,8 @@ function renderBalances(){
     (stale?'<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>':'')+
     '</section>'+
     '<div class="card" style="margin-top:12px"><div class="flow">'+accs.map(flowRow).join('')+'</div></div>'+
-    '<p class="hint">'+esc(D.f.note||'')+' · تحديث تلقائي كل ٣٠ دقيقة</p></div>';
+    '<p class="hint">'+esc(D.f.note||'')+' · تحديث تلقائي كل ٣٠ دقيقة</p>'+
+    (hasTwin?'<p class="hint" style="margin-top:6px">فيه حسابين أسماءهم قريبة جدًا: <bdi dir="ltr" class="ltr">mohamedfayeznada</bdi> (بحرف e) و<bdi dir="ltr" class="ltr">mohamedfayznada</bdi> (من غير e) — دول حسابين مختلفين مش تكرار.</p>':'')+'</div>';
   const btn=$('#pRefFlow');
   if(btn) btn.addEventListener('click',async()=>{
     const old=btn.textContent; btn.disabled=true; btn.textContent='بيحدّث…';
