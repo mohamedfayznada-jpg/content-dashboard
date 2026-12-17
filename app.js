@@ -1,5 +1,5 @@
 /* نواة الأبلكيشن: تحميل الداتا + رسم كل صفحة حسب body[data-page] */
-const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
+const ar=n=>(n==null?'—':Number(n).toLocaleString('en-US'));
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,10 +7,16 @@ const stOf=t=>t.status||(t.done?'done':'pending');
 const LBL={done:'تم',scheduled:'مجدول',blocked:'متعطّل',pending:'لم يتم'};
 const COL={done:'#2E9E6B',scheduled:'#E3B02A',blocked:'#E0574F',pending:'#B7C1CE'};
 const iso=s=>{if(!s)return null;s=String(s);return /[Zz]$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z';};
-const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
 function age(t){if(!t)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso(t)))/60000));
-  if(m<2)return 'أقل من دقيقتين';if(m<60)return 'قديمة من '+ar(m)+' دقيقة';
-  const hh=Math.round(m/60);if(hh<24)return 'قديمة من '+ar(hh)+' ساعة';return 'قديمة من '+ar(Math.round(hh/24))+' يوم';}
+  if(m<2)return 'أقل من دقيقتين';if(m<60)return 'من '+ar(m)+' دقيقة';
+  const hh=Math.round(m/60);if(hh<24)return 'من '+ar(hh)+' ساعة';return 'من '+ar(Math.round(hh/24))+' يوم';}
+function ytThumb(t,vv){
+  const u=String((t&&t.url)||(vv&&vv.url)||'');
+  const m=u.match(/(?:shorts\/|watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  const id=(vv&&vv.video_id)||(m&&m[1]);
+  return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null;
+}
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
@@ -52,7 +58,7 @@ async function boot(){
       Promise.resolve({})
     ]);
     D={m,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:f||{}};
-    $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+    $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
     try{
       const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
@@ -129,7 +135,7 @@ function postCard(a,t,vv){
   return '<article class="card post"><div class="head"><span class="pav">'+(plat.includes('يوتيوب')?'▶':plat.includes('تيك')?'♪':'f')+'</span>'+
     '<div class="n"><b>'+esc(a.name)+'</b><span>'+esc(plat)+' · '+LBL[s]+'</span></div>'+
     '<span class="badge '+cls+'">'+esc(plat)+'</span></div>'+
-    '<div class="thumb"><span class="play">▶</span><span class="views">'+viewLine(vv)+'</span></div>'+
+    '<div class="thumb">'+(ytThumb(t,vv)?'<img src="'+ytThumb(t,vv)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'')+'<span class="play">▶</span><span class="views">'+viewLine(vv)+'</span></div>'+
     '<div class="ttl">'+esc(t.title)+'</div>'+
     '<div class="meta"><span style="width:6px;height:6px;border-radius:50%;background:'+(vv&&vv.views!=null?'#2E9E6B':'#E0574F')+'"></span>'+
     (vv&&vv.fetched_at?'آخر قراءة '+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+

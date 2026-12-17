@@ -133,7 +133,7 @@ html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--
   .tile{padding:18px;min-height:132px}
   .tile .t{font-size:16px}.tile .f{font-size:13px}
   .sec h3,.sect h3{font-size:18px}
-  .fl{max-width:880px;margin:14px auto 0}
+  .fl{margin:14px 0 0}
   .flr{padding:15px 20px}
   .flr .e{font-size:15px}
   .flr .b{font-size:21px}
@@ -174,7 +174,7 @@ html[data-accent="emerald"] .arow .ring{background:conic-gradient(#3ECF8E var(--
 <script>
 const q=new URLSearchParams(location.search), view=q.get('v')||'tasks';
 document.documentElement.setAttribute('data-accent', q.get('accent')||'gold');
-const ar=n=>(n==null?'—':Number(n).toLocaleString('ar-EG'));
+const ar=n=>(n==null?'—':Number(n).toLocaleString('en-US'));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={matrix:null,views:{items:{}},comments:[],flow:{},dbMode:false};
@@ -226,7 +226,7 @@ function render(){
   const brk=$('#brk');
   if(brk) brk.innerHTML=[['تم',cnt.done,'#3DD68C'],['متجدول',cnt.scheduled,'#F5C542'],['متعطّل',cnt.blocked,'#F2555A'],['لم يتم',cnt.pending,'#6B6B78']]
     .map(([lbl,n,c])=>'<div class="b"><b>'+ar(n)+'</b><i><s style="width:'+Math.round(n/all.length*100)+'%;background:'+c+'"></s></i><span>'+lbl+'</span></div>').join('');
-  $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+  $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
   $('#dn').textContent=ar(done); $('#tt').textContent=ar(all.length);
   $('#pb').style.width=pct+'%'; $('#pct').textContent=pct+'%';
   [...$('#tabs').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
@@ -261,10 +261,10 @@ function render(){
         const mins=t?Math.round((t-Date.now())/60000):null;
         let lbl='', cls='ren';
         if(t){
-          const hm=t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+          const hm=t.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
           const sameDay=t.toDateString()===new Date().toDateString();
           const tom=new Date(Date.now()+864e5).toDateString()===t.toDateString();
-          lbl='بيتجدد '+(sameDay?hm:tom?'بكرة '+hm:t.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+hm);
+          lbl='بيتجدد '+(sameDay?hm:tom?'بكرة '+hm:t.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})+' '+hm);
           if(mins!=null&&mins>=0&&mins<60){ lbl+=' · فاضل '+ar(mins)+' دقيقة'; cls+=' soon'; }
           if(mins!=null&&mins<0){ lbl='مستني تجديد من '+ar(Math.abs(mins))+' دقيقة'; cls+=' zero'; }
         }
@@ -288,9 +288,9 @@ function openTask(accId,taskId){
     (t.scheduled_at?' · '+esc(t.scheduled_at):'')+'</p>'+
     (t.blocker?'<p class="blk">السبب: '+esc(t.blocker)+'</p>':'')+
     (t.url?'<a class="btn" href="'+esc(t.url)+'" target="_blank" rel="noopener">افتح المحتوى ↗</a>':'')+
-    (vv?'<p class="sub">'+ar(vv.views)+' مشاهدة · آخر قراءة '+new Date(vv.fetched_at||Date.now()).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'</p>':'')+
+    (vv?'<p class="sub">'+ar(vv.views)+' مشاهدة · آخر قراءة '+new Date(vv.fetched_at||Date.now()).toLocaleString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+'</p>':'')+
     '<div class="btn-row"><button id="setDone" class="pri">✓ علّم تم</button><button id="setPend">لم يتم</button></div>'+
-    '<p class="sub">التعليقات</p><div id="cmlist">'+(cms.length?cms.map(c=>'<div class="cm"><p>'+esc(c.text)+'</p><div class="meta">'+new Date(c.at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})+'</div></div>').join(''):'<p class="hint">مفيش تعليقات</p>')+'</div>'+
+    '<p class="sub">التعليقات</p><div id="cmlist">'+(cms.length?cms.map(c=>'<div class="cm"><p>'+esc(c.text)+'</p><div class="meta">'+new Date(c.at).toLocaleString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})+'</div></div>').join(''):'<p class="hint">مفيش تعليقات</p>')+'</div>'+
     '<textarea id="cmText" placeholder="اكتب تعليق أو تعليمات…"></textarea>'+
     '<button id="cmSend" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C1C1E;color:#fff;font-family:inherit;font-size:13px;margin-top:8px">ابعت التعليق</button>'.replace('<button class="btn-row"','<button style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:13px;margin-top:8px"');
   $('#backdrop').hidden=false; $('#sheet').hidden=false; document.body.style.overflow='hidden';
