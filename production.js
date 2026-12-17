@@ -300,6 +300,14 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
+async function latestEpWithMedia(series) {
+  try {
+    const r = await pGet('app_settings?select=key&key=like.media:' + encodeURIComponent(series + '-') + '*');
+    const eps = r.map(x => Number(String(x.key).split('-').pop())).filter(n => n > 0);
+    return eps.length ? Math.max.apply(null, eps) : null;
+  } catch (e) { return null; }
+}
+
 async function loadMedia() {
   P.media = { storyboard: null, scenes: {}, final: null };
   try {
@@ -823,6 +831,8 @@ function refreshScene(n) {
   await loadMedia();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
+  const latest = await latestEpWithMedia(P.series || 'x');
+  if (latest && (!P.ep || P.ep === 1)) { P.ep = latest; await loadEpisode(); }
   renderProduction();
 })();
 
