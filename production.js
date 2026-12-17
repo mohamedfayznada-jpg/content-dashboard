@@ -330,6 +330,41 @@ function seriesOptions() {
   return base.map(a => '<option value="' + esc(a.id) + '">' + esc(a.name) + '</option>').join('');
 }
 
+
+/* ---------- شريط رسايل وتأكيد جوه الصفحة (بدل alert/confirm) ---------- */
+let pToast = null, pAsk = null;
+function showToast(msg, kind) { pToast = { msg: msg, kind: kind || 'ok' }; paintBars(); }
+function askInline(msg, label, onYes) { pAsk = { msg: msg, label: label || 'أكّد', onYes: onYes }; paintBars(); }
+function paintBars() {
+  const wrap = document.querySelector('.wrap.pwrap');
+  if (!wrap) return;
+  const anchor = wrap.querySelector('.paccbar');
+  const place = el => { if (anchor && anchor.parentNode === wrap) wrap.insertBefore(el, anchor.nextSibling); else wrap.insertBefore(el, wrap.firstChild); };
+
+  let t = document.getElementById('pToast');
+  if (pToast) {
+    if (!t) { t = document.createElement('div'); t.id = 'pToast'; }
+    t.className = 'ptoast ' + pToast.kind;
+    t.innerHTML = '<span class="ptmsg">' + esc(pToast.msg) + '</span><button class="ptx" type="button">×</button>';
+    t.querySelector('.ptx').onclick = () => { pToast = null; t.remove(); };
+    place(t);
+    clearTimeout(paintBars._tm);
+    paintBars._tm = setTimeout(() => { const e = document.getElementById('pToast'); if (e) e.remove(); pToast = null; }, 5000);
+  } else if (t) t.remove();
+
+  let a = document.getElementById('pAsk');
+  if (pAsk) {
+    if (!a) { a = document.createElement('div'); a.id = 'pAsk'; }
+    a.className = 'pask';
+    a.innerHTML = '<div class="pamsg">' + esc(pAsk.msg) + '</div><div class="pabtns">' +
+      '<button class="btn-main pay" type="button">' + esc(pAsk.label) + '</button>' +
+      '<button class="btn-ghost pno" type="button">إلغاء</button></div>';
+    a.querySelector('.pay').onclick = () => { const f = pAsk && pAsk.onYes; pAsk = null; a.remove(); if (f) f(); };
+    a.querySelector('.pno').onclick = () => { pAsk = null; a.remove(); };
+    place(a);
+  } else if (a) a.remove();
+}
+
 function hhmm(iso) {
   try {
     const d = new Date(iso);
@@ -472,6 +507,7 @@ function renderProduction() {
   html += '</div>';
   page.innerHTML = html;
   bindProduction();
+  paintBars();
 }
 
 function bindProduction() {
@@ -496,7 +532,7 @@ function bindProduction() {
 
   $('#pParse') && $('#pParse').addEventListener('click', async () => {
     const raw = ($('#pRaw') || {}).value || '';
-    if (!flat(raw)) { alert('الصق رسالة جيميناي الأول'); return; }
+    if (!flat(raw)) { showToast('الصق رسالة جيميناي الأول', 'bad'); return; }
     P.parsed = parseGemini(raw);
     P.parsed.raw = raw;
     P.scenes = (P.parsed.scenes || []).map(s => ({ n: s.n, prompt: s.text || '', imgs: {} }));
@@ -517,7 +553,7 @@ function bindProduction() {
       renderProduction();
       window.scrollTo(0, y);
     } catch (err) {
-      alert('مش قادر أجيب الأرصدة — جرّب تاني');
+      showToast('مش قادر أجيب الأرصدة — جرّب تاني', 'bad');
       if (btn) { btn.disabled = false; btn.textContent = 'تحديث'; }
     }
   });
@@ -526,13 +562,18 @@ function bindProduction() {
     const next = e.target.value || null;
     const prev = P.active;
     if (!next) { e.target.value = prev || ''; return; }
+    const apply = async () => {
+      P.active = next;
+      try { await pPut([{ key: 'production:active', value: { alias: next } }]); } catch (err) { }
+      renderProduction();
+      showToast('الأكونت النشط بقى ' + next, 'ok');
+    };
     if (prev && prev !== next) {
-      const ok = confirm('الأكونت ' + prev + ' لسه شغال — تقفله وتفتح ' + next + '؟');
-      if (!ok) { e.target.value = prev; return; }
+      e.target.value = prev;
+      askInline('الأكونت ' + prev + ' لسه شغال — تقفله وتفتح ' + next + '؟', 'أكّد التبديل', apply);
+      return;
     }
-    P.active = next;
-    try { await pPut([{ key: 'production:active', value: { alias: next } }]); } catch (err) { }
-    renderProduction();
+    apply();
   });
 
   $('#pChar') && $('#pChar').addEventListener('change', async e => {
@@ -544,12 +585,12 @@ function bindProduction() {
 
   $('#pCopyStory') && $('#pCopyStory').addEventListener('click', async () => {
     const t = (P.parsed && P.parsed.storyboard) || '';
-    try { await navigator.clipboard.writeText(t); alert('اتنسخ — ' + t.length + ' حرف'); } catch (e) { alert('النسخ مش متاح، انسخه من هنا:\n\n' + t); }
+    try { await navigator.clipboard.writeText(t); showToast('اتنسخ — ' + t.length + ' حرف', 'ok'); } catch (e) { showToast('النسخ مش متاح من المتصفح — علّم النص وانسخه بإيدك', 'bad'); }
   });
 
   $('#pStoryDone') && $('#pStoryDone').addEventListener('click', async () => {
     if (!P.story.charOk) return;
-    P.story.done = true; await saveEpisode(); alert('تمام — ارفع صورة الستوري بورد مع صورة الشخصية على أكونت Flow وابدأ المشاهد.');
+    P.story.done = true; await saveEpisode(); renderProduction(); showToast('تمام — ارفع صورة الستوري بورد مع صورة الشخصية على أكونت Flow وابدأ المشاهد.', 'ok');
   });
 
   $$('.pPrompt').forEach(t => t.addEventListener('input', () => {
@@ -586,16 +627,19 @@ function bindProduction() {
   $$('.pGen').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.scene);
     const s = P.scenes.find(x => x.n === n); if (!s) return;
-    if (!P.active) { alert('مفيش أكونت مفتوح — اختار الأكونت اللي شغال عليه الأول'); return; }
+    if (!P.active) { showToast('مفيش أكونت مفتوح — اختار الأكونت اللي شغال عليه الأول', 'bad'); return; }
     const acc = P.accounts.find(a => a.alias === P.active);
-    if (!acc) { alert('الأكونت النشط مش موجود في الأرصدة — اختار أكونت تاني'); return; }
-    if ((acc.balance - (P.spent[acc.alias] || 0)) < 10) { alert('الأكونت ' + acc.alias + ' خلص كريدت — اقفل الأكونت وافتح واحد تاني'); return; }
-    P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
-    s.account = acc.alias; s.done = true;
-    await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]);
-    await saveEpisode();
-    renderProduction();
-    alert('اتخصم ١٠ كريدت من ' + acc.alias + ' — فاضل ' + (acc.balance - P.spent[acc.alias]));
+    if (!acc) { showToast('الأكونت النشط مش موجود في الأرصدة — اختار أكونت تاني', 'bad'); return; }
+    const left = acc.balance - (P.spent[acc.alias] || 0);
+    if (left < 10) { showToast('الأكونت ' + acc.alias + ' خلص كريدت — اقفل الأكونت وافتح واحد تاني', 'bad'); return; }
+    askInline('خصم ١٠ كريدت من ' + acc.alias + ' للمشهد ' + n + ' — هيبقى فاضل ' + (left - 10) + ' كريدت.', 'أكّد الخصم', async () => {
+      P.spent[acc.alias] = (P.spent[acc.alias] || 0) + 10;
+      s.account = acc.alias; s.done = true;
+      try { await pPut([{ key: creditKey(acc.alias), value: { spent: P.spent[acc.alias] } }]); } catch (e) { }
+      await saveEpisode();
+      renderProduction();
+      showToast('اتخصم ١٠ كريدت من ' + acc.alias + ' — فاضل ' + (acc.balance - P.spent[acc.alias]) + '. المشهد ' + (n + 1) + ' اتفتح.', 'ok');
+    });
   }));
 }
 

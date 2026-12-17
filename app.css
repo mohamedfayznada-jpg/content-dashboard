@@ -234,3 +234,13 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .pRefresh[disabled]{opacity:.6}
 
 .pdone{margin-top:8px;text-align:center;font-size:12px;font-weight:700;color:#1F5B41;background:#F1F7F3;border:1px solid rgba(46,125,91,.3);border-radius:12px;padding:12px}
+
+.ptoast{display:flex;align-items:flex-start;gap:8px;border-radius:13px;padding:11px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
+.ptoast.ok{background:#F1F7F3;border:1px solid rgba(46,125,91,.35);color:#1F5B41}
+.ptoast.bad{background:#FBF1EF;border:1px solid rgba(192,57,43,.35);color:#8E2B20}
+.ptoast .ptmsg{flex:1}
+.ptoast .ptx{flex:none;border:0;background:transparent;font-size:18px;line-height:1;color:inherit;cursor:pointer;padding:0 2px}
+.pask{background:#FFF9E9;border:1px solid #C9A23F;border-radius:13px;padding:11px 12px;margin-bottom:10px}
+.pask .pamsg{font-size:12.5px;line-height:1.7;color:#3A3320;margin-bottom:9px}
+.pask .pabtns{display:flex;gap:8px}
+.pask .pabtns button{flex:1;padding:11px;border-radius:11px;font-size:13px}
