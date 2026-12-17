@@ -121,11 +121,35 @@ async function toggleDaily(id){
   try{ await setCell(id,next); }
   catch(e){ t.status=prev; t.done=prev==='done'; rerender(); flash('مش قادر أحفظ الحالة — جرّب تاني'); }
 }
-document.addEventListener('click',e=>{const el=e.target.closest('[data-daily]');if(el)toggleDaily(el.getAttribute('data-daily'));});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-daily]');if(el){e.preventDefault();toggleDaily(el.getAttribute('data-daily'));}}});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-task]');
+  if(el) showTask(el.getAttribute('data-task'));
+  const cl=e.target.closest('#taskSheet .close');
+  if(cl) document.getElementById('taskSheet').remove();
+});
+function showTask(id){
+  const t=(D.m.accounts||[]).flatMap(a=>a.tasks).find(x=>x.id===id); if(!t) return;
+  const c=cellOf(t)||{}, r=realState(t), shot=(D.shots||{})[id];
+  const old=document.getElementById('taskSheet'); if(old) old.remove();
+  const rows=[
+    ['الحالة', r.label],
+    ['التفاصيل', r.sub],
+    c.scheduled_at||c.scheduled_label?['ميعاد النشر', (c.scheduled_label||'')+' '+(c.scheduled_at?hm(c.scheduled_at):'')]:null,
+    c.done_at?['اتنشرت', hm(c.done_at)+' · '+age(c.done_at)]:null,
+    c.blocker?['سبب الوقفة', c.blocker]:null,
+    c.url?['اللينك','<a href="'+esc(c.url)+'" target="_blank" rel="noopener">افتح المحتوى</a>']:null,
+    c.updated_at?['آخر تحديث للحالة', hm(c.updated_at)+' · '+age(c.updated_at)]:null
+  ].filter(Boolean).map(([k,v])=>'<div class="kv"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join('');
+  document.body.insertAdjacentHTML('beforeend','<div id="taskSheet" class="sheet"><div class="sheetc">'+
+    '<div class="sh"><b>'+esc(t.title)+'</b><button class="close" type="button">×</button></div>'+
+    rows+(shot?'<img class="shot" src="'+esc(shot)+'" alt="صورة من الأكونت">':'')+
+    '</div></div>');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest&&e.target.closest('[data-task]');if(el){e.preventDefault();showTask(el.getAttribute('data-task'));}}});
 function counts(){
-  const all=D.m.accounts.flatMap(a=>a.tasks), c={done:0,scheduled:0,blocked:0,pending:0};
-  all.forEach(t=>c[stOf(t)]++); return {all,c,done:c.done,pct:Math.round(c.done/all.length*100)};
+  const all=D.m.accounts.flatMap(a=>a.tasks), c={done:0,scheduled:0,failed:0,pending:0,nodata:0};
+  all.forEach(t=>{ const k=realState(t).k; c[k]=(c[k]||0)+1; });
+  return {all,c,done:c.done,pct:all.length?Math.round(c.done/all.length*100):0};
 }
 
 /* ===== الرئيسية ===== */
@@ -163,7 +187,23 @@ function postCard(a,t,vv){
     (vv&&vv.fetched_at?'آخر قراءة '+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+
     '<div class="acts"><a class="pri" href="'+esc(t.url||'#')+'" target="_blank" rel="noopener">افتح المحتوى ↗</a><a href="./tasks.html">المهمة</a></div></article>';
 }
+function cellOf(t){ return (D.cells||{})[t.id] || null; }
+function realState(t){
+  const c=cellOf(t);
+  if(!c) return {k:'nodata', label:'لسه مفيش بيانات', sub:'مفيش حالة متسجلة للمهمة دي النهاردة', color:'#B7C1CE'};
+  const st=String(c.status||'').toLowerCase();
+  if(st==='done') return {k:'done', label:'تمت', sub:(c.done_at?hm(c.done_at)+' · ':'')+(c.url?'اللينك موجود':'من غير لينك'), color:'#2E9E6B'};
+  if(st==='scheduled') return {k:'scheduled', label:'مجدولة', sub:'هتنزل '+(c.scheduled_label||hm(c.scheduled_at)), color:'#E3B02A'};
+  if(st==='failed'||st==='blocked') return {k:'failed', label:'واقفة', sub:c.blocker||'السبب مش مكتوب', color:'#E0574F'};
+  if(c.scheduled_at||c.scheduled_label||c.url||c.blocker) return {k:'pending', label:'لسه', sub:c.blocker||(c.scheduled_label?('معاد '+c.scheduled_label):'لسه ما اتنشرتش'), color:'#8A8A90'};
+  return {k:'nodata', label:'لسه مفيش بيانات', sub:'الحالة متسجلة من غير تفاصيل', color:'#B7C1CE'};
+}
 function taskRow(t){
+  const r=realState(t);
+  return '<div class="task '+r.k+' tap" data-task="'+esc(t.id)+'" role="button" tabindex="0"><span class="sd" style="background:'+r.color+'"></span>'+
+    '<span class="tt">'+esc(t.title)+'<small>'+esc(r.sub)+'</small></span><span class="st">'+esc(r.label)+'</span></div>';
+}
+function oldTaskRow(t){
   const s=stOf(t), daily=t.type==='daily';
   const sub=s==='blocked'?('السبب: '+(t.blocker||'—')):s==='scheduled'?('مجدول '+(t.scheduled_at||'')):(daily&&s!=='done'&&t.scheduled_at?('ميعاد '+(t.scheduled_at)+' · دوس عشان تعلّم خلص'):'');
   return '<div class="task '+s+' tap" data-daily="'+esc(t.id)+'" role="button" tabindex="0"><span class="sd" style="background:'+COL[s]+'"></span><span class="tt">'+esc(t.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="st">'+LBL[s]+'</span></div>';
@@ -260,16 +300,15 @@ function renderBalances(){
 }
 async function loadCells(){
   const day=dayStr();
-  const r=await fetch(SB_URL+'/rest/v1/task_cells?select=task_id,status,updated_at&day=eq.'+day,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+  const r=await fetch(SB_URL+'/rest/v1/task_cells?select=task_id,status,scheduled_at,scheduled_label,blocker,url,done_at,updated_at&day=eq.'+day,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
   if(!r.ok) throw new Error('cells '+r.status);
   const rows=await r.json();
-  const map={}; rows.forEach(x=>{map[x.task_id]=x;});
-  let n=0;
-  (D.m.accounts||[]).forEach(a=>(a.tasks||[]).forEach(tk=>{
-    const c=map[tk.id]; if(!c) return;
-    tk.status=c.status; tk.done=(c.status==='done'); n++;
-  }));
-  return n;
+  D.cells={}; rows.forEach(x=>{D.cells[x.task_id]=x;});
+  try{
+    const rs=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=like.shot:*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(rs.ok){ const rr=await rs.json(); D.shots={}; rr.forEach(x=>{D.shots[x.key.replace('shot:','')]=(x.value||{}).url||null;}); }
+  }catch(e){}
+  return rows.length;
 }
 function startTasksLive(){
   if(window.__tasksLive) return;
