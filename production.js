@@ -6,7 +6,7 @@
 const P_SB_URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
 const P_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
 
-const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null };
+const P = { series: null, ep: 1, parsed: null, story: {}, scenes: [], accounts: [], spent: {}, active: null, sheet: null, sheetBroken: false };
 
 /* ---------- أدوات ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -300,6 +300,15 @@ async function loadAccounts() {
   if (P.active && !P.accounts.some(a => a.alias === P.active)) P.active = null;
 }
 
+async function loadSheet() {
+  try {
+    const r = await pGet('app_settings?select=key,value&key=eq.character_sheet');
+    P.sheet = r.length ? (r[0].value || null) : null;
+  } catch (e) { P.sheet = null; }
+}
+function sheetSrc() { return (P.sheet && (P.sheet.data || P.sheet.url)) || ''; }
+function sheetOk() { return !!sheetSrc() && !P.sheetBroken; }
+
 async function saveEpisode() {
   const payload = {
     series: P.series, ep: P.ep, parsed: P.parsed,
@@ -416,7 +425,7 @@ function sceneChecks(s) {
   return [
     { ok: match, label: 'البرومت مطابق للمشهد ' + s.n, hint: match ? '' : (got ? 'النص مختلف عن المستخرج' : 'لسه مفيش برومت') },
     { ok: storyImg, label: 'صورة الستوري بورد مرفوعة' },
-    { ok: charImg, label: 'صورة الشخصية مرفوعة' },
+    { ok: sheetOk(), label: 'الكاركتر الشيت الثابت موجود' },
     { ok: s.quality === '360', label: 'الجودة 360', hint: s.quality && s.quality !== '360' ? 'مختار ' + s.quality : '' },
     { ok: s.aspect === 'vertical', label: 'رأسي' },
     { ok: String(s.shots) === '1', label: 'مشهد واحد' }
@@ -431,7 +440,12 @@ function renderProduction() {
 
   let html = '<div class="wrap pwrap">' +
     '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
-    activeBar();
+    activeBar() +
+    '<div class="sec"><h2>الكاركتر الشيت الثابت</h2><span class="small">' + (sheetOk() ? 'بيتحط تلقائي في الستوري بورد وكل مشهد' : (P.sheetBroken ? 'الرابط مكسور' : 'لسه مفيش شيت')) + '</span></div>' +
+    '<div class="card" style="padding:12px">' +
+    (sheetOk() ? '<img id="pSheetImg" class="psheet" src="' + esc(sheetSrc()) + '" alt="الكاركتر شيت">' : '<div class="pbad2">' + (P.sheetBroken ? 'رابط الكاركتر شيت مكسور — ارفعه من «تغيير»' : 'مفيش كاركتر شيت محفوظ') + '</div>') +
+    '<div style="display:flex;gap:8px;margin-top:9px"><label class="btn-ghost" style="flex:1;text-align:center;cursor:pointer;padding:11px;border-radius:11px">' + (sheetOk() ? 'تغيير الشيت' : 'ارفع الكاركتر شيت') + '<input type="file" id="pSheetFile" accept="image/*" style="display:none"></label></div>' +
+    '</div>';
 
   /* ١) اللصق والتحليل */
   html += '<div class="card" style="padding:14px">' +
@@ -453,11 +467,10 @@ function renderProduction() {
       '</div>';
 
     /* ٣) ستوري بورد */
-    const charOk = !!P.story.charOk;
+    const charOk = sheetOk();
     html += '<div class="sec"><h2>١) توليد الستوري بورد</h2></div><div class="card acc" style="padding:14px">' +
-      '<div class="hint2">صورة الشخصية لازم تكون مرفقة كـreference قبل ما تدوس توليد.</div>' +
-      checksHTML([{ ok: charOk, label: 'صورة الشخصية مرفقة' }]) +
-      '<label class="fl">ارفع صورة الشخصية<input type="file" accept="image/*" id="pChar"></label>' +
+      '<div class="hint2">الشيت الثابت بيتحط تلقائي كـreference — مش محتاج ترفع حاجة هنا.</div>' +
+      checksHTML([{ ok: charOk, label: 'الكاركتر الشيت الثابت موجود' }]) +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn-ghost" id="pCopyStory">انسخ برومت الستوري بورد</button>' +
       '<button class="btn-main" id="pStoryDone" ' + (charOk ? '' : 'disabled') + '>تم توليد الستوري بورد</button></div>' +
@@ -539,6 +552,26 @@ function bindProduction() {
     P.story = {};
     await saveEpisode();
     renderProduction();
+  });
+
+  const sheetImg = $('#pSheetImg');
+  if (sheetImg) {
+    sheetImg.onerror = () => { if (!P.sheetBroken) { P.sheetBroken = true; renderProduction(); showToast('رابط الكاركتر شيت مكسور — ارفعه من «تغيير»', 'bad'); } };
+    sheetImg.onload = () => { P.sheetBroken = false; };
+  }
+
+  $('#pSheetFile') && $('#pSheetFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = async () => {
+      P.sheet = { data: String(rd.result || ''), name: f.name, updated_at: new Date().toISOString() };
+      P.sheetBroken = false;
+      renderProduction();
+      try { await pPut([{ key: 'character_sheet', value: P.sheet }]); showToast('اتحفظ الكاركتر الشيت — هيستخدم في كل المشاهد', 'ok'); }
+      catch (err) { showToast('الشيت اتحفظ في الصفحة بس مش في الداتابيز — جرّب تاني', 'bad'); }
+    };
+    rd.readAsDataURL(f);
   });
 
   $('#pRefresh') && $('#pRefresh').addEventListener('click', async () => {
@@ -662,6 +695,7 @@ function refreshScene(n) {
 /* ---------- التشغيل ---------- */
 (async function productionBoot() {
   await loadAccounts();
+  await loadSheet();
   if (!P.series && window.D && D.m && D.m.accounts) P.series = D.m.accounts[0] && D.m.accounts[0].id;
   await loadEpisode();
   renderProduction();
