@@ -1955,11 +1955,7 @@ function buildHRRoom(r){
   desk(cx-1.4,Z(2.0),0xF5C542,0); chair(cx-1.4,Z(1.02),Math.PI,0x6A6040);
   addSign('التوظيف HR',0xF5C542,cx-1.4,1.56,Z(2.0)-0.02,0,1.25);
   HR_SEATS.length=0;
-  [[cx+0.9,Z(2.0)],[cx-1.4,Z(5.2)],[cx+0.9,Z(5.2)]].forEach(([x,z])=>{
-    desk(x,z,0xF5C542,0,true); chair(x,z+s*0.95,Math.PI,0x6A6040);
-    addSign('مكتب فاضي',0x8E8A84,x,1.34,z+s*0.36,0,0.95);
-    HR_SEATS.push({x,z});
-  });
+  [[cx+0.9,Z(2.0)],[cx-1.4,Z(5.2)],[cx+0.9,Z(5.2)]].forEach(([x,z])=>{ HR_SEATS.push({x,z}); });
   const bz=r.north?r.z0+0.16:r.z1-0.16;
   const hires=((APP.model&&(APP.model.specials||[]).find(x=>x.id==='hr'))||{}).hires||[];
   texPanel(2.9,1.9,(g,w,h)=>{
