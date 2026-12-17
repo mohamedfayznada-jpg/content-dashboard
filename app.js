@@ -255,6 +255,8 @@ function renderContent(){
 
 /* ===== المهام ===== */
 function renderTasks(){
+  const items=(D.content||[]);
+  if(items.length) return renderToday(items);
   const {all,c,done,pct}=counts();
   $('#page').innerHTML='<div class="wrap">'+
     '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
@@ -268,8 +270,34 @@ function renderTasks(){
         '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
         a.tasks.map(taskRow).join('')+'</div>';
     }).join('')+
-    contentCard()+
-    '<p class="hint">الحالات دي مرآة للي الوكلاء بيسجلوه في النظام · «مفيش بيانات» معناها مفيش حالة متسجلة لسه · آخر قراءة '+hm(D.m.updated_at)+'</p></div>';
+    '<p class="hint">مفيش محتوى مسجل للنهاردة لسه · آخر قراءة '+hm(D.m.updated_at)+'</p></div>';
+}
+function renderToday(items){
+  const done=items.filter(x=>x.status==='done').length;
+  const sch=items.filter(x=>x.status==='scheduled').length;
+  const bad=items.filter(x=>x.status==='failed'||x.status==='blocked').length;
+  const pct=items.length?Math.round(done/items.length*100):0;
+  const groups={};
+  items.forEach(it=>{ const g=(it.platform||'—').split('·')[0].trim(); (groups[g]=groups[g]||[]).push(it); });
+  const order=['يوتيوب','تيك توك','فيسبوك','انستجرام'];
+  const keys=Object.keys(groups).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+  const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',blocked:'#E0574F',pending:'#8A8A90'};
+  const lbl={done:'تمت',scheduled:'مجدولة',failed:'واقفة',blocked:'واقفة',pending:'مستنية'};
+  $('#page').innerHTML='<div class="wrap">'+
+    '<section class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(pct)+'٪</b></div>'+
+    '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(items.length)+' عنصر</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
+    '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
+    keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
+      '<div class="card">'+groups[g].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).map(it=>{
+        const st=it.status||'pending';
+        return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
+          '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
+          (it.url?'<a class="cl" href="'+esc(it.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+(lbl[st]||'')+'</span>')+
+          '</div>';
+      }).join('')+'</div>').join('')+
+    '<p class="hint">الحالات دي من اللي اتنشر فعلًا واللي مجدول · أي حاجة ملهاش دليل مش بتظهر هنا</p></div>';
 }
 
 /* ===== الحسابات ===== */
@@ -325,7 +353,7 @@ async function loadCells(){
   }catch(e){}
   try{
     const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
-    if(rc.ok){ const rr=await rc.json(); D.content=rr.length?(rr[0].value||{}).items||[]:[]; }
+    if(rc.ok){ const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{}; D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; }
   }catch(e){ D.content=[]; }
   return rows.length;
 }
