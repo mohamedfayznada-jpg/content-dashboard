@@ -573,7 +573,7 @@ function renderProduction() {
   const scenes = (parsed && parsed.scenes) || [];
 
   let html = '<div class="wrap pwrap">' +
-    '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
+    '<div class="ptitle"><h2>إنتاج Flow</h2><button id="pNewProj" class="btn-ghost pNew">+ مشروع جديد</button><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
     activeBar() +
     pipelineBar() +
     '<div class="sec"><h2>الكاركتر الشيت الثابت</h2><span class="small">' + (sheetOk() ? 'بيتحط تلقائي في الستوري بورد وكل مشهد' : (P.sheetBroken ? 'الرابط مكسور' : 'لسه مفيش شيت')) + '</span></div>' +
@@ -714,6 +714,16 @@ function bindProduction() {
   $('#pEp') && $('#pEp').addEventListener('change', async e => {
     P.ep = Number(e.target.value) || 1; P.parsed = null; P.scenes = []; P.story = {};
     await loadEpisode(); await loadMedia(); renderProduction();
+  });
+
+  $('#pNewProj') && $('#pNewProj').addEventListener('click', async () => {
+    P.parsed = null; P.scenes = []; P.story = {}; P.cover = {}; P.loaded = {}; P.loadErr = {};
+    P.ep = (Number(P.ep) || 1) + 1;
+    try { await saveEpisode(); } catch (e) { }
+    await loadMedia();
+    renderProduction();
+    const raw = $('#pRaw'); if (raw) { raw.value = ''; raw.focus(); raw.scrollIntoView({ block: 'center' }); }
+    showToast('مشروع جديد — حلقة ' + P.ep + '. الصق رسالة الحلقة وابدأ', 'ok');
   });
 
   $('#pParse') && $('#pParse').addEventListener('click', async () => {
