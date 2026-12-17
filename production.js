@@ -396,6 +396,8 @@ async function saveEpisode() {
 }
 
 async function loadEpisode() {
+  /* تصفير الحالة الأول: لو الحلقة الجديدة فاضية أو الطلب وقع، متفضلش شايفة مشاهد الحلقة اللي قبلها */
+  P.parsed = null; P.story = {}; P.scenes = []; P.cover = {}; P.loaded = {}; P.loadErr = {};
   try {
     const rows = await pGet('app_settings?select=key,value&key=eq.' + encodeURIComponent(epKey()));
     if (rows.length) {
