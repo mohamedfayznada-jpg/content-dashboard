@@ -1028,8 +1028,10 @@ function showFallback(msg){
 }
 async function boot(){
   window.__T={start:performance.now()};
-  ['body_m1.glb?v=9','body_lod.glb?v=2','hs1.glb?v=1','hs2.glb?v=1','hs3.glb?v=1','hs4.glb?v=1']
-    .forEach(u=>{ try{ fetch(u,{cache:'force-cache'}).catch(()=>{}); }catch(e){} });
+  /* تسخين الكاش: الملفين الأساسيين بس، وبيتخطى على الأجهزة الضعيفة أو Save-Data */
+  const _conn=navigator.connection||{};
+  const _weak=_conn.saveData===true || (navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4;
+  if(!_weak){ ['body_m1.glb?v=9','body_lod.glb?v=2'].forEach(u=>{ try{ fetch(u,{cache:'force-cache'}).catch(()=>{}); }catch(e){} }); }
   const mark=(k)=>{ window.__T[k]=Math.round(performance.now()-window.__T.start); };
   bar(6);
   const data=await loadData(); mark('data');
@@ -2634,22 +2636,6 @@ function say(a,who,text,cls,dur){
   b.innerHTML='<span class="who">'+esc(who)+'</span>'+text;
   b._until=performance.now()+(dur||8000);
 }
-function updateBubbles(){
-  const now=performance.now();
-  const v=new THREE.Vector3();
-  for(const a of AGENTS){
-    if(!a.bubble) continue;
-    const b=a.bubble;
-    if(b._until&&now>b._until){ b.classList.remove('on'); b._until=0; }
-    if(!b.classList.contains('on')) continue;
-    v.set(a.x,1.95*a.scale+0.15,a.z).project(camera);
-    const x=(v.x*0.5+0.5)*window.innerWidth, y=(-v.y*0.5+0.5)*stageH();
-    b.style.left=x+'px'; b.style.top=y+'px';
-    b.style.display=(v.z>1)?'none':'block';
-  }
-}
-function stageH(){ const el=$('#stage'); return el?el.clientHeight:window.innerHeight; }
-
 /* ===== بناء الفريق ===== */
 function buildTeam(){
   const SMALL=window.innerWidth/window.innerHeight<0.85;
@@ -3645,8 +3631,15 @@ function updateMeetings(dt){
   }
 }
 
+let _paused=false, _hiddenAt=0;
+document.addEventListener('visibilitychange',function(){
+  _paused=document.hidden;
+  if(document.hidden){ _hiddenAt=Date.now(); }
+  else { if(_hiddenAt && Date.now()-_hiddenAt>15*60000){ location.reload(); return; } _hiddenAt=0; lastT=performance.now(); }
+});
 function loop(){
   rafId=requestAnimationFrame(loop);
+  if(_paused) return;
   const now=performance.now(); const dt=Math.min(0.05,(now-lastT)/1000||0.016); lastT=now;
   const t=now/1000;
   camState.r+=(camState.rTarget-camState.r)*Math.min(1,dt*6);
@@ -4225,4 +4218,9 @@ window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
   return {id:a?a.id:null,mode:r.mode,x:+r.inst.position.x.toFixed(2),y:+r.inst.position.y.toFixed(2),z:+r.inst.position.z.toFixed(2),
     task:a&&a.rigTask?a.rigTask.title:null,st:a&&a.rigTask?a.rigTask.status:null,
     blk:a&&a.rigTask?a.rigTask.blocker:null};});
+/* خطافات الاختبار بتتشال من النسخة العادية — بتفضل بس مع ?debug=1 */
+if(!/[?&]debug=1/.test(location.search)){
+  ['__T','__advance','__rigTest','__cam','__rigDept','__rigTick','__room','__clearLens','__camPos','__proj','__only','__legTest','__bones','__rigBox','__rigs']
+    .forEach(function(k){ try{ delete window[k]; }catch(e){} });
+}
 </script></body></html>
