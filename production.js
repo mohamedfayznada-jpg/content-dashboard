@@ -326,6 +326,17 @@ async function loadMedia() {
     } catch (e) { }
   }
 
+  /* مسار تلقائي للغلاف */
+  if (!(P.media.cover && P.media.cover.url)) {
+    const cu = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/cover-' + (P.series || 'x') + '-' + P.ep + '.jpg';
+    try { const h = await fetch(cu, { method: 'HEAD', cache: 'no-store' }); if (h.ok) P.media.cover = { url: cu + '?v=' + Date.now(), auto: true }; } catch (e) { }
+  }
+  /* مسار تلقائي للمونتاج النهائي */
+  if (!(P.media.final && P.media.final.url)) {
+    const fu = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/final-' + (P.series || 'x') + '-' + P.ep + '.mp4';
+    try { const h = await fetch(fu, { method: 'HEAD', cache: 'no-store' }); if (h.ok) P.media.final = { url: fu + '?v=' + Date.now(), auto: true }; } catch (e) { }
+  }
+
   /* مسار تلقائي: لو مفيش رابط مسجل، دور على صورة بالاسم الثابت في Storage */
   if (!(P.media.storyboard && P.media.storyboard.url)) {
     const auto = 'https://vfxuclytapxjgxgbnprp.supabase.co/storage/v1/object/public/assets/storyboard-' + (P.series || 'x') + '-' + P.ep + '.jpg';
@@ -440,6 +451,32 @@ function activeBar() {
     '<button id="pRefresh2" class="btn-ghost pRefresh">تحديث</button></div></div>';
 }
 
+function pipelineStages() {
+  const sb = mediaUrl('storyboard'), cv = mediaUrl('cover'), fn = mediaUrl('final');
+  const vids = [1,2,3,4,5].filter(n => loaded(mediaUrl('video', n))).length;
+  return [
+    { k: 'msg', label: 'استقبال رسالة الحلقة', ok: !!(P.parsed && P.parsed.raw), part: '' },
+    { k: 'parse', label: 'تحليل وتقسيم البرومبتات', ok: !!(P.parsed && (P.parsed.scenes || []).length === 5), part: P.parsed ? ((P.parsed.scenes || []).length + '/5') : '' },
+    { k: 'acc', label: 'أكونت عليه رصيد', ok: creditState().ok, part: creditState().acc ? creditState().acc.alias : '' },
+    { k: 'story', label: 'صورة الستوري بورد', ok: loaded(sb), part: '' },
+    { k: 'scenes', label: 'المشاهد ١→٥', ok: vids === 5, part: vids + '/5' },
+    { k: 'edit', label: 'المونتاج', ok: loaded(fn), part: '' },
+    { k: 'cover', label: 'الغلاف', ok: loaded(cv), part: '' },
+    { k: 'ready', label: 'جاهز للتحميل', ok: loaded(fn) && loaded(cv), part: '' }
+  ];
+}
+function pipelineBar() {
+  const st = pipelineStages();
+  const cur = st.find(s => !s.ok);
+  const html = st.map((s, i) => {
+    const state = s.ok ? 'ok' : (cur && cur.k === s.k ? 'now' : 'wait');
+    const icon = s.ok ? '✓' : (state === 'now' ? '●' : '○');
+    const txt = s.ok ? 'خلصت' : (state === 'now' ? 'شغالة دلوقتي' : 'مستنية');
+    return '<div class="pstg ' + state + '"><span class="pi">' + icon + '</span><span class="pl">' + esc(s.label) + (s.part ? ' <small>(' + esc(s.part) + ')</small>' : '') + '</span><span class="ps">' + txt + '</span></div>';
+  }).join('');
+  return '<div class="sec"><h2>خط الإنتاج</h2><span class="small">' + (cur ? 'المرحلة الحالية: ' + esc(cur.label) : 'كل المراحل خلصت') + '</span></div><div class="card ppipe">' + html + '</div>';
+}
+
 function nextLocked(n) {
   if (n <= 1) return null;
   const prev = P.scenes.find(x => x.n === n - 1);
@@ -538,6 +575,7 @@ function renderProduction() {
   let html = '<div class="wrap pwrap">' +
     '<div class="ptitle"><h2>إنتاج Flow</h2><span class="small">' + (parsed ? esc(P.series || '') + ' · حلقة ' + P.ep : 'لسه مفيش رسالة') + '</span></div>' +
     activeBar() +
+    pipelineBar() +
     '<div class="sec"><h2>الكاركتر الشيت الثابت</h2><span class="small">' + (sheetOk() ? 'بيتحط تلقائي في الستوري بورد وكل مشهد' : (P.sheetBroken ? 'الرابط مكسور' : 'لسه مفيش شيت')) + '</span></div>' +
     '<div class="card" style="padding:12px">' +
     (sheetOk() ? '<img id="pSheetImg" class="psheet" src="' + esc(sheetSrc()) + '" alt="الكاركتر شيت">' : '<div class="pbad2">' + (P.sheetBroken ? 'رابط الكاركتر شيت مكسور — ارفعه من «تغيير»' : 'مفيش كاركتر شيت محفوظ') + '</div>') +

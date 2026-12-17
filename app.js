@@ -252,6 +252,33 @@ function renderBalances(){
     catch(e){ btn.disabled=false; btn.textContent=old; const s=$('#pFlowStamp'); if(s) s.textContent='مش قادر أجيب الأرصدة — جرّب تاني'; }
   });
 }
+async function loadCells(){
+  const day=dayStr();
+  const r=await fetch(SB_URL+'/rest/v1/task_cells?select=task_id,status,updated_at&day=eq.'+day,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+  if(!r.ok) throw new Error('cells '+r.status);
+  const rows=await r.json();
+  const map={}; rows.forEach(x=>{map[x.task_id]=x;});
+  let n=0;
+  (D.m.accounts||[]).forEach(a=>(a.tasks||[]).forEach(tk=>{
+    const c=map[tk.id]; if(!c) return;
+    tk.status=c.status; tk.done=(c.status==='done'); n++;
+  }));
+  return n;
+}
+function startTasksLive(){
+  if(window.__tasksLive) return;
+  window.__tasksLive=setInterval(async()=>{
+    if(document.body.dataset.page!=='tasks'||document.hidden) return;
+    const y=window.scrollY;
+    try{ await loadCells(); renderTasks(); window.scrollTo(0,y); }catch(e){}
+  },30000);
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden||document.body.dataset.page!=='tasks') return;
+  const y=window.scrollY;
+  try{ await loadCells(); renderTasks(); window.scrollTo(0,y); }catch(e){}
+});
+
 function autoRefreshFlow(){
   setInterval(async()=>{
     try{
@@ -262,4 +289,9 @@ function autoRefreshFlow(){
   },30*60*1000);
 }
 
-document.addEventListener('DOMContentLoaded',()=>{boot();autoRefreshFlow();});
+document.addEventListener('DOMContentLoaded',async()=>{
+  await boot();
+  autoRefreshFlow();
+  startTasksLive();
+  if(document.body.dataset.page==='tasks'){ try{ await loadCells(); renderTasks(); }catch(e){} }
+});
