@@ -113,11 +113,16 @@ async function loadViewsTable(){
   }catch(e){}
 }
 async function loadFlow(){
+  /* مصدر القراءة (مين قرأها وإمتى) — بيتكتب مع الأرصدة عشان يبان تحت الجدول */
+  try{
+    const rn=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.flow_note',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(rn.ok){ const rr=await rn.json(); const v=rr.length?(rr[0].value||{}):{}; D.flowNote=(v.text||''); }
+  }catch(e){}
   const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
   if(!r.ok) throw new Error('flow '+r.status);
   const rows=await r.json();
   if(rows.length){
-    D.f={accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),
+    D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),
          total:rows.reduce((s,x)=>s+Number(x.balance||0),0),
          updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop(),
          fetched_at:new Date().toISOString()};
