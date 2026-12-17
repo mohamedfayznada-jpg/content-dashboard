@@ -1,7 +1,37 @@
 {
-  "updated_at": "2026-12-17T13:22:00+00:00",
+  "updated_at": "2026-12-17T16:50:20+00:00",
   "keep": 2,
   "episodes": [
+    {
+      "id": "mcoach-10",
+      "ep": 10,
+      "series": "الكوتشينج الإداري",
+      "series_en": "MCOACH",
+      "title": "الكوتشينج السريع على أرض الشغل",
+      "added_at": "2026-12-17T16:50:20+00:00",
+      "video": {
+        "file": "deliveries/mcoach-10/final.mp4",
+        "size": 13387473,
+        "mime": "video/mp4",
+        "duration": 50.125,
+        "w": 1080,
+        "h": 1920,
+        "name": "montage-mcoach-10-1080b.mp4"
+      },
+      "cover": {
+        "file": "deliveries/mcoach-10/cover.jpg",
+        "thumb": "deliveries/mcoach-10/cover.jpg",
+        "size": 270471,
+        "thumb_size": 270471,
+        "w": 1080,
+        "h": 1920,
+        "name": "cover-mcoach-10.jpg"
+      },
+      "caption": {
+        "file": "deliveries/mcoach-10/caption.txt",
+        "size": 2224
+      }
+    },
     {
       "id": "yt-datum-21",
       "ep": 21,
