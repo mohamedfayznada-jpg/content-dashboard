@@ -3724,7 +3724,9 @@ async function init3D(){
   });
   finalizeStatic();
   if(window.__T) window.__T.static=Math.round(performance.now()-window.__T.start);
-  await Promise.all([loadHeadProto(),loadBodyProto()]);
+  /* الرأس الممسوح (~550 كيلو من فرع three.js) بينزل بس لو الجسم الحقيقي فشل */
+  await loadBodyProto();
+  if(!BODYP){ await loadHeadProto(); }
   if(window.__T) window.__T.body=Math.round(performance.now()-window.__T.start);
   buildGrid(); buildTour(); buildTeam();
   if(window.__T) window.__T.team=Math.round(performance.now()-window.__T.start);
