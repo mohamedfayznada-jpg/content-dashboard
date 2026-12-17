@@ -216,19 +216,34 @@ async function loadAll(){
       if(snap.flow&&snap.flow.accounts&&snap.flow.accounts.length) state.flow=snap.flow;
     }catch(e){ console.warn('db',e); }
   }
+  try{
+    const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.'+encodeURIComponent('content:'+m.date),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(rc.ok){ const rr=await rc.json(); state.content=(rr.length&&(rr[0].value||{}).items)||[]; }
+  }catch(e){}
   render();
 }
 
 let filterAcc=null, filterText='';
 function render(){
   const m=state.matrix, v=state.views;
-  const all=m.accounts.flatMap(a=>a.tasks), done=all.filter(t=>t.done).length, pct=Math.round(done/all.length*100);
-  const cnt={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>{cnt[stOf(t)]=(cnt[stOf(t)]||0)+1;});
+  const all=m.accounts.flatMap(a=>a.tasks);
+  const citems=(state.content||[]);
+  let done,total,pct,cnt;
+  if(citems.length){
+    total=citems.length;
+    done=citems.filter(x=>x.status==='done').length;
+    pct=Math.round(done/total*100);
+    cnt={done:0,scheduled:0,blocked:0,pending:0};
+    citems.forEach(x=>{const k=x.status==='failed'?'blocked':(x.status||'pending'); cnt[k]=(cnt[k]||0)+1;});
+  }else{
+    total=all.length; done=all.filter(t=>t.done).length; pct=Math.round(done/total*100);
+    cnt={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>{cnt[stOf(t)]=(cnt[stOf(t)]||0)+1;});
+  }
   const brk=$('#brk');
   if(brk) brk.innerHTML=[['تم',cnt.done,'#3DD68C'],['متجدول',cnt.scheduled,'#F5C542'],['متعطّل',cnt.blocked,'#F2555A'],['لم يتم',cnt.pending,'#6B6B78']]
-    .map(([lbl,n,c])=>'<div class="b"><span class="lb">'+lbl+' <b>'+ar(n)+'</b></span><i><s style="width:'+Math.round(n/all.length*100)+'%;background:'+c+'"></s></i></div>').join('');
+    .map(([lbl,n,c])=>'<div class="b"><span class="lb">'+lbl+' <b>'+ar(n)+'</b></span><i><s style="width:'+Math.round(n/total*100)+'%;background:'+c+'"></s></i></div>').join('');
   $('#date').textContent=new Date(m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
-  $('#dn').textContent=ar(done); $('#tt').textContent=ar(all.length);
+  $('#dn').textContent=ar(done); $('#tt').textContent=ar(total);
   $('#pb').style.width=pct+'%'; $('#pct').textContent=pct+'%';
   [...$('#tabs').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+view));
   const main=$('#main');
