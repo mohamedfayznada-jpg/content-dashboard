@@ -3,7 +3,7 @@
 --mint:#EEF3EC;--lav:#F0EDF6;--snow:#EDF1F5;--peach:#F8EDE5;--gold:#C9A23F;--gold2:#B08A2E;
 --teal:#2E7D5B;--ok:#2E7D5B;--bad:#C0392B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Reem Kufi",system-ui,-apple-system,sans-serif;line-height:1.9}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lemonada",system-ui,-apple-system,sans-serif;line-height:1.9}
 body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 55%),radial-gradient(90% 45% at 0 8%,#F6F1E6 0,transparent 50%);background-attachment:fixed}
 .app{width:390px;max-width:100%;margin:0 auto;padding:0 0 92px;position:relative}
 /* هيدر */

@@ -1,6 +1,6 @@
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL = [
-  './', './index.html', './styles.css?v=8', './app.js?v=8', './db.js?v=1',
+  './', './index.html', './styles.css?v=8', './app.js?v=9', './app.css?v=4', './fonts.css?v=1', './db.js?v=1',
   './manifest.webmanifest', './logo-gold.png', './card.jpg', './icon-192.png', './icon-512.png'
 ];
 
