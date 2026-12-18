@@ -4179,8 +4179,9 @@ window.__rigs=()=>RIGS.map(r=>{const a=AGENTS.find(x=>x.rig===r.inst);
     blk:a&&a.rigTask?a.rigTask.blocker:null};});
 /* ===== شاشة «النهاردة» — من نفس مصدر صفحة المهام: app_settings.content:<اليوم> ===== */
 const TD_LABEL = { done:{t:'تم',c:'td-st-done'}, scheduled:{t:'مجدول',c:'td-st-scheduled'},
-  failed:{t:'واقف',c:'td-st-blocked'}, pending:{t:'مستني',c:'td-st-pending'} };
-const TD_RANK = { failed:0, pending:1, scheduled:2, done:3 };
+  failed:{t:'واقف',c:'td-st-blocked'}, pending:{t:'مستني',c:'td-st-pending'},
+  in_progress:{t:'شغال عليه',c:'td-st-pending'}, canceled:{t:'ملغي',c:'td-st-none'} };
+const TD_RANK = { failed:0, pending:1, in_progress:1, scheduled:2, done:3, canceled:4 };
 
 function tdPad(n){ return String(n).padStart(2,'0'); }
 function tdTodayStr(){ const d=new Date(); return d.getFullYear()+'-'+tdPad(d.getMonth()+1)+'-'+tdPad(d.getDate()); }
@@ -4214,7 +4215,7 @@ function tdCard(it){
 
 function renderToday(root, model, opts){
   const o = opts || {};
-  const c = { done:0, scheduled:0, failed:0, pending:0 };
+  const c = { done:0, scheduled:0, failed:0, pending:0, in_progress:0, canceled:0 };
   model.items.forEach(function(i){ const k=(TD_LABEL[i.status]?i.status:'pending'); c[k]++; });
 
   let h = '<section class="td-wrap" dir="rtl">';
@@ -4225,7 +4226,9 @@ function renderToday(root, model, opts){
   h += '<span class="td-pill td-st-done">تم '+c.done+'</span>';
   h += '<span class="td-pill td-st-scheduled">مجدول '+c.scheduled+'</span>';
   h += '<span class="td-pill td-st-pending">مستني '+c.pending+'</span>';
+  if(c.in_progress) h += '<span class="td-pill td-st-pending">شغال عليه '+c.in_progress+'</span>';
   h += '<span class="td-pill td-st-blocked">واقف '+c.failed+'</span>';
+  if(c.canceled) h += '<span class="td-pill td-st-none">ملغي '+c.canceled+'</span>';
   h += '</div>';
   if (o.error) h += '<p class="td-error" role="alert">'+tdEsc(o.error)+'</p>';
   if (!model.items.length) h += '<p class="td-muted">'+(model.exists?'مفيش عناصر في اليوم ده.':'مفيش بيانات لليوم ده ('+tdEsc(model.key)+').')+'</p>';
@@ -4277,7 +4280,8 @@ function tdInjectStyle(){
   .td-muted{color:#6b6b6b;font-size:13px}
   .td-error{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fdecec;color:#8a1c1c;font-size:13px}
   .td-loading{font-size:14px;color:#555;padding:16px}
-  .td-st-blocked{color:#b3261e} .td-st-pending{color:#0b5cad} .td-st-scheduled{color:#6b3fa0} .td-st-done{color:#1b7a3d}
+  .td-st-blocked{color:#b3261e} .td-st-pending{color:#0b5cad} .td-st-scheduled{color:#6b3fa0} .td-st-done{color:#1b7a3d} .td-st-none{color:#5a5a5a}
+  .td-card.td-st-none{border-inline-start-color:#9a9a9a}
   .td-card.td-st-blocked{border-inline-start-color:#b3261e}
   .td-card.td-st-pending{border-inline-start-color:#0b5cad}
   .td-card.td-st-scheduled{border-inline-start-color:#6b3fa0}
@@ -4308,48 +4312,4 @@ if(!/[?&]debug=1/.test(location.search)){
     </div>
     <div id="today-root"></div>
   </div>
-
-<!-- MFNAV-START (كتلة مستقلة: زر القائمة + الدرج — متلمسش تنسيق الصفحة) -->
-<style id="mfnavcssC">
-#mfBurgerC{position:fixed;top:12px;left:12px;z-index:100000;width:44px;height:44px;border-radius:50%;border:1px solid #D6CEBC;background:#fff;color:#151518;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(28,28,30,.12);font-family:inherit}
-#mfOvlC{position:fixed;inset:0;background:rgba(20,20,22,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100001}
-#mfOvlC.on{opacity:1;pointer-events:auto}
-#mfDrawerC{position:fixed;top:0;right:0;height:100%;width:252px;max-width:82vw;background:#fff;border-left:1px solid #D6CEBC;
- transform:translateX(105%);transition:transform .22s ease;z-index:100002;padding:16px 12px 26px;overflow-y:auto;
- box-shadow:-12px 0 30px rgba(28,28,30,.10);font-family:"Lemonada",system-ui,sans-serif;direction:rtl}
-#mfDrawerC.open{transform:translateX(0)}
-#mfDrawerC .mfh{padding:4px 8px 12px;border-bottom:1px solid #EFEAE1;margin-bottom:8px}
-#mfDrawerC .mfh b{display:block;font-size:15px;color:#151518}
-#mfDrawerC .mfh small{display:block;font-size:11px;color:#55545A;margin-top:2px}
-#mfDrawerC a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:12px;color:#151518;text-decoration:none;font-size:14px;font-weight:600}
-#mfDrawerC a i{font-style:normal;font-size:17px;color:#8A8579;width:22px;text-align:center}
-#mfDrawerC a.on{background:#F7F3EA}
-#mfDrawerC a.on i{color:#C9A23F}
-@media (max-width:760px){header{padding-left:64px}}
-</style>
-<button id="mfBurgerC" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
-<div id="mfOvlC"></div>
-<aside id="mfDrawerC" aria-hidden="true">
-  <div class="mfh"><b>محمد فايز</b><small>مقر الشركة</small></div>
-  <a href="./home.html" data-k="home"><i>▦</i><span>الرئيسية</span></a>
-  <a href="./content.html" data-k="content"><i>▶</i><span>المحتوى</span></a>
-  <a href="./tasks.html" data-k="tasks"><i>✓</i><span>المهام</span></a>
-  <a href="./production.html" data-k="production"><i>◈</i><span>الإنتاج</span></a>
-  <a href="./deliveries.html" data-k="deliveries"><i>⤓</i><span>التسليم</span></a>
-  <a href="./accounts.html" data-k="accounts"><i>◎</i><span>الحسابات</span></a>
-  <a href="./balances.html" data-k="balances"><i>◍</i><span>الأرصدة</span></a>
-  <a href="./company.html" data-k="company" class="on"><i>▤</i><span>الشركة</span></a>
-</aside>
-<script>
-(function(){
-  var b=document.getElementById('mfBurgerC'),d=document.getElementById('mfDrawerC'),o=document.getElementById('mfOvlC');
-  if(!b||!d||!o) return;
-  function open(){ d.classList.add('open'); o.classList.add('on'); b.setAttribute('aria-expanded','true'); d.setAttribute('aria-hidden','false'); }
-  function close(){ d.classList.remove('open'); o.classList.remove('on'); b.setAttribute('aria-expanded','false'); d.setAttribute('aria-hidden','true'); }
-  b.addEventListener('click',function(e){ e.preventDefault(); d.classList.contains('open')?close():open(); });
-  o.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-})();
-</script>
-<!-- MFNAV-END -->
 </body></html>
