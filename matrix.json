@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-18",
-  "updated_at": "2026-12-18T21:23:32+00:00",
+  "date": "2026-12-19",
+  "updated_at": "2026-12-18T22:19:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -573,6 +573,13 @@
   ],
   "published": [
     {
+      "title": "ورشة نون: حلقة الشمع 🕯️ | من الشمع للشمعة | قصص أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/hBTNEHPPYtU",
+      "content_id": null,
+      "date": "2026-12-19"
+    },
+    {
       "title": "أجزاء الجسم للأطفال | الحلقة ١٣ | الكتكوت يعرف عينه وأنفه وإيده ورجله | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/9QVByHvi-F0",
@@ -882,8 +889,8 @@
     }
   ],
   "prev": {
-    "date": "2026-12-17",
-    "total": 14,
-    "done": 12
+    "date": "2026-12-18",
+    "total": 18,
+    "done": 9
   }
 }
