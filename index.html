@@ -235,8 +235,8 @@ function render(){
   if(!(state.content||[]).length && !state.cellsReady){
     const brk0=$('#brk'); if(brk0) brk0.innerHTML='<div class="hint">بيحمّل…</div>';
     const p0=$('#pct'); if(p0) p0.textContent='—';
-    const dn0=$('#dn'); if(dn0) dn0.textContent='—';
-    const tt0=$('#tt'); if(tt0) tt0.textContent='بنجيب بيانات النهاردة';
+    const dn0=$('#dn'); if(dn0) dn0.textContent='';
+    const tt0=$('#tt'); if(tt0) tt0.textContent='بيحمّل…';
     return;
   }
   const all=m.accounts.flatMap(a=>a.tasks);
