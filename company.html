@@ -4221,7 +4221,7 @@ function renderToday(root, model, opts){
   let h = '<section class="td-wrap" dir="rtl">';
   h += '<header class="td-head"><div><h2 class="td-h2">النهاردة</h2>'
      + '<p class="td-date">'+tdEsc(model.day)+(model.updated?(' · آخر تحديث '+tdEsc(String(model.updated).slice(0,16).replace('T',' '))):'')+'</p></div>'
-     + '<p class="td-count">'+model.items.length+' عنصر</p></header>';
+     + '<p class="td-count">'+model.items.filter(function(i){return i.status!=='canceled';}).length+' عنصر'+(model.items.filter(function(i){return i.status==='canceled';}).length?(' · '+model.items.length+' مع الملغي'):'')+'</p></header>';
   h += '<div class="td-summary">';
   h += '<span class="td-pill td-st-done">تم '+c.done+'</span>';
   h += '<span class="td-pill td-st-scheduled">مجدول '+c.scheduled+'</span>';
@@ -4241,9 +4241,10 @@ function renderToday(root, model, opts){
 async function applyTodayKpis(){
   try{
     const c=await tdLoadContent();
-    const n=c.items.length;
+    const active=c.items.filter(function(i){ return i.status!=='canceled'; });  /* الملغي مش في المقام */
+    const n=active.length;
     let done=0, failed=0;
-    c.items.forEach(function(i){ if(i.status==='done') done++; else if(i.status==='failed') failed++; });
+    active.forEach(function(i){ if(i.status==='done') done++; else if(i.status==='failed') failed++; });
     const pct=n?Math.round(done/n*100):0;
     const set=function(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; };
     set('k-tasks',String(n)); set('k-done',pct+'%'); set('k-blocked',String(failed));
