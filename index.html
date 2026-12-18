@@ -243,11 +243,12 @@ function render(){
   const citems=(state.content||[]);
   let done,total,pct,cnt;
   if(citems.length){
-    total=citems.length;
+    const active=citems.filter(x=>x.status!=='canceled');
+    total=active.length;
     done=citems.filter(x=>x.status==='done').length;
-    pct=Math.round(done/total*100);
+    pct=total?Math.round(done/total*100):0;
     cnt={done:0,scheduled:0,blocked:0,pending:0};
-    citems.forEach(x=>{const k=x.status==='failed'?'blocked':(x.status||'pending'); cnt[k]=(cnt[k]||0)+1;});
+    active.forEach(x=>{const k=x.status==='failed'?'blocked':(x.status==='in_progress'?'pending':(x.status||'pending')); cnt[k]=(cnt[k]||0)+1;});
   }else{
     total=all.length; done=all.filter(t=>t.done).length; pct=Math.round(done/total*100);
     cnt={done:0,scheduled:0,blocked:0,pending:0}; all.forEach(t=>{cnt[stOf(t)]=(cnt[stOf(t)]||0)+1;});
