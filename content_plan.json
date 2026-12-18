@@ -113,7 +113,8 @@
   "time": "٦:٠٠م",
   "title": "ريل أطفال — Lise world",
   "platform": "يوتيوب · Lise world",
-  "status": "scheduled"
+  "status": "canceled",
+  "reason": "تغيّر الجدول — مفيش سلوت ٦م"
  },
  {
   "date": "2026-12-18",
@@ -127,14 +128,16 @@
   "time": "١:٣٠م",
   "title": "بوست Datum — TPM EP19",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled"
+  "status": "done",
+  "url": "https://www.facebook.com/122110712601572024"
  },
  {
   "date": "2026-12-18",
   "time": "٩:٣٠م",
   "title": "بوست Datum — TPM EP20",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled"
+  "status": "done",
+  "url": "https://www.facebook.com/reel/2669451036833753"
  },
  {
   "date": "2026-12-18",
