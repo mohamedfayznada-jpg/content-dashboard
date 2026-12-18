@@ -61,7 +61,7 @@ function topHTML(){
 }
 
 function viewsFor(t){const k=t.content_id||t.id;return (D.mt.items&&D.mt.items[k])||(t.content_id&&D.v.items[t.content_id])||null;}
-function viewLine(vv){return vv&&vv.views!=null?(ar(vv.views)+' مشاهدة · '+age(vv.fetched_at)):'مش متاح';}
+function viewLine(vv){return vv&&vv.views!=null?(ar(vv.views)+' مشاهدة · '+(vv.frozen?'قراءة متوقفة':'')+(vv.frozen?' · ':'')+age(vv.fetched_at)):'مش متاح';}
 
 async function boot(){
   document.body.insertAdjacentHTML('afterbegin','<div class="app">'+topHTML()+'<div id="page"></div></div>');
@@ -247,7 +247,7 @@ function postCard(a,t,vv){
     '<div class="thumb">'+(ytThumb(t,vv)?'<img src="'+ytThumb(t,vv)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'')+'<span class="play">▶</span><span class="views">'+viewLine(vv)+'</span></div>'+
     '<div class="ttl">'+esc(t.title)+'</div>'+
     '<div class="meta"><span style="width:6px;height:6px;border-radius:50%;background:'+(vv&&vv.views!=null?'#2E9E6B':'#E0574F')+'"></span>'+
-    (vv&&vv.fetched_at?'آخر قراءة '+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+
+    (vv&&vv.fetched_at?(vv.frozen?'قراءة متوقفة · آخر قراءة ':'آخر قراءة ')+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+
     '<div class="acts"><a class="pri" href="'+esc(safeUrl(t.url))+'" target="_blank" rel="noopener">افتح المحتوى ↗</a><a href="./tasks.html">المهمة</a></div></article>';
 }
 function cellOf(t){ return (D.cells||{})[t.id] || null; }

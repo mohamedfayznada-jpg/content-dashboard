@@ -80,6 +80,18 @@ def sb_push(rows):
         return "fail %s" % e
 
 
+
+def _stale_prev(ts, hours=3):
+    """آخر قراءة قديمة أكتر من ساعات → القراءة متوقفة فعلًا، مش غلطة شبكة."""
+    if not ts:
+        return True
+    try:
+        d = NOW - datetime.datetime.fromisoformat(ts)
+    except Exception:
+        return True
+    return d > datetime.timedelta(hours=hours)
+
+
 def main():
     matrix = json.load(open("matrix.json", encoding="utf-8"))
     try:
@@ -127,6 +139,8 @@ def main():
                 "comments_at": now if cm is not None else rec.get("comments_at"),
                 "fetched_at": now if views is not None else rec.get("fetched_at"),
                 "source": "youtube-rss",
+                # القراءة وقفت: مفيش قراءة جديدة + آخر قراءة بقالها أكتر من ٣ ساعات
+                "frozen": (views is None and _stale_prev(rec.get("fetched_at"))),
             })
             if views is not None:
                 fresh.add(key)

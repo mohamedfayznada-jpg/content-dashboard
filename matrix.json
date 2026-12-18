@@ -142,7 +142,7 @@
       "name": "رعب مصري",
       "platform": "يوتيوب",
       "section": "يوتيوب",
-      "url": null,
+      "url": "https://www.youtube.com/@masryhorror",
       "tasks": [
         {
           "title": "ريل الأسطورة",
@@ -192,7 +192,8 @@
           "blocker": null,
           "link": null
         }
-      ]
+      ],
+      "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
     },
     {
       "id": "yt-datum",

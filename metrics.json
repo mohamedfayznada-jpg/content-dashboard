@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T06:51:45+00:00",
+  "updated_at": "2026-12-18T07:13:26+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,8 +10,9 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-18T05:50:07+00:00",
-      "source": "youtube-rss"
+      "fetched_at": "2026-12-18T07:13:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
     },
     "yt-lise-2": {
       "account": "yt-lise",
@@ -23,7 +24,8 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2026-12-17T15:57:24+00:00",
-      "source": "youtube-rss"
+      "source": "youtube-rss",
+      "frozen": true
     },
     "yt-athar-1": {
       "account": "yt-athar",
@@ -34,36 +36,62 @@
       "views": 1303,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-18T05:50:07+00:00",
-      "source": "youtube-rss"
+      "fetched_at": "2026-12-18T07:13:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "yt-horror-2": {
+      "account": "yt-horror",
+      "video_id": "WtFFz-x9ef4",
+      "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+      "title": "لعنة الفراعنة… اللي فتحوا المقبرة ماتوا | حكايات رعب صعيدية",
+      "published": "2026-12-15T11:52:13+00:00",
+      "views": 58,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-18T07:13:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
     }
   },
   "channels": {
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-18T06:51:45+00:00",
+      "videos": 15,
+      "views_total": 1235,
+      "fetched_at": "2026-12-18T07:13:26+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-18T06:51:45+00:00",
+      "videos": 15,
+      "views_total": 1890,
+      "fetched_at": "2026-12-18T07:13:26+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-18T06:51:45+00:00",
+      "videos": 5,
+      "views_total": 2358,
+      "fetched_at": "2026-12-18T07:13:26+00:00",
+      "source": "youtube-rss"
+    },
+    "yt-horror": {
+      "name": "رعب مصري",
+      "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
+      "videos": 15,
+      "views_total": 4381,
+      "fetched_at": "2026-12-18T07:13:26+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [],
+  "fresh": [
+    "yt-athar-1",
+    "yt-datum-3",
+    "yt-horror-2"
+  ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }
