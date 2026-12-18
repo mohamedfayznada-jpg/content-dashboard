@@ -225,7 +225,7 @@ def main():
     json.dump(matrix, open("matrix.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     push_db(matrix, views)
     try:
-        write_content(matrix, views)
+        write_content(matrix, views, feeds)
     except Exception as e:
         print("content write failed:", e)
     print("changed" if changed else "nochange")
@@ -233,7 +233,7 @@ def main():
 
 
 # ---------- محتوى النهاردة: من اللي اتنشر فعلًا + الخطة ----------
-def write_content(matrix, views):
+def write_content(matrix, views, feeds=None):
     """يبني app_settings[content:<today>] من الفيديوهات المنشورة النهاردة + ملف الخطة،
     ويكتب task_cells بس لما اللينك يطابق خانة موجودة بالحرف."""
     import json as _json
@@ -261,6 +261,7 @@ def write_content(matrix, views):
         acc = it.get("account") or ""
         name = next((a["name"] for a in matrix.get("accounts", []) if a.get("id") == acc), acc)
         items.append({
+            "_auto": True,
             "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م"),
             "title": it.get("title") or it.get("video_id"),
             "platform": "يوتيوب · " + name,
@@ -282,11 +283,53 @@ def write_content(matrix, views):
     for pub in (matrix.get("published") or []):
         if pub.get("url") and pub.get("date") == today:
             published.setdefault(pub["url"], None)
+    # 2ب) فيديوهات النهاردة من الفيد — للمطابقة التلقائية مع سلوتات الخطة
+    pub_today = []
+    for _acc_obj in matrix.get("accounts", []):
+        _aid = _acc_obj.get("id")
+        for _e in ((feeds or {}).get(_aid) or []):
+            if not (_e.get("id") and _e.get("published")):
+                continue
+            try:
+                _pdt = datetime.fromisoformat(_e["published"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            _loc = _pdt.astimezone(cairo) if cairo else _pdt
+            if _loc.date().isoformat() != today:
+                continue
+            pub_today.append({"url": "https://youtube.com/shorts/" + _e["id"], "title": _e.get("title") or "",
+                              "account": _aid, "platform": _acc_obj.get("name") or "",
+                              "minutes": _loc.hour * 60 + _loc.minute, "at": _e["published"],
+                              "time": _loc.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م").translate(AR_DIGITS)})
+    used_urls = set()
+
+    def _words(t):
+        return {w for w in re.split(r"[\s،,|\-–—:()«»\"']+", str(t or "")) if len(w) >= 3}
+
+    def _match_slot(item):
+        """سلوت ↔ فيديو: نفس القناة + وقت النشر ± ساعتين، أو كلمتين مشتركتين في العنوان."""
+        plat = item.get("platform") or ""
+        mine = _words(item.get("title"))
+        best, best_score = None, 0
+        for pv in pub_today:
+            if pv["url"] in used_urls:
+                continue
+            if pv["platform"] and pv["platform"] not in plat:
+                continue
+            same_time = abs(tmin(item.get("time")) - pv["minutes"]) <= 120
+            score = len(mine & _words(pv["title"]))
+            if same_time and score >= 0:
+                score += 2
+            if score > best_score:
+                best, best_score = pv, score
+        return best if best_score >= 2 else None
+
     for p in plan:
         if p.get("date") and p["date"] != today:
             continue
         u = p.get("url")
         if u and u in seen:
+            used_urls.add(u)
             continue
         item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason") if p.get(k) is not None}
         # الواقع بيغلب الخطة: لو الفيديو نزل فعلًا النهاردة يبقى «تمت» بوقت نشره
@@ -294,7 +337,27 @@ def write_content(matrix, views):
             item["status"] = "done"
             item["at"] = published[u]
             item.pop("reason", None)
+        if item.get("status") != "done":
+            pv = _match_slot(item)
+            if pv:
+                item["status"] = "done"
+                item["url"] = pv["url"]
+                item["at"] = pv["at"]
+                used_urls.add(pv["url"])
+                item.pop("reason", None)
         items.append(item)
+
+    # 2ج) أي فيديو نزل النهاردة ومش مغطّى بسلوت → سطر «نزل برّه الخطة»
+    _urls_in_items = {i.get("url") for i in items if i.get("url")}
+    for pv in pub_today:
+        if pv["url"] in used_urls or pv["url"] in _urls_in_items:
+            continue
+        items.append({"time": pv["time"], "title": "نزل برّه الخطة — " + (pv["title"] or pv["url"]),
+                      "platform": "يوتيوب · " + pv["platform"], "status": "done",
+                      "url": pv["url"], "at": pv["at"]})
+        _urls_in_items.add(pv["url"])
+    # بنود الخطوة ١ اللي الخطة غطّتها بنفس اللينك تتشال (مافيش تكرار)
+    items = [i for i in items if not (i.get("_auto") and i.get("url") in used_urls)]
 
     # 3) تسليمات الحلقة: أي حلقة في مجلد التسليمات بتظهر «تمت» بلينك صفحة التسليمات
     try:
@@ -321,6 +384,9 @@ def write_content(matrix, views):
             "url": DELIVERIES_URL + "#" + str(e.get("id")),
             "at": added,
         })
+
+    for _i in items:
+        _i.pop("_auto", None)
 
     # 4) بنود الوكلاء (زي مشروع Flow اللي بيتفتح من صفحة الإنتاج) — منمسحهاش
     try:
