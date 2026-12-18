@@ -211,6 +211,12 @@ function counts(){
 /* ===== الرئيسية ===== */
 window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
 function renderHome(){
+  if(!D.cellsReady && !(D.content||[]).length){
+    $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>شغل النهاردة</span><b>بيحمّل…</b></div>'+
+      '<div class="big"><b>—</b><span>بنجيب بيانات النهاردة</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
+      '<div class="wrap"><div class="skel"></div><div class="skel"></div></div></div>';
+    return;
+  }
   const {all,c,done,pct}=counts();
   const todays=(D.content||[]);
   const cnt={done:0,scheduled:0,failed:0,pending:0};
@@ -314,6 +320,12 @@ function renderContent(){
 function renderTasks(){
   const items=(D.content||[]);
   if(items.length) return renderToday(items);
+  if(!D.cellsReady){
+    $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>بيحمّل…</b></div>'+
+      '<div class="big"><b>—</b><span>بنجيب حالة المهام</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
+      '<div class="wrap"><div class="skel"></div><div class="skel"></div></div></div>';
+    return;
+  }
   const {all,c,done,pct}=counts();
   $('#page').innerHTML='<div class="wrap">'+
     '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+

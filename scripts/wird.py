@@ -6,7 +6,7 @@
 - يقرأ حالات النهاردة من Supabase ويكتبها في matrix.json عشان صفحتي الرئيسية والمهام يعرضوها.
 - مابيعملش حسابات ولا مهام: الحسابات والمهام بتتدار من الداتا (محمد طلب إلغاء الورد اليومي، فالسكريبت بقى ما يعيدوش).
 """
-import json, os, sys, datetime, urllib.request, urllib.error
+import json, os, sys, datetime, urllib.request, urllib.error, urllib.parse
 
 SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
 SECRETS = "/tmp/.secrets/sb_keys.json"
@@ -96,7 +96,21 @@ def main():
                 t["status"] = c.get("status") or "pending"
                 t["done"] = t["status"] == "done"
     m["date"] = today
-    m["prev"] = {"date": prev_snap["date"], "total": prev_snap["total"], "done": prev_snap["done"]} if prev_snap else None
+    # «أمس» من محتوى أمس نفسه (مصدر واحد) — والـsnapshot احتياطي
+    _prev = None
+    try:
+        import datetime as _dt
+        _y = (_dt.date.fromisoformat(today) - _dt.timedelta(days=1)).isoformat()
+        _r = call("app_settings?select=value&key=eq." + urllib.parse.quote("content:" + _y, safe=""))[1] or []
+        _items = ((_r[0].get("value") or {}).get("items") or []) if _r else []
+        if _items:
+            _prev = {"date": _y, "total": len(_items),
+                     "done": len([x for x in _items if x.get("status") == "done"])}
+    except Exception:
+        _prev = None
+    if not _prev and prev_snap:
+        _prev = {"date": prev_snap["date"], "total": prev_snap["total"], "done": prev_snap["done"]}
+    m["prev"] = _prev
     # اكتب بس لو المحتوى اتغيّر فعلًا (مش مجرد وقت التحديث)
     before = {k: v for k, v in m.items() if k != "updated_at"}
     try:
