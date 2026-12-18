@@ -352,7 +352,12 @@ def write_content(matrix, views, feeds=None):
     for pv in pub_today:
         if pv["url"] in used_urls or pv["url"] in _urls_in_items:
             continue
-        items.append({"time": pv["time"], "title": "نزل برّه الخطة — " + (pv["title"] or pv["url"]),
+        _pfx = "نزل برّه الخطة — "
+        _t = (pv["title"] or pv["url"])
+        _room = max(10, 60 - len(_pfx))
+        if len(_t) > _room:
+            _t = _t[:_room - 1].rstrip() + "…"
+        items.append({"time": pv["time"], "title": _pfx + _t,
                       "platform": "يوتيوب · " + pv["platform"], "status": "done",
                       "url": pv["url"], "at": pv["at"]})
         _urls_in_items.add(pv["url"])
