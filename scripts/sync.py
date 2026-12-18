@@ -233,6 +233,32 @@ def main():
 
 
 # ---------- محتوى النهاردة: من اللي اتنشر فعلًا + الخطة ----------
+def derive_cells_from_content(matrix, day, items):
+    """الخلايا مش مصدر — بتتشتق من المحتوى/اللينكات. بس لما اللينك يطابق مهمة معروفة."""
+    url2task = {}
+    for acc in matrix.get("accounts", []):
+        for t in acc.get("tasks", []):
+            u = t.get("link") or t.get("url")
+            if u:
+                url2task[u] = t.get("id")
+    if not url2task:
+        return 0
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    rows = []
+    for it in items:
+        u = it.get("url")
+        tid = url2task.get(u)
+        if not tid:
+            continue
+        st = it.get("status") if it.get("status") in ("done", "scheduled", "failed") else "pending"
+        rows.append({"id": "%s@%s" % (tid, day), "task_id": tid, "day": day, "status": st,
+                     "url": u, "done_at": it.get("at") if st == "done" else None, "updated_at": now})
+    if rows:
+        call("/rest/v1/task_cells?on_conflict=id", "POST", rows,
+             prefer="resolution=merge-duplicates,return=minimal")
+    return len(rows)
+
+
 def write_content(matrix, views, feeds=None):
     """يبني app_settings[content:<today>] من الفيديوهات المنشورة النهاردة + ملف الخطة،
     ويكتب task_cells بس لما اللينك يطابق خانة موجودة بالحرف."""

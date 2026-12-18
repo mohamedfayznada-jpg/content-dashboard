@@ -30,12 +30,15 @@ function tmin(t){
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
+  const pc=D.prevContent;
+  if(pc&&pc.total) return '<div class="prevline">أمس: '+ar(pc.done)+' من '+ar(pc.total)+'</div>';
   const pv=D.m.prev; if(!pv) return '';
   return '<div class="prevline">أمس: '+ar(pv.done)+' من '+ar(pv.total)+'</div>';
 }
 const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليم','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
-let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{}};
+let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{},cellsReady:false};
+let __seq=0,__cellsSeq=0,__flowSeq=0;
 
 function navHTML(cur){
   const links=NAV.map(([k,l,i])=>{
@@ -70,6 +73,7 @@ async function boot(){
   $('#page').innerHTML='<div class="wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   fetch('./company.html',{method:'GET'}).then(r=>{if(!r.ok)$$('#dlDrawer a[href="./company.html"]').forEach(a=>a.remove());}).catch(()=>{});
   const page=document.body.dataset.page;
+  const __my=++__seq;
   try{
     const [m,v,mt,c]=await Promise.all([
       fetch('./matrix.json?x='+Date.now()).then(r=>r.json()).catch(()=>null),
@@ -79,8 +83,9 @@ async function boot(){
     ]);
     const partial=!m;
     const mm=m||{date:new Date().toISOString().slice(0,10),accounts:[],updated_at:new Date().toISOString()};
+    if(__my!==__seq) return;   /* رد قديم — فيه تحميل أحدث شغال */
     if(!Array.isArray(mm.accounts)) mm.accounts=[];
-    D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial};
+    D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial,cellsReady:false};
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
     /* أول رسم فورًا من الملفات المحلية */
@@ -118,9 +123,12 @@ async function loadFlow(){
     const rn=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.flow_note',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rn.ok){ const rr=await rn.json(); const v=rr.length?(rr[0].value||{}):{}; D.flowNote=(v.text||''); }
   }catch(e){}
+  const __fm=++__flowSeq;
   const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
-  if(!r.ok) throw new Error('flow '+r.status);
+  if(!r.ok){ D.flowErr='flow '+r.status; throw new Error('flow '+r.status); }
   const rows=await r.json();
+  if(__fm!==__flowSeq) return D.f;   /* رد قديم — اترفض */
+  D.flowErr=null;
   if(rows.length){
     D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),
          total:rows.reduce((s,x)=>s+Number(x.balance||0),0),
@@ -253,7 +261,8 @@ function postCard(a,t,vv){
 function cellOf(t){ return (D.cells||{})[t.id] || null; }
 function realState(t){
   const c=cellOf(t);
-  if(!c) return {k:'nodata', label:'لسه مفيش بيانات', sub:'مفيش حالة متسجلة للمهمة دي النهاردة', color:'#B7C1CE'};
+  if(!c && !D.cellsReady) return {k:'loading', label:'بيحمّل…', sub:'بنجيب حالة المهام', color:'#B7C1CE'};
+  if(!c) return {k:'pending', label:'لم يتم', sub:'مفيش حالة متسجلة — لسه ما اتنشرتش', color:'#8A8A90'};
   const st=String(c.status||'').toLowerCase();
   if(st==='done') return {k:'done', label:'تمت', sub:(c.done_at?hm(c.done_at)+' · ':'')+(c.url?'اللينك موجود':'من غير لينك'), color:'#2E9E6B'};
   if(st==='scheduled') return {k:'scheduled', label:'مجدولة', sub:'هتنزل '+(c.scheduled_label||hm(c.scheduled_at)), color:'#E3B02A'};
@@ -310,12 +319,15 @@ function renderTasks(){
     '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','مفيش بيانات',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','لم يتم',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     D.m.accounts.map(a=>{
-      const d=a.tasks.filter(t=>realState(t).k==='done').length,p=Math.round(d/a.tasks.length*100);
+      /* المصدر واحد: محتوى اليوم لو موجود، وإلا خلايا المهام */
+      const mine=(D.content||[]).filter(x=>(x.platform||'').indexOf(a.name)>=0);
+      const d=mine.length?mine.filter(x=>x.status==='done').length:a.tasks.filter(t=>realState(t).k==='done').length;
+      const tot=mine.length||a.tasks.length, p=tot?Math.round(d/tot*100):0;
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
         '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · نسبة التحقيق</span></div>'+
-        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
+        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(tot)+'</span></div>'+
         a.tasks.map(taskRow).join('')+'</div>';
     }).join('')+
     '<p class="hint">مفيش محتوى مسجل للنهاردة لسه · آخر قراءة '+hm(D.m.updated_at)+'</p></div>';
@@ -392,11 +404,14 @@ function renderBalances(){
 let __cellsAt=0;
 async function loadCells(){
   const day=dayStr();
+  const __my=++__cellsSeq;
   __cellsAt=Date.now();
   const r=await fetch(SB_URL+'/rest/v1/task_cells?select=task_id,status,scheduled_at,scheduled_label,blocker,url,done_at,updated_at&day=eq.'+day,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
   if(!r.ok) throw new Error('cells '+r.status);
   const rows=await r.json();
+  if(__my!==__cellsSeq) return rows.length;   /* رد أقدم من آخر طلب — اترفض */
   D.cells={}; rows.forEach(x=>{D.cells[x.task_id]=x;});
+  D.cellsReady=true;
   try{
     const rs=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=like.shot:*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rs.ok){ const rr=await rs.json(); D.shots={}; rr.forEach(x=>{D.shots[x.key.replace('shot:','')]=(x.value||{}).url||null;}); }
@@ -405,6 +420,12 @@ async function loadCells(){
     const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rc.ok){ const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{}; D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; }
   }catch(e){ D.contentErr=true; }   /* منمسحش المحتوى اللي عندنا بسبب غلطة شبكة */
+  try{
+    const y=new Date(Date.now()-86400000), yday=dayStr(y);
+    const ry=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.'+encodeURIComponent('content:'+yday),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(ry.ok){ const rr=await ry.json(); const its=(rr.length?(rr[0].value||{}).items:[])||[];
+      D.prevContent={done:its.filter(x=>x.status==='done').length,total:its.length,day:yday}; }
+  }catch(e){}
   return rows.length;
 }
 function startTasksLive(){
