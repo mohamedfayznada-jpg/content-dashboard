@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:29:39+00:00",
+  "updated_at": "2026-12-18T12:00:25+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1303,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 58,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -60,31 +60,31 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1242,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 996,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "views_total": 1059,
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 5,
-      "views_total": 2379,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "views_total": 2456,
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 4385,
-      "fetched_at": "2026-12-18T11:29:39+00:00",
+      "views_total": 4388,
+      "fetched_at": "2026-12-18T12:00:25+00:00",
       "source": "youtube-rss"
     }
   },
