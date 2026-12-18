@@ -224,12 +224,21 @@ async function loadAll(){
     const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.'+encodeURIComponent('content:'+m.date),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rc.ok){ const rr=await rc.json(); state.content=(rr.length&&(rr[0].value||{}).items)||[]; }
   }catch(e){}
+  state.cellsReady=true;   /* خلصنا محاولة الجلب — حتى لو فشلت، منعلّقش الصفحة على «بيحمّل» */
   render();
 }
 
 let filterAcc=null, filterText='';
 function render(){
   const m=state.matrix, v=state.views;
+  /* قبل ما بيانات النهاردة توصل: «بيحمّل…» مش أصفار */
+  if(!(state.content||[]).length && !state.cellsReady){
+    const brk0=$('#brk'); if(brk0) brk0.innerHTML='<div class="hint">بيحمّل…</div>';
+    const p0=$('#pct'); if(p0) p0.textContent='—';
+    const dn0=$('#dn'); if(dn0) dn0.textContent='—';
+    const tt0=$('#tt'); if(tt0) tt0.textContent='بنجيب بيانات النهاردة';
+    return;
+  }
   const all=m.accounts.flatMap(a=>a.tasks);
   const citems=(state.content||[]);
   let done,total,pct,cnt;
