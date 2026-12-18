@@ -348,16 +348,18 @@ function renderToday(items){
   const done=items.filter(x=>x.status==='done').length;
   const sch=items.filter(x=>x.status==='scheduled').length;
   const bad=items.filter(x=>x.status==='failed'||x.status==='blocked').length;
-  const pct=items.length?Math.round(done/items.length*100):0;
+  const canceled=items.filter(x=>x.status==='canceled').length;
+  const activeN=Math.max(0,items.length-canceled);
+  const pct=activeN?Math.round(done/activeN*100):0;
   const groups={};
   items.forEach(it=>{ const g=(it.platform||'—').split('·')[0].trim(); (groups[g]=groups[g]||[]).push(it); });
   const order=['يوتيوب','تيك توك','فيسبوك','انستجرام'];
   const keys=Object.keys(groups).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
-  const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',blocked:'#E0574F',pending:'#8A8A90'};
-  const lbl={done:'تمت',scheduled:'مجدولة',failed:'واقفة',blocked:'واقفة',pending:'مستنية'};
+  const col={done:'#2E9E6B',scheduled:'#E3B02A',failed:'#E0574F',blocked:'#E0574F',pending:'#8A8A90',canceled:'#8A8579',in_progress:'#C9A23F'};
+  const lbl={done:'تمت',scheduled:'مجدولة',failed:'واقفة',blocked:'واقفة',pending:'مستنية',canceled:'ملغية',in_progress:'قيد الإنتاج'};
   $('#page').innerHTML='<div class="wrap">'+
     '<section class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(pct)+'٪</b></div>'+
-    '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(items.length)+' عنصر</span></div>'+
+    '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(activeN)+' عنصر'+(canceled?' · '+ar(canceled)+' ملغية':'')+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+

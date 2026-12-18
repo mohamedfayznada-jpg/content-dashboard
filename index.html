@@ -274,7 +274,7 @@ function render(){
             const bad=(st==='failed'||st==='blocked');
             const cls=st==='done'?'done':bad?'blocked':st==='scheduled'?'scheduled':'';
             const col=st==='done'?'#3DD68C':bad?'#F2555A':st==='scheduled'?'#F5C542':'#4A4A55';
-            const lbl=st==='done'?'تم':bad?'واقفة':st==='scheduled'?'مجدولة':'مستنية';
+            const lbl=st==='done'?'تم':st==='canceled'?'ملغية':st==='in_progress'?'قيد الإنتاج':bad?'واقفة':st==='scheduled'?'مجدولة':'مستنية';
             return '<div class="tile '+cls+'"><div class="h"><span class="d" style="background:'+col+'"></span><span class="t">'+esc(x.title||'')+'</span></div>'+
               '<div class="f"><span>'+lbl+' · '+esc(x.time||'')+(x.reason?' · '+esc(x.reason):'')+'</span>'+
               (x.url?'<a class="n" href="'+esc(x.url)+'" target="_blank" rel="noopener">افتح</a>':'')+'</div></div>';
