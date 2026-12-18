@@ -337,7 +337,8 @@ def write_content(matrix, views, feeds=None):
             item["status"] = "done"
             item["at"] = published[u]
             item.pop("reason", None)
-        if item.get("status") != "done":
+            used_urls.add(u)   # فيديو واحد مايتحسبش لأكتر من سلوت
+        if item.get("status") != "done" and u not in used_urls:
             pv = _match_slot(item)
             if pv:
                 item["status"] = "done"
