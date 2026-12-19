@@ -431,24 +431,14 @@ function buildScene(){
 /* لافتات على الحيطة بس — بدون أي لافتة عايمة */
 const WALLSIGNS=[['CLAUDE CODE',3.5,'#3A2A2A','#F0A0A0'],['AI AGENTS',12.5,'#1C1C24','#F2EFE6'],
   ['RESEARCH LAB',19.5,'#2A3038','#F2EFE6'],['PIXEL AGENTS',24.5,'#14161C','#B9C6D8']];
-function drawWallSigns(){
-  WALLSIGNS.forEach(function(s){
-    const p=toScreen(s[1],0.15), z=VIEW.z;
-    const w=42*z,h=9*z;
-    ctx.fillStyle=s[2]; ctx.fillRect(p.x-w/2,p.y-46*z,w,h);
-    ctx.strokeStyle='rgba(0,0,0,.5)'; ctx.lineWidth=1; ctx.strokeRect(p.x-w/2,p.y-46*z,w,h);
-    ctx.fillStyle=s[3];
-    const n=Math.min(9,s[0].length);
-    for(let i=0;i<n;i++) ctx.fillRect(p.x-w/2+3*z+i*4.4*z, p.y-43*z, 3*z, 3*z);
-  });
-}
+function drawWallSigns(){ /* تُرسم كنص واضح على الشاشة الكبيرة */ }
 function fitView(){
   let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
   [[0,0],[W,0],[W,D],[0,D]].forEach(function(c){ const p=iso(c[0],c[1]);
     minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y); });
-  const pad=12;
+  const pad=4;
   const z=Math.min((VIEW.w-pad*2)/(maxX-minX),(VIEW.h-pad*2)/(maxY-minY));
-  VIEW.z=Math.max(0.35,Math.min(1.6,z));
+  VIEW.z=Math.max(0.35,Math.min(2.2,z*1.12));
   VIEW.ox=VIEW.w/2-((minX+maxX)/2)*VIEW.z;
   VIEW.oy=VIEW.h/2-((minY+maxY)/2)*VIEW.z-14;
 }
@@ -486,13 +476,23 @@ function stepActors(dt){
 function drawLabels(){
   dctx.save();
   dctx.textAlign='center'; dctx.textBaseline='middle';
-  ACTORS.forEach(function(a){
+  /* لافتات الأقسام على الحيطة — نص واضح */
+  WALLSIGNS.forEach(function(sg){
+    const p=dpos(sg[1],0.15);
+    const y=p.y-52*VIEW.z*S/DPR;
+    dctx.font='700 12px Lemonada, system-ui';
+    const w=dctx.measureText(sg[0]).width+18, h=20;
+    dctx.fillStyle=sg[2]; dctx.fillRect(p.x-w/2,y-h,w,h);
+    dctx.strokeStyle='rgba(0,0,0,.5)'; dctx.lineWidth=1; dctx.strokeRect(p.x-w/2,y-h,w,h);
+    dctx.fillStyle=sg[3]; dctx.fillText(sg[0],p.x,y-h/2);
+  });
+  ACTORS.forEach(function(a,idx){
     if(a.walking) return;
     const p=dpos(a.x,a.y);
     const txt=a.role.title+' '+a.role.text;
     dctx.font='700 11px Lemonada, system-ui';
     const w=dctx.measureText(txt).width+14, h=17;
-    const x=p.x, y=p.y+16*S/DPR;
+    const x=p.x, y=p.y+(16+(idx%2?9:0))*S/DPR;
     dctx.fillStyle='rgba(12,12,16,.9)'; dctx.strokeStyle='rgba(255,255,255,.22)'; dctx.lineWidth=1;
     dctx.beginPath();
     const r=5; dctx.moveTo(x-w/2+r,y-h/2);
