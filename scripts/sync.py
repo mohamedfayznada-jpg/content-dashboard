@@ -428,16 +428,27 @@ def write_content(matrix, views, feeds=None):
                      "Authorization": "Bearer " + _json.load(open(SECRETS))["service_role"]})
         with urllib.request.urlopen(prev, timeout=20) as r:
             old = (_json.loads(r.read().decode() or "[]") or [{}])[0].get("value") or {}
+        # قنوات الفيد رجع فاضي المرة دي = قراءة فاشلة، مش إن الفيديو اتشال.
+        # في الحالة دي منمسحش بنود يوتيوب اللي كانت في اللوحة (وإلا «تم» بيرجع «مجدول»)
+        failed_feeds = [c for c in {a.get("channel_id") for a in matrix.get("accounts", []) if a.get("channel_id")}
+                        if not (feeds or {}).get(c)]
         kept = 0
+        kept_yt = 0
         for it in (old.get("items") or []):
-            if not it.get("key"):
+            dup = any((x.get("title") == it.get("title")) or (it.get("url") and x.get("url") == it.get("url")) for x in items)
+            if dup:
                 continue
-            if any((x.get("title") == it.get("title")) or (it.get("url") and x.get("url") == it.get("url")) for x in items):
+            if it.get("key"):
+                items.append(it)
+                kept += 1
                 continue
-            items.append(it)
-            kept += 1
+            if failed_feeds and str(it.get("url") or "").startswith("https://youtube.com/"):
+                items.append(it)
+                kept_yt += 1
         if kept:
             print("content: kept %d agent items" % kept)
+        if kept_yt:
+            print("content: kept %d youtube items (feed down)" % kept_yt)
     except Exception as e:
         print("content: keep agent items skipped", type(e).__name__)
 
