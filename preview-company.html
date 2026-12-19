@@ -319,10 +319,10 @@ function decorate(z,g){
 function buildScene(){
   if(!renderer) return;
   if(ROOT){ scene.remove(ROOT); ROOT.traverse(function(o){ if(o.geometry) o.geometry.dispose(); }); }
-  ROOT=new THREE.Group(); scene.add(ROOT); CLICKABLE=[];
+  ROOT=new THREE.Group(); scene.add(ROOT); CLICKABLE=[]; ROOT.userData.rooms={};
   const DESKS=[[-3.2,-2.0],[0,-2.0],[3.2,-2.0],[-3.2,1.4],[0,1.4],[3.2,1.4]];
   ZONES.forEach(function(z){
-    const g=new THREE.Group(); g.position.set(z.cx,0,z.cz); ROOT.add(g);
+    const g=new THREE.Group(); g.position.set(z.cx,0,z.cz); ROOT.add(g); ROOT.userData.rooms[z.id]=g;
     const fl=boxMesh(RW,0.4,RD,z.floor,0,-0.2,0,false); fl.castShadow=false; g.add(fl);
     const wm=mat(z.wall,{roughness:0.95});
     const w1=new THREE.Mesh(new THREE.BoxGeometry(RW,3.4,0.32),wm); w1.position.set(0,1.7,-RD/2); w1.receiveShadow=true; g.add(w1);
@@ -374,6 +374,7 @@ function applyFocus(){
   const z=ZONES.find(function(x){ return x.id===CURZONE; }); if(!z) return;
   CAMT.theta=z.cam.theta; CAMT.phi=z.cam.phi; CAMT.r=z.cam.r;
   CAMT.tx=z.cx; CAMT.ty=1.2; CAMT.tz=z.cz;
+  if(ROOT&&ROOT.userData.rooms){ Object.keys(ROOT.userData.rooms).forEach(function(k){ ROOT.userData.rooms[k].visible=(k===CURZONE); }); }
   if(dirLight){ dirLight.position.set(z.cx+11,19,z.cz+9); dirLight.target.position.set(z.cx,0,z.cz); dirLight.target.updateMatrixWorld(); }
 }
 function fitZone(id){ CURZONE=id; applyFocus(); }
@@ -388,6 +389,7 @@ function loop(ts){
   camera.position.set(CAM.tx+CAM.r*sp*Math.sin(CAM.theta), CAM.ty+CAM.r*cp, CAM.tz+CAM.r*sp*Math.cos(CAM.theta));
   camera.lookAt(CAM.tx,CAM.ty,CAM.tz);
   renderer.render(scene,camera);
+  window.__calls=renderer.info.render.calls; window.__tris=renderer.info.render.triangles;
 }
 /* ---------- تابات الأقسام + كروت الموظفين ---------- */
 const ST_COLOR={'شغال':'#0B5CAD','مستني':'#C9A23F','واقف':'#B3261E','خلص':'#1B7A3D'};
