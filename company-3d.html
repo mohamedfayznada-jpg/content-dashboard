@@ -484,7 +484,7 @@ function fitCamera(aspect){
   const hF=2*Math.atan(Math.tan(vF/2)*aspect);
   const narrow=aspect<0.9;
   const R=narrow?5.2:FIT_R;
-  const d=Math.max(R/Math.tan(vF/2), R/Math.tan(hF/2))*(narrow?1.06:0.90);
+  const d=Math.max(R/Math.tan(vF/2), R/Math.tan(hF/2))*(narrow?1.18:0.90);
   const dir=new THREE.Vector3(narrow?0.45:0.62,narrow?0.95:0.74,narrow?0.80:0.95).normalize();
   camera.position.copy(dir.multiplyScalar(d));
   controls.target.set(0,0.9,0.3);
