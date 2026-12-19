@@ -219,11 +219,11 @@ const ZONES=[
   {id:'break',   name:'BREAK',                ar:'الاستراحة',       floor:'#C9B48E', wall:'#F3EADB'},
   {id:'hall',    name:'HALL',                 ar:'القاعة',          floor:'#B58F63', wall:'#EFE8DA'}
 ];
-const RW=12, RD=10, GAPX=9, GAPZ=9;
+const RW=10, RD=8, GAPX=8, GAPZ=8;
 ZONES.forEach(function(z,i){
   z.gx=i%4; z.gz=Math.floor(i/4);
   z.cx=z.gx*(RW+GAPX); z.cz=z.gz*(RD+GAPZ);
-  z.cam={theta:0.66+i*0.14, phi:0.80, r:19+i*0.4};
+  z.cam={theta:0.66+i*0.13, phi:0.72, r:15.5+i*0.3};
 });
 
 /* ---------- الأدوار (بيانات حقيقية) ---------- */
@@ -282,10 +282,14 @@ function character(a,x,z,group){
   group.add(g); return g;
 }
 function deskAt(x,z,g){
-  g.add(boxMesh(2.4,0.14,1.1,'#C9B48E',x,0.86,z));
-  g.add(boxMesh(0.14,0.86,1.0,'#9C8A6A',x-1.05,0.43,z));
-  g.add(boxMesh(0.14,0.86,1.0,'#9C8A6A',x+1.05,0.43,z));
-  g.add(boxMesh(0.9,0.5,0.08,'#1B1E25',x,1.18,z-0.28,false));
+  g.add(boxMesh(2.2,0.14,1.05,'#C9B48E',x,0.86,z));
+  g.add(boxMesh(0.14,0.86,0.95,'#9C8A6A',x-0.95,0.43,z));
+  g.add(boxMesh(0.14,0.86,0.95,'#9C8A6A',x+0.95,0.43,z));
+  const sc=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.55), new THREE.MeshStandardMaterial({color:new THREE.Color('#1B1E25'),emissive:new THREE.Color('#2C6E8F'),emissiveIntensity:0.5,roughness:0.5}));
+  sc.position.set(x,1.22,z-0.18); g.add(sc);
+  g.add(boxMesh(0.7,0.05,0.22,'#3A3F4A',x,0.95,z+0.15,false));
+  g.add(boxMesh(0.72,0.5,0.62,'#2F3540',x,0.28,z+1.05));
+  g.add(boxMesh(0.72,0.55,0.12,'#343A46',x,0.62,z+1.34));
 }
 function plantAt(x,z,g){
   g.add(boxMesh(0.7,0.5,0.7,'#6E4A2F',x,0.25,z));
@@ -316,19 +320,26 @@ function buildScene(){
   if(!renderer) return;
   if(ROOT){ scene.remove(ROOT); ROOT.traverse(function(o){ if(o.geometry) o.geometry.dispose(); }); }
   ROOT=new THREE.Group(); scene.add(ROOT); CLICKABLE=[];
-  const slots=[[-3.4,-2.6],[0.6,-2.6],[4.0,-2.6],[-3.4,1.8],[0.6,1.8],[4.0,1.8]];
+  const DESKS=[[-3.2,-2.0],[0,-2.0],[3.2,-2.0],[-3.2,1.4],[0,1.4],[3.2,1.4]];
   ZONES.forEach(function(z){
     const g=new THREE.Group(); g.position.set(z.cx,0,z.cz); ROOT.add(g);
     const fl=boxMesh(RW,0.4,RD,z.floor,0,-0.2,0,false); fl.castShadow=false; g.add(fl);
     const wm=mat(z.wall,{roughness:0.95});
     const w1=new THREE.Mesh(new THREE.BoxGeometry(RW,3.4,0.32),wm); w1.position.set(0,1.7,-RD/2); w1.receiveShadow=true; g.add(w1);
     const w2=new THREE.Mesh(new THREE.BoxGeometry(0.32,3.4,RD),wm); w2.position.set(-RW/2,1.7,0); w2.receiveShadow=true; g.add(w2);
+    /* نوافذ على الحيطة الخلفية */
+    for(let wi=0;wi<3;wi++){
+      const win=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5), new THREE.MeshStandardMaterial({color:new THREE.Color('#BFD9EE'),emissive:new THREE.Color('#9FC4E0'),emissiveIntensity:0.35,roughness:0.4}));
+      win.position.set(-3+wi*3,2.0,-RD/2+0.18); g.add(win);
+    }
+    g.add(boxMesh(RW,0.22,0.34,'#D9D2C4',0,0.11,-RD/2+0.16,false));
     decorate(z,g);
+    /* مكاتب ثابتة (أثاث، مش بيانات) */
+    DESKS.forEach(function(d){ deskAt(d[0],d[1],g); });
     const mine=ACTORS.filter(function(a){ return a.role.zone===z.id; });
     mine.forEach(function(a,i){
-      const s=slots[i%slots.length];
-      deskAt(s[0],s[1]-1.0,g);
-      character(a,s[0],s[1],g);
+      const s=DESKS[i%DESKS.length];
+      character(a,s[0],s[1]+1.35,g);
     });
   });
   applyFocus();
@@ -340,7 +351,7 @@ function initThree(){
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;
   scene=new THREE.Scene(); scene.background=new THREE.Color('#EEF1F5');
-  camera=new THREE.PerspectiveCamera(42,1,0.5,300);
+  camera=new THREE.PerspectiveCamera(45,1,0.5,300);
   scene.add(new THREE.HemisphereLight(0xffffff,0xA7B0BD,0.9));
   scene.add(new THREE.AmbientLight(0xffffff,0.35));
   dirLight=new THREE.DirectionalLight(0xffffff,1.0);
@@ -361,7 +372,7 @@ function resize(){
 function applyFocus(){
   const z=ZONES.find(function(x){ return x.id===CURZONE; }); if(!z) return;
   CAMT.theta=z.cam.theta; CAMT.phi=z.cam.phi; CAMT.r=z.cam.r;
-  CAMT.tx=z.cx; CAMT.ty=1.5; CAMT.tz=z.cz;
+  CAMT.tx=z.cx; CAMT.ty=1.2; CAMT.tz=z.cz;
   if(dirLight){ dirLight.position.set(z.cx+11,19,z.cz+9); dirLight.target.position.set(z.cx,0,z.cz); dirLight.target.updateMatrixWorld(); }
 }
 function fitZone(id){ CURZONE=id; applyFocus(); }
