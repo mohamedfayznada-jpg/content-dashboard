@@ -25,23 +25,24 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 #tabs button.on{background:#14141A;color:#F7F4EC;border-color:#14141A}
 #tabs button.on small{color:#C9C9D2}
 /* الأرقام الكبيرة تحت المشهد */
-#bigstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px 4px;background:var(--paper)}
+#bigstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px 6px;background:#14141A}
 #bigstats .big{min-width:0}
 #bigstats .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.big{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
-.big .k{font-size:12px;color:var(--muted);font-weight:600}
+.big{background:#1C1C24;border:1px solid #2C2C36;border-radius:14px;padding:9px 11px;color:#F7F4EC}
+.big .k{font-size:12px;color:#A9A9B4;font-weight:600}
 .big .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:1px}
 .big.ok .v{color:var(--ok)} .big.bad .v{color:var(--bad)} .big.blue .v{color:var(--blue)}
 /* كروت الموظفين */
-#people{display:flex;gap:8px;overflow-x:auto;padding:6px 12px 8px;background:var(--paper)}
-.pcard{flex:0 0 auto;min-width:180px;text-align:right;font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+#people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 12px 12px;background:#14141A}
+.pcard{min-width:0;text-align:right;font-family:inherit;background:#1C1C24;border:1px solid #2C2C36;border-radius:12px;padding:8px 10px;cursor:pointer;color:#F7F4EC}
 .pcard b{display:block;font-size:13px}
-.pcard span{display:block;font-size:11px;color:#555;margin-top:2px}
-.pcard.on{border-color:#14141A;box-shadow:0 0 0 2px rgba(20,20,26,.12)}
+.pcard span{display:block;font-size:11px;color:#B9B9C4;margin-top:2px}
+.pcard.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,63,.25)}
 /* لوحة الموظف */
+#stage{container-type:inline-size}
 #zoomer{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform .55s cubic-bezier(.4,.1,.2,1);will-change:transform}
 #zoomer img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.pin{position:absolute;transform:translate(-50%,-100%) scale(var(--ps,1));transform-origin:50% 100%;font-family:inherit;font-size:11.5px;font-weight:700;color:#F7F4EC;background:rgba(16,16,20,.9);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pin{position:absolute;transform:translate(-50%,-100%) scale(var(--ps,1));max-width:15cqw;overflow:hidden;text-overflow:ellipsis;min-height:32px;transform-origin:50% 100%;font-family:inherit;font-size:11.5px;font-weight:700;color:#F7F4EC;background:rgba(16,16,20,.9);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .pin i{width:7px;height:7px;border-radius:50%;display:inline-block}
 #side{position:absolute;top:0;right:0;width:min(340px,86%);height:100%;background:#fff;border-inline-end:1px solid var(--line);padding:12px;overflow:auto;z-index:12;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .25s ease;display:block}
 #side.open{transform:translateX(0)}
@@ -66,7 +67,7 @@ footer{padding:6px 10px 10px}
 #todaypanel .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;justify-content:flex-start}
 #todaypanel .bar button{font-family:inherit;font-size:13px;font-weight:700;background:#14141A;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#14141A;color:#F7F4EC;font-size:13px;z-index:9}
-@media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}.big .v{font-size:26px}h1{font-size:15px}}
+@media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}#people{grid-template-columns:repeat(2,minmax(0,1fr))}.big .v{font-size:26px}h1{font-size:15px}}
 @media(min-width:980px){ footer{display:none} }
 #stage{position:relative}
 @media(max-width:979px){ #stage{min-height:300px} }
@@ -253,7 +254,7 @@ function fitZone(id){
 }
 function applyZoom(){
   zoomer.style.transform='translate('+ZX+'px,'+ZY+'px) scale('+ZS+')';
-  const ps=Math.min(1.15,Math.max(0.5,1/ZS));
+  const b=stageBox(); const ps=Math.min(1,Math.max(0.8,b.w/1356));
   document.querySelectorAll('#pins .pin').forEach(function(el){ el.style.setProperty('--ps',ps); });
 }
 function renderPins(){
