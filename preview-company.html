@@ -250,7 +250,7 @@ function drawFloor(){
     if((x*7+y*13)%11===0) c=shade(c,-2);          /* dithering خفيف */
     const cx=(A.x+C.x)/2, cy=(A.y+C.y)/2;
     const ex=function(q){ const dx=q.x-cx, dy=q.y-cy, l=Math.sqrt(dx*dx+dy*dy)||1; return {x:q.x+dx/l*0.8, y:q.y+dy/l*0.8}; };
-    poly([ex(A),ex(B),ex(C),ex(Dd)],c);
+    poly([ex(A),ex(B),ex(C),ex(Dd)],c,'rgba(0,0,0,.055)');
   }
 }
 function drawWalls(){
@@ -408,6 +408,15 @@ function buildScene(){
   add(3.4+3.2+0.5,function(){ box(3.4,3.2,0.8,0.8,8,'#B0894F','#8A6A3C','#9A7642'); });
   add(10.2+2.6+0.5,function(){ box(10.2,2.6,0.9,0.7,6,'#9C8A6A','#7A6A50','#8A7A5E'); });
   add(14.6+11.2+0.5,function(){ box(14.6,11.2,0.8,0.8,7,'#3A3F4A','#2A2E36','#33373F'); });
+  /* القاعة: استقبال + نباتات + صناديق + ناس واقفة */
+  tableBig(4.2,9.2,3.2,1.1);
+  box(4.6,9.5,0.5,0.5,7,'#1A1D24','#12141A','#16181F');
+  plant(2.2,11.4); plant(9.0,8.6); plant(16.4,11.6); plant(13.2,12.2);
+  add(7.2+10.4+0.5,function(){ box(7.2,10.4,0.9,0.9,9,'#B0894F','#8A6A3C','#9A7642'); });
+  add(7.2+11.5+0.5,function(){ box(7.2,11.5,0.8,0.8,6,'#9C8A6A','#7A6A50','#8A7A5E'); });
+  add(15.4+9.6+0.9,function(){ humanAt(15.4,9.6,'#3E5A66','#D8A87E',Math.sin(t*1.2)*0.4); });
+  add(6.0+12.0+0.9,function(){ humanAt(6.0,12.0,'#8C4A6B','#E0B48A',Math.sin(t*1.5+1)*0.4); });
+  add(12.0+10.2+0.9,function(){ robotAt(12.0,10.2,'#7E6BD9',Math.sin(t*1.7+2)*0.5); });
   couch(20.4,15.2,'#C56B6B'); couch(20.4,16.6,'#7E8FBF');
   tableBig(22.6,15.6,1.6,1.2);
   tableBig(11,15,5,2.2);
