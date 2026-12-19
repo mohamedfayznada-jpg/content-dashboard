@@ -505,7 +505,7 @@ function drawLabels(){
     dctx.fillStyle=sg[3]; dctx.fillText(sg[0],p.x,y-h/2);
   });
   const items=[];
-  ACTORS.forEach(function(a,idx){
+  if(VIEW.dw>=720) ACTORS.forEach(function(a,idx){
     if(a.walking) return;
     const p=dpos(a.x,a.y);
     const txt=a.role.title+' '+a.role.text;
