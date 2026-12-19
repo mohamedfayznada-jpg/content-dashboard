@@ -223,7 +223,7 @@ const RW=10, RD=8, GAPX=8, GAPZ=8;
 ZONES.forEach(function(z,i){
   z.gx=i%4; z.gz=Math.floor(i/4);
   z.cx=z.gx*(RW+GAPX); z.cz=z.gz*(RD+GAPZ);
-  z.cam={theta:0.66+i*0.13, phi:0.72, r:15.5+i*0.3};
+  z.cam={theta:0.66+i*0.13, phi:0.76, r:17.5+i*0.3};
 });
 
 /* ---------- الأدوار (بيانات حقيقية) ---------- */
@@ -330,9 +330,10 @@ function buildScene(){
     /* نوافذ على الحيطة الخلفية */
     for(let wi=0;wi<3;wi++){
       const win=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5), new THREE.MeshStandardMaterial({color:new THREE.Color('#BFD9EE'),emissive:new THREE.Color('#9FC4E0'),emissiveIntensity:0.35,roughness:0.4}));
-      win.position.set(-3+wi*3,2.0,-RD/2+0.18); g.add(win);
+      win.position.set(-3+wi*3,2.0,-RD/2+0.24); g.add(win);
     }
     g.add(boxMesh(RW,0.22,0.34,'#D9D2C4',0,0.11,-RD/2+0.16,false));
+    g.add(boxMesh(4.2,0.04,3.2,'#B9764F',0,0.02,0.4,false));
     decorate(z,g);
     /* مكاتب ثابتة (أثاث، مش بيانات) */
     DESKS.forEach(function(d){ deskAt(d[0],d[1],g); });
@@ -352,9 +353,9 @@ function initThree(){
   renderer.outputEncoding=THREE.sRGBEncoding;
   scene=new THREE.Scene(); scene.background=new THREE.Color('#EEF1F5');
   camera=new THREE.PerspectiveCamera(45,1,0.5,300);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xA7B0BD,0.9));
-  scene.add(new THREE.AmbientLight(0xffffff,0.35));
-  dirLight=new THREE.DirectionalLight(0xffffff,1.0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xA7B0BD,0.55));
+  scene.add(new THREE.AmbientLight(0xffffff,0.22));
+  dirLight=new THREE.DirectionalLight(0xffffff,0.9);
   dirLight.castShadow=true; dirLight.shadow.mapSize.set(1024,1024);
   const d=13; dirLight.shadow.camera.left=-d; dirLight.shadow.camera.right=d;
   dirLight.shadow.camera.top=d; dirLight.shadow.camera.bottom=-d;
