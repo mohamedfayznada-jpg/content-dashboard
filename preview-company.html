@@ -235,11 +235,11 @@ const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
-  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',53,44,-34],['brand-reviewer',71,31,34]]},
-  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',47,33,-40],['publisher',59,37,40]]},
+  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',35,53,0],['brand-reviewer',71,31,0]]},
+  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',47,33,0],['publisher',77,48,0]]},
   {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/sec-research.webp', pins:[['researcher',33,33]]},
   {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/sec-pixel.webp',    pins:[['flow-manager',40,45]]},
-  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',40,36,-34],['analyst',60,31,34]]}
+  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',40,38,0],['analyst',64,33,0]]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
