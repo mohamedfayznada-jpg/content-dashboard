@@ -22,7 +22,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 .kpi .k{font-size:11px;color:var(--muted)}
 .kpi .v{font-size:19px;font-weight:700;margin-top:2px}
 .kpi.good .v{color:var(--ok)} .kpi.warn .v{color:var(--bad)}
-#stage{position:relative;flex:1 1 auto;min-height:320px;overflow:hidden;background:#20242E}
+#stage{position:relative;flex:1 1 auto;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#252B37 0%,#171A21 62%,#101116 100%)}
 #cv{display:block;width:100%;height:100%}
 #hint{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);font-size:9.5px;color:#E9E9F0;background:rgba(14,14,18,.72);border:1px solid #2C2C36;border-radius:999px;padding:3px 9px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4}
 #zoompad{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;z-index:5}
@@ -473,7 +473,8 @@ function fitView(){
     minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y); });
   const pad=4;
   const z=Math.min((VIEW.w-pad*2)/(maxX-minX),(VIEW.h-pad*2)/(maxY-minY));
-  VIEW.z=Math.max(0.35,Math.min(2.2,z*0.98));
+  const bump=(VIEW.dw/DPR)<520?1.16:1;
+  VIEW.z=Math.max(0.35,Math.min(2.2,z*0.98*bump));
   VIEW.ox=VIEW.w/2-((minX+maxX)/2)*VIEW.z;
   VIEW.oy=VIEW.h/2-((minY+maxY)/2)*VIEW.z+6;
 }
