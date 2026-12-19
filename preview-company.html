@@ -47,7 +47,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 #pins{position:absolute;inset:0}
 .actor{position:absolute;width:0;height:0;will-change:transform}
 .actor .fig{position:absolute;left:0;bottom:0;transform:translateX(-50%) scale(var(--sc,1));transform-origin:50% 100%;animation:bob 4.8s ease-in-out infinite}
-.actor .fig img{display:block;height:var(--fh,260px);width:auto;user-select:none;-webkit-user-drag:none}
+.actor .fig img{height:var(--fh);width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,rgba(0,0,0,.55) 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,rgba(0,0,0,.55) 76%,transparent 100%)}
 .actor .shade{position:absolute;left:0;bottom:-4px;width:calc(var(--fh,260px)*0.36);height:16px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.38),transparent 70%);filter:blur(6px);pointer-events:none;animation:shd 4.8s ease-in-out infinite}
 .actor .pin{position:absolute;left:0;bottom:calc(var(--fh,260px)*var(--sc,1) + 8px)}
 .actor.walk .fig{animation:bobw .62s ease-in-out infinite}
@@ -55,6 +55,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 @keyframes bobw{0%,100%{transform:translateX(-50%) scale(var(--sc,1)) translateY(0) rotate(-1.2deg)}50%{transform:translateX(-50%) scale(var(--sc,1)) translateY(-3px) rotate(1.2deg)}}
 @keyframes shd{0%,100%{opacity:.9;transform:translateX(-50%) scaleX(1)}50%{opacity:.7;transform:translateX(-50%) scaleX(.94)}}
 .actor.back{filter:brightness(.93)}
+.actor.printed .pin{bottom:0!important}
 .actor:not(.back) .shade{opacity:.35}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.055)}}
 .sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.85;
@@ -248,19 +249,19 @@ const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
-  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/empty-1.webp', people:[
-     {role:'technical-reviewer', x:26.2, y:47, h:13, img:'./assets/people/u4.png'},
-     {role:'brand-reviewer',     x:75.4, y:47, h:13, img:'./assets/people/u5.png'}]},
-  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/empty-2.webp', people:[
-     {role:'script-writer', x:9.5,  y:52, h:13, img:'./assets/people/u2.png'},
-     {role:'publisher',     x:88.5, y:53, h:13, img:'./assets/people/u7.png'}]},
-  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/empty-3.webp', people:[
-     {role:'researcher', x:22.9, y:54, h:13, img:'./assets/people/u1.png'}]},
-  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/empty-4.webp', people:[
-     {role:'flow-manager', x:31.7, y:51, h:13, img:'./assets/people/u6.png'}]},
-  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/empty-5.webp', people:[
-     {role:'production-manager', x:44.6, y:57, h:14, img:'./assets/people/u3.png'},
-     {role:'analyst',            x:78,   y:74, h:26, img:'./assets/people/p8.png', back:1}]}
+  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/room1p.webp', people:[
+     {role:'technical-reviewer', x:24.4, y:27.4},
+     {role:'brand-reviewer',     x:78.9, y:29.5}]},
+  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/room2p.webp', people:[
+     {role:'script-writer', x:12.8, y:26.0},
+     {role:'publisher',     x:87.2, y:28.5}]},
+  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/room3p.webp', people:[
+     {role:'researcher', x:23.9, y:28.8}]},
+  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/room4p.webp', people:[
+     {role:'flow-manager', x:30.5, y:27.0}]},
+  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/room5p.webp', people:[
+     {role:'production-manager', x:43.8, y:32.7},
+     {role:'analyst',            x:70.2, y:28.4}]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
@@ -307,6 +308,9 @@ function applyZoom(){
   document.querySelectorAll('#pins .actor').forEach(function(a){
     const hh=parseFloat(a.dataset.h||13);
     a.style.setProperty('--fh',Math.max(10,Math.round(IH*S0*ZS*hh/100))+'px');
+    a.style.setProperty('--sc',1);
+    const im=a.querySelector('img'), pn=a.querySelector('.pin');
+    if(im&&pn){ const ih=im.getBoundingClientRect().height; if(ih>4) pn.style.bottom=Math.round(ih+6)+'px'; }
   });
   document.querySelectorAll('#pins .pin').forEach(function(el){
     el.style.setProperty('--ps',ps);
@@ -326,9 +330,9 @@ function renderPins(){
   box.innerHTML=(z.people||[]).map(function(pp){
     const role=ACTORS.find(function(a){ return a.role.id===pp.role; }); if(!role) return '';
     const st=roleStatus(pp.role,MODEL);
-    return '<div class="actor'+(pp.back?' back':'')+'" data-role="'+pp.role+'" data-h="'+(pp.h||13)+'" style="left:'+pp.x+'%;top:'+pp.y+'%">'
-      +'<div class="shade"></div>'
-      +'<div class="fig"><img src="'+pp.img+'" alt=""></div>'
+    const body=pp.img?('<div class="shade"></div><div class="fig"><img src="'+pp.img+'" alt=""></div>'):'';
+    return '<div class="actor'+(pp.back?' back':'')+(pp.img?'':' printed')+'" data-role="'+pp.role+'" data-h="'+(pp.h||13)+'" style="left:'+pp.x+'%;top:'+pp.y+'%">'
+      +body
       +'<button class="pin" data-role="'+pp.role+'"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>'
       +'</div>';
   }).join('');
