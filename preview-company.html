@@ -290,6 +290,12 @@ function applyZoom(){
     el.style.setProperty('--dx',(parseFloat(el.dataset.dx||0)/t)+'px');
     el.style.maxWidth=Math.round(Math.min(140,b.w*0.36))+'px';
   });
+  document.querySelectorAll('#pins .pin').forEach(function(el){
+    const base=parseFloat(el.dataset.dx||0), r=el.getBoundingClientRect();
+    let sh=0;
+    if(r.left<4) sh=4-r.left; else if(r.right>b.w-4) sh=(b.w-4)-r.right;
+    if(sh) el.style.setProperty('--dx',((base+sh)/t)+'px');
+  });
 }
 function renderPins(){
   const box=document.getElementById('pins'); if(!box||!MODEL) return;
