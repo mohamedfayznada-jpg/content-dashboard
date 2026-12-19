@@ -281,11 +281,39 @@ function label(x,y,text,color){
 /* ---------- عناصر ---------- */
 function desk(x,y,tint){
   add(x+y+0.6,function(){
-    box(x,y,2,1,15,tint||'#8B5E3C','#6E4A2F','#7A5334');
-    box(x+0.15,y+0.25,0.9,0.5,9,'#20232B','#171A20','#1B1E25');   /* شاشة */
-    const p=toScreen(x+0.6,y+0.5);
-    ctx.fillStyle='#2E6E76'; ctx.fillRect(p.x-4*VIEW.z,p.y-18*VIEW.z,8*VIEW.z,6*VIEW.z);
-    box(x+1.2,y+0.1,0.7,0.8,4,'#3B3F4A','#2A2D35','#33363F');     /* كيبورد */
+    const c=tint||'#8B5E3C';
+    /* أرجل */
+    box(x+0.05,y+0.08,0.14,0.14,16,shade(c,-20),shade(c,-40),shade(c,-30));
+    box(x+1.8,y+0.08,0.14,0.14,16,shade(c,-20),shade(c,-40),shade(c,-30));
+    box(x+0.05,y+0.78,0.14,0.14,16,shade(c,-20),shade(c,-40),shade(c,-30));
+    box(x+1.8,y+0.78,0.14,0.14,16,shade(c,-20),shade(c,-40),shade(c,-30));
+    /* سطح */
+    box(x,y+0.06,2,0.88,5,shade(c,16),shade(c,-8),shade(c,4));
+    /* شاشة + توهج */
+    box(x+0.62,y+0.28,0.75,0.16,13,'#1A1D24','#12141A','#16181F');
+    const p=toScreen(x+0.98,y+0.3), z=VIEW.z;
+    const g=ctx.createLinearGradient(p.x,p.y-30*z,p.x,p.y-14*z);
+    g.addColorStop(0,'rgba(120,220,255,.55)'); g.addColorStop(1,'rgba(60,140,200,.15)');
+    ctx.fillStyle=g; ctx.fillRect(p.x-9*z,p.y-30*z,18*z,16*z);
+    /* كيبورد */
+    box(x+0.55,y+0.62,0.9,0.2,2,'#3B3F4A','#2A2D35','#33363F');
+    /* كرسي */
+    box(x+0.85,y+1.35,0.45,0.45,10,'#33363F','#25282E','#2C2F36');
+  });
+}
+function shelf(x,y,w){
+  add(x+y+0.7,function(){
+    box(x,y,w,0.35,34,'#8A6A45','#6A4F32','#7A5C3B');
+    const p=toScreen(x+w/2,y+0.2), z=VIEW.z;
+    for(let i=0;i<3;i++){ ctx.fillStyle='rgba(0,0,0,.22)'; ctx.fillRect(p.x-w*22*z,p.y-(10+i*10)*z,w*44*z,3*z); }
+  });
+}
+function vending(x,y){
+  add(x+y+0.7,function(){
+    box(x,y,0.9,0.7,40,'#2E4A6E','#1F3450','#263D5C');
+    const p=toScreen(x+0.45,y+0.35), z=VIEW.z;
+    ctx.fillStyle='rgba(160,220,255,.5)'; ctx.fillRect(p.x-9*z,p.y-34*z,18*z,22*z);
+    ctx.fillStyle='#FFD166'; ctx.fillRect(p.x-6*z,p.y-30*z,12*z,3*z);
   });
 }
 function robot(x,y,color,ph){
@@ -390,6 +418,12 @@ function buildScene(){
   screenWall(26.0,9.2,['> agent hub','> 8 workers','> status: live'],{w:96,h:52});
   screenWall(9.2,1.0,['Google ⇄ OpenAI ⇄ Claude'],{w:150,h:44,color:'#F2EFE6'});
 
+  shelf(1.2,0.35,3); shelf(5.6,0.35,2.2); shelf(9.2,0.35,3.2);
+  vending(25.4,16.4);
+  /* كراسي حوالين طاولة الاجتماعات */
+  [[11.2,14.5],[13.2,14.5],[15.2,14.5],[11.2,17.4],[13.2,17.4],[15.2,17.4]].forEach(function(c){
+    add(c[0]+c[1]+0.8,function(){ box(c[0],c[1],0.5,0.5,11,'#3A3F4A','#2A2E36','#33373F'); });
+  });
   /* عمال إضافيون (ديكور حي — مش بيقولوا أرقام) */
   const EXTRA=[
     [1.0,5.6,'human','#2E6E76','#D8A87E'],[4.2,5.6,'robot','#8A93A5'],
