@@ -33,7 +33,8 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 .big .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:1px}
 .big.ok .v{color:var(--ok)} .big.bad .v{color:var(--bad)} .big.blue .v{color:var(--blue)}
 /* كروت الموظفين */
-#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:2px 12px 12px;background:#14141A}
+#people{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 12px;background:#14141A}
+#people .pcard{flex:1 1 210px;min-width:0}
 .pcard{min-width:0;text-align:right;font-family:inherit;background:#1C1C24;border:1px solid #2C2C36;border-radius:12px;padding:8px 10px;cursor:pointer;color:#F7F4EC}
 .pcard b{display:block;font-size:13px}
 .pcard span{display:block;font-size:11px;color:#B9B9C4;margin-top:2px}
