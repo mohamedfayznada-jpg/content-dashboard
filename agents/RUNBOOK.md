@@ -49,7 +49,8 @@ agents/runner.sh technical-reviewer tasks/review.md runs/120000-script-writer.md
 | البروفايل | الحساب | مسؤول عن | الحصة (١٩ ديسمبر) |
 |---|---|---|---|
 | `A` | mohamedfayeznada@gmail.com | الحلقات الهندسية: TPM · الكوتشينج · أثر باقي | 81% |
-| `B` | mohamedfayznada@gmail.com | الرعب + الأطفال | 100% |
+| `B` | mohamedfayznada@gmail.com | الرعب | 100% |
+| `C` | **معلّق — محتاج تحقق** | الأطفال + أثر باقي (مقترح) | — |
 
 - **كل بروفايل = `HOME` منفصل** (`/home/sandbox/profiles/A` و`/home/sandbox/profiles/B`)، وكل واحد فيه `~/.gemini/antigravity-cli` بتاعه. يعني العمليتين بيشتغلوا في نفس الوقت من غير ما يدوسوا على بعض — متجرّب فعليًا: ٤ عمليات متزامنة (usage + models على البروفايلين) رجّعت نتيجة صح لكل حساب والحصص مكانتش اتغيرت.
 - التشغيل: `PROFILE=A agents/runner.sh ...` أو `PROFILE=B agents/runner.sh ...`. الافتراضي `A`.
@@ -57,3 +58,15 @@ agents/runner.sh technical-reviewer tasks/review.md runs/120000-script-writer.md
 - **ممنوع تدوير نفس المهمة على أكتر من حساب.** ده بالظبط النمط اللي جوجل علّمت عليه قبل كده (mybrain504 اتعمل suspend). التقسيمة معناها كل حساب مسؤول عن نوع شغل ثابت.
 - **`pixelbrain55@gmail.com` واقف على تحقق:** عند تسجيل الدخول بيرجّع `Account verification is required for your personal Antigravity plan` ومحتاج خطوة تحقق من موبايل محمد. **متتفتحش تاني من غير إذنه.**
 - تسجيل دخول حساب جديد: `HOME=/home/sandbox/profiles/X agy login --no-browser` → افتح اللينك في المتصفح → الموافقة → الكود يترجع للـCLI.
+
+### بروفايل C — معلّق (١٩ ديسمبر ٣:٠٤م)
+جرّبت حسابين للبروفايل C، والاتنين اتصدّوا بنفس الحاجز:
+- `pixelbrain143@gmail.com` → مرفوض
+- `Mybrain1233@gmail.com` → مرفوض
+- `mybrain504@gmail.com` → **متوقف عند جوجل، ممنوع نقرب منه**
+
+الخطأ بالحرف عند استبدال الكود:
+`Error: Account verification is required for your personal Antigravity plan. Verify your account to continue.Alternatively, select another available plan, or try signing in with a different personal Google account.`
+ومعاه لينك تحقق على `accounts.google.com/v3/signin/continue`.
+
+يعني البروفايل C مستني **خطوة تحقق من موبايل محمد** قبل ما يتعمل. متحاولش تفتحه تاني من غير إذنه. صفر استهلاك من الحصة في كل المحاولات (قراءات فقط، ومفيش تسجيل دخول كامل أصلاً).
