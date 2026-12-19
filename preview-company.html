@@ -233,7 +233,7 @@ function buildRoles(m){
     {id:'publisher',         title:'مسؤول نشر',  zone:'agents',   text:'> '+m.scheduled+' مجدول · '+m.done+' نُشر'},
     {id:'analyst',           title:'تحليلات',    zone:'hub',      text:'> آخر قراءة '+hhmm(m.lastRead)}
   ];
-  ACTORS=R;
+  ACTORS=R.map(function(r){ return {role:r}; });
 }
 const shot=document.getElementById('shot'), zoomer=document.getElementById('zoomer');
 let ZS=1, ZX=0, ZY=0;
@@ -260,9 +260,9 @@ function renderPins(){
   const box=document.getElementById('pins'); if(!box||!MODEL) return;
   const z=ZONES.find(function(x){ return x.id===CURZONE; }); if(!z){ box.innerHTML=''; return; }
   box.innerHTML=(z.pins||[]).map(function(pp){
-    const role=ACTORS.find(function(a){ return a.id===pp[0]; }); if(!role) return '';
+    const role=ACTORS.find(function(a){ return a.role.id===pp[0]; }); if(!role) return '';
     const st=roleStatus(pp[0],MODEL);
-    return '<button class="pin" data-role="'+pp[0]+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%"><i style="background:'+ST_COLOR[st]+'"></i>'+role.title+'</button>';
+    return '<button class="pin" data-role="'+pp[0]+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
   }).join('');
   box.querySelectorAll('.pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
 }
