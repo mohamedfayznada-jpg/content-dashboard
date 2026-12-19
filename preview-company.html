@@ -18,7 +18,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 nav a,nav button{font-family:inherit;font-size:11.5px;font-weight:700;color:#F7F4EC;background:#1C1C24;border:1px solid #2C2C36;border-radius:999px;padding:5px 11px;text-decoration:none;cursor:pointer}
 nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 /* تابات الأقسام */
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
+#tabs{display:flex;flex:0 0 auto;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
 #tabs button{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;background:#FBF9F3;border:1px solid var(--line);border-radius:12px;padding:7px 11px;cursor:pointer;color:#14141A;display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-width:96px}
 #tabs button small{font-size:9.5px;color:#6B6B70;font-weight:400}
 #tabs button b{font-size:12px}
@@ -33,7 +33,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 .big .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:1px}
 .big.ok .v{color:var(--ok)} .big.bad .v{color:var(--bad)} .big.blue .v{color:var(--blue)}
 /* كروت الموظفين */
-#people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 12px 12px;background:#14141A}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:2px 12px 12px;background:#14141A}
 .pcard{min-width:0;text-align:right;font-family:inherit;background:#1C1C24;border:1px solid #2C2C36;border-radius:12px;padding:8px 10px;cursor:pointer;color:#F7F4EC}
 .pcard b{display:block;font-size:13px}
 .pcard span{display:block;font-size:11px;color:#B9B9C4;margin-top:2px}
@@ -49,7 +49,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
  background:linear-gradient(104deg,transparent 34%,rgba(255,246,214,.40) 46%,rgba(255,255,255,.14) 52%,transparent 64%);
  background-size:280% 100%;background-repeat:no-repeat;animation:sheen 9.5s ease-in-out infinite}
 @keyframes sheen{0%{background-position:118% 0}52%{background-position:-38% 0}100%{background-position:-38% 0}}
-.pin{position:absolute;transform:translate(-50%,-100%) scale(var(--ps,1));overflow:hidden;text-overflow:ellipsis;transform-origin:50% 100%;font-family:inherit;font-size:clamp(9px,1.1vw,13px);font-weight:700;color:#F7F4EC;background:rgba(16,16,20,.9);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pin{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),-100%) scale(var(--ps,1));overflow:hidden;text-overflow:ellipsis;transform-origin:50% 100%;font-family:inherit;font-size:clamp(9px,1.1vw,13px);font-weight:700;color:#F7F4EC;background:rgba(16,16,20,.9);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .pin i{width:7px;height:7px;border-radius:50%;display:inline-block;animation:beat 2.7s ease-in-out infinite}
 .pin{animation:flt 5.2s ease-in-out infinite}
 #pins .pin:nth-child(2){animation-duration:6.1s;animation-delay:-1.4s}
@@ -90,7 +90,7 @@ footer{padding:6px 10px 10px}
 #todaypanel .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;justify-content:flex-start}
 #todaypanel .bar button{font-family:inherit;font-size:13px;font-weight:700;background:#14141A;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#14141A;color:#F7F4EC;font-size:13px;z-index:9}
-@media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}#people{grid-template-columns:repeat(2,minmax(0,1fr))}.big .v{font-size:26px}h1{font-size:15px}}
+@media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}#people{grid-template-columns:repeat(2,minmax(0,1fr))}.big .v{font-size:26px}h1{font-size:15px}#hint{display:none}#stage{min-height:260px}}
 @media(min-width:980px){ footer{display:none} }
 #stage{position:relative}
 @media(max-width:979px){ #stage{min-height:300px} }
@@ -235,11 +235,11 @@ const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
-  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',53,44],['brand-reviewer',71,31]]},
-  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',47,33],['publisher',59,34]]},
+  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',53,44,-34],['brand-reviewer',71,31,34]]},
+  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',47,33,-40],['publisher',59,37,40]]},
   {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/sec-research.webp', pins:[['researcher',33,33]]},
   {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/sec-pixel.webp',    pins:[['flow-manager',40,45]]},
-  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',40,36],['analyst',60,31]]}
+  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',40,36,-34],['analyst',60,31,34]]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
@@ -294,7 +294,7 @@ function renderPins(){
   box.innerHTML=(z.pins||[]).map(function(pp){
     const role=ACTORS.find(function(a){ return a.role.id===pp[0]; }); if(!role) return '';
     const st=roleStatus(pp[0],MODEL);
-    return '<button class="pin" data-role="'+pp[0]+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
+    return '<button class="pin" data-role="'+pp[0]+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%;--dx:'+(pp[3]||0)+'px"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
   }).join('');
   box.querySelectorAll('.pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
 }
