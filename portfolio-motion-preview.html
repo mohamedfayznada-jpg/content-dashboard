@@ -15,6 +15,11 @@
      Noto Kufi Arabic while headings and the logo keep Fayez Kufi.
      (2) GitHub's file editor hangs on style.css (huge base64 font payloads), so small overrides go inline here.
      min-height = 2 caption lines, so every card in a row is the same height. -->
+<style id="mf-anchor-fix">
+  /* الهيدر ثابت بارتفاع ٨٦px — أي قفزة لمرساة لازم تسيبه ١٢px تحته */
+  html{scroll-behavior:smooth;scroll-padding-top:98px}
+  section[id],#about,#works,#contact,#top{scroll-margin-top:98px}
+</style>
 </head>
 <body>
 <header class="top" id="top">
