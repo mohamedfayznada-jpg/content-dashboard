@@ -9,14 +9,18 @@ const COL={done:'#2E9E6B',scheduled:'#E3B02A',blocked:'#E0574F',pending:'#B7C1CE
 const iso=s=>{if(!s)return null;s=String(s);return /[Zz]$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z';};
 function safeUrl(u){try{const x=new URL(String(u||''),location.href);return /^https?:$/.test(x.protocol)?x.href:'#';}catch(e){return '#';}}
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
-const hm=d=>new Date(iso(d)).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
-function age(t){if(!t)return 'من غير وقت';const m=Math.max(0,Math.round((Date.now()-new Date(iso(t)))/60000));
+const hm=d=>{const v=iso(d);if(!v)return '—';const t=new Date(v);
+  return isNaN(t)?'—':t.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});};
+function age(t){if(!t)return 'من غير وقت';const _ms=new Date(iso(t)).getTime();if(isNaN(_ms))return 'من غير وقت';
+  const m=Math.max(0,Math.round((Date.now()-_ms)/60000));
   if(m<2)return 'أقل من دقيقتين';if(m<60)return 'من '+ar(m)+' دقيقة';
   const hh=Math.round(m/60);if(hh<24)return 'من '+ar(hh)+' ساعة';return 'من '+ar(Math.round(hh/24))+' يوم';}
+const YT_ID=/^[A-Za-z0-9_-]{11}$/;
 function ytThumb(t,vv){
   const u=String((t&&t.url)||(vv&&vv.url)||'');
   const m=u.match(/(?:shorts\/|watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  const id=(vv&&vv.video_id)||(m&&m[1]);
+  /* معرّف الفيديو جاي من الداتا — لازم يطابق شكل يوتيوب بالحرف قبل ما يتحط في src */
+  const id=[vv&&vv.video_id,m&&m[1]].map(x=>String(x||'')).find(x=>YT_ID.test(x));
   return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null;
 }
 function tmin(t){
@@ -85,26 +89,30 @@ async function boot(){
     const mm=m||{date:new Date().toISOString().slice(0,10),accounts:[],updated_at:new Date().toISOString()};
     if(__my!==__seq) return;   /* رد قديم — فيه تحميل أحدث شغال */
     if(!Array.isArray(mm.accounts)) mm.accounts=[];
-    D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial,cellsReady:false};
+    D={m:mm,v:v||{items:{}},mt:mt||{items:{}},c:(c&&c.items)||[],f:{},partial:partial,
+       cellsReady:false,cellsErr:false,contentReady:false,contentErr:false};
+    /* حساب من غير tasks كان بيوقّع realState(undefined) ويخلي الصفحة على «بيحمّل…» */
+    (D.m.accounts||[]).forEach(a=>{ if(!Array.isArray(a.tasks)) a.tasks=[]; });
     $('#today').textContent=new Date(D.m.date+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
     $('#upd').textContent=hm(D.m.updated_at);
     /* أول رسم فورًا من الملفات المحلية */
     (window.__routes[page]||renderHome)();
     if(partial) flash('مصفوفة المهام مش محمّلة — الصفحة بتعرض اللي متاح');
     /* بعدين الشبكة — الثلاثة مع بعض، مش واحد ورا التاني */
-    const res=await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000)]);
+    const res=await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000), withTimeout(loadContent(),7000)]);
     /* loadCells لو رمت خطأ، D.cellsReady بيفضل false فتظهر «بيحمّل…» للأبد.
-       الحل: نعلّمها خلصت (بفشل) ونعرض بانر إن الداتا مش محدّثة بدل انتظار أبدي. */
+       الحل: نعلّمها خلصت (بفشل) ونعرض «غير معروفة» + بانر إن الداتا مش محدّثة. */
     if(!D.cellsReady){
       D.cellsReady=true; D.cellsErr=true;
       try{ flash('حالة المهام مش محمّلة — بترسم من آخر نسخة محفوظة'); }catch(_){}
     }
+    if(!D.contentReady){ D.contentReady=true; D.contentErr=true; }
     /* إعادة الرسم للصفحات اللي أرقامها من الشبكة بس */
-    if(['home','tasks','accounts','balances'].indexOf(page)>=0) (window.__routes[page]||renderHome)();
+    if(['home','tasks','accounts','balances','content'].indexOf(page)>=0) (window.__routes[page]||renderHome)();
   }catch(e){
     /* منرميش الصفحة: لو فيه حاجة اترسمت نسيبها وننبّه، ولو مفيش نكتب رسالة واضحة */
     const pgEl=$('#page');
-    if(pgEl&&!pgEl.innerText.trim()){
+    if(pgEl&&(pgEl.querySelector('.skel')||!pgEl.innerText.trim()||/بيحمّل/.test(pgEl.innerText))){
       pgEl.innerHTML='<div class="wrap"><p class="hint" style="color:#E0574F">مش قادر أحمّل البيانات. جرّب تحديث الصفحة.</p></div>';
     }else{
       try{ flash('جزء من البيانات مش محمّل — الصفحة بتعرض اللي متاح'); }catch(_){}
@@ -231,6 +239,8 @@ function dayStats(){
     const bad=items.filter(x=>x.status==='failed'||x.status==='blocked').length;
     return {items,done,activeN,canceled,sch,bad,pct:activeN?Math.round(done/activeN*100):0,src:'content'};
   }
+  /* المحتوى فشل ومفيش نسخة عندنا: مانعرضش ٠٪ من خلايا ناقصة — بنقول مش معروف */
+  if(D.contentErr) return {items:[],done:0,activeN:0,canceled:0,sch:0,bad:0,pct:null,src:'unknown'};
   const k=counts();
   return {items:[],done:k.done,activeN:k.all.length,canceled:0,sch:k.c.scheduled||0,bad:k.c.failed||0,pct:k.pct,src:'cells'};
 }
@@ -238,7 +248,7 @@ function dayStats(){
 /* ===== الرئيسية ===== */
 window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
 function renderHome(){
-  if(!D.cellsReady && !(D.content||[]).length){
+  if(!D.cellsReady && !(D.content||[]).length && !D.contentErr){
     $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>شغل النهاردة</span><b>بيحمّل…</b></div>'+
       '<div class="big"><b>—</b><span>بنجيب بيانات النهاردة</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
       '<div class="wrap"><div class="skel"></div><div class="skel"></div></div></div>';
@@ -250,20 +260,22 @@ function renderHome(){
   const cnt={done:st.done,scheduled:st.sch,failed:st.bad,pending:Math.max(0,st.activeN-st.done-st.sch-st.bad)};
   const total=st.activeN, doneN=st.done, pctN=st.pct;
   const waitRows=todays.length
-    ? todays.filter(x=>x.status!=='done').sort((a,b)=>tmin(a.time)-tmin(b.time)).slice(0,4).map(x=>{
+    ? todays.filter(x=>x.status!=='done'&&x.status!=='canceled').sort((a,b)=>tmin(a.time)-tmin(b.time)).slice(0,4).map(x=>{
         const bad=(x.status==='failed'||x.status==='blocked');
+        const LB={failed:'واقفة',blocked:'واقفة',scheduled:'مجدولة',in_progress:'قيد الإنتاج',pending:'مستنية'};
         return '<div class="task '+(bad?'blocked':'scheduled')+'"><span class="sd" style="background:'+(bad?'#E0574F':'#E3B02A')+'"></span>'+
           '<span class="tt">'+esc(x.title||'')+'<small>'+esc((x.time||'')+' · '+(x.platform||'')+(x.reason?' · '+x.reason:''))+'</small></span>'+
-          '<span class="st">'+(bad?'واقفة':'مجدولة')+'</span></div>';
+          '<span class="st">'+esc(LB[x.status||'pending']||'مستنية')+'</span></div>';
       }).join('')
-    : all.filter(t=>stOf(t)!=='done').slice(0,4).map(t=>taskRow(t)).join('');
+    : all.filter(t=>realState(t).k!=='done').slice(0,4).map(t=>taskRow(t)).join('');
   const items=[];D.m.accounts.forEach(a=>a.tasks.forEach(t=>{const vv=viewsFor(t);if(vv&&vv.views!=null)items.push({a,t,vv});}));
   items.sort((x,y)=>y.vv.views-x.vv.views);
   const pubs=pubsToday();
   $('#page').innerHTML='<div class="wrap">'+
     '<section class="card sum"><div class="k"><span>'+(todays.length?'شغل النهاردة':'خطة النهاردة')+'</span><b>نسبة التحقيق '+ar(pctN)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(doneN)+'</b><span>من '+ar(total)+' '+(todays.length?'عنصر':'خانة')+'</span></div>'+
-    '<div class="bar"><i style="width:'+pctN+'%"></i></div>'+
+    '<div class="bar"><i style="width:'+(pctN||0)+'%"></i></div>'+
+    (st.src==='unknown'?'<div class="flowwarn">بيانات محتوى النهاردة مش محمّلة — الرقم ده مش معروف. جرّب تحديث الصفحة.</div>':'')+
     '<div class="mini">'+[['d','تم',cnt.done],['s','مجدولة',cnt.scheduled],['b','واقفة',cnt.failed],['p','مستنية',cnt.pending]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     '<div class="sec"><h2>أعلى مشاهدات</h2><a href="./content.html">كل المحتوى ›</a></div>'+
     '<div class="feed">'+items.slice(0,2).map(({a,t,vv})=>postCard(a,t,vv)).join('')+'</div>'+
@@ -282,7 +294,7 @@ function postCard(a,t,vv){
   return '<article class="card post"><div class="head"><span class="pav">'+(plat.includes('يوتيوب')?'▶':plat.includes('تيك')?'♪':'f')+'</span>'+
     '<div class="n"><b>'+esc(a.name)+'</b><span>'+esc(plat)+' · '+LBL[s]+'</span></div>'+
     '<span class="badge '+cls+'">'+esc(plat)+'</span></div>'+
-    '<div class="thumb">'+(ytThumb(t,vv)?'<img src="'+ytThumb(t,vv)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'')+'<span class="play">▶</span><span class="views">'+viewLine(vv)+'</span></div>'+
+    '<div class="thumb">'+(ytThumb(t,vv)?'<img src="'+esc(ytThumb(t,vv))+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'')+'<span class="play">▶</span><span class="views">'+viewLine(vv)+'</span></div>'+
     '<div class="ttl">'+esc(t.title)+'</div>'+
     '<div class="meta"><span style="width:6px;height:6px;border-radius:50%;background:'+(vv&&vv.views!=null?'#2E9E6B':'#E0574F')+'"></span>'+
     (vv&&vv.fetched_at?(vv.frozen?'قراءة متوقفة · آخر قراءة ':'آخر قراءة ')+hm(vv.fetched_at)+' · '+age(vv.fetched_at):'مفيش قراءة — الرقم مش متاح')+'</div>'+
@@ -292,6 +304,7 @@ function cellOf(t){ return (D.cells||{})[t.id] || null; }
 function realState(t){
   const c=cellOf(t);
   if(!c && !D.cellsReady) return {k:'loading', label:'بيحمّل…', sub:'بنجيب حالة المهام', color:'#B7C1CE'};
+  if(!c && D.cellsErr) return {k:'nodata', label:'غير معروفة', sub:'حالة المهام مش محمّلة', color:'#B7C1CE'};
   if(!c) return {k:'pending', label:'لم يتم', sub:'مفيش حالة متسجلة — لسه ما اتنشرتش', color:'#8A8A90'};
   const st=String(c.status||'').toLowerCase();
   if(st==='done') return {k:'done', label:'تمت', sub:(c.done_at?hm(c.done_at)+' · ':'')+(c.url?'اللينك موجود':'من غير لينك'), color:'#2E9E6B'};
@@ -311,15 +324,16 @@ function flowCard(n){
   if(!accs.length) return '<div class="card"><div class="empty">مفيش أرصدة مقروءة لسه</div></div>';
   return '<div class="card"><div class="flow">'+accs.slice(0,n).map(flowRow).join('')+
     (accs.length>n?'<div class="frow"><span class="e" style="direction:rtl">و'+ar(accs.length-n)+' حسابات تانية<em>آخر قراءة '+hm(D.f.updated_at)+' · '+age(D.f.updated_at)+'</em></span><span class="b">…</span></div>':'')+
-    '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(accs.length)+' حسابات · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
+    '</div><div class="total"><span>إجمالي أرصدة Flow · '+ar(D.f.read_today!=null?D.f.read_today:accs.length)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة · '+age(D.f.updated_at)+'</span><b>'+ar(D.f.total)+'</b></div></div>';
 }
 function flowRow(a){
   let lbl='',cls='';
   const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
   const unknown=(a.balance==null);
   if(unknown){cls='zero';lbl='مش متاح — محتاج قراءة';}
-  else if(a.stale||(mins!=null&&mins>FLOW_STALE_MIN)){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at)+' (مش محسوبة في الإجمالي)';}
+  else if(a.stale){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at)+' (مش محسوبة في الإجمالي)';}
   else if(!a.balance){cls='zero';lbl='مستني تجديد';}
+  else if(mins!=null&&mins>FLOW_STALE_MIN){lbl='اتقرأت '+age(a.reading_at);}   /* محسوبة، بس مش لحظية */
   const nm=alias(a.email);
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
 }
@@ -407,9 +421,9 @@ function renderAccounts(){
     (function(){const st=dayStats();
       return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(st.done)+' من '+ar(st.activeN)+'</b></div><div class="big"><b>'+ar(st.pct)+'٪</b><span>نسبة التحقيق — نفس رقم الرئيسية والمهام</span></div></div>';})()+
     D.m.accounts.map(a=>{
-      /* مصدر واحد للحقيقة: بنود محتوى النهاردة لو الحساب ليه بنود فيها، وإلا خانات المهام */
-      const cit=(D.content||[]).filter(x=>(x.accounts||[]).indexOf(a.id)>=0);
-      const useC=cit.length>0;
+      /* المصدر واحد للصفحة كلها: لو فيه محتوى النهاردة نعدّ منه (من غير الملغي)، وإلا الخانات */
+      const useC=(D.content||[]).length>0;
+      const cit=useC?(D.content||[]).filter(x=>x.status!=='canceled'&&(x.accounts||[]).indexOf(a.id)>=0):[];
       const n=useC?cit.length:a.tasks.length;
       const d=useC?cit.filter(x=>x.status==='done').length:a.tasks.filter(t=>realState(t).k==='done').length;
       const p=n?Math.round(d/n*100):0;
@@ -444,7 +458,7 @@ function renderBalances(){
   const btn=$('#pRefFlow');
   if(btn) btn.addEventListener('click',async()=>{
     const old=btn.textContent; btn.disabled=true; btn.textContent='بيحدّث…';
-    try{ await loadFlow(); renderBalances(); const s=$('#pFlowStamp'); if(s) s.textContent=flowStamp()+' · '+ar((D.f.accounts||[]).length)+' حساب'; }
+    try{ await loadFlow(); renderBalances(); }   /* renderBalances بيكتب الـstamp الصح — مانكتبش فوقه */
     catch(e){ btn.disabled=false; btn.textContent=old; const s=$('#pFlowStamp'); if(s) s.textContent='مش قادر أجيب الأرصدة — جرّب تاني'; }
   });
 }
@@ -463,12 +477,7 @@ async function loadCells(){
     const rs=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=like.shot:*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rs.ok){ const rr=await rs.json(); D.shots={}; rr.forEach(x=>{D.shots[x.key.replace('shot:','')]=(x.value||{}).url||null;}); }
   }catch(e){}
-  try{
-    const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
-    if(rc.ok){ const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{}; D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; }
-  }catch(e){ D.contentErr=true; }   /* منمسحش المحتوى اللي عندنا بسبب غلطة شبكة */
-  /* صفحة الحسابات بتقرأ من المحتوى — نعيد رسمها لما المحتوى يوصل */
-  if(document.body.dataset.page==='accounts'){ try{ renderAccounts(); }catch(e){} }
+  D.cellsErr=false;
   try{
     const y=new Date(Date.now()-86400000), yday=dayStr(y);
     const ry=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.'+encodeURIComponent('content:'+yday),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
@@ -476,6 +485,19 @@ async function loadCells(){
       D.prevContent={done:its.filter(x=>x.status==='done').length,total:its.length,day:yday}; }
   }catch(e){}
   return rows.length;
+}
+/* طلب المحتوى لوحده: مش تحت مهلة الخانات، ولو وصل متأخر بيعيد الرسم */
+async function loadContent(){
+  const day=dayStr();
+  try{
+    const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(!rc.ok) throw new Error('content '+rc.status);
+    const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{};
+    D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; D.contentErr=false;
+  }catch(e){ D.contentErr=true; }   /* منمسحش المحتوى اللي عندنا بسبب غلطة شبكة */
+  D.contentReady=true;
+  const pg=document.body.dataset.page;
+  if(['home','tasks','accounts','content'].indexOf(pg)>=0){ try{ (window.__routes[pg]||renderHome)(); }catch(e){} }
 }
 function startTasksLive(){
   if(window.__tasksLive) return;
@@ -539,7 +561,7 @@ function dlCard(e,cap){
   const caption=cp.file?('<div class="dlcap"><div class="dlcaph"><b>الكابشن</b>'+
     '<button class="dlbtn gold" type="button" data-copy="'+esc(e.id)+'"'+(cap?'':' disabled')+'>نسخ الكابشن</button></div>'+
     '<div class="dlcapb" dir="auto" id="cap-'+esc(e.id)+'">'+(cap?esc(cap):'بيحمّل الكابشن…')+'</div>'+
-    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+dlUrl(cp.file)+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
+    '<div class="dlbtns" style="padding:0 10px 10px"><a class="dlbtn line" href="'+esc(dlUrl(cp.file))+'" download="caption-'+esc(e.ep)+'.txt">⤓ تحميل الكابشن كملف</a></div>'+
     '</div>'):'';
   const links=(e.links&&Object.keys(e.links).length)?('<div class="dlbtns">'+Object.keys(e.links).map(k=>'<a class="dlbtn line" href="'+esc(safeUrl(e.links[k]))+'" target="_blank" rel="noopener">'+esc(k)+' ↗</a>').join('')+'</div>'):'';
   return '<div class="dlcard" id="'+esc(e.id)+'">'+head+vid+cov+caption+links+'</div>';
