@@ -219,11 +219,11 @@ const ZONES=[
   {id:'break',   name:'BREAK',                ar:'الاستراحة',       floor:'#C9B48E', wall:'#F3EADB'},
   {id:'hall',    name:'HALL',                 ar:'القاعة',          floor:'#B58F63', wall:'#EFE8DA'}
 ];
-const RW=15, RD=13, GAPX=7, GAPZ=7;
+const RW=12, RD=10, GAPX=9, GAPZ=9;
 ZONES.forEach(function(z,i){
   z.gx=i%4; z.gz=Math.floor(i/4);
   z.cx=z.gx*(RW+GAPX); z.cz=z.gz*(RD+GAPZ);
-  z.cam={theta:0.62+i*0.16, phi:0.92, r:21+i*0.6};
+  z.cam={theta:0.66+i*0.14, phi:0.80, r:19+i*0.4};
 });
 
 /* ---------- الأدوار (بيانات حقيقية) ---------- */
@@ -266,17 +266,17 @@ function nameplate(txt,color){
   g.fillStyle=color||'#F7F4EC'; g.font='700 40px Lemonada, system-ui, sans-serif';
   g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,160,44);
   const tex=new THREE.CanvasTexture(c); tex.anisotropy=2;
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true}));
   sp.scale.set(3.1,0.82,1); return sp;
 }
 function character(a,x,z,group){
   const g=new THREE.Group(); g.position.set(x,0,z);
   const shirt=a.role.shirt||'#3E5A66';
-  const body=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.9,0.42), mat(shirt)); body.position.y=1.0; body.castShadow=true; g.add(body);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(0.27,12,10), mat('#E7C09A')); head.position.y=1.68; head.castShadow=true; g.add(head);
-  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.28,12,8,0,Math.PI*2,0,Math.PI/2), mat('#22160F')); hair.position.y=1.7; g.add(hair);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(0.7,1.0,0.46), mat(shirt)); body.position.y=1.05; body.castShadow=true; g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.3,12,10), mat('#E7C09A')); head.position.y=1.82; head.castShadow=true; g.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.31,12,8,0,Math.PI*2,0,Math.PI/2), mat('#22160F')); hair.position.y=1.84; g.add(hair);
   const chair=boxMesh(0.8,0.9,0.7,'#2F3540',0,0.45,0.55); g.add(chair);
-  const plate=nameplate(a.role.title,'#F7F4EC'); plate.position.set(0,2.35,0); g.add(plate);
+  const plate=nameplate(a.role.title,'#F7F4EC'); plate.position.set(0,2.6,0); g.add(plate);
   g.userData.roleId=a.role.id;
   [body,head,chair].forEach(function(mm){ mm.userData.roleId=a.role.id; CLICKABLE.push(mm); });
   group.add(g); return g;
@@ -321,8 +321,8 @@ function buildScene(){
     const g=new THREE.Group(); g.position.set(z.cx,0,z.cz); ROOT.add(g);
     const fl=boxMesh(RW,0.4,RD,z.floor,0,-0.2,0,false); fl.castShadow=false; g.add(fl);
     const wm=mat(z.wall,{roughness:0.95});
-    const w1=new THREE.Mesh(new THREE.BoxGeometry(RW,4.6,0.32),wm); w1.position.set(0,2.3,-RD/2); w1.receiveShadow=true; g.add(w1);
-    const w2=new THREE.Mesh(new THREE.BoxGeometry(0.32,4.6,RD),wm); w2.position.set(-RW/2,2.3,0); w2.receiveShadow=true; g.add(w2);
+    const w1=new THREE.Mesh(new THREE.BoxGeometry(RW,3.4,0.32),wm); w1.position.set(0,1.7,-RD/2); w1.receiveShadow=true; g.add(w1);
+    const w2=new THREE.Mesh(new THREE.BoxGeometry(0.32,3.4,RD),wm); w2.position.set(-RW/2,1.7,0); w2.receiveShadow=true; g.add(w2);
     decorate(z,g);
     const mine=ACTORS.filter(function(a){ return a.role.zone===z.id; });
     mine.forEach(function(a,i){
@@ -330,9 +330,6 @@ function buildScene(){
       deskAt(s[0],s[1]-1.0,g);
       character(a,s[0],s[1],g);
     });
-    if(!mine.length){
-      character({role:{id:'',title:'زائر',shirt:'#8A93A5'}},slots[0][0],slots[0][1],g);
-    }
   });
   applyFocus();
 }
@@ -343,7 +340,7 @@ function initThree(){
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;
   scene=new THREE.Scene(); scene.background=new THREE.Color('#EEF1F5');
-  camera=new THREE.PerspectiveCamera(45,1,0.5,300);
+  camera=new THREE.PerspectiveCamera(42,1,0.5,300);
   scene.add(new THREE.HemisphereLight(0xffffff,0xA7B0BD,0.9));
   scene.add(new THREE.AmbientLight(0xffffff,0.35));
   dirLight=new THREE.DirectionalLight(0xffffff,1.0);
@@ -364,7 +361,7 @@ function resize(){
 function applyFocus(){
   const z=ZONES.find(function(x){ return x.id===CURZONE; }); if(!z) return;
   CAMT.theta=z.cam.theta; CAMT.phi=z.cam.phi; CAMT.r=z.cam.r;
-  CAMT.tx=z.cx; CAMT.ty=1.1; CAMT.tz=z.cz;
+  CAMT.tx=z.cx; CAMT.ty=1.5; CAMT.tz=z.cz;
   if(dirLight){ dirLight.position.set(z.cx+11,19,z.cz+9); dirLight.target.position.set(z.cx,0,z.cz); dirLight.target.updateMatrixWorld(); }
 }
 function fitZone(id){ CURZONE=id; applyFocus(); }
