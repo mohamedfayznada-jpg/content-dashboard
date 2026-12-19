@@ -285,7 +285,7 @@ let IW=1600, IH=900, S0=1;
 function layoutScene(){
   const b=stageBox();
   IW=shot.naturalWidth||1600; IH=shot.naturalHeight||900;
-  S0=Math.max(b.w/IW, b.h/IH);
+  S0=(b.w<560)?Math.min(b.w/IW,b.h/IH):Math.max(b.w/IW,b.h/IH);
   ZS=1;
   ZX=(b.w-IW*S0)/2; ZY=(b.h-IH*S0)/2;
   applyZoom();
