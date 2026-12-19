@@ -254,8 +254,8 @@ function fitZone(id){
 }
 function applyZoom(){
   zoomer.style.transform='translate('+ZX+'px,'+ZY+'px) scale('+ZS+')';
-  const b=stageBox(); const ps=Math.min(1,Math.max(0.8,b.w/1356));
-  document.querySelectorAll('#pins .pin').forEach(function(el){ el.style.setProperty('--ps',ps); el.style.maxWidth=Math.round(b.w*0.15/ps)+'px'; });
+  const b=stageBox(); const ps=1/ZS;
+  document.querySelectorAll('#pins .pin').forEach(function(el){ el.style.setProperty('--ps',ps); el.style.maxWidth=Math.round(Math.min(140,b.w*0.36)*ZS)+'px'; });
 }
 function renderPins(){
   const box=document.getElementById('pins'); if(!box||!MODEL) return;
