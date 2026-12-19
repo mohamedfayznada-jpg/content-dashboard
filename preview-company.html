@@ -55,6 +55,7 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 @keyframes bobw{0%,100%{transform:translateX(-50%) scale(var(--sc,1)) translateY(0) rotate(-1.2deg)}50%{transform:translateX(-50%) scale(var(--sc,1)) translateY(-3px) rotate(1.2deg)}}
 @keyframes shd{0%,100%{opacity:.9;transform:translateX(-50%) scaleX(1)}50%{opacity:.7;transform:translateX(-50%) scaleX(.94)}}
 .actor.back{filter:brightness(.93)}
+.actor:not(.back) .shade{opacity:.35}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.055)}}
 .sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.85;
  background:linear-gradient(104deg,transparent 34%,rgba(255,246,214,.40) 46%,rgba(255,255,255,.14) 52%,transparent 64%);
@@ -248,18 +249,18 @@ const RENDER={mode:'pixel'};
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
   {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/empty-1.webp', people:[
-     {role:'technical-reviewer', x:46, y:72, sc:1,  img:'./assets/people/p4.png'},
-     {role:'brand-reviewer',     x:66, y:76, sc:.9, img:'./assets/people/p5.png'}]},
+     {role:'technical-reviewer', x:26.2, y:47, h:13, img:'./assets/people/u4.png'},
+     {role:'brand-reviewer',     x:75.4, y:47, h:13, img:'./assets/people/u5.png'}]},
   {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/empty-2.webp', people:[
-     {role:'script-writer', x:30, y:74, sc:1,  img:'./assets/people/p2.png', walk:{to:44, dur:34}},
-     {role:'publisher',     x:66, y:70, sc:.9, img:'./assets/people/p7.png'}]},
+     {role:'script-writer', x:9.5,  y:52, h:13, img:'./assets/people/u2.png'},
+     {role:'publisher',     x:88.5, y:53, h:13, img:'./assets/people/u7.png'}]},
   {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/empty-3.webp', people:[
-     {role:'researcher', x:28, y:78, sc:1, img:'./assets/people/p1.png'}]},
+     {role:'researcher', x:22.9, y:54, h:13, img:'./assets/people/u1.png'}]},
   {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/empty-4.webp', people:[
-     {role:'flow-manager', x:42, y:76, sc:1, img:'./assets/people/p6.png', walk:{to:56, dur:38}}]},
+     {role:'flow-manager', x:31.7, y:51, h:13, img:'./assets/people/u6.png'}]},
   {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/empty-5.webp', people:[
-     {role:'production-manager', x:34, y:76, sc:1,  img:'./assets/people/p3.png'},
-     {role:'analyst',            x:62, y:70, sc:.9, img:'./assets/people/p8.png'}]}
+     {role:'production-manager', x:44.6, y:57, h:14, img:'./assets/people/u3.png'},
+     {role:'analyst',            x:78,   y:74, h:26, img:'./assets/people/p8.png', back:1}]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
@@ -303,8 +304,10 @@ function applyZoom(){
   zoomer.style.width=IW+'px'; zoomer.style.height=IH+'px';
   zoomer.style.transform='translate('+ZX+'px,'+ZY+'px) scale('+t+')';
   const ps=1/t;
-  const fh=Math.round(Math.min(300,Math.max(150,b.h*0.42)));
-  document.querySelectorAll('#pins .actor').forEach(function(a){ a.style.setProperty('--fh',fh+'px'); });
+  document.querySelectorAll('#pins .actor').forEach(function(a){
+    const hh=parseFloat(a.dataset.h||13);
+    a.style.setProperty('--fh',Math.max(10,Math.round(IH*S0*ZS*hh/100))+'px');
+  });
   document.querySelectorAll('#pins .pin').forEach(function(el){
     el.style.setProperty('--ps',ps);
     el.style.setProperty('--dx',(parseFloat(el.dataset.dx||0)/t)+'px');
@@ -323,8 +326,7 @@ function renderPins(){
   box.innerHTML=(z.people||[]).map(function(pp){
     const role=ACTORS.find(function(a){ return a.role.id===pp.role; }); if(!role) return '';
     const st=roleStatus(pp.role,MODEL);
-    const wk=pp.walk? (' walk" data-to="'+pp.walk.to+'" data-dur="'+pp.walk.dur+'"'):'"';
-    return '<div class="actor'+(pp.sc<1?' back':'')+wk+' data-role="'+pp.role+'" data-sc="'+pp.sc+'" data-x="'+pp.x+'" data-y="'+pp.y+'" style="left:'+pp.x+'%;top:'+pp.y+'%;--sc:'+pp.sc+'">'
+    return '<div class="actor'+(pp.back?' back':'')+'" data-role="'+pp.role+'" data-h="'+(pp.h||13)+'" style="left:'+pp.x+'%;top:'+pp.y+'%">'
       +'<div class="shade"></div>'
       +'<div class="fig"><img src="'+pp.img+'" alt=""></div>'
       +'<button class="pin" data-role="'+pp.role+'"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>'
@@ -332,7 +334,6 @@ function renderPins(){
   }).join('');
   box.querySelectorAll('.actor .pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
   box.querySelectorAll('.actor img').forEach(function(im){ im.onload=function(){ applyZoom(); }; });
-  startWalk();
 }
 function startWalk(){
   document.querySelectorAll('#pins .actor.walk').forEach(function(el,ix){
