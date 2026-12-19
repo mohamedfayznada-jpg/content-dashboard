@@ -517,29 +517,6 @@ function drawLabels(){
     dctx.strokeStyle='rgba(0,0,0,.5)'; dctx.lineWidth=1; dctx.strokeRect(p.x-w/2,y-h,w,h);
     dctx.fillStyle=sg[3]; dctx.fillText(sg[0],p.x,y-h/2);
   });
-  const items=[];
-  if(VIEW.dw>=720) ACTORS.forEach(function(a,idx){
-    if(a.walking) return;
-    const p=dpos(a.x,a.y);
-    const txt=(a.role.title||'').split(' ')[0];
-    if(!txt) return;
-    dctx.font='700 10px Lemonada, system-ui';
-    const w=dctx.measureText(txt).width+8, h=13;
-    items.push({ax:p.x,ay:p.y,w:w,h:h,txt:txt,x:p.x,
-      y:p.y-(20*VIEW.z+5)*S/DPR});
-  });
-  items.sort(function(p,q){ return p.ay-q.ay; });
-  const placed=[];
-  items.forEach(function(it){
-    const clash=placed.some(function(r){ return Math.abs(r.x-it.x)<(r.w+it.w)/2+2 && Math.abs(r.y-it.y)<(r.h+it.h)/2+2; });
-    if(clash) return;                      /* لو هيتزاحم مش بنرسمه */
-    placed.push({x:it.x,y:it.y,w:it.w,h:it.h});
-    dctx.textAlign='center'; dctx.textBaseline='middle';
-    dctx.fillStyle='rgba(0,0,0,.65)';
-    dctx.fillText(it.txt,it.x+1,it.y+1);
-    dctx.fillStyle='#F7F4EC';
-    dctx.fillText(it.txt,it.x,it.y);
-  });
   dctx.restore();
 }
 function render(){
