@@ -70,3 +70,10 @@ agents/runner.sh technical-reviewer tasks/review.md runs/120000-script-writer.md
 ومعاه لينك تحقق على `accounts.google.com/v3/signin/continue`.
 
 يعني البروفايل C مستني **خطوة تحقق من موبايل محمد** قبل ما يتعمل. متحاولش تفتحه تاني من غير إذنه. صفر استهلاك من الحصة في كل المحاولات (قراءات فقط، ومفيش تسجيل دخول كامل أصلاً).
+
+## نصوص الفيديو (ffmpeg) — قاعدة الخط
+- **العربي عند محمد: `Reem Kufi 400` إلزاميًا** (مش سؤال). اللاتيني: `WAHAJ Latin` بتاعه (مش موجود عندنا — محتاجين ملفه).
+- الخط مركّب على الجهاز: `/home/sandbox/.fonts/ReemKufi-Regular.ttf` (+ `ReemKufi-Bold.ttf`، والملف المتغيّر `ReemKufi.ttf`).
+- **`drawtext` في ffmpeg بيرسم العربي في Reem Kufi مربعات (tofu)** — جرّبنا المتغيّر والثابت، مع `text_shaping=1` وبدونه، ونفس النتيجة. مضيعة وقت.
+- **الطريق الصح:** `agents/media/arabic_text.py` (Pillow + raqm) يرسم النص PNG شفاف بخط Reem Kufi، وبعدها `overlay` في ffmpeg. مجرّب ومظبوط.
+- الخطوط اللي بتشتغل مباشرة في `drawtext`: `NotoSansArabic-*.ttf` — للاستخدام المؤقت بس، مش للنشر.
