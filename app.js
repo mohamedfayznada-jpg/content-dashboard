@@ -378,6 +378,8 @@ function renderToday(items){
 function renderAccounts(){
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
+    (function(){const k=counts();const t=(D.content||[]).length||k.all.length;const d=(D.content||[]).length?(D.content||[]).filter(x=>x.status==='done').length:k.done;
+      return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(d)+' من '+ar(t)+'</b></div><div class="big"><b>'+ar(t?Math.round(d/t*100):0)+'٪</b><span>نسبة التحقيق — نفس رقم الرئيسية</span></div></div>';})()+
     D.m.accounts.map(a=>{
       /* مصدر واحد للحقيقة: بنود محتوى النهاردة لو الحساب ليه بنود فيها، وإلا خانات المهام */
       const cit=(D.content||[]).filter(x=>(x.accounts||[]).indexOf(a.id)>=0);
@@ -439,6 +441,8 @@ async function loadCells(){
     const rc=await fetch(SB_URL+'/rest/v1/app_settings?select=key,value&key=eq.'+encodeURIComponent('content:'+day),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rc.ok){ const rr=await rc.json(); const v=rr.length?(rr[0].value||{}):{}; D.content=v.items||[]; D.contentMeta={updated_at:v.updated_at}; }
   }catch(e){ D.contentErr=true; }   /* منمسحش المحتوى اللي عندنا بسبب غلطة شبكة */
+  /* صفحة الحسابات بتقرأ من المحتوى — نعيد رسمها لما المحتوى يوصل */
+  if(document.body.dataset.page==='accounts'){ try{ renderAccounts(); }catch(e){} }
   try{
     const y=new Date(Date.now()-86400000), yday=dayStr(y);
     const ry=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.'+encodeURIComponent('content:'+yday),{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
