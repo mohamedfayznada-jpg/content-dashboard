@@ -136,7 +136,13 @@ async function sbSnapshot(day){
     comments: { items: (comments||[]).map(c=>({task_id:c.task_id, task_title:c.task_title, text:c.body, at:c.created_at, author:c.author, status:'read'})) },
     flow: {
       updated_at: ((flow||[]).map(a=>a.read_at).filter(Boolean).sort().pop()) || null,
-      total: (flow||[]).reduce((s,a)=>s+Number(a.balance||0),0),
+      /* الإجمالي = قراءات النهاردة بس. صف مقروء امبارح مايتحسبش كأنه رصيد حالي */
+      total: (function(){const d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime();
+        return (flow||[]).filter(a=>a.read_at&&new Date(a.read_at).getTime()>=t0)
+                      .reduce((s,a)=>s+Number(a.balance||0),0);})(),
+      read_today: (function(){const d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime();
+        return (flow||[]).filter(a=>a.read_at&&new Date(a.read_at).getTime()>=t0).length;})(),
+      rows_total: (flow||[]).length,
       note: null,
       accounts: (flow||[]).map(a=>({email:a.alias, balance:Number(a.balance), next_renewal:null, reading_at:a.read_at})),
     },

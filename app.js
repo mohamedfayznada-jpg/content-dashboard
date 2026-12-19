@@ -292,10 +292,12 @@ function flowCard(n){
 function flowRow(a){
   let lbl='',cls='';
   const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
-  if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
+  const unknown=(a.balance==null);
+  if(unknown){cls='zero';lbl='مش متاح — محتاج قراءة';}
+  else if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
   else if(!a.balance){cls='zero';lbl='مستني تجديد';}
   const nm=alias(a.email);
-  return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+ar(a.balance)+'</span></div>';
+  return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
 }
 function todayRow(p){
   return '<a class="trow" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
@@ -409,7 +411,7 @@ function renderBalances(){
     '<div class="ptitle"><h2>الأرصدة</h2><button id="pRefFlow" class="btn-ghost pRefreshBtn">تحديث الأرصدة</button></div>'+
     '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
     '<div class="big"><b>'+ar(D.f.total)+'</b><span>كريدت متاح</span></div>'+
-    '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+' · '+ar(accs.length)+' حساب</div>'+
+    '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+' · '+ar(D.f.read_today!=null?D.f.read_today:accs.length)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة</div>'+
     (stale?'<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>':'')+
     '</section>'+
     '<div class="card" style="margin-top:12px"><div class="flow">'+accs.map(flowRow).join('')+'</div></div>'+
