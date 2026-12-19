@@ -342,11 +342,13 @@ def write_content(matrix, views, feeds=None):
                 continue
             if pv["platform"] and pv["platform"] not in plat:
                 continue
-            same_time = abs(tmin(item.get("time")) - pv["minutes"]) <= 120
+            delta = abs(tmin(item.get("time")) - pv["minutes"])
             score = len(mine & _words(pv["title"]))
-            if same_time and score >= 0:
-                score += 2
-            if score > best_score:
+            # القرب الزمني هو الحاكم: فيديو نفس السلسلة على بعد ٤ ساعات ماياخدش سلوت مش بتاعه
+            if delta <= 120:
+                score += 4
+            if score > best_score or (score == best_score and best is not None
+                                      and delta < abs(tmin(item.get("time")) - best["minutes"])):
                 best, best_score = pv, score
         return best if best_score >= 2 else None
 
