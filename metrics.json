@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:24:28+00:00",
+  "updated_at": "2026-12-19T02:55:20+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1303,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 58,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -60,15 +60,15 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1247,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1802,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "views_total": 1815,
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,15 +76,15 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 5,
       "views_total": 2460,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 4378,
-      "fetched_at": "2026-12-19T02:24:28+00:00",
+      "views_total": 4381,
+      "fetched_at": "2026-12-19T02:55:20+00:00",
       "source": "youtube-rss"
     }
   },
