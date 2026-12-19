@@ -244,12 +244,12 @@ function fitZone(id){
   const b=stageBox(), IW=b.w, IH=b.w*9/16;
   const rx=z.r, rw=(rx[2]-rx[0])/100*IW, rh=(rx[3]-rx[1])/100*IH;
   let s=Math.min(b.w/rw, b.h/rh)*0.95;
-  s=Math.max(1,Math.min(4.2,s));
+  s=Math.max(1,Math.min(3.0,s));
   ZS=s;
   ZX=b.w/2-((rx[0]+rx[2])/2/100*IW)*s;
   ZY=b.h/2-((rx[1]+rx[3])/2/100*IH)*s;
-  applyZoom();
   renderPins();
+  applyZoom();
 }
 function applyZoom(){
   zoomer.style.transform='translate('+ZX+'px,'+ZY+'px) scale('+ZS+')';
