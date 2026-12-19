@@ -285,6 +285,7 @@ function applyZoom(){
   const ps=1/t;
   document.querySelectorAll('#pins .pin').forEach(function(el){
     el.style.setProperty('--ps',ps);
+    el.style.setProperty('--dx',(parseFloat(el.dataset.dx||0)/t)+'px');
     el.style.maxWidth=Math.round(Math.min(140,b.w*0.36))+'px';
   });
 }
@@ -294,7 +295,7 @@ function renderPins(){
   box.innerHTML=(z.pins||[]).map(function(pp){
     const role=ACTORS.find(function(a){ return a.role.id===pp[0]; }); if(!role) return '';
     const st=roleStatus(pp[0],MODEL);
-    return '<button class="pin" data-role="'+pp[0]+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%;--dx:'+(pp[3]||0)+'px"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
+    return '<button class="pin" data-role="'+pp[0]+'" data-dx="'+(pp[3]||0)+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
   }).join('');
   box.querySelectorAll('.pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
 }
