@@ -45,6 +45,16 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 #scene{position:relative;width:100%;height:100%;transform-origin:50% 50%;animation:kb 26s ease-in-out infinite alternate}
 #zoomer img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;opacity:1;transition:opacity .3s ease}
 #pins{position:absolute;inset:0}
+.actor{position:absolute;width:0;height:0;will-change:transform}
+.actor .fig{position:absolute;left:0;bottom:0;transform:translateX(-50%) scale(var(--sc,1));transform-origin:50% 100%;animation:bob 4.8s ease-in-out infinite}
+.actor .fig img{display:block;height:var(--fh,260px);width:auto;user-select:none;-webkit-user-drag:none}
+.actor .shade{position:absolute;left:0;bottom:-4px;width:calc(var(--fh,260px)*0.36);height:16px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.38),transparent 70%);filter:blur(6px);pointer-events:none;animation:shd 4.8s ease-in-out infinite}
+.actor .pin{position:absolute;left:0;bottom:calc(var(--fh,260px)*var(--sc,1) + 8px)}
+.actor.walk .fig{animation:bobw .62s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) scale(var(--sc,1)) translateY(0) rotate(0)}50%{transform:translateX(-50%) scale(var(--sc,1)) translateY(-1px) rotate(.4deg)}}
+@keyframes bobw{0%,100%{transform:translateX(-50%) scale(var(--sc,1)) translateY(0) rotate(-1.2deg)}50%{transform:translateX(-50%) scale(var(--sc,1)) translateY(-3px) rotate(1.2deg)}}
+@keyframes shd{0%,100%{opacity:.9;transform:translateX(-50%) scaleX(1)}50%{opacity:.7;transform:translateX(-50%) scaleX(.94)}}
+.actor.back{filter:brightness(.93)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.055)}}
 .sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.85;
  background:linear-gradient(104deg,transparent 34%,rgba(255,246,214,.40) 46%,rgba(255,255,255,.14) 52%,transparent 64%);
@@ -237,11 +247,19 @@ const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
-  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',50,21,0],['brand-reviewer',68,28,0]]},
-  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',28,31,0],['publisher',68,25,0]]},
-  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/sec-research.webp', pins:[['researcher',27,41,0]]},
-  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/sec-pixel.webp',    pins:[['flow-manager',40,27,0]]},
-  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',32,42,0],['analyst',62,24,0]]}
+  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/empty-1.webp', people:[
+     {role:'technical-reviewer', x:46, y:72, sc:1,  img:'./assets/people/p4.png'},
+     {role:'brand-reviewer',     x:66, y:76, sc:.9, img:'./assets/people/p5.png'}]},
+  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/empty-2.webp', people:[
+     {role:'script-writer', x:30, y:74, sc:1,  img:'./assets/people/p2.png', walk:{to:44, dur:34}},
+     {role:'publisher',     x:66, y:70, sc:.9, img:'./assets/people/p7.png'}]},
+  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/empty-3.webp', people:[
+     {role:'researcher', x:28, y:78, sc:1, img:'./assets/people/p1.png'}]},
+  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/empty-4.webp', people:[
+     {role:'flow-manager', x:42, y:76, sc:1, img:'./assets/people/p6.png', walk:{to:56, dur:38}}]},
+  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/empty-5.webp', people:[
+     {role:'production-manager', x:34, y:76, sc:1,  img:'./assets/people/p3.png'},
+     {role:'analyst',            x:62, y:70, sc:.9, img:'./assets/people/p8.png'}]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
@@ -285,6 +303,8 @@ function applyZoom(){
   zoomer.style.width=IW+'px'; zoomer.style.height=IH+'px';
   zoomer.style.transform='translate('+ZX+'px,'+ZY+'px) scale('+t+')';
   const ps=1/t;
+  const fh=Math.round(Math.min(300,Math.max(150,b.h*0.42)));
+  document.querySelectorAll('#pins .actor').forEach(function(a){ a.style.setProperty('--fh',fh+'px'); });
   document.querySelectorAll('#pins .pin').forEach(function(el){
     el.style.setProperty('--ps',ps);
     el.style.setProperty('--dx',(parseFloat(el.dataset.dx||0)/t)+'px');
@@ -300,12 +320,30 @@ function applyZoom(){
 function renderPins(){
   const box=document.getElementById('pins'); if(!box||!MODEL) return;
   const z=ZONES.find(function(x){ return x.id===CURZONE; }); if(!z){ box.innerHTML=''; return; }
-  box.innerHTML=(z.pins||[]).map(function(pp){
-    const role=ACTORS.find(function(a){ return a.role.id===pp[0]; }); if(!role) return '';
-    const st=roleStatus(pp[0],MODEL);
-    return '<button class="pin" data-role="'+pp[0]+'" data-dx="'+(pp[3]||0)+'" style="left:'+pp[1]+'%;top:'+pp[2]+'%"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>';
+  box.innerHTML=(z.people||[]).map(function(pp){
+    const role=ACTORS.find(function(a){ return a.role.id===pp.role; }); if(!role) return '';
+    const st=roleStatus(pp.role,MODEL);
+    const wk=pp.walk? (' walk" data-to="'+pp.walk.to+'" data-dur="'+pp.walk.dur+'"'):'"';
+    return '<div class="actor'+(pp.sc<1?' back':'')+wk+' data-role="'+pp.role+'" data-sc="'+pp.sc+'" data-x="'+pp.x+'" data-y="'+pp.y+'" style="left:'+pp.x+'%;top:'+pp.y+'%;--sc:'+pp.sc+'">'
+      +'<div class="shade"></div>'
+      +'<div class="fig"><img src="'+pp.img+'" alt=""></div>'
+      +'<button class="pin" data-role="'+pp.role+'"><i style="background:'+ST_COLOR[st]+'"></i>'+role.role.title+'</button>'
+      +'</div>';
   }).join('');
-  box.querySelectorAll('.pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
+  box.querySelectorAll('.actor .pin').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openPerson(b.dataset.role); }; });
+  box.querySelectorAll('.actor img').forEach(function(im){ im.onload=function(){ applyZoom(); }; });
+  startWalk();
+}
+function startWalk(){
+  document.querySelectorAll('#pins .actor.walk').forEach(function(el,ix){
+    const to=parseFloat(el.dataset.to), dur=parseFloat(el.dataset.dur||34);
+    el.style.animation='walk'+ix+' '+dur+'s ease-in-out infinite alternate';
+    if(!document.getElementById('wk'+ix)){
+      const st=document.createElement('style'); st.id='wk'+ix;
+      st.textContent='@keyframes walk'+ix+'{from{left:'+el.dataset.x+'%}to{left:'+to+'%}}';
+      document.head.appendChild(st);
+    }
+  });
 }
 function buildScene(){ renderPins(); }
 function initStage(){
