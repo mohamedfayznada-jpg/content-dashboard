@@ -91,6 +91,7 @@ footer{padding:6px 10px 10px}
 #todaypanel .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;justify-content:flex-start}
 #todaypanel .bar button{font-family:inherit;font-size:13px;font-weight:700;background:#14141A;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#14141A;color:#F7F4EC;font-size:13px;z-index:9}
+@media(max-width:620px){#tabs{mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 30px),transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 30px),transparent 100%)}}
 @media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}#people{grid-template-columns:repeat(2,minmax(0,1fr))}.big .v{font-size:26px}h1{font-size:15px}#hint{display:none}#stage{min-height:260px}#people .pcard{flex:1 1 44%}}
 @media(min-width:980px){ footer{display:none} }
 #stage{position:relative}
@@ -236,11 +237,11 @@ const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 /* ================= طبقة الرسم (صورة أيزومترك + HTML) ================= */
 const ZONES=[
-  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',35,53,0],['brand-reviewer',71,31,0]]},
-  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',47,33,0],['publisher',77,48,0]]},
-  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/sec-research.webp', pins:[['researcher',33,33]]},
-  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/sec-pixel.webp',    pins:[['flow-manager',40,45]]},
-  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',40,38,0],['analyst',64,33,0]]}
+  {id:'code',    name:'CLAUDE CODE',          ar:'الكود والمراجعة', img:'./assets/sec-code.webp',     pins:[['technical-reviewer',50,21,0],['brand-reviewer',68,28,0]]},
+  {id:'agents',  name:'AI AGENTS',            ar:'الوكلاء',         img:'./assets/sec-agents.webp',   pins:[['script-writer',28,31,0],['publisher',68,25,0]]},
+  {id:'research',name:'RESEARCH LAB',         ar:'المختبر',         img:'./assets/sec-research.webp', pins:[['researcher',27,41,0]]},
+  {id:'pixel',   name:'PIXEL AGENTS',         ar:'بيكسل',           img:'./assets/sec-pixel.webp',    pins:[['flow-manager',40,27,0]]},
+  {id:'hub',     name:'TERMINAL & AGENT HUB', ar:'الطرفية',         img:'./assets/sec-hub.webp',      pins:[['production-manager',32,42,0],['analyst',62,24,0]]}
 ];
 let ACTORS=[], MODEL=null;
 function buildRoles(m){
@@ -264,7 +265,7 @@ let IW=1600, IH=900, S0=1;
 function layoutScene(){
   const b=stageBox();
   IW=shot.naturalWidth||1600; IH=shot.naturalHeight||900;
-  S0=Math.min(b.w/IW, b.h/IH);
+  S0=Math.max(b.w/IW, b.h/IH);
   ZS=1;
   ZX=(b.w-IW*S0)/2; ZY=(b.h-IH*S0)/2;
   applyZoom();
@@ -341,9 +342,10 @@ let CURZONE='agents', SEL=null;
 function renderTabs(m){
   const box=document.getElementById('tabs'); if(!box) return;
   box.innerHTML=ZONES.filter(function(z){ return z.name; }).map(function(z){
-    return '<button data-zone="'+z.id+'" class="'+(z.id===CURZONE?'on':'')+'"><b>'+z.name+'</b><small>'+z.ar+' · '+zoneCount(z.id,m)+'</small></button>';
+    return '<button data-zone="'+z.id+'" class="'+(z.id===CURZONE?'on':'')+'"><b>'+z.name+'</b><small>'+z.ar+' · '+zoneHead(z.id)+' موظف · '+zoneCount(z.id,m)+'</small></button>';
   }).join('');
   box.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ setZone(b.dataset.zone); }; });
+  const onBtn=box.querySelector('button.on'); if(onBtn){ try{ onBtn.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
 }
 function renderPeople(m){
   const box=document.getElementById('people'); if(!box) return;
@@ -357,6 +359,7 @@ function renderPeople(m){
   }).join('');
   box.querySelectorAll('[data-role]').forEach(function(b){ b.onclick=function(){ openPerson(b.dataset.role); }; });
 }
+function zoneHead(id){ return ACTORS.filter(function(a){ return a.role.zone===id; }).length; }
 function zoneAr(id){ const z=ZONES.find(function(x){ return x.id===id; }); return z? (z.ar||z.name) : ''; }
 function openPerson(roleId){
   SEL=roleId;
