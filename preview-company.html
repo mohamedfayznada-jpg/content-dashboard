@@ -268,13 +268,27 @@ function drawWalls(){
     const z=zoneAt(0,y); if(!z) continue;
     const A=toScreen(0,y),B=toScreen(0,y+1);
     const H=48*VIEW.z;
-    poly([A,B,{x:B.x,y:B.y-H},{x:A.x,y:A.y-H}],'#D8D2C0');
+    const A2={x:A.x,y:A.y-H}, B2={x:B.x,y:B.y-H};
+    poly([A,B,B2,A2],'#D8D2C0');
+    /* وزار سفلي */
+    poly([A,B,{x:B.x,y:B.y-4*VIEW.z},{x:A.x,y:A.y-4*VIEW.z}],'#C2BBA6',null);
+    /* نوافذ */
+    if(y%3===1){
+      const dx=(B2.x-A2.x)*0.24, dy=(B2.y-A2.y)*0.24;
+      poly([{x:A2.x+dx,y:A2.y+dy+10*VIEW.z},{x:B2.x-dx,y:B2.y-dy+10*VIEW.z},
+            {x:B2.x-dx,y:B2.y-dy+27*VIEW.z},{x:A2.x+dx,y:A2.y+dy+27*VIEW.z}],'#8FB6D6','rgba(0,0,0,.35)');
+      poly([{x:A2.x+dx,y:A2.y+dy+10*VIEW.z},{x:B2.x-dx,y:B2.y-dy+10*VIEW.z},
+            {x:B2.x-dx,y:B2.y-dy+13*VIEW.z},{x:A2.x+dx,y:A2.y+dy+13*VIEW.z}],'#BBD8EE',null);
+    }
   }
 }
 /* ---------- عناصر ---------- */
 function desk(x,y,tint){
   add(x+y+0.6,function(){
     const c=tint||'#8B5E3C';
+    const sp=toScreen(x+1,y+0.45);
+    ctx.fillStyle='rgba(0,0,0,.17)';
+    ctx.beginPath(); ctx.ellipse(sp.x,sp.y+2*VIEW.z,14*VIEW.z,5*VIEW.z,0,0,7); ctx.fill();
     box(x+0.05,y+0.10,0.12,0.12,8,shade(c,-20),shade(c,-40),shade(c,-30));
     box(x+1.83,y+0.10,0.12,0.12,8,shade(c,-20),shade(c,-40),shade(c,-30));
     box(x+0.05,y+0.78,0.12,0.12,8,shade(c,-20),shade(c,-40),shade(c,-30));
@@ -387,6 +401,10 @@ function buildScene(){
   server(21,1,24); server(21,2,20);
   tableBig(18.4,3.4,2.2,1.2);
   plant(17.4,1.2); plant(22.4,6.6); plant(8.4,7.4); plant(18.6,13.6); plant(0.8,7.6); plant(26.2,7.6);
+  plant(2.0,1.0); plant(6.2,1.0); plant(12.8,1.2); plant(1.0,11.6); plant(17.6,11.8); plant(26.6,13.2);
+  add(3.4+3.2+0.5,function(){ box(3.4,3.2,0.8,0.8,8,'#B0894F','#8A6A3C','#9A7642'); });
+  add(10.2+2.6+0.5,function(){ box(10.2,2.6,0.9,0.7,6,'#9C8A6A','#7A6A50','#8A7A5E'); });
+  add(14.6+11.2+0.5,function(){ box(14.6,11.2,0.8,0.8,7,'#3A3F4A','#2A2E36','#33373F'); });
   couch(20.4,15.2,'#C56B6B'); couch(20.4,16.6,'#7E8FBF');
   tableBig(22.6,15.6,1.6,1.2);
   tableBig(11,15,5,2.2);
