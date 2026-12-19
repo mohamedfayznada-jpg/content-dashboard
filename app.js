@@ -371,7 +371,7 @@ function renderTasks(){
     '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p','لم يتم',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p',D.cellsErr?'غير معروفة':'لم يتم',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     D.m.accounts.map(a=>{
       /* المصدر واحد: محتوى اليوم لو موجود، وإلا خلايا المهام */
       const mine=(D.content||[]).filter(x=>(x.platform||'').indexOf(a.name)>=0);
