@@ -137,6 +137,11 @@ async function loadFlow(){
     const rn=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.flow_note',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
     if(rn.ok){ const rr=await rn.json(); const v=rr.length?(rr[0].value||{}):{}; D.flowNote=(v.text||''); }
   }catch(e){}
+  /* مواعيد تجديد الكريدت (من وكيل أرصدة Flow) — مفتاح مستقل في app_settings */
+  try{
+    const rr2=await fetch(SB_URL+'/rest/v1/app_settings?select=value&key=eq.flow_renewals',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(rr2.ok){ const j=await rr2.json(); const v=j.length?(j[0].value||{}):{}; D.renewals=(v.items||{}); }
+  }catch(e){}
   const __fm=++__flowSeq;
   const r=await fetch(SB_URL+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
   if(!r.ok){ D.flowErr='flow '+r.status; throw new Error('flow '+r.status); }
@@ -335,7 +340,18 @@ function flowRow(a){
   else if(!a.balance){cls='zero';lbl='مستني تجديد';}
   else if(mins!=null&&mins>FLOW_STALE_MIN){lbl='اتقرأت '+age(a.reading_at);}   /* محسوبة، بس مش لحظية */
   const nm=alias(a.email);
-  return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
+  const rn=(D.renewals||{})[nm];
+  let renewTxt='مش معروف';
+  if(rn&&rn.renews_at){
+    const t=new Date(iso(rn.renews_at)); const ms=t.getTime()-Date.now();
+    if(!isNaN(ms)){
+      const hh=Math.floor(ms/3600000);
+      const when=(hh<1?'بعد أقل من ساعة':hh<24?'بعد '+ar(hh)+' ساعة':hh<48?'بكرة':(hh<24*30?'بعد '+ar(Math.round(hh/24))+' يوم':hm(rn.renews_at)));
+      renewTxt=when+' '+hm(rn.renews_at);
+    }
+  }else if(rn&&rn.note){ renewTxt=rn.note; }
+  return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+
+    '</em><small class="rn">التجديد: '+esc(renewTxt)+'</small></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
 }
 function todayRow(p){
   return '<a class="trow" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
