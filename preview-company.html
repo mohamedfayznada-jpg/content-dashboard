@@ -25,10 +25,12 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 #tabs button.on{background:#14141A;color:#F7F4EC;border-color:#14141A}
 #tabs button.on small{color:#C9C9D2}
 /* الأرقام الكبيرة تحت المشهد */
-#bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 4px;background:var(--paper)}
+#bigstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px 4px;background:var(--paper)}
+#bigstats .big{min-width:0}
+#bigstats .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .big{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
 .big .k{font-size:12px;color:var(--muted);font-weight:600}
-.big .v{font-size:30px;font-weight:700;line-height:1.15;margin-top:1px}
+..big .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:1px}
 .big.ok .v{color:var(--ok)} .big.bad .v{color:var(--bad)} .big.blue .v{color:var(--blue)}
 /* كروت الموظفين */
 #people{display:flex;gap:8px;overflow-x:auto;padding:6px 12px 8px;background:var(--paper)}
@@ -37,7 +39,9 @@ nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
 .pcard span{display:block;font-size:11px;color:#555;margin-top:2px}
 .pcard.on{border-color:#14141A;box-shadow:0 0 0 2px rgba(20,20,26,.12)}
 /* لوحة الموظف */
-#side{display:none;background:#fff;border-inline-start:1px solid var(--line);padding:12px;overflow:auto}
+#side{position:absolute;top:0;inset-inline-start:0;width:min(340px,86%);height:100%;background:#fff;border-inline-end:1px solid var(--line);padding:12px;overflow:auto;z-index:12;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .25s ease;display:block}
+#side.open{transform:translateX(0)}
+#side .close{position:absolute;top:8px;inset-inline-end:8px;font-family:inherit;font-size:12px;font-weight:700;background:#F1EDE3;border:1px solid var(--line);border-radius:9px;padding:5px 10px;cursor:pointer}
 #side .empty{font-size:12px;color:var(--muted);line-height:1.7}
 #side h3{margin:0 0 2px;font-size:17px}
 #side .zr{font-size:11.5px;color:var(--muted);margin-bottom:10px}
@@ -59,16 +63,9 @@ footer{padding:6px 10px 10px}
 #todaypanel .bar button{font-family:inherit;font-size:13px;font-weight:700;background:#14141A;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#14141A;color:#F7F4EC;font-size:13px;z-index:9}
 @media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}.big .v{font-size:26px}h1{font-size:15px}}
-@media(min-width:980px){
-  body{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto auto 1fr auto auto;grid-template-areas:"hdr side" "tabs side" "stage side" "stats side" "foot side"}
-  header{grid-area:hdr}#tabs{grid-area:tabs}#stage{grid-area:stage}#bigstats{grid-area:stats}#people{grid-area:foot}
-  #side{grid-area:side;display:block}
-  footer{display:none}
-}
-@media(max-width:979px){
-  #side{display:block;border-inline-start:0;border-top:1px solid var(--line)}
-  #side.min{display:none}
-}
+@media(min-width:980px){ footer{display:none} }
+#stage{position:relative}
+@media(max-width:979px){ #stage{min-height:300px} }
 </style></head><body>
 <header>
   <div class="brandrow">
@@ -87,11 +84,12 @@ footer{padding:6px 10px 10px}
   <div id="zoompad"><button id="zin">＋</button><button id="zout">−</button><button id="zhome">⌂</button></div>
   <div id="hint">اسحب لتحريك المشهد · عجلة/زرار للزووم</div>
   <div id="loading">بنجهّز المقر…</div>
+  <aside id="side"><button class="close" id="sideclose">×</button><div class="empty">اضغط على أي موظف في المشهد أو من الكروت تحت.</div></aside>
 </div>
 <div id="bigstats"></div>
 <div id="people"></div>
 <footer><div class="chips" id="chips"></div></footer>
-<aside id="side"><div class="empty">اضغط على أي موظف في المشهد أو من الكروت تحت، وهتلاقي دوره وشغله الحالي واللي مستني.</div></aside>
+
 <div id="todaypanel"><div class="bar"><button id="todayclose">رجوع للمقر</button></div><div id="today-root"></div></div>
 <script src="./vendor/three.min.js"></script>
 <script>
@@ -223,7 +221,7 @@ const RW=10, RD=8, GAPX=8, GAPZ=8;
 ZONES.forEach(function(z,i){
   z.gx=i%4; z.gz=Math.floor(i/4);
   z.cx=z.gx*(RW+GAPX); z.cz=z.gz*(RD+GAPZ);
-  z.cam={theta:0.66+i*0.13, phi:0.76, r:17.5+i*0.3};
+  z.cam={theta:0.66+i*0.13, phi:0.76, r:13.8+i*0.25};
 });
 
 /* ---------- الأدوار (بيانات حقيقية) ---------- */
@@ -267,7 +265,7 @@ function nameplate(txt,color){
   g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,160,44);
   const tex=new THREE.CanvasTexture(c); tex.anisotropy=2;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true}));
-  sp.scale.set(2.5,0.66,1); return sp;
+  sp.scale.set(2.0,0.53,1); return sp;
 }
 function character(a,x,z,group){
   const g=new THREE.Group(); g.position.set(x,0,z);
@@ -276,7 +274,7 @@ function character(a,x,z,group){
   const head=new THREE.Mesh(new THREE.SphereGeometry(0.3,12,10), mat('#E7C09A')); head.position.y=1.82; head.castShadow=true; g.add(head);
   const hair=new THREE.Mesh(new THREE.SphereGeometry(0.31,12,8,0,Math.PI*2,0,Math.PI/2), mat('#22160F')); hair.position.y=1.84; g.add(hair);
   const chair=boxMesh(0.8,0.9,0.7,'#2F3540',0,0.45,0.55); g.add(chair);
-  const plate=nameplate(a.role.title,'#F7F4EC'); plate.position.set(0,2.55+((a.phase||0)%3)*0.34,0); g.add(plate);
+  const plate=nameplate(a.role.title,'#F7F4EC'); plate.position.set(((a.phase||0)%2?0.55:-0.55),2.95+((a.phase||0)%3)*0.26,0); g.add(plate);
   g.userData.roleId=a.role.id;
   [body,head,chair].forEach(function(mm){ mm.userData.roleId=a.role.id; CLICKABLE.push(mm); });
   group.add(g); return g;
@@ -336,8 +334,8 @@ function buildScene(){
     g.add(boxMesh(4.2,0.04,3.2,'#B9764F',0,0.02,0.4,false));
     decorate(z,g);
     /* مكاتب ثابتة (أثاث، مش بيانات) */
-    DESKS.forEach(function(d){ deskAt(d[0],d[1],g); });
     const mine=ACTORS.filter(function(a){ return a.role.zone===z.id; });
+    DESKS.slice(0,Math.max(2,Math.min(DESKS.length,mine.length))).forEach(function(d){ deskAt(d[0],d[1],g); });
     mine.forEach(function(a,i){
       const s=DESKS[i%DESKS.length];
       character(a,s[0],s[1]+1.35,g).scale.setScalar(1.12);
@@ -351,7 +349,10 @@ function initThree(){
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;
-  scene=new THREE.Scene(); scene.background=new THREE.Color('#EEF1F5');
+  scene=new THREE.Scene(); scene.background=new THREE.Color('#F2F4F7');
+  scene.fog=new THREE.Fog('#F2F4F7',55,150);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({color:new THREE.Color('#E3E7EC'),roughness:1}));
+  ground.rotation.x=-Math.PI/2; ground.position.y=-0.45; ground.receiveShadow=true; scene.add(ground);
   camera=new THREE.PerspectiveCamera(45,1,0.5,300);
   scene.add(new THREE.HemisphereLight(0xffffff,0xA7B0BD,0.55));
   scene.add(new THREE.AmbientLight(0xffffff,0.22));
@@ -359,7 +360,7 @@ function initThree(){
   dirLight.castShadow=true; dirLight.shadow.mapSize.set(1024,1024);
   const d=13; dirLight.shadow.camera.left=-d; dirLight.shadow.camera.right=d;
   dirLight.shadow.camera.top=d; dirLight.shadow.camera.bottom=-d;
-  dirLight.shadow.camera.near=1; dirLight.shadow.camera.far=70; dirLight.shadow.bias=-0.0012;
+  dirLight.shadow.camera.near=1; dirLight.shadow.camera.far=80; dirLight.shadow.bias=-0.0012;
   scene.add(dirLight); scene.add(dirLight.target);
   resize();
 }
@@ -456,16 +457,17 @@ function openPerson(roleId){
     +'<div class="row"><div class="t">شغله الحالي</div><div class="d">'+inf.cur+'</div></div>'
     +'<div class="row"><div class="t">آخر مخرج</div><div class="d">'+inf.last+'</div></div>'
     +'<div class="row"><div class="t">اللي مستني</div><div class="d">'+inf.wait+'</div></div>';
-  if(window.innerWidth<980) side.classList.remove('min');
+  side.classList.add('open');
   renderPeople(MODEL);
 }
 function setZone(id){
   CURZONE=id; SEL=null;
   if(MODEL){ renderTabs(MODEL); renderPeople(MODEL); }
   const side=document.getElementById('side');
-  if(side && !SEL) side.innerHTML='<div class="empty">قسم '+zoneAr(id)+' — اضغط على أي موظف في المشهد أو من الكروت تحت، وهتلاقي دوره وشغله الحالي واللي مستني.</div>';
+  if(side){ side.classList.remove('open'); side.innerHTML='<button class="close" id="sideclose">×</button><div class="empty">قسم '+zoneAr(id)+' — اضغط على أي موظف في المشهد أو من الكروت تحت.</div>'; const c=document.getElementById('sideclose'); if(c) c.onclick=closeSide; }
   fitZone(id);
 }
+function closeSide(){ const side=document.getElementById('side'); if(side) side.classList.remove('open'); SEL=null; if(MODEL) renderPeople(MODEL); }
 /* ---------- تفاعل ---------- */
 let drag=null, downAt=null;
 const cvEl=document.getElementById('cv');
