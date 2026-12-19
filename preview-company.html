@@ -438,9 +438,9 @@ function fitView(){
     minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y); });
   const pad=4;
   const z=Math.min((VIEW.w-pad*2)/(maxX-minX),(VIEW.h-pad*2)/(maxY-minY));
-  VIEW.z=Math.max(0.35,Math.min(2.2,z*1.12));
+  VIEW.z=Math.max(0.35,Math.min(2.2,z*0.98));
   VIEW.ox=VIEW.w/2-((minX+maxX)/2)*VIEW.z;
-  VIEW.oy=VIEW.h/2-((minY+maxY)/2)*VIEW.z-14;
+  VIEW.oy=VIEW.h/2-((minY+maxY)/2)*VIEW.z+6;
 }
 function zoomZone(id){
   const z=ZONES.find(function(x){ return x.id===id; }); if(!z) return;
