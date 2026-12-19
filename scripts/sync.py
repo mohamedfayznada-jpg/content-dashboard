@@ -357,7 +357,7 @@ def write_content(matrix, views, feeds=None):
         if u and u in seen:
             used_urls.add(u)
             continue
-        item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason") if p.get(k) is not None}
+        item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason", "accounts") if p.get(k) is not None}
         # الواقع بيغلب الخطة: لو الفيديو نزل فعلًا النهاردة يبقى «تمت» بوقت نشره
         if u and u in published:
             item["status"] = "done"
@@ -372,6 +372,8 @@ def write_content(matrix, views, feeds=None):
                 item["at"] = pv["at"]
                 used_urls.add(pv["url"])
                 item.pop("reason", None)
+                if not item.get("accounts") and pv.get("account"):
+                    item["accounts"] = [pv["account"]]
         items.append(item)
 
     # 2ج) أي فيديو نزل النهاردة ومش مغطّى بسلوت → سطر «نزل برّه الخطة»
@@ -386,7 +388,8 @@ def write_content(matrix, views, feeds=None):
             _t = _t[:_room - 1].rstrip() + "…"
         items.append({"time": pv["time"], "title": _pfx + _t,
                       "platform": "يوتيوب · " + pv["platform"], "status": "done",
-                      "url": pv["url"], "at": pv["at"]})
+                      "url": pv["url"], "at": pv["at"],
+                      "accounts": [pv["account"]] if pv.get("account") else []})
         _urls_in_items.add(pv["url"])
     # بنود الخطوة ١ اللي الخطة غطّتها بنفس اللينك تتشال (مافيش تكرار)
     items = [i for i in items if not (i.get("_auto") and i.get("url") in used_urls)]

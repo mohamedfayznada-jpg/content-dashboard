@@ -71,7 +71,12 @@ function sbLogout(){ sbSaveSession(null); }
 
 async function sbRest(path, opts={}){
   const s = SB.session;
-  const res = await fetch(SB.url + '/rest/v1/' + path, {
+  /* أي طلب بياخد ١٢ ثانية كحد أقصى — طلب معلّق مايجمّدش الصفحة كلها */
+  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const _to = ctl ? setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, opts.timeout || 12000) : null;
+  let res;
+  try{
+  res = await fetch(SB.url + '/rest/v1/' + path, {
     method: opts.method || 'GET',
     headers: Object.assign({
       'apikey': SB.key,
@@ -79,7 +84,9 @@ async function sbRest(path, opts={}){
       'Content-Type': 'application/json',
     }, opts.headers || {}),
     body: opts.body ? JSON.stringify(opts.body) : undefined,
+    signal: ctl ? ctl.signal : undefined,
   });
+  } finally { if(_to) clearTimeout(_to); }
   if(res.status === 401 && !opts._retried && SB.session && SB.session.refresh_token){
     const fresh = await sbRefreshSession();
     if(fresh) return sbRest(path, Object.assign({}, opts, {_retried:true}));
@@ -91,14 +98,16 @@ async function sbRest(path, opts={}){
 
 /* يرجع نفس شكل ملفات JSON بالظبط، عشان الواجهة متتغيرش */
 async function sbSnapshot(day){
+  /* كل طلب لوحده: فشل طلب واحد مايمنعش رسم الباقي (كان الصفحة بتفضل فاضية) */
+  const safe = p => p.catch(()=>null);
   const [accounts, tasks, cells, views, comments, flow, settings] = await Promise.all([
-    sbRest('accounts?select=*&order=position.asc'),
-    sbRest('tasks?select=*&order=position.asc'),
-    sbRest('task_cells?select=*&day=eq.' + day),
-    sbRest('views?select=*&order=fetched_at.desc'),
-    sbRest('comments?select=*&order=created_at.desc&limit=200'),
-    sbRest('flow_public?select=alias,balance,read_at&order=alias'),
-    sbRest('app_settings?select=*'),
+    safe(sbRest('accounts?select=*&order=position.asc')),
+    safe(sbRest('tasks?select=*&order=position.asc')),
+    safe(sbRest('task_cells?select=*&day=eq.' + day)),
+    safe(sbRest('views?select=*&order=fetched_at.desc')),
+    safe(sbRest('comments?select=*&order=created_at.desc&limit=200')),
+    safe(sbRest('flow_public?select=alias,balance,read_at&order=alias')),
+    safe(sbRest('app_settings?select=*')),
   ]);
   const cellBy = {};
   (cells||[]).forEach(c=>{ cellBy[c.task_id] = c; });

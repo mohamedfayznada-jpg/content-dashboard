@@ -379,15 +379,20 @@ function renderAccounts(){
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
     D.m.accounts.map(a=>{
-      const d=a.tasks.filter(t=>realState(t).k==='done').length,p=Math.round(d/a.tasks.length*100);
+      /* مصدر واحد للحقيقة: بنود محتوى النهاردة لو الحساب ليه بنود فيها، وإلا خانات المهام */
+      const cit=(D.content||[]).filter(x=>(x.accounts||[]).indexOf(a.id)>=0);
+      const useC=cit.length>0;
+      const n=useC?cit.length:a.tasks.length;
+      const d=useC?cit.filter(x=>x.status==='done').length:a.tasks.filter(t=>realState(t).k==='done').length;
+      const p=n?Math.round(d/n*100):0;
       const vs=a.tasks.map(t=>viewsFor(t)).filter(v=>v&&v.views!=null);
       const total=vs.reduce((s,v)=>s+v.views,0);
       const last=vs.map(v=>v.fetched_at).sort().pop();
       return '<div class="card acc"><div class="ah"><span class="ring" style="--p:'+p+'%"><b>'+ar(p)+'</b></span>'+
-        '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · '+ar(a.tasks.length)+' مهمة</span></div>'+
-        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(a.tasks.length)+'</span></div>'+
+        '<div class="t"><b>'+esc(a.name)+'</b><span>'+esc(a.platform)+' · '+ar(n)+(useC?' بند النهاردة':' مهمة')+'</span></div>'+
+        '<span class="cnt" dir="ltr">'+ar(d)+'/'+ar(n)+'</span></div>'+
         '<div class="kv"><span>مشاهدات الحساب</span><b>'+(vs.length?ar(total)+' · '+age(last):'مش متاح')+'</b></div>'+
-        '<div class="kv"><span>حالة المهام</span><b>'+ar(d)+' تم · '+ar(a.tasks.length-d)+' لسه</b></div>'+
+        '<div class="kv"><span>حالة المهام</span><b>'+ar(d)+' تم · '+ar(n-d)+' لسه</b></div>'+
         '</div>';
     }).join('')+'</div>';
 }
