@@ -92,7 +92,13 @@ async function boot(){
     (window.__routes[page]||renderHome)();
     if(partial) flash('مصفوفة المهام مش محمّلة — الصفحة بتعرض اللي متاح');
     /* بعدين الشبكة — الثلاثة مع بعض، مش واحد ورا التاني */
-    await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000)]);
+    const res=await Promise.allSettled([withTimeout(loadFlow(),7000), withTimeout(loadViewsTable(),7000), withTimeout(loadCells(),7000)]);
+    /* loadCells لو رمت خطأ، D.cellsReady بيفضل false فتظهر «بيحمّل…» للأبد.
+       الحل: نعلّمها خلصت (بفشل) ونعرض بانر إن الداتا مش محدّثة بدل انتظار أبدي. */
+    if(!D.cellsReady){
+      D.cellsReady=true; D.cellsErr=true;
+      try{ flash('حالة المهام مش محمّلة — بترسم من آخر نسخة محفوظة'); }catch(_){}
+    }
     /* إعادة الرسم للصفحات اللي أرقامها من الشبكة بس */
     if(['home','tasks','accounts','balances'].indexOf(page)>=0) (window.__routes[page]||renderHome)();
   }catch(e){
@@ -132,12 +138,14 @@ async function loadFlow(){
   if(rows.length){
     /* الإجمالي من قراءات النهاردة بس — صف مقروء امبارح مايتحسبش كأنه رصيد حالي */
     const d0=new Date(); d0.setHours(0,0,0,0); const t0=d0.getTime();
-    const isToday=x=>x.read_at&&new Date(x.read_at).getTime()>=t0;
+    const ts=x=>{const v=iso(x.read_at); return v?new Date(v).getTime():0;};
+    const isToday=x=>ts(x)>=t0;
     const fresh=rows.filter(isToday);
+    /* أساس واحد: الرقم الكبير والعدّاد و«آخر تحديث» كلهم من قراءات النهاردة */
     D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at,stale:!isToday(x)})),
          total:fresh.reduce((s,x)=>s+Number(x.balance||0),0),
          read_today:fresh.length, rows_total:rows.length,
-         updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop(),
+         updated_at:fresh.map(x=>x.read_at).filter(Boolean).sort().pop()||null,
          fetched_at:new Date().toISOString()};
     window.__flowFetchedAt=D.f.fetched_at;
   }
@@ -212,6 +220,20 @@ function counts(){
   all.forEach(t=>{ const k=realState(t).k; c[k]=(c[k]||0)+1; });
   return {all,c,done:c.done,pct:all.length?Math.round(c.done/all.length*100):0};
 }
+/* مصدر واحد للنسبة: بنود محتوى النهاردة (من غير الملغي)، والخانات احتياطي */
+function dayStats(){
+  const items=D.content||[];
+  if(items.length){
+    const canceled=items.filter(x=>x.status==='canceled').length;
+    const activeN=Math.max(0,items.length-canceled);
+    const done=items.filter(x=>x.status==='done').length;
+    const sch=items.filter(x=>x.status==='scheduled').length;
+    const bad=items.filter(x=>x.status==='failed'||x.status==='blocked').length;
+    return {items,done,activeN,canceled,sch,bad,pct:activeN?Math.round(done/activeN*100):0,src:'content'};
+  }
+  const k=counts();
+  return {items:[],done:k.done,activeN:k.all.length,canceled:0,sch:k.c.scheduled||0,bad:k.c.failed||0,pct:k.pct,src:'cells'};
+}
 
 /* ===== الرئيسية ===== */
 window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
@@ -222,14 +244,11 @@ function renderHome(){
       '<div class="wrap"><div class="skel"></div><div class="skel"></div></div></div>';
     return;
   }
-  const {all,c,done,pct}=counts();
+  const {all,c}=counts();
   const todays=(D.content||[]);
-  const cnt={done:0,scheduled:0,failed:0,pending:0};
-  let total=all.length, doneN=done, pctN=pct;
-  if(todays.length){
-    todays.forEach(x=>{const k=(x.status==='failed'||x.status==='blocked')?'failed':(x.status||'pending'); cnt[k]=(cnt[k]||0)+1;});
-    total=todays.length; doneN=cnt.done; pctN=total?Math.round(doneN/total*100):0;
-  }else{ cnt.done=c.done; cnt.scheduled=c.scheduled; cnt.failed=c.failed; cnt.pending=c.pending; }
+  const st=dayStats();
+  const cnt={done:st.done,scheduled:st.sch,failed:st.bad,pending:Math.max(0,st.activeN-st.done-st.sch-st.bad)};
+  const total=st.activeN, doneN=st.done, pctN=st.pct;
   const waitRows=todays.length
     ? todays.filter(x=>x.status!=='done').sort((a,b)=>tmin(a.time)-tmin(b.time)).slice(0,4).map(x=>{
         const bad=(x.status==='failed'||x.status==='blocked');
@@ -385,8 +404,8 @@ function renderToday(items){
 function renderAccounts(){
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
-    (function(){const k=counts();const t=(D.content||[]).length||k.all.length;const d=(D.content||[]).length?(D.content||[]).filter(x=>x.status==='done').length:k.done;
-      return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(d)+' من '+ar(t)+'</b></div><div class="big"><b>'+ar(t?Math.round(d/t*100):0)+'٪</b><span>نسبة التحقيق — نفس رقم الرئيسية</span></div></div>';})()+
+    (function(){const st=dayStats();
+      return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(st.done)+' من '+ar(st.activeN)+'</b></div><div class="big"><b>'+ar(st.pct)+'٪</b><span>نسبة التحقيق — نفس رقم الرئيسية والمهام</span></div></div>';})()+
     D.m.accounts.map(a=>{
       /* مصدر واحد للحقيقة: بنود محتوى النهاردة لو الحساب ليه بنود فيها، وإلا خانات المهام */
       const cit=(D.content||[]).filter(x=>(x.accounts||[]).indexOf(a.id)>=0);
@@ -563,11 +582,12 @@ async function renderDeliveries(){
     fetch(dlUrl(e.caption.file)+'?x='+Date.now(),{cache:'no-store'})
       .then(r=>r.ok?r.text():'')
       .then(t=>{
-        if(!t) return;
+        const box=document.getElementById('cap-'+e.id);
+        if(!t||!t.trim()){ if(box) box.textContent='مش متاح'; return; }
         caps[e.id]=t;
-        const box=document.getElementById('cap-'+e.id); if(box) box.textContent=t;
+        if(box) box.textContent=t;
         const btn=document.querySelector('[data-copy="'+e.id+'"]'); if(btn){ btn.disabled=false; }
-      }).catch(function(){});
+      }).catch(function(){ const box=document.getElementById('cap-'+e.id); if(box) box.textContent='مش متاح'; });
   });
 }
 document.addEventListener('click',async e=>{
