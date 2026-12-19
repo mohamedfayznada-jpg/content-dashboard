@@ -181,7 +181,7 @@ const M={
   screen:new THREE.MeshStandardMaterial({color:'#0d1220',emissive:'#1d3f6b',emissiveIntensity:1.5,roughness:.25}),
   leaf:new THREE.MeshStandardMaterial({color:'#3f7a45',roughness:.9}),
   pot:new THREE.MeshStandardMaterial({color:'#8d8b84',roughness:.9}),
-  glass:new THREE.MeshStandardMaterial({color:'#bcd7de',transparent:true,opacity:.18,roughness:.1,metalness:0}),
+  glass:new THREE.MeshStandardMaterial({color:'#cfe6ee',transparent:true,opacity:.34,roughness:.05,metalness:0}),
   accent:new THREE.MeshStandardMaterial({color:'#c96f4a',roughness:.7})
 };
 const G=new THREE.Group(); scene.add(G);
@@ -256,7 +256,7 @@ function makePlant(x,z,s){
   p.position.set(x,0,z); if(s) p.scale.setScalar(s); G.add(p);
 }
 [[-6.6,0],[-2.2,0],[2.2,0],[6.6,0]].forEach((p,i)=>makeDesk(p[0],-5.2,0,ROLES[i+1]?ROLES[i+1].id:null));
-[[-6.6,0],[-2.2,0],[2.2,0],[6.6,0]].forEach(p=>makeChair(p[0],-6.45,Math.PI));
+[[-6.6,0],[-2.2,0],[2.2,0],[6.6,0]].forEach(p=>makeChair(p[0],-6.75,Math.PI));
 makeDesk(-9.1,1.6,Math.PI/2,'researcher'); makeChair(-8.0,1.6,-Math.PI/2);
 makeDesk(-9.1,4.6,Math.PI/2,'flow-manager'); makeChair(-8.0,4.6,-Math.PI/2);
 makeShelf(10.2,-4,Math.PI/2); makeShelf(10.2,-1,Math.PI/2); makeShelf(-6.5,-7.1,0);
@@ -334,16 +334,16 @@ const warm2=new THREE.PointLight('#ffe6c0',.5,26,2); warm2.position.set(-7,3.9,-
 /* ---- شخصيات ---- */
 const CHARS=[];
 const STATION={
-  'technical-reviewer':{x:-6.6,z:-6.45,ry:0},
-  'brand-reviewer':{x:-2.2,z:-6.45,ry:0},
-  'script-writer':{x:2.2,z:-6.45,ry:0},
-  'publisher':{x:6.6,z:-6.45,ry:0},
+  'technical-reviewer':{x:-6.6,z:-6.75,ry:0},
+  'brand-reviewer':{x:-2.2,z:-6.75,ry:0},
+  'script-writer':{x:2.2,z:-6.75,ry:0},
+  'publisher':{x:6.6,z:-6.75,ry:0},
   'researcher':{x:-8.0,z:1.6,ry:-Math.PI/2},
   'flow-manager':{x:-8.0,z:4.6,ry:-Math.PI/2}
 };
 const PATH={
-  'production-manager':[{x:8.6,z:-2.4},{x:8.6,z:4.6},{x:4.9,z:5.4},{x:4.9,z:-2.4}],
-  'analyst':[{x:5.6,z:5.6},{x:0.2,z:5.6},{x:0.2,z:-2.6},{x:5.6,z:-2.6}]
+  'production-manager':[{x:7.6,z:5.4},{x:7.6,z:-2.2},{x:4.6,z:-2.2},{x:4.6,z:5.4}],
+  'analyst':[{x:0.4,z:-2.8},{x:0.4,z:5.2},{x:-4.6,z:5.2},{x:-4.6,z:-2.8}]
 };
 const SHIRT=['#3c4a63','#6b4a3a','#3f5c47','#5a4a6b','#4a5a63','#6b5a3a','#405a7a','#5c4040'];
 function makeLabel(text){
@@ -394,7 +394,7 @@ async function buildPeople(){
     if(walking){ const p=PATH[r.id][0]; holder.position.set(p.x,0,p.z); }
     else if(st){ holder.position.set(st.x,0,st.z); holder.rotation.y=st.ry+Math.PI; holder.updateMatrixWorld(true);
       if(bones){ const pv=new THREE.Vector3(); const hb=bones['Hips'];
-        if(hb){ hb.updateWorldMatrix(true,false); hb.getWorldPosition(pv); holder.position.y += (0.44-pv.y); } } }
+        if(hb){ hb.updateWorldMatrix(true,false); hb.getWorldPosition(pv); holder.position.y += (0.40-pv.y); } } }
     const lb=makeLabel(r.title); lb.position.set(0,walking?2.2:2.0,0); holder.add(lb);
     obj.userData.role=r.id; holder.userData.role=r.id;
     CHARS.push({role:r,holder,obj,mixer,act,walking,wp:0,path:PATH[r.id]||null,label:lb,bones,ph:Math.random()*6.2});
@@ -484,7 +484,7 @@ function fitCamera(aspect){
   const hF=2*Math.atan(Math.tan(vF/2)*aspect);
   const narrow=aspect<0.9;
   const R=narrow?5.2:FIT_R;
-  const d=Math.max(R/Math.tan(vF/2), R/Math.tan(hF/2))*(narrow?1.18:0.90);
+  const d=Math.max(R/Math.tan(vF/2), R/Math.tan(hF/2))*(narrow?1.34:0.90);
   const dir=new THREE.Vector3(narrow?0.45:0.62,narrow?0.95:0.74,narrow?0.80:0.95).normalize();
   camera.position.copy(dir.multiplyScalar(d));
   controls.target.set(0,0.9,0.3);
