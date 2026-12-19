@@ -17,11 +17,34 @@ h1{margin:0;font-size:17px;line-height:1.2}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 nav a,nav button{font-family:inherit;font-size:11.5px;font-weight:700;color:#F7F4EC;background:#1C1C24;border:1px solid #2C2C36;border-radius:999px;padding:5px 11px;text-decoration:none;cursor:pointer}
 nav button.on{background:var(--gold);color:#14141A;border-color:var(--gold)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 0}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.kpi .k{font-size:11px;color:var(--muted)}
-.kpi .v{font-size:19px;font-weight:700;margin-top:2px}
-.kpi.good .v{color:var(--ok)} .kpi.warn .v{color:var(--bad)}
+/* تابات الأقسام */
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
+#tabs button{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;background:#FBF9F3;border:1px solid var(--line);border-radius:12px;padding:7px 11px;cursor:pointer;color:#14141A;display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-width:96px}
+#tabs button small{font-size:9.5px;color:#6B6B70;font-weight:400}
+#tabs button b{font-size:12px}
+#tabs button.on{background:#14141A;color:#F7F4EC;border-color:#14141A}
+#tabs button.on small{color:#C9C9D2}
+/* الأرقام الكبيرة تحت المشهد */
+#bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 4px;background:var(--paper)}
+.big{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.big .k{font-size:12px;color:var(--muted);font-weight:600}
+.big .v{font-size:30px;font-weight:700;line-height:1.15;margin-top:1px}
+.big.ok .v{color:var(--ok)} .big.bad .v{color:var(--bad)} .big.blue .v{color:var(--blue)}
+/* كروت الموظفين */
+#people{display:flex;gap:8px;overflow-x:auto;padding:6px 12px 8px;background:var(--paper)}
+.pcard{flex:0 0 auto;min-width:180px;text-align:right;font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.pcard b{display:block;font-size:13px}
+.pcard span{display:block;font-size:11px;color:#555;margin-top:2px}
+.pcard.on{border-color:#14141A;box-shadow:0 0 0 2px rgba(20,20,26,.12)}
+/* لوحة الموظف */
+#side{display:none;background:#fff;border-inline-start:1px solid var(--line);padding:12px;overflow:auto}
+#side .empty{font-size:12px;color:var(--muted);line-height:1.7}
+#side h3{margin:0 0 2px;font-size:17px}
+#side .zr{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+#side .row{border-top:1px solid var(--line);padding:9px 0}
+#side .row .t{font-size:11px;color:var(--muted);font-weight:600}
+#side .row .d{font-size:14px;font-weight:700;margin-top:2px;line-height:1.4}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;color:#fff}
 #stage{position:relative;flex:1 1 auto;min-height:320px;overflow:hidden;background:#20242E}
 #cv{display:block;width:100%;height:100%}
 #hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:#E9E9F0;background:rgba(14,14,18,.72);border:1px solid #2C2C36;border-radius:999px;padding:4px 10px}
@@ -35,20 +58,17 @@ footer{padding:6px 10px 10px}
 #todaypanel .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;justify-content:flex-start}
 #todaypanel .bar button{font-family:inherit;font-size:13px;font-weight:700;background:#14141A;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#14141A;color:#F7F4EC;font-size:13px;z-index:9}
-@media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:15px}}
-#zones{display:none}
-@media(min-width:900px){
-  body{display:grid;grid-template-columns:1fr 280px;grid-template-rows:auto auto 1fr auto;grid-template-areas:"hdr z" "kpi z" "stage z" "foot z"}
-  header{grid-area:hdr}.kpis{grid-area:kpi}#stage{grid-area:stage}footer{grid-area:foot}
-  #zones{grid-area:z;display:block;background:#fff;border-inline-start:1px solid var(--line);padding:8px;overflow:auto}
+@media(max-width:520px){#bigstats{grid-template-columns:repeat(2,1fr)}.big .v{font-size:26px}h1{font-size:15px}}
+@media(min-width:980px){
+  body{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto auto 1fr auto auto;grid-template-areas:"hdr side" "tabs side" "stage side" "stats side" "foot side"}
+  header{grid-area:hdr}#tabs{grid-area:tabs}#stage{grid-area:stage}#bigstats{grid-area:stats}#people{grid-area:foot}
+  #side{grid-area:side;display:block}
+  footer{display:none}
 }
-@media(max-width:899px){
-  #zones{display:block;background:#fff;border-bottom:1px solid var(--line);padding:6px 8px;max-height:150px;overflow:auto}
+@media(max-width:979px){
+  #side{display:block;border-inline-start:0;border-top:1px solid var(--line)}
+  #side.min{display:none}
 }
-.zrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:right;background:#FBF9F3;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:5px;font-family:inherit;cursor:pointer}
-.zrow b{font-size:11.5px;color:#14141A}
-.zrow .zar{font-size:10px;color:#6B6B70;grid-column:1}
-.zrow .zc{font-size:11px;font-weight:700;color:#0B5CAD;grid-row:1/3;align-self:center}
 </style></head><body>
 <header>
   <div class="brandrow">
@@ -62,19 +82,16 @@ footer{padding:6px 10px 10px}
     <button id="todaybtn" type="button">النهاردة</button>
   </nav>
 </header>
-<div class="kpis">
-  <div class="kpi"><div class="k">مهام اليوم</div><div class="v" id="k-tasks">—</div></div>
-  <div class="kpi good"><div class="k">نسبة الإنجاز</div><div class="v" id="k-done">—</div></div>
-  <div class="kpi warn"><div class="k">متعطل</div><div class="v" id="k-blocked">—</div></div>
-  <div class="kpi"><div class="k">آخر تحديث</div><div class="v" id="k-upd" style="font-size:12px;font-weight:600">—</div></div>
-</div>
-<aside id="zones"></aside>
+<div id="tabs"></div>
 <div id="stage"><canvas id="cv"></canvas>
   <div id="zoompad"><button id="zin">＋</button><button id="zout">−</button><button id="zhome">⌂</button></div>
   <div id="hint">اسحب لتحريك المشهد · عجلة/زرار للزووم</div>
   <div id="loading">بنجهّز المقر…</div>
 </div>
+<div id="bigstats"></div>
+<div id="people"></div>
 <footer><div class="chips" id="chips"></div></footer>
+<aside id="side"><div class="empty">اضغط على أي موظف في المشهد أو من الكروت تحت، وهتلاقي دوره وشغله الحالي واللي مستني.</div></aside>
 <div id="todaypanel"><div class="bar"><button id="todayclose">رجوع للمقر</button></div><div id="today-root"></div></div>
 <script>
 /* ================= البيانات ================= */
@@ -127,9 +144,13 @@ async function loadAll(){
 }
 
 function applyKpis(m){
-  const set=function(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; };
-  set('k-tasks',String(m.active)); set('k-done',m.pct+'%'); set('k-blocked',String(m.failed.length));
-  set('k-upd', m.updated? String(m.updated).slice(11,16) : '—');
+  const box=document.getElementById('bigstats'); if(!box) return;
+  const upd=m.updated? String(m.updated).slice(11,16) : '—';
+  const rows=[['مهام اليوم',String(m.active),''],['نسبة الإنجاز',m.pct+'%','ok'],
+              ['متعطل',String(m.failed.length),m.failed.length?'bad':''],['آخر تحديث',upd,'']];
+  box.innerHTML=rows.map(function(r){
+    return '<div class="big '+r[2]+'"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>';
+  }).join('');
 }
 function renderChips(m){
   const box=document.getElementById('chips'); if(!box) return;
@@ -181,6 +202,10 @@ function renderToday(root,m){
   h+='</section>';
   root.innerHTML=h;
 }
+/* ================= طبقة الرسم (قابلة للتبديل) =================
+   المنطق كله في buildScene()/ACTORS/ZONES/MODEL — طبقة الرسم تحت
+   (iso/box/desk/render) هي اللي بتتحوّل لبيكسل أو 3D من غير لمس البيانات. */
+const RENDER={mode:'pixel'};
 /* ================= محرك أيزومترك بيكسل ================= */
 const TW=32, TH=16;                 /* مربع صغير = بيكسل حقيقي بعد التكبير */
 const LH=270; let LW=480;
@@ -463,6 +488,22 @@ function buildScene(){
 const WALLSIGNS=[['CLAUDE CODE',3.5,'#3A2A2A','#F0A0A0'],['AI AGENTS',12.5,'#1C1C24','#F2EFE6'],
   ['RESEARCH LAB',19.5,'#2A3038','#F2EFE6'],['PIXEL AGENTS',24.5,'#14161C','#B9C6D8']];
 function drawWallSigns(){ /* تُرسم كنص واضح على الشاشة الكبيرة */ }
+function fitZone(id){
+  const z=ZONES.find(function(x){ return x.id===id; });
+  if(!z){ fitView(); return; }
+  const pad=1.1;
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  [[z.x0-pad,z.y0-pad],[z.x1+pad,z.y0-pad],[z.x1+pad,z.y1+pad],[z.x0-pad,z.y1+pad]].forEach(function(c){
+    const p=iso(c[0],c[1]);
+    minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);
+  });
+  const w=VIEW.w, h=VIEW.h;
+  const zz=Math.min(w/(maxX-minX), h/(maxY-minY));
+  VIEW.z=Math.max(0.7,Math.min(3.2,zz));
+  VIEW.ox=w/2-((minX+maxX)/2)*VIEW.z;
+  VIEW.oy=h/2-((minY+maxY)/2)*VIEW.z;
+  if(z.y0===0) VIEW.oy+=18*VIEW.z;
+}
 function fitView(){
   let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
   [[0,0],[W,0],[W,D],[0,D]].forEach(function(c){ const p=iso(c[0],c[1]);
@@ -519,7 +560,9 @@ function drawLabels(){
   });
   dctx.restore();
 }
+const HITS=[];
 function render(){
+  HITS.length=0;
   ctx.clearRect(0,0,LW,LH);
   ctx.fillStyle='#1E222B'; ctx.fillRect(0,0,LW,LH);
   drawFloor(); drawWalls(); drawWallSigns();
@@ -529,6 +572,17 @@ function render(){
   dctx.imageSmoothingEnabled=false;
   dctx.fillStyle='#14141A'; dctx.fillRect(0,0,VIEW.dw,VIEW.dh);
   dctx.drawImage(low,0,OFFY,LW*S,LH*S);
+  /* مواضع الموظفين للضغط + حلقة التحديد */
+  ACTORS.forEach(function(a){
+    if(a.role.zone!==CURZONE) return;
+    const p=dpos(a.x,a.y);
+    const cx=p.x/DPR, cy=p.y/DPR-14;
+    if(SEL===a.role.id){
+      dctx.beginPath(); dctx.ellipse(cx,cy+14,26,12,0,0,7);
+      dctx.strokeStyle='#C9A23F'; dctx.lineWidth=3; dctx.stroke();
+    }
+    HITS.push({id:a.role.id,x:cx,y:cy,r:30});
+  });
   drawLabels();
 }
 let last=0;
@@ -538,51 +592,118 @@ function loop(ts){
   requestAnimationFrame(loop);
 }
 
-/* ---------- لوحة الأقسام ---------- */
-function renderZones(m){
-  const box=document.getElementById('zones'); if(!box) return;
-  const count=function(id){
-    if(id==='code') return m.failed.length? (m.failed.length+' عائق'):'مفيش عائق';
-    if(id==='agents') return m.scheduled+' مجدول';
-    if(id==='research') return m.notes+' مرجع';
-    if(id==='pixel') return m.zero+'/'+m.flow.length+' صفر';
-    if(id==='hub') return m.active+' مهمة';
-    if(id==='meeting') return m.inprog+' شغال';
-    if(id==='break') return '—';
-    return '';
-  };
-  box.innerHTML=ZONES.filter(function(z){ return z.name; }).map(function(z){
-    return '<button class="zrow" data-zone="'+z.id+'"><b>'+z.name+'</b><span class="zar">'+z.ar+'</span><span class="zc">'+count(z.id)+'</span></button>';
-  }).join('');
-  box.querySelectorAll('.zrow').forEach(function(b){ b.onclick=function(){ zoomZone(b.dataset.zone); }; });
+/* ---------- تابات الأقسام + كروت الموظفين ---------- */
+const ST_COLOR={'شغال':'#0B5CAD','مستني':'#C9A23F','واقف':'#B3261E','خلص':'#1B7A3D'};
+function zoneCount(id,m){
+  if(id==='code') return m.failed.length? (m.failed.length+' عائق'):'مفيش عائق';
+  if(id==='agents') return m.scheduled+' مجدول';
+  if(id==='research') return m.notes+' مرجع';
+  if(id==='pixel') return m.zero+'/'+m.flow.length+' صفر';
+  if(id==='hub') return m.active+' مهمة';
+  if(id==='meeting') return m.inprog+' شغال';
+  if(id==='break') return '—';
+  return '—';
 }
-
+function roleStatus(id,m){
+  if(id==='technical-reviewer') return m.failed.length? 'واقف':'خلص';
+  if(id==='flow-manager') return m.zero? 'مستني':'خلص';
+  if(id==='publisher') return m.scheduled? 'مستني':'شغال';
+  if(id==='researcher') return m.notes? 'شغال':'مستني';
+  if(id==='script-writer') return m.productions? 'شغال':'مستني';
+  return 'شغال';
+}
+function roleInfo(id,m){
+  const hhmm=function(ts){ if(!ts) return 'مفيش قراءة'; const d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); };
+  const T={
+    researcher:{cur:m.notes+' مرجع مسجّل', last:'مفيش بيانات', wait:'مفيش مراجع جديدة'},
+    'script-writer':{cur:m.productions+' حلقة في الإنتاج', last:'مفيش بيانات', wait:m.inprog+' حلقة شغال عليها'},
+    'production-manager':{cur:'بيوزّع '+m.active+' مهمة', last:'مفيش بيانات', wait:m.pending+' مستني توزيع'},
+    'technical-reviewer':{cur:m.failed.length? m.failed.length+' عائق': 'مفيش عائق', last:'مفيش بيانات', wait:m.failed.length? m.failed.length+' محتاج قرار':'مفيش'},
+    'brand-reviewer':{cur:m.done+' تسليم عدّى', last:'مفيش بيانات', wait:m.inprog+' مستني مراجعة'},
+    'flow-manager':{cur:m.zero+'/'+m.flow.length+' رصيد صفر', last:'مفيش بيانات', wait:m.zero? m.zero+' حساب محتاج شحن':'مفيش'},
+    publisher:{cur:m.scheduled+' مجدول · '+m.done+' نُشر', last:'مفيش بيانات', wait:m.scheduled+' في الانتظار'},
+    analyst:{cur:'آخر قراءة '+hhmm(m.lastRead), last:'مفيش بيانات', wait:m.accounts+' حساب متابَع'}
+  };
+  return T[id]||{cur:'مفيش بيانات',last:'مفيش بيانات',wait:'مفيش بيانات'};
+}
+let CURZONE='agents', SEL=null;
+function renderTabs(m){
+  const box=document.getElementById('tabs'); if(!box) return;
+  box.innerHTML=ZONES.filter(function(z){ return z.name; }).map(function(z){
+    return '<button data-zone="'+z.id+'" class="'+(z.id===CURZONE?'on':'')+'"><b>'+z.name+'</b><small>'+z.ar+' · '+zoneCount(z.id,m)+'</small></button>';
+  }).join('');
+  box.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ setZone(b.dataset.zone); }; });
+}
+function renderPeople(m){
+  const box=document.getElementById('people'); if(!box) return;
+  const list=ACTORS.filter(function(a){ return a.role.zone===CURZONE; });
+  if(!list.length){ box.innerHTML='<div class="pcard" style="cursor:default"><b>'+zoneAr(CURZONE)+'</b><span>مفيش موظفين هنا — ده مكان حركة واستراحة</span></div>'; return; }
+  box.innerHTML=list.map(function(a){
+    const st=roleStatus(a.role.id,m), inf=roleInfo(a.role.id,m);
+    return '<button class="pcard '+(SEL===a.role.id?'on':'')+'" data-role="'+a.role.id+'"><b>'+a.role.title+'</b>'
+      +'<span>'+inf.cur+'</span>'
+      +'<span style="margin-top:5px"><i class="st" style="background:'+ST_COLOR[st]+'">'+st+'</i></span></button>';
+  }).join('');
+  box.querySelectorAll('[data-role]').forEach(function(b){ b.onclick=function(){ openPerson(b.dataset.role); }; });
+}
+function zoneAr(id){ const z=ZONES.find(function(x){ return x.id===id; }); return z? (z.ar||z.name) : ''; }
+function openPerson(roleId){
+  SEL=roleId;
+  const a=ACTORS.find(function(x){ return x.role.id===roleId; });
+  const side=document.getElementById('side'); if(!a||!side||!MODEL) return;
+  const st=roleStatus(roleId,MODEL), inf=roleInfo(roleId,MODEL);
+  side.innerHTML='<h3>'+a.role.title+'</h3><div class="zr">قسم: '+zoneAr(a.role.zone)+'</div>'
+    +'<div class="row"><div class="t">الحالة</div><div class="d"><span class="st" style="background:'+ST_COLOR[st]+'">'+st+'</span></div></div>'
+    +'<div class="row"><div class="t">شغله الحالي</div><div class="d">'+inf.cur+'</div></div>'
+    +'<div class="row"><div class="t">آخر مخرج</div><div class="d">'+inf.last+'</div></div>'
+    +'<div class="row"><div class="t">اللي مستني</div><div class="d">'+inf.wait+'</div></div>';
+  if(window.innerWidth<980) side.classList.remove('min');
+  renderPeople(MODEL);
+}
+function setZone(id){
+  CURZONE=id; SEL=null;
+  if(MODEL){ renderTabs(MODEL); renderPeople(MODEL); }
+  const side=document.getElementById('side');
+  if(side && !SEL) side.innerHTML='<div class="empty">قسم '+zoneAr(id)+' — اضغط على أي موظف في المشهد أو من الكروت تحت، وهتلاقي دوره وشغله الحالي واللي مستني.</div>';
+  fitZone(id);
+}
 /* ---------- تفاعل ---------- */
 let drag=null;
-cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY,ox:VIEW.ox,oy:VIEW.oy}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointerdown',function(e){ downAt={x:e.clientX,y:e.clientY}; drag={x:e.clientX,y:e.clientY,ox:VIEW.ox,oy:VIEW.oy}; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove',function(e){ if(!drag) return; VIEW.ox=drag.ox+(e.clientX-drag.x)/S*DPR; VIEW.oy=drag.oy+(e.clientY-drag.y)/S*DPR; });
-cv.addEventListener('pointerup',function(){ drag=null; });
+let downAt=null;
+cv.addEventListener('pointerup',function(e){
+  drag=null;
+  if(downAt && Math.abs(e.clientX-downAt.x)+Math.abs(e.clientY-downAt.y)<6){
+    const r=cv.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    let best=null,bd=1e9;
+    HITS.forEach(function(h){ const d=Math.hypot(h.x-x,h.y-y); if(d<h.r && d<bd){ bd=d; best=h; } });
+    if(best) openPerson(best.id);
+  }
+  downAt=null;
+});
 cv.addEventListener('pointercancel',function(){ drag=null; });
 cv.addEventListener('wheel',function(e){ e.preventDefault(); VIEW.z=Math.max(0.3,Math.min(2.6,VIEW.z*(e.deltaY<0?1.1:0.9))); },{passive:false});
 document.getElementById('zin').onclick=function(){ VIEW.z=Math.min(2.6,VIEW.z*1.15); };
 document.getElementById('zout').onclick=function(){ VIEW.z=Math.max(0.3,VIEW.z/1.15); };
-document.getElementById('zhome').onclick=function(){ fitView(); };
+document.getElementById('zhome').onclick=function(){ fitZone(CURZONE); };
 
 /* ---------- التشغيل ---------- */
 async function boot(){
   resize();
-  window.addEventListener('resize',function(){ resize(); fitView(); });
+  window.addEventListener('resize',function(){ resize(); fitZone(CURZONE); });
   let m=null;
   try{ m=await loadAll(); }catch(e){ m=null; }
   if(!m){
     m={day:todayStr(),hasContent:false,updated:null,items:[],active:0,done:0,failed:[],scheduled:0,inprog:0,pending:0,canceled:0,pct:0,productions:0,notes:0,hires:0,flow:[],zero:0,lastRead:null,accounts:0};
     document.getElementById('k-upd').textContent='فشل التحميل';
   }
-  MODEL=m; applyKpis(m); renderChips(m); renderZones(m);
-  buildRoles(m); buildScene(); fitView();
+  MODEL=m; applyKpis(m); renderChips(m);
+  buildRoles(m); buildScene(); setZone(CURZONE);
   document.getElementById('loading').style.display='none';
   requestAnimationFrame(loop);
-  setInterval(async function(){ try{ const nm=await loadAll(); MODEL=nm; applyKpis(nm); renderChips(nm); renderZones(nm); buildRoles(nm); buildScene(); }catch(e){} },180000);
+  setInterval(async function(){ try{ const nm=await loadAll(); MODEL=nm; applyKpis(nm); renderChips(nm); buildRoles(nm); buildScene(); renderTabs(nm); renderPeople(nm); if(SEL) openPerson(SEL); }catch(e){} },180000);
 }
 document.getElementById('todaybtn').onclick=function(){
   document.getElementById('todaypanel').style.display='block';
