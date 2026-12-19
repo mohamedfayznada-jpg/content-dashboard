@@ -130,8 +130,13 @@ async function loadFlow(){
   if(__fm!==__flowSeq) return D.f;   /* رد قديم — اترفض */
   D.flowErr=null;
   if(rows.length){
-    D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at})),
-         total:rows.reduce((s,x)=>s+Number(x.balance||0),0),
+    /* الإجمالي من قراءات النهاردة بس — صف مقروء امبارح مايتحسبش كأنه رصيد حالي */
+    const d0=new Date(); d0.setHours(0,0,0,0); const t0=d0.getTime();
+    const isToday=x=>x.read_at&&new Date(x.read_at).getTime()>=t0;
+    const fresh=rows.filter(isToday);
+    D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at,stale:!isToday(x)})),
+         total:fresh.reduce((s,x)=>s+Number(x.balance||0),0),
+         read_today:fresh.length, rows_total:rows.length,
          updated_at:rows.map(x=>x.read_at).filter(Boolean).sort().pop(),
          fetched_at:new Date().toISOString()};
     window.__flowFetchedAt=D.f.fetched_at;
@@ -294,7 +299,7 @@ function flowRow(a){
   const mins=a.reading_at?Math.round((Date.now()-new Date(iso(a.reading_at)))/60000):null;
   const unknown=(a.balance==null);
   if(unknown){cls='zero';lbl='مش متاح — محتاج قراءة';}
-  else if(mins!=null&&mins>FLOW_STALE_MIN){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at);}
+  else if(a.stale||(mins!=null&&mins>FLOW_STALE_MIN)){cls='zero';lbl='قراءة قديمة · '+age(a.reading_at)+' (مش محسوبة في الإجمالي)';}
   else if(!a.balance){cls='zero';lbl='مستني تجديد';}
   const nm=alias(a.email);
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+'</em></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
