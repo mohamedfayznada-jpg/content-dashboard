@@ -53,7 +53,7 @@
     }).join('');
     const more = accs.length > (n || accs.length) ? '<div class="frow"><span class="e"><b>و' + u.ar(accs.length - n) + ' حسابات تانية</b></span><span class="b">…</span></div>' : '';
     return '<div class="card"><div class="flow">' + rows + more + '</div>' +
-      '<div class="total"><span>إجمالي أرصدة Flow · ' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || accs.length) + ' حساب مقروء النهاردة' : 'آخر قراءة ' + u.dhm(f.last_read_at)) + ' · ' + u.age(f.last_read_at) + '</span><b>' + u.ar(f.total) + '</b></div></div>';
+      '<div class="total"><span>آخر رصيد معروف' + (f.last_read_at ? ' · قراءة ' + u.dhm(f.last_read_at) + ' · ' + u.age(f.last_read_at) : '') + '</span><b>' + u.ar(f.total) + '</b></div></div>';
   }
 
   /* ======================= الرئيسية ======================= */
@@ -212,26 +212,62 @@
   V.accounts = function (page) {
     const accounts = (S.matrix && S.matrix.accounts) || [];
     const st = CD.dayStats();
+    /* بنكارت نفس البنود اللي الهيرو بيحسبها (بنود النهاردة) — كل بند بنربطه بمهمته وحسابها،
+       فأي بند ليه حساب، ومجموع الكروت لازم يساوي رقم الهيرو بالظبط. */
+    const items = (st.items || []).filter(x => x.status !== 'canceled');
+    /* مطابقة البند بحسابه: منصة البند بتيجي «الموقع · اسم الحساب»، فبنقارن الجزئين
+       بعد تنظيف الاسم (حروف عربية موحّدة، «» و@، مسافات) — مش indexOf خام. */
+    const norm = s2 => String(s2 || '')
+      .replace(/[\u0640\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[«»@]/g, '')
+      .replace(/\s+/g, ' ').trim().toLowerCase();
+    const score = (it, a) => {
+      const parts = String(it.platform || '').split('·');
+      const site = norm(parts[0]);
+      const handle = norm(parts.slice(1).join(' '));
+      const nm = norm(a.name);
+      let sc = 0;
+      if (handle && nm && (handle.indexOf(nm) >= 0 || nm.indexOf(handle) >= 0)) sc += 2;
+      if (site && norm(a.platform) && site.indexOf(norm(a.platform)) >= 0) sc += 1;
+      return sc;
+    };
+    const byAcc = new Map();
+    const loose = [];
+    items.forEach(it => {
+      let best = null, bs = 0;
+      accounts.forEach(a => { const sc = score(it, a); if (sc > bs) { bs = sc; best = a; } });
+      if (!best) { loose.push(it); return; }
+      if (!byAcc.has(best.id)) byAcc.set(best.id, []);
+      byAcc.get(best.id).push(it);
+    });
+    const card = (name, platform, list, tasks) => {
+      const n = list.length;
+      const done = list.filter(x => x.status === 'done').length;
+      const p = n ? Math.round(done / n * 100) : 0;
+      const vs = (tasks || []).map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
+      const totalViews = vs.reduce((s2, v) => s2 + Number(v.views || 0), 0);
+      const lastTs = vs.reduce((m, v) => {
+        const t = new Date(u.iso(v.fetched_at)).getTime();
+        return isFinite(t) && t > m ? t : m;
+      }, 0);
+      const last = lastTs ? new Date(lastTs).toISOString() : null;
+      return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '%') +
+        '<div class="t"><b>' + u.esc(name) + '</b><span>' + u.esc(platform) + ' · ' + u.ar(n) + ' بند النهاردة</span></div>' +
+        '<span class="cnt" dir="ltr">' + u.ar(done) + '/' + u.ar(n) + '</span></div>' +
+        '<div class="kv"><span>مشاهدات الحساب</span><b>' + (totalViews ? u.ar(totalViews) + ' · ' + u.age(last) : 'مش متاح') + '</b></div>' +
+        '<div class="kv"><span>حالة البنود</span><b>' + u.ar(done) + ' تم · ' + u.ar(Math.max(0, n - done)) + ' لسه</b></div>' +
+        '</div>';
+    };
+    const cards = accounts.map(a => card(a.name, a.platform, byAcc.get(a.id) || [], a.tasks || []));
+    if (loose.length) cards.push(card('بنود من غير حساب', 'مش مربوطة بحساب في المصفوفة', loose, []));
+    const sum = cards.length ? items.length : 0;
+
     page.innerHTML = '<div class="wrap">' +
-      '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب</span></div>' +
-      ui.hero({ label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'بند' : 'خانة' }) +
+      '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب · ' + u.ar(sum) + ' بند النهاردة</span></div>' +
+      ui.hero({ label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة', counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending } }) +
       srcWarn() +
-      accounts.map(a => {
-        const tasks = a.tasks || [];
-        const mine = st.items.filter(x => x.status !== 'canceled' && String(x.platform || '').indexOf(String(a.name)) >= 0);
-        const n = mine.length || tasks.length;
-        const d = mine.length ? mine.filter(x => x.status === 'done').length : tasks.filter(t => CD.realState(t).k === 'done').length;
-        const p = n ? Math.round(d / n * 100) : 0;
-        const vs = tasks.map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
-        const totalViews = vs.reduce((s, v) => s + Number(v.views || 0), 0);
-        const last = vs.map(v => v.fetched_at).sort().pop();
-        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '%') +
-          '<div class="t"><b>' + u.esc(a.name) + '</b><span>' + u.esc(a.platform) + ' · ' + u.ar(n) + (mine.length ? ' بند النهاردة' : ' مهمة') + '</span></div>' +
-          '<span class="cnt" dir="ltr">' + u.ar(d) + '/' + u.ar(n) + '</span></div>' +
-          '<div class="kv"><span>مشاهدات الحساب</span><b>' + (vs.length ? u.ar(totalViews) + ' · ' + u.age(last) : 'مش متاح') + '</b></div>' +
-          '<div class="kv"><span>حالة المهام</span><b>' + u.ar(d) + ' تم · ' + u.ar(Math.max(0, n - d)) + ' لسه</b></div>' +
-          '</div>';
-      }).join('') + '</div>';
+      cards.join('') + '</div>';
   };
 
   /* ======================= الأرصدة ======================= */
@@ -246,10 +282,10 @@
 
     page.innerHTML = '<div class="wrap">' +
       '<div class="ptitle"><h2>الأرصدة</h2><button class="btn sm ghost" id="bRefresh" type="button">تحديث الأرصدة</button></div>' +
-      '<section class="hero"><div class="top"><span>إجمالي أرصدة Flow</span><b>' + (f.updated_at ? u.age(f.updated_at) : 'مفيش قراءة النهاردة') + '</b></div>' +
-      '<div class="big"><b>' + u.ar(f.total) + '</b><span>' + (stale ? 'كريدت · قراءة قديمة' : 'كريدت متاح') + '</span></div>' +
-      '<div class="prevline">' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || 0) + ' حساب مقروء النهاردة' : 'مفيش قراءة النهاردة') + (lastAt ? ' · آخر قراءة مسجلة من ' + u.dhm(lastAt) + ' (' + u.age(lastAt) + ')' : '') + '</div>' +
-      (stale ? '<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة ' + u.hm(f.updated_at) + ' (' + u.age(f.updated_at) + '). دوس «تحديث الأرصدة».</div>' : '') +
+      '<section class="hero"><div class="top"><span>آخر رصيد معروف</span><b>' + (lastAt ? u.age(lastAt) : 'مفيش قراءة') + '</b></div>' +
+      '<div class="big"><b>' + u.ar(f.total) + '</b><span>' + (lastAt ? 'كريدت · قراءة ' + u.dhm(lastAt) : 'كريدت') + '</span></div>' +
+      '<div class="prevline">' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || 0) + ' حساب اتقرأ النهاردة' : 'مفيش قراءة النهاردة — الرقم فوق آخر رصيد معروف، مش صفر') + '</div>' +
+      (stale ? '<div class="flowwarn">الرقم ده مش لايف — آخر قراءة مسجلة ' + u.dhm(lastAt || f.updated_at) + ' (' + u.age(lastAt || f.updated_at) + '). دوس «تحديث الأرصدة».</div>' : '') +
       (S.flowErr ? '<div class="errwarn">مش قادر أقرأ الأرصدة دلوقتي</div>' : '') +
       '</section>' +
       flowRows() +
@@ -282,7 +318,7 @@
           '<div class="ah" style="display:flex;align-items:center;gap:9px"><span class="cnt">الحلقة ' + u.ar(e.ep) + '</span>' +
           '<div class="t" style="flex:1"><b style="font-size:12.5px">' + u.esc(e.title || e.series || '') + '</b>' +
           '<span style="display:block;font-size:10px;color:var(--ink-2)">' + u.esc(e.series || '') + (e.published_at ? ' · اتنشرت ' + u.hm(e.published_at) : ' · مستنية النشر') + '</span></div></div>' +
-          (v.file ? '<video controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;background:#111" poster="' + u.esc(dl(cv.thumb || cv.file)) + '"><source src="' + u.esc(dl(v.file)) + '" type="' + u.esc(v.mime || 'video/mp4') + '"></video>' +
+          (v.file ? '<video id="vid-' + u.esc(e.id) + '" controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;background:#111" poster="' + u.esc(dl(cv.thumb || cv.file)) + '"><source src="' + u.esc(dl(v.file)) + '" type="' + u.esc(v.mime || 'video/mp4') + '"></video>' +
             '<div class="kv"><span>' + u.esc(info) + '</span><b id="vs-' + u.esc(e.id) + '">بيتحقق…</b></div>' +
             '<a class="btn ghost wide" style="margin-top:8px" href="' + u.esc(dl(v.file)) + '" download="' + u.esc(v.name || 'final.mp4') + '">⤓ تحميل الفيديو</a>' : '') +
           (cv.file ? '<div style="margin-top:10px"><img src="' + u.esc(dl(cv.thumb || cv.file)) + '" alt="غلاف الحلقة ' + u.esc(e.ep) + '" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line)"></div>' : '') +
@@ -296,13 +332,20 @@
 
     /* التحقق من الفيديو والكابشن */
     const caps = {};
+    const cssEsc = s2 => (window.CSS && CSS.escape) ? CSS.escape(String(s2)) : String(s2).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
     eps.forEach(e => {
-      const vid = page.querySelector('video');
+      const vid = page.querySelector('#vid-' + cssEsc(e.id));
       if (vid) {
-        const st = page.querySelector('#vs-' + e.id);
-        const ok = () => { if (st) { st.textContent = 'الفيديو اتقرأ ✓'; st.style.color = 'var(--ok)'; } };
-        const bad = () => { if (st) { st.textContent = 'مش قادر أقرا الفيديو'; st.style.color = 'var(--bad)'; } };
-        if (vid.readyState >= 2) ok(); else { vid.addEventListener('loadeddata', ok, { once: true }); vid.addEventListener('error', bad, { once: true }); }
+        const st = page.querySelector('#vs-' + cssEsc(e.id));
+        let settled = false;
+        const ok = () => { if (!settled && st) { st.textContent = 'الفيديو اتقرأ ✓'; st.style.color = 'var(--ok)'; settled = true; } };
+        const bad = () => { if (!settled && st) { st.textContent = 'مش قادر أقرا الفيديو'; st.style.color = 'var(--bad)'; settled = true; } };
+        if (vid.readyState >= 2) ok(); else {
+          vid.addEventListener('loadeddata', ok, { once: true });
+          vid.addEventListener('error', bad, { once: true });
+          /* لو المتصفح رفض يقرا ميتاداتا الفيديو (codec مش مدعوم) الحالة ما تفضلش معلّقة */
+          setTimeout(() => { if (!settled && st) { st.textContent = 'المتصفح مش قادر يتأكد — جرّب تشغّل الفيديو'; st.style.color = 'var(--ink-2)'; settled = true; } }, 6000);
+        }
       }
       if (e.caption && e.caption.file) {
         fetch(dl(e.caption.file) + '?x=' + Date.now(), { cache: 'no-store' })
@@ -330,8 +373,18 @@
 
   /* ======================= الإنتاج (صفحة مستقلة بنفس الوحدة الأصلية) ======================= */
   V.production = function (page) {
-    location.replace('./production.html');
-    return Promise.resolve();
+    const url = './production.html';
+    return fetch(url, { method: 'HEAD', cache: 'no-store' })
+      .then(r => {
+        if (!r.ok) throw new Error('status ' + r.status);
+        location.replace(url);
+      })
+      .catch(() => {
+        page.innerHTML = '<div class="wrap"><div class="card"><div class="empty">صفحة الإنتاج مش متاحة دلوقتي</div>' +
+          '<p class="hint">مش قادر أفتح صفحة الإنتاج. جرّب تحديث الصفحة، أو افتحها في تاب جديد من الرابط تحت.</p>' +
+          '<a class="btn ink wide" href="' + url + '" target="_blank" rel="noopener">افتح صفحة الإنتاج في تاب جديد</a>' +
+          '<a class="btn ghost wide" href="#/tasks" style="margin-top:8px">رجوع للمهام</a></div></div>';
+      });
   };
 
   /* ======================= شيت المهمة ======================= */

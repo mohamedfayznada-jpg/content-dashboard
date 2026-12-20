@@ -192,9 +192,9 @@
       const lastRead = all.map(x => x.read_at).filter(Boolean).sort().pop() || null;
       S.flow = {
         accounts: all.map(x => ({ email: x.alias, balance: x.balance, reading_at: x.read_at, stale: !(ts(x) >= t0) })),
-        /* الإجمالي = مجموع آخر رصيد معروف لكل حساب — نفس مصدر غرف الحسابات */
+        /* رقم واحد للعرض: مجموع آخر رصيد معروف لكل حساب (+ تاريخه).
+           مفيش رقم تاني بالاسم ده — عشان ما يبقاش فيه ٠ و٣٥٠ في نفس اللحظة. */
         total: all.reduce((s, x) => s + Number(x.balance || 0), 0),
-        total_today: today.reduce((s, x) => s + Number(x.balance || 0), 0),
         read_today: today.length,
         rows_total: all.length,
         updated_at: lastRead,

@@ -145,7 +145,9 @@
     document.body.appendChild(host);
     requestAnimationFrame(() => host.classList.add('on'));
     host.addEventListener('click', e => { if (e.target.closest('[data-close]')) ui.closeSheet(); });
-    document.addEventListener('keydown', ui._esc = e => { if (e.key === 'Escape') ui.closeSheet(); });
+    if (!ui._esc) ui._esc = e => { if (e.key === 'Escape') ui.closeSheet(); };
+    document.removeEventListener('keydown', ui._esc);
+    document.addEventListener('keydown', ui._esc);
     if (o.onMount) o.onMount(document.getElementById('sheetBody'), () => ui.closeSheet());
     return host;
   };

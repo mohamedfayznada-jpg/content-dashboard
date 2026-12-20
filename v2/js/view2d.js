@@ -351,6 +351,10 @@
     name: '2d',
     init(canvas) {
       cv = canvas; ctx = cv.getContext('2d');
+      /* السحب والـpinch بتاع الكاميرا ما يسحبوش الصفحة معاهم على الموبايل */
+      cv.style.touchAction = 'none';
+      cv.style.webkitUserSelect = 'none';
+      cv.style.userSelect = 'none';
       resize(); fit();
       running = true; lastT = 0;
       requestAnimationFrame(frame);
