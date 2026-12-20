@@ -431,10 +431,11 @@
   "time": "١:٣٠م",
   "title": "بوست Datum — TPM",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "note": "منشور ١:٣٠م — post 122111508519572024"
  },
  {
   "date": "2026-12-20",

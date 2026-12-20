@@ -31,6 +31,13 @@ function tmin(t){
   if(p==='م'||p==='pm') h+=12;
   return h*60+mm;
 }
+/* وقت الخانة عدّى ولسه «مجدول» ومفيش دليل نشر؟ يبقى «محتاج تأكيد» مش «مجدول» */
+function needsConfirm(it){
+  if(!it||it.status!=='scheduled'||it.url) return false;
+  const m=tmin(it.time); if(m==null||isNaN(m)||m>=9999) return false;
+  const n=new Date();
+  return (n.getHours()*60+n.getMinutes())>m+10;
+}
 function alias(email){return String(email||'').split('@')[0];}
 function pubsToday(){return (D.m.published||[]).filter(p=>!p.date||p.date===D.m.date);}
 function prevLine(){
@@ -428,7 +435,8 @@ function renderTasks(){
 }
 function renderToday(items){
   const done=items.filter(x=>x.status==='done').length;
-  const sch=items.filter(x=>x.status==='scheduled').length;
+  const nc=items.filter(needsConfirm).length;
+  const sch=items.filter(x=>x.status==='scheduled').length-nc;
   const bad=items.filter(x=>x.status==='failed'||x.status==='blocked').length;
   const canceled=items.filter(x=>x.status==='canceled').length;
   const activeN=Math.max(0,items.length-canceled);
@@ -444,15 +452,20 @@ function renderToday(items){
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(activeN)+' عنصر'+(canceled?' · '+ar(canceled)+' ملغية':'')+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     (function(){const rest=Math.max(0,activeN-done-sch-bad);
-      return '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div>'+
+      return '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div>'+
+        (nc?'<div class="b"><b>'+ar(nc)+'</b><span>محتاج تأكيد</span></div>':'')+
+        (bad?'<div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div>':'')+
         (rest?'<div class="p"><b>'+ar(rest)+'</b><span>مستنية / قيد الإنتاج</span></div>':'')+'</div>';})()+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
     keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
       '<div class="card">'+groups[g].sort((a,b)=>tmin(a.time)-tmin(b.time)).map(it=>{
         const st=it.status||'pending';
-        return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+(col[st]||'#B7C1CE')+'"></span>'+
-          '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+(lbl[st]||'')+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
-          (it.url?'<a class="cl" href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+(lbl[st]||'')+'</span>')+
+        const ncRow=needsConfirm(it);
+        const lblRow=ncRow?'محتاج تأكيد':(lbl[st]||'');
+        const colRow=ncRow?'#B98A0B':(col[st]||'#B7C1CE');
+        return '<div class="citem tap" data-content="'+esc(it.url||it.title||'')+'"><span class="sd" style="background:'+colRow+'"></span>'+
+          '<span class="ct"><b>'+esc(it.title||'')+'</b><small>'+esc((it.time||'')+' · '+lblRow+(it.method?' · '+it.method:'')+(it.reason?' · '+it.reason:''))+'</small></span>'+
+          (it.url?'<a class="cl" href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">افتح</a>':'<span class="cl muted">'+lblRow+'</span>')+
           '</div>';
       }).join('')+'</div>').join('')+
     '<p class="hint">الحالات دي من اللي اتنشر فعلًا واللي مجدول · أي حاجة ملهاش دليل مش بتظهر هنا</p></div>';
