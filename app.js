@@ -501,7 +501,7 @@ function renderBalances(){
     '<div class="ptitle"><h2>الأرصدة</h2><button id="pRefFlow" class="btn-ghost pRefreshBtn">تحديث الأرصدة</button></div>'+
     (function(){const td=flowIsToday();const cnt=td?(' · '+ar(D.f.read_today)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة'):' · مفيش قراءة النهاردة';
       return '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
-      '<div class="big"><b'+(td?'':' class="warn"')+'>'+ar(D.f.total)+'</b><span'+(td?'':' class="warn"')+'>'+(td?'كريدت متاح':'كريدت متاح · آخر قراءة '+flowDayLabel(D.f.updated_at))+'</span></div>'+
+      '<div class="big"><b'+(td?'':' class="stalenum"')+'>'+ar(D.f.total)+'</b><span'+(td?'':' class="stalenum"')+'>'+(td?'كريدت متاح':'كريدت متاح · آخر قراءة '+flowDayLabel(D.f.updated_at))+'</span></div>'+
       '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+esc(cnt)+'</div>'+
       (td?'':('<div class="flowwarn">مفيش قراءة أرصدة النهاردة — الرقم فوق هو آخر رصيد معروف من '+flowDayLabel(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب قراءة جديدة.</div>'))+
       (td&&stale?('<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>'):'')+
