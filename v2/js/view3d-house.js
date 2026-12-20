@@ -47,7 +47,17 @@ function fitView(animate) {
   const k = aspect < 1.35 ? 1.06 : 0.88;   /* الشاشة الضيقة محتاجة هامش أكبر */
   const needV = (b.size.z * k) / Math.tan(fovV / 2);
   const needH = (b.size.x * k) / Math.tan(fovH / 2);
-  G.cam.dist = clamp(Math.max(needV, needH) * 1.08, 26, 240);
+  const want = Math.max(needV, needH) * 1.08;
+  /* على الشاشات الضيقة بنوسّع مجال الرؤية بدل ما نبعد الكاميرا أوي (البعد بيعمل ضباب ويصغّر التفاصيل) */
+  if (want > 165) {
+    const grow = Math.min(1.45, want / 165);
+    G.camera.fov = Math.min(46, 30 * grow);
+    G.camera.updateProjectionMatrix();
+    G.cam.dist = clamp(want / grow, 26, 175);
+  } else {
+    if (G.camera.fov !== 30) { G.camera.fov = 30; G.camera.updateProjectionMatrix(); }
+    G.cam.dist = clamp(want, 26, 175);
+  }
   G.cam.tx = 0; G.cam.tz = 0;
   if (!G.userYaw) G.cam.yaw = -Math.PI * 0.25;
   G.cam.pitch = 0.92;
@@ -131,7 +141,8 @@ function build() {
   /* إضاءة أدفأ وأقل تعريض من الاستوديو الافتراضي عشان الدفء بتاع العينة */
   G.renderer.toneMappingExposure = 1.12;
   if (st.key) { st.key.intensity = 3.1; st.key.color.set('#FFDFB4'); }
-  G.scene.fog = new THREE.Fog('#DCCFB8', 130, 300);
+  if (window.innerWidth < 700 && st.key && st.key.shadow) { st.key.shadow.mapSize.set(1024, 1024); }
+  G.scene.fog = new THREE.Fog('#DCCFB8', 320, 760);
 
   /* لافتات HTML فوق الكانفاس */
   G.labelLayer = document.createElement('div');
@@ -190,6 +201,7 @@ function build() {
   const want = qs.get('room');
   if (want) setTimeout(() => api.focusRoom(want), 60);
   G.ready = true;
+  G.dbg = qs.get('dbg') === '1';
   G.t = performance.now();
   G.raf = requestAnimationFrame(frame);
   return true;
@@ -267,6 +279,10 @@ function bindInput() {
 function resize() {
   if (!G.renderer || !G.cv) return;
   const w = G.cv.clientWidth || 1, h = G.cv.clientHeight || 1;
+  /* نسبة البكسل بنعيد ضبطها كل مرة: بعض متصفحات الموبايل بتغيّرها بعد أول رسم،
+     ولو الفرق كبير الكانفاس بيترسم بدقة أقل من الشاشة فيطلع مموّه */
+  const wantDpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  if (G.dpr !== wantDpr) { G.dpr = wantDpr; G.renderer.setPixelRatio(wantDpr); }
   G.renderer.setSize(w, h, false);
   G.camera.aspect = w / h;
   G.camera.updateProjectionMatrix();
@@ -278,6 +294,12 @@ function frame(now) {
   resize();
   G.renderer.render(G.scene, G.camera);
   placeLabels();
+  if (G.dbg) {
+    const el = document.getElementById('hint');
+    if (el) el.textContent = 'dpr=' + (window.devicePixelRatio || 1) + ' buf=' + G.cv.width + 'x' + G.cv.height +
+      ' css=' + G.cv.clientWidth + 'x' + G.cv.clientHeight + ' dist=' + Math.round(G.cam.dist) + ' fov=' + Math.round(G.camera.fov) +
+      ' pr=' + G.renderer.getPixelRatio();
+  }
   G.raf = requestAnimationFrame(frame);
 }
 

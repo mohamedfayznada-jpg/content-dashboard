@@ -101,7 +101,7 @@ h1{font-family:"Lemonada",sans-serif;font-size:13.5px;margin:0;line-height:1.35;
   .hq-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .hq-label{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap;
     font:600 10px/1.5 "Noto Kufi",system-ui,sans-serif;color:#F7F4EC;background:rgba(24,22,18,.72);
-    border:1px solid rgba(247,244,236,.16);border-radius:8px;padding:2px 7px;backdrop-filter:blur(3px)}
+    border:1px solid rgba(247,244,236,.16);border-radius:8px;padding:2px 7px}
   .hq-label.dept{background:rgba(122,78,43,.82)}
 </style>
 </head>
@@ -166,7 +166,7 @@ h1{font-family:"Lemonada",sans-serif;font-size:13.5px;margin:0;line-height:1.35;
 
 <script type="module">
   /* الطبقة ٣د اختيارية — لو فشلت التحميل بنكمل على ٢د من غير ما الصفحة تقع */
-  import('./js/view3d-house.js?v=2').catch(e => console.warn('3D view unavailable:', e && e.message));
+  import('./js/view3d-house.js?v=3').catch(e => console.warn('3D view unavailable:', e && e.message));
 </script>
 <script>
 const mzi = location.search.match(/[?&]zi=(\d+)/);
