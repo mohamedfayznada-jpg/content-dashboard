@@ -410,7 +410,7 @@ function renderTasks(){
     '<section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>'+ar(pct)+'٪</b></div>'+prevLine()+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(all.length)+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p',D.cellsErr?'غير معروفة':'لم يتم',c.nodata]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
+    '<div class="mini">'+[['d','تم',c.done],['s','مجدولة',c.scheduled],['b','واقفة',c.failed],['p',D.cellsErr?'غير معروفة':'لم يتم',(D.cellsErr?c.nodata:c.pending)]].map(([k,l,n])=>'<div class="'+k+'"><b>'+ar(n||0)+'</b><span>'+l+'</span></div>').join('')+'</div></section>'+
     D.m.accounts.map(a=>{
       /* المصدر واحد: محتوى اليوم لو موجود، وإلا خلايا المهام */
       const mine=(D.content||[]).filter(x=>(x.platform||'').indexOf(a.name)>=0);
@@ -440,7 +440,9 @@ function renderToday(items){
     '<section class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(pct)+'٪</b></div>'+
     '<div class="big"><b>'+ar(done)+'</b><span>من '+ar(activeN)+' عنصر'+(canceled?' · '+ar(canceled)+' ملغية':'')+'</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div></div>'+
+    (function(){const rest=Math.max(0,activeN-done-sch-bad);
+      return '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div><div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div>'+
+        (rest?'<div class="p"><b>'+ar(rest)+'</b><span>مستنية / قيد الإنتاج</span></div>':'')+'</div>';})()+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
     keys.map(g=>'<div class="sec"><h2>'+esc(g)+'</h2><span class="small">'+ar(groups[g].length)+' عنصر</span></div>'+
       '<div class="card">'+groups[g].sort((a,b)=>tmin(a.time)-tmin(b.time)).map(it=>{
