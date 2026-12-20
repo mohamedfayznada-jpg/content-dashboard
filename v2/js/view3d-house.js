@@ -39,8 +39,15 @@ function applyCamera() {
 function fitView(animate) {
   const b = G.bounds || { size: new THREE.Vector3(44, 0, 32) };
   const span = Math.max(b.size.x, b.size.z);
+  /* تأطير حقيقي على مجال الرؤية: بنحسب المسافة من عرض المخطط وارتفاعه
+     ومن الـaspect، فالموبايل ما يقصّش المبنى من الجناب */
   const aspect = (G.cv && G.cv.clientWidth && G.cv.clientHeight) ? G.cv.clientWidth / G.cv.clientHeight : 1.4;
-  G.cam.dist = clamp(span * (aspect < 1 ? 2.6 : 2.05), 26, 190);
+  const fovV = THREE.MathUtils.degToRad(G.camera.fov);
+  const fovH = 2 * Math.atan(Math.tan(fovV / 2) * aspect);
+  const k = aspect < 1.35 ? 1.0 : 0.8;   /* الشاشة الضيقة محتاجة هامش أكبر */
+  const needV = (b.size.z * k) / Math.tan(fovV / 2);
+  const needH = (b.size.x * k) / Math.tan(fovH / 2);
+  G.cam.dist = clamp(Math.max(needV, needH) * 1.08, 26, 240);
   G.cam.tx = 0; G.cam.tz = 0;
   if (!G.userYaw) G.cam.yaw = -Math.PI * 0.25;
   G.cam.pitch = 0.92;
