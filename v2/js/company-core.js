@@ -353,7 +353,7 @@
   }
 
   function drawRoom(r) {
-    poly(isoRect(r.x, r.y, r.w, r.h), shade(r.color, 30), 'rgba(255,255,255,.10)', 1.2);
+    poly(isoRect(r.x, r.y, r.w, r.h), shade(r.color, 52), 'rgba(255,255,255,.16)', 1.2);
     /* خطوط أرضية */
     ctx.strokeStyle = 'rgba(255,255,255,.04)';
     for (let i = 0; i <= r.w; i += 1) {
