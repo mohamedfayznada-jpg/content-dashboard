@@ -192,6 +192,17 @@ function flowIsToday(){
   const d=new Date(iso(u)), n=new Date();
   return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
 }
+/* سطر المصدر: بيتكوّن من آخر read_at في الجدول — مش نص ثابت بيكبر عليه الزمن */
+function flowNoteLine(){
+  const accs=(D.f&&D.f.accounts)||[];
+  const u=D.f&&D.f.updated_at;
+  if(!accs.length||!u) return (D.f&&D.f.note)||'';
+  const head='قراءة مباشرة من شاشة Flow — '+(flowIsToday()?'النهاردة ':(flowDayLabel(u)+' '))+hm(u);
+  const cnt=ar(D.f.read_today)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة';
+  const olds=accs.filter(a=>a.stale||!a.reading_at)
+    .map(a=>alias(a.email)+' آخر قراءة '+(flowDayLabel(a.reading_at)||'مش معروفة'));
+  return head+' · '+cnt+(olds.length?' · '+olds.join(' · '):'');
+}
 function flowStamp(){
   const u=D.f&&D.f.updated_at;
   if(!u) return 'مفيش قراءة مسجلة';
@@ -527,7 +538,7 @@ function renderBalances(){
       (td&&stale?('<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>'):'')+
       '</section>';})()+
     '<div class="card" style="margin-top:12px"><div class="flow">'+accs.map(flowRow).join('')+'</div></div>'+
-    '<p class="hint">'+esc(D.f.note||'')+' · تحديث تلقائي كل ٣٠ دقيقة</p>'+
+    '<p class="hint">'+esc(flowNoteLine())+' · تحديث تلقائي كل ٣٠ دقيقة</p>'+
     (hasTwin?'<p class="hint" style="margin-top:6px">فيه حسابين أسماءهم قريبة جدًا: <bdi dir="ltr" class="ltr">mohamedfayeznada</bdi> (بحرف e) و<bdi dir="ltr" class="ltr">mohamedfayznada</bdi> (من غير e) — دول حسابين مختلفين مش تكرار.</p>':'')+'</div>';
   const btn=$('#pRefFlow');
   if(btn) btn.addEventListener('click',async()=>{
