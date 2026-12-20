@@ -377,8 +377,15 @@ function flowRow(a){
       renewTxt=when+' '+hm(rn.renews_at);
     }
   }else if(rn&&rn.note){ renewTxt=rn.note; }
+  /* وقت آخر قراءة لكل حساب — دايمًا ظاهر جنب موعد التجديد */
+  let readTxt='';
+  if(a.reading_at){
+    const rd=new Date(iso(a.reading_at)); const nn=new Date();
+    const same=rd.getFullYear()===nn.getFullYear()&&rd.getMonth()===nn.getMonth()&&rd.getDate()===nn.getDate();
+    readTxt=same?('اتقرأ '+hm(a.reading_at)):(flowDayLabel(a.reading_at)+' '+hm(a.reading_at));
+  }
   return '<div class="frow"><span class="e"><bdi dir="ltr" class="ltr">'+esc(nm)+'</bdi><em class="'+cls+'">'+lbl+
-    '</em><small class="rn">التجديد: '+esc(renewTxt)+'</small></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
+    '</em><small class="rn">التجديد: '+esc(renewTxt)+(readTxt?' · '+esc(readTxt):'')+'</small></span><span class="b">'+(unknown?'<span class="muted">—</span>':ar(a.balance))+'</span></div>';
 }
 function todayRow(p){
   return '<a class="trow" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener"><span class="ic">▶</span>'+
