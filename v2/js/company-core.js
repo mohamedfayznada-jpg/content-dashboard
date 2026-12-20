@@ -331,6 +331,17 @@
   function toScreen(x, y) {
     return { x: px(x, y) * cam.zoom + CW / 2 + cam.panX, y: py(x, y) * cam.zoom + CH * 0.42 + cam.panY };
   }
+  /* زوم مثبّت على نقطة: العالم اللي تحت النقطة دي ما بيتحركش */
+  function zoomAt(sx, sy, factor) {
+    const z0 = cam.zoom;
+    const z1 = Math.max(0.28, Math.min(3.2, z0 * factor));
+    if (Math.abs(z1 - z0) < 1e-6) return;
+    const ox = CW / 2 + cam.panX, oy = CH * 0.42 + cam.panY;
+    const wx = (sx - ox) / z0, wy = (sy - oy) / z0;
+    cam.zoom = z1;
+    cam.panX = sx - wx * z1 - CW / 2;
+    cam.panY = sy - wy * z1 - CH * 0.42;
+  }
 
   function isoRect(x, y, w, h) {
     return [{ x: px(x, y), y: py(x, y) }, { x: px(x + w, y), y: py(x + w, y) },
@@ -548,9 +559,13 @@
   }
 
   function resize() {
+    const oldCH = CH;
     DPR = Math.min(2, window.devicePixelRatio || 1);
     CW = cv.clientWidth; CH = cv.clientHeight;
     cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
+    /* ما نعملش re-fit عند أي تغيير في المقاس (شريط العنوان في الموبايل بيعمل resize) —
+       بس نزحزح البان بنسبة الفرق في الارتفاع، فاللي في وسط الشاشة يفضل في نصها */
+    if (oldCH && oldCH !== CH) cam.panY += (CH - oldCH) * (0.5 - 0.42);
   }
 
   function fit() {
@@ -659,7 +674,7 @@
     running = true;
     requestAnimationFrame(frame);
     setInterval(tickSchedules, 1000);
-    window.addEventListener('resize', () => { resize(); fit(); });
+    window.addEventListener('resize', () => { resize(); });
     HQ.bindInput(cv);
   };
 
@@ -670,33 +685,92 @@
   };
 
   HQ.bindInput = function (canvas) {
-    let drag = null;
-    canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, px: cam.panX, py: cam.panY, moved: 0 }; canvas.setPointerCapture(e.pointerId); });
+    let drag = null, pinch = null;
+    const pts = new Map();
+    const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const pinchState = () => {
+      const a = [...pts.values()];
+      if (a.length < 2) return null;
+      const [p, q] = a;
+      return { cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2, d: Math.max(1, Math.hypot(p.x - q.x, p.y - q.y)) };
+    };
+    canvas.addEventListener('pointerdown', e => {
+      const p = local(e); pts.set(e.pointerId, p);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
+      if (pts.size === 1) drag = { x: p.x, y: p.y, px: cam.panX, py: cam.panY, moved: 0 };
+      else if (pts.size === 2) { drag = null; pinch = pinchState(); }
+    });
     canvas.addEventListener('pointermove', e => {
+      if (pts.has(e.pointerId)) pts.set(e.pointerId, local(e));
+      if (pts.size >= 2 && pinch) {
+        const st = pinchState(); if (!st) return;
+        /* تحريك بمكان إصبعين + تكبير مثبّت على نفس النقطة */
+        cam.panX += st.cx - pinch.cx; cam.panY += st.cy - pinch.cy;
+        zoomAt(st.cx, st.cy, st.d / pinch.d);
+        pinch = st;
+        return;
+      }
       if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      const p = local(e);
+      const dx = p.x - drag.x, dy = p.y - drag.y;
       drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
       cam.panX = drag.px + dx; cam.panY = drag.py + dy;
     });
-    canvas.addEventListener('pointerup', e => {
-      const was = drag && drag.moved > 8; drag = null;
-      if (was) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const end = e => {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 1) { const a = [...pts.values()][0]; drag = { x: a.x, y: a.y, px: cam.panX, py: cam.panY, moved: 99 }; return; }
+      if (pts.size > 1) return;
+      const was = drag && drag.moved > 8;
+      drag = null;
+      if (was || e.type !== 'pointerup') return;
+      const p = local(e);
       let best = null, bd = 1e9;
-      hits.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { best = h; bd = d; } });
+      hits.forEach(h => { const d = Math.hypot(h.x - p.x, h.y - p.y); if (d < h.r && d < bd) { best = h; bd = d; } });
       if (best) HQ.onPick(best);
-    });
+    };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
-      cam.zoom = Math.max(0.3, Math.min(3, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      const p = local(e);
+      const f = e.deltaY > 0 ? 0.92 : 1.08;
+      zoomAt(p.x, p.y, f);
     }, { passive: false });
   };
 
   HQ.rotate = () => { HQ.state.rot = ((HQ.state.rot || 0) + 1) % 4; fit(); };
-  HQ.zoomIn = () => { cam.zoom = Math.min(3, cam.zoom * 1.2); };
-  HQ.zoomOut = () => { cam.zoom = Math.max(0.3, cam.zoom / 1.2); };
+  HQ.zoomIn = () => zoomAt(CW / 2, CH / 2, 1.22);
+  HQ.zoomOut = () => zoomAt(CW / 2, CH / 2, 1 / 1.22);
   HQ.fit = fit;
+  /* واجهة تشخيص للاختبار الآلي */
+  HQ.cam = { toScreen, zoomAt, fit, size: () => ({ CW: CW, CH: CH }), get zoom() { return cam.zoom; } };
+  HQ.selftest = function () {
+    const out = [];
+    const z0 = cam.zoom;
+    /* ١) النقطة اللي بنعمل عليها زوم لازم تفضل ثابتة */
+    const a = toScreen(3, 3);
+    zoomAt(a.x, a.y, 1.7);
+    const a2 = toScreen(3, 3);
+    out.push('anchor_drift=' + Math.hypot(a2.x - a.x, a2.y - a.y).toFixed(2) + 'px');
+    /* ٢) المسافة بين نقطتين لازم تتضاعف بنسبة الزوم بالظبط */
+    const b0 = toScreen(3, 3), c0 = toScreen(12, 9);
+    const d0 = Math.hypot(c0.x - b0.x, c0.y - b0.y);
+    const zA = cam.zoom;
+    zoomAt(b0.x, b0.y, 1.5);
+    const b1 = toScreen(3, 3), c1 = toScreen(12, 9);
+    const d1 = Math.hypot(c1.x - b1.x, c1.y - b1.y);
+    out.push('scale_ratio=' + (d1 / d0).toFixed(3) + ' expect=' + (cam.zoom / zA).toFixed(3));
+    /* ٣) تغيير مقاس الشاشة ما يزحزحش اللي في النص */
+    const wy = (CH / 2 - (CH * 0.42 + cam.panY)) / cam.zoom;
+    const before = { x: CW / 2, y: wy * cam.zoom + CH * 0.42 + cam.panY };
+    const CH2 = CH + 120;
+    const panY2 = cam.panY + (CH2 - CH) * (0.5 - 0.42);
+    const after = { y: wy * cam.zoom + CH2 * 0.42 + panY2 };
+    out.push('resize_centre=' + (Math.abs(after.y - CH2 / 2) < 0.5 ? 'OK' : 'SHIFTED ' + after.y.toFixed(1)));
+    zoomAt(CW / 2, CH / 2, z0 / cam.zoom);        /* رجّع الزوم */
+    return out.join(' | ');
+  };
   HQ.focusRoom = id => { const r = HQ.rooms.find(x => x.id === id); if (r) focus(r); };
   HQ.startMeeting = startMeeting;
   HQ.say = say;

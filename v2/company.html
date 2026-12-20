@@ -122,6 +122,7 @@ h1{font-family:"Lemonada",sans-serif;font-size:13.5px;margin:0;line-height:1.35;
 
 <div id="stage">
   <canvas id="cv" aria-label="مخطط المقر"></canvas>
+<div id="selftest" style="position:fixed;bottom:0;left:0;right:0;font:11px monospace;background:#000;color:#0f0;z-index:9999;direction:ltr"></div>
   <div class="zoompad">
     <button id="btnIn" type="button" aria-label="تكبير">+</button>
     <button id="btnOut" type="button" aria-label="تصغير">−</button>
@@ -143,5 +144,15 @@ h1{font-family:"Lemonada",sans-serif;font-size:13.5px;margin:0;line-height:1.35;
 <script src="./js/core.js?v=2"></script>
 <script src="./js/company-core.js?v=2"></script>
 <script src="./js/company-ui.js?v=2"></script>
+<script>
+const mzi = location.search.match(/[?&]zi=(\d+)/);
+if (mzi) setTimeout(() => { for (let i = 0; i < +mzi[1]; i++) window.HQ.zoomIn(); }, 3000);
+if (location.search.indexOf('selftest') >= 0) {
+  setTimeout(() => {
+    try { const r = window.HQ.selftest(); document.getElementById('selftest').textContent = 'SELFTEST ' + r; document.title = 'SELFTEST ' + r; }
+    catch (e) { document.getElementById('selftest').textContent = 'SELFTEST ERR ' + e.message; }
+  }, 3500);
+}
+</script>
 </body>
 </html>
