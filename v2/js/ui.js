@@ -77,14 +77,19 @@
   };
 
   ui.hero = function (o) {
-    const pct = o.pct == null ? null : Math.max(0, Math.min(100, o.pct));
+    /* الرقم الكبير والنسبة والعدّادات كلهم من نفس المصدر: done ÷ total المعروضين */
+    const total = Number(o.total || 0);
+    const done = Number(o.done || 0);
+    const unknown = o.pct === null;
+    const pct = unknown ? null : (total > 0 ? Math.round(done / total * 100) : 0);
     const prev = o.prev ? '<div class="prevline">أمس: ' + u.ar(o.prev.done) + ' من ' + u.ar(o.prev.total) + '</div>' : '';
     return '<section class="hero">' +
-      '<div class="top"><span>' + u.esc(o.label || 'شغل النهاردة') + '</span><b>' + (pct == null ? 'غير معروفة' : 'نسبة التحقيق ' + u.ar(pct) + '٪') + '</b></div>' +
+      '<div class="top"><span>' + u.esc(o.label || 'شغل النهاردة') + '</span><b>' +
+        (pct === null ? 'غير معروفة' : 'نسبة التحقيق <bdi dir="ltr">' + u.ar(pct) + '%</bdi>') + '</b></div>' +
       prev +
-      '<div class="big"><b>' + u.ar(o.done) + '</b><span>من ' + u.ar(o.total) + ' ' + u.esc(o.unit || 'خانة') + '</span></div>' +
+      '<div class="big"><b>' + u.ar(done) + '</b><span>من ' + u.ar(total) + ' ' + u.esc(o.unit || 'خانة') + '</span></div>' +
       '<div class="bar" role="progressbar" aria-valuenow="' + (pct || 0) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (pct || 0) + '%"></i></div>' +
-      (pct == null ? '<div class="errwarn">بيانات النهاردة مش محمّلة — الرقم ده مش معروف دلوقتي.</div>' : '') +
+      (pct === null ? '<div class="errwarn">بيانات النهاردة مش محمّلة — الرقم ده مش معروف دلوقتي.</div>' : '') +
       (o.counts ? '<div class="grid4">' +
         '<div class="d"><b>' + u.ar(o.counts.done) + '</b><span>تم</span></div>' +
         '<div class="s"><b>' + u.ar(o.counts.scheduled) + '</b><span>مجدول</span></div>' +
@@ -96,8 +101,8 @@
   };
 
   ui.ring = function (pct, label) {
-    const p = Math.max(0, Math.min(100, pct || 0));
-    return '<span class="ring" style="--p:' + p + '"><b>' + u.esc(label != null ? label : p + '٪') + '</b></span>';
+    const p = Math.max(0, Math.min(100, Number(pct) || 0));
+    return '<span class="ring" style="--p:' + p + '"><b><bdi dir="ltr">' + u.esc(label != null ? label : p + '%') + '</bdi></b></span>';
   };
 
   ui.row = function (o) {

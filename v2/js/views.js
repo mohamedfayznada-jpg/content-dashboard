@@ -188,7 +188,7 @@
         const tasks = a.tasks || [];
         const d = tasks.filter(t => CD.realState(t).k === 'done').length;
         const p = tasks.length ? Math.round(d / tasks.length * 100) : 0;
-        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '٪') +
+        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '%') +
           '<div class="t"><b>' + u.esc(a.name) + '</b><span>' + u.esc(a.platform) + ' · نسبة التحقيق</span></div>' +
           '<span class="cnt" dir="ltr">' + u.ar(d) + '/' + u.ar(tasks.length) + '</span></div>' +
           tasks.map(t => ui.row({ title: t.title, sub: CD.realState(t).sub, status: CD.realState(t).k, attrs: ' data-task="' + u.esc(t.id) + '"' })).join('') +
@@ -225,7 +225,7 @@
         const vs = tasks.map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
         const totalViews = vs.reduce((s, v) => s + Number(v.views || 0), 0);
         const last = vs.map(v => v.fetched_at).sort().pop();
-        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '٪') +
+        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '%') +
           '<div class="t"><b>' + u.esc(a.name) + '</b><span>' + u.esc(a.platform) + ' · ' + u.ar(n) + (mine.length ? ' بند النهاردة' : ' مهمة') + '</span></div>' +
           '<span class="cnt" dir="ltr">' + u.ar(d) + '/' + u.ar(n) + '</span></div>' +
           '<div class="kv"><span>مشاهدات الحساب</span><b>' + (vs.length ? u.ar(totalViews) + ' · ' + u.age(last) : 'مش متاح') + '</b></div>' +
