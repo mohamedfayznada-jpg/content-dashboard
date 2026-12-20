@@ -157,8 +157,11 @@ async function loadFlow(){
     const isToday=x=>ts(x)>=t0;
     const fresh=rows.filter(isToday);
     /* الأساس: قراءات النهاردة لو فيه. لو مفيش، آخر يوم فيه قراءة — الرقم الكبير مايبقاش صفر كاذب */
-    const latestTs=rows.map(ts).filter(Boolean).sort().pop()||0;
-    const basis=fresh.length?fresh:rows.filter(x=>ts(x)===latestTs);
+    /* نفس اليوم مش نفس الثانية: الحسابات بتتقرا في أوقات مختلفة، فلو أخدنا الطابع الزمني بالظبط
+       كان الإجمالي بيرجع صف واحد بس */
+    const dayKey=x=>{const v=iso(x.read_at); if(!v) return ''; const d=new Date(v); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+    const latestKey=rows.map(dayKey).filter(Boolean).sort().pop()||'';
+    const basis=fresh.length?fresh:rows.filter(x=>dayKey(x)===latestKey);
     const basisAt=basis.map(x=>x.read_at).filter(Boolean).sort().pop()||null;
     D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at,stale:!isToday(x)})),
          total:basis.reduce((s,x)=>s+Number(x.balance||0),0),
