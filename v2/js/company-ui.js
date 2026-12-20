@@ -487,6 +487,16 @@
       const r = HQ.rooms.find(x => x.id === id);
       if (r) { HQ.focusRoom(id); openRoom(r); }
     }
+    if (location.search.indexOf('dbg') >= 0) {
+      setTimeout(() => {
+        const bad = HQ.agents.filter(a => {
+          const r = HQ.rooms.find(x => x.id === a.roomId);
+          if (!r) return true;
+          return a.x < r.x - 0.5 || a.x > r.x + r.w + 0.5 || a.y < r.y - 0.5 || a.y > r.y + r.h + 0.5;
+        }).map(a => a.id + '@' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ' room=' + a.roomId + ' path=' + (a.path ? a.path.length : 0));
+        document.title = 'DBG ' + bad.length + ' | ' + bad.slice(0, 12).join(' ; ');
+      }, 6000);
+    }
     if (location.hash === '#hq') HQ.fit();
     if (location.hash === '#lite') HQ.toggleLite(true);
     if (location.hash === '#meet') setTimeout(() => HQ.startMeeting(HQ.DEPTS[0].id), 800);

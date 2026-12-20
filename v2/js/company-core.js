@@ -104,11 +104,11 @@
     });
     /* كوريدورات أفقية */
     [7.4, 8.2, 15.6, 16.4, 23.4, 24.2].forEach(y => {
-      for (let x = 0; x < GW; x++) { const yy = Math.round(y); if (yy < GH) g[yy * GW + x] = 1; }
+      for (let x = 1; x < 45; x++) { const yy = Math.round(y); if (yy < GH) g[yy * GW + x] = 1; }
     });
     /* كوريدورات رأسية */
-    [7.3, 9.2, 18.2, 27.2, 36.2, 44.6].forEach(x => {
-      for (let y = 0; y < GH; y++) { const xx = Math.round(x); if (xx < GW) g[y * GW + xx] = 1; }
+    [7.3, 9.2, 18.2, 27.2, 36.2].forEach(x => {
+      for (let y = 1; y < 31; y++) { const xx = Math.round(x); if (xx < GW) g[y * GW + xx] = 1; }
     });
     return g;
   }
@@ -314,6 +314,7 @@
   let cv, ctx, CW = 0, CH = 0, DPR = 1;
   const cam = { zoom: 1, panX: 0, panY: 0 };
   let hits = [];
+  let plates = [];
   let running = false;
   let lastT = 0;
 
@@ -407,33 +408,12 @@
       ctx.beginPath(); ctx.arc(s.x, y - 21, 4.2, 0, 6.29); ctx.fillStyle = '#E9D6BE'; ctx.fill();
       if (a.manager) { ctx.beginPath(); ctx.arc(s.x, y - 23, 4.6, Math.PI, 0); ctx.fillStyle = '#C9A23F'; ctx.fill(); }
     }
-    /* حالة المهمة فوق الدم */
-    if (a.task && big) {
-      const col = a.task.state.k === 'done' ? '#1F7A54' : a.task.state.k === 'scheduled' ? '#C08A12' : (a.task.state.k === 'failed' || a.task.state.k === 'blocked') ? '#B3261E' : '#8A8579';
-      ctx.beginPath(); ctx.arc(s.x + 5, y - 26, 2.6, 0, 6.29); ctx.fillStyle = col; ctx.fill();
-    }
-    /* لافتة الاسم */
-    if (big) {
-      ctx.font = '600 8.5px "Noto Kufi", sans-serif';
-      const label = a.name.length > 18 ? a.name.slice(0, 17) + '…' : a.name;
-      const w = ctx.measureText(label).width + 8;
-      ctx.fillStyle = 'rgba(15,15,20,.72)';
-      roundRect(s.x - w / 2, y - 34, w, 12, 6); ctx.fill();
-      ctx.fillStyle = 'rgba(247,244,236,.9)';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, s.x, y - 28);
-      ctx.textBaseline = 'alphabetic';
-    }
-    /* فقاعة كلام */
-    if (a.speech && performance.now() < a.speechUntil) {
-      ctx.font = '9px "Noto Kufi", sans-serif';
-      const w = Math.min(160, ctx.measureText(a.speech).width + 12);
-      const bx = s.x, by = y - 46;
-      ctx.fillStyle = 'rgba(247,244,236,.95)';
-      roundRect(bx - w / 2, by - 12, w, 17, 6); ctx.fill();
-      ctx.fillStyle = '#151518'; ctx.textAlign = 'center';
-      ctx.fillText(a.speech.length > 30 ? a.speech.slice(0, 29) + '…' : a.speech, bx, by);
-    }
+    /* الحالة والاسم والفقاعة: تتسجل وتُرسم في إحداثيات الشاشة بعد الرسم */
+    plates.push({
+      x: s.x, y: y, agent: a, big: big,
+      color: a.task ? (a.task.state.k === 'done' ? '#1F7A54' : a.task.state.k === 'scheduled' ? '#C08A12' : (a.task.state.k === 'failed' || a.task.state.k === 'blocked') ? '#B3261E' : '#8A8579') : null,
+      speech: (a.speech && performance.now() < a.speechUntil) ? a.speech : null
+    });
     hits.push({ x: s.x, y: y - 12, r: 13, kind: 'agent', ref: a });
   }
 
@@ -445,6 +425,35 @@
     ctx.arcTo(x, y + h, x, y, r);
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
+  }
+
+  function drawPlates() {
+    plates.forEach(p => {
+      if (p.color) {
+        ctx.beginPath(); ctx.arc(p.x + 5, p.y - 26, 2.6, 0, 6.29); ctx.fillStyle = p.color; ctx.fill();
+      }
+      if (p.big) {
+        ctx.font = '600 8.5px "Noto Kufi", sans-serif';
+        const label = p.agent.name.length > 18 ? p.agent.name.slice(0, 17) + '…' : p.agent.name;
+        const w = ctx.measureText(label).width + 8;
+        ctx.fillStyle = 'rgba(15,15,20,.72)';
+        roundRect(p.x - w / 2, p.y - 34, w, 12, 6); ctx.fill();
+        ctx.fillStyle = 'rgba(247,244,236,.9)';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, p.x, p.y - 28);
+        ctx.textBaseline = 'alphabetic';
+      }
+      if (p.speech) {
+        ctx.font = '9px "Noto Kufi", sans-serif';
+        const w = Math.min(170, ctx.measureText(p.speech).width + 12);
+        const by = p.y - 46;
+        ctx.fillStyle = 'rgba(247,244,236,.95)';
+        roundRect(p.x - w / 2, by - 12, w, 17, 6); ctx.fill();
+        ctx.fillStyle = '#151518'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.speech.length > 30 ? p.speech.slice(0, 29) + '…' : p.speech, p.x, by - 3);
+        ctx.textBaseline = 'alphabetic';
+      }
+    });
   }
 
   function drawLabels() {
@@ -489,6 +498,16 @@
       a.x += dx / d * stepLen; a.y += dy / d * stepLen;
       a.moving = true;
     });
+    /* حارس: وكيل ساكن برة غرفته يرجع لمكانه */
+    HQ.agents.forEach(a => {
+      if (a.path || a.moving) return;
+      const r = HQ.rooms.find(x => x.id === a.roomId);
+      if (!r) return;
+      if (a.inMeeting) return;
+      if (a.x < r.x - 1.2 || a.x > r.x + r.w + 1.2 || a.y < r.y - 1.2 || a.y > r.y + r.h + 1.2) {
+        a.x = a.home.x; a.y = a.home.y; a.tx = a.home.x; a.ty = a.home.y;
+      }
+    });
   }
 
   function frame(now) {
@@ -506,11 +525,11 @@
     ctx.save();
     ctx.translate(CW / 2 + cam.panX, CH * 0.42 + cam.panY);
     ctx.scale(cam.zoom, cam.zoom);
-    hits = [];
+    hits = []; plates = [];
     /* أرضية الكوريدور قبل الغرف */
     for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
       if (HQ.grid[y * GW + x] === 1 && !HQ.rooms.some(r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h)) {
-        poly(isoRect(x, y, 1, 1), '#1B1B22', null);
+        poly(isoRect(x, y, 1, 1), '#25252F', null);
       }
     }
     /* ترتيب الغرف بالعمق */
@@ -521,6 +540,7 @@
     ctx.restore();
 
     hits = hits.filter(h => h.kind !== 'room');
+    drawPlates();
     drawLabels();
     requestAnimationFrame(frame);
   }
@@ -574,6 +594,7 @@
     const team = HQ.agents.filter(a => a.dept === deptId && !a.advisor);
     team.forEach((a, i) => {
       const sp = spots[i % spots.length];
+      a.inMeeting = true;
       moveTo(a, sp[0], sp[1]);
       const t = a.task ? a.task.task.title : null;
       const line = a.manager
@@ -584,7 +605,7 @@
     const d = DEPTS.find(x => x.id === deptId);
     HQ.state.meeting = { dept: d ? d.name : '', until: Date.now() + 16000 };
     setTimeout(() => {
-      team.forEach(a => moveTo(a, a.home.x, a.home.y));
+      team.forEach(a => { a.inMeeting = false; moveTo(a, a.home.x, a.home.y); });
       HQ.state.meeting = null;
     }, 16000);
   }
