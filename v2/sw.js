@@ -1,8 +1,8 @@
 /* sw.js — نسخة ٢: شبكة الأول، كاش احتياطي */
-const VERSION = 'cd2-v1-2026-12-20';
+const VERSION = 'cd2-v2-2026-12-20';
 const SHELL = [
   './', './index.html', './css/app.css', './js/core.js', './js/ui.js', './js/views.js', './js/boot.js',
-  './fonts.css', './manifest.webmanifest', './company.html', './js/company.js',
+  './fonts.css', './manifest.webmanifest', './company.html', './js/company-core.js', './js/company-ui.js',
   '../portrait.jpg', '../icon-192.png'
 ];
 
