@@ -38,8 +38,10 @@
     } catch (e) {
       HQ.viewError = (e && e.message) || String(e);
       console.warn('view "' + name + '" failed:', HQ.viewError);
-      if (name !== '2d' && list['2d']) {
-        try { list['2d'].init(canvas); active = list['2d']; proxy(list['2d']); return true; } catch (e2) { }
+      /* البديل الأول: بطاقات الغرف على الثيم الفاتح، وبعدها الخريطة ٢د القديمة */
+      const chain = ['cards', '2d'].filter(n => n !== name && list[n]);
+      for (let i = 0; i < chain.length; i++) {
+        try { list[chain[i]].init(canvas); active = list[chain[i]]; proxy(list[chain[i]]); return true; } catch (e2) { }
       }
       return false;
     }
@@ -65,7 +67,7 @@
     const tick = () => {
       if (mount(wanted)) return;
       if (n++ < 40) return setTimeout(tick, 120);
-      mount('2d');
+      mount('cards') || mount('2d');
     };
     tick();
   };

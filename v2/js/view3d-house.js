@@ -44,10 +44,10 @@ function fitView(animate) {
   const aspect = (G.cv && G.cv.clientWidth && G.cv.clientHeight) ? G.cv.clientWidth / G.cv.clientHeight : 1.4;
   const fovV = THREE.MathUtils.degToRad(G.camera.fov);
   const fovH = 2 * Math.atan(Math.tan(fovV / 2) * aspect);
-  const k = aspect < 1.35 ? 1.06 : 0.88;   /* الشاشة الضيقة محتاجة هامش أكبر */
+  const k = aspect < 1.35 ? 0.94 : 0.88;   /* الشاشة الضيقة: هامش أقل = تفاصيل أكبر */
   const needV = (b.size.z * k) / Math.tan(fovV / 2);
   const needH = (b.size.x * k) / Math.tan(fovH / 2);
-  const want = Math.max(needV, needH) * 1.08;
+  const want = Math.max(needV, needH) * 1.02;
   /* على الشاشات الضيقة بنوسّع مجال الرؤية بدل ما نبعد الكاميرا أوي (البعد بيعمل ضباب ويصغّر التفاصيل) */
   if (want > 165) {
     const grow = Math.min(1.45, want / 165);
@@ -132,15 +132,28 @@ function build() {
   /* WebGL مش متاح (موبايل قديم أو متصفح جوّه تطبيق) → نرمي خطأ مفهوم عشان الـloader يرجع للـ٢د */
   let st;
   try {
-    st = buildStudio(cv, { background: '#DCCFB8', ground: '#CDBFA6' });
+    st = buildStudio(cv, { background: '#D3CABA', ground: '#D3CABA' });
   } catch (e) {
     throw new Error('webgl-unavailable: ' + ((e && e.message) || e));
   }
   cv.addEventListener('webglcontextlost', ev => { ev.preventDefault(); G.ready = false; }, false);
   G.renderer = st.renderer; G.scene = st.scene; G.camera = st.camera;
   /* إضاءة أدفأ وأقل تعريض من الاستوديو الافتراضي عشان الدفء بتاع العينة */
-  G.renderer.toneMappingExposure = 1.12;
-  if (st.key) { st.key.intensity = 3.1; st.key.color.set('#FFDFB4'); }
+  G.renderer.toneMappingExposure = 1.02;
+  if (st.key) { st.key.intensity = 3.5; st.key.color.set('#FFE3B8'); }
+  if (st.scene) {   /* هيميسفير أهدى = تباين أوضح بدل الغسيل الرملي */
+    st.scene.traverse(o => { if (o.isHemisphereLight) o.intensity = 0.62; });
+    /* أرضية الاستوديو كانت بتاخد ظل البلاطة كله فيطلع مثلث غامق عريض
+       ويخلّي المشهد «رملي». بنشيل استقبال الظل وبنلوّنها زي الخلفية بالظبط
+       فتبان استوديو متصل، والظلال تفضل جوّه الغرف وعلى البلاطة بس. */
+    st.scene.traverse(o => {
+      if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.material && o.material.color) {
+        /* خلفية موحّدة بدل أرضية الاستوديو: الأرضية كانت بتبان معيّن أغمق
+           من الخلفية فالمشهد يتقري «رملي». البلاطة نفسها هي اللي بتحمل الظلال */
+        o.visible = false;
+      }
+    });
+  }
   if (window.innerWidth < 700 && st.key && st.key.shadow) { st.key.shadow.mapSize.set(1024, 1024); }
   G.scene.fog = new THREE.Fog('#DCCFB8', 320, 760);
 
@@ -157,6 +170,23 @@ function build() {
   const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
   G.center.set(0, 0, 0);
   G.bounds = { size: new THREE.Vector3(maxX - minX, 0, maxZ - minZ) };
+
+  /* ظل الضوء الأساسي لازم يغطي المبنى كله: الكاميرا الافتراضية ±11 وحدات بس،
+     فالأجزاء البعيدة كانت بتطلع بلا ظل ومفلطحة = إحساس الضباب الرملي */
+  if (st.key && st.key.shadow) {
+    const span = Math.max(G.bounds.size.x, G.bounds.size.z);
+    const half = span * 0.60 + 5;
+    const sc = st.key.shadow.camera;
+    sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half;
+    sc.near = 1; sc.far = span * 3.2;
+    sc.updateProjectionMatrix();
+    const sm = window.innerWidth < 700 ? 2048 : 3072;
+    st.key.shadow.mapSize.set(sm, sm);
+    st.key.position.copy(st.key.position.clone().normalize().multiplyScalar(span * 0.62 + 26));
+    st.key.target.position.set(0, 0, 0);
+    st.scene.add(st.key.target);
+    st.key.shadow.needsUpdate = true;
+  }
 
   /* بلاطة واحدة تحت المبنى كله */
   const slabW = (maxX - minX) + 2.2, slabD = (maxZ - minZ) + 2.2;
@@ -276,12 +306,30 @@ function bindInput() {
   window.addEventListener('resize', () => { resize(); });
 }
 
+/* نسبة البكسل الفعلية للشاشة.
+   مشكلة معروفة: متصفحات موبايل كتير (Data Saver، WebView جوّه تطبيق،
+   وضع توفير الطاقة، أو صفحات متظبطة على نسبة ١) بترجّع devicePixelRatio = 1
+   بينما الشاشة الحقيقية ٢ أو ٣، فالبفر بيترسم أصغر من المقاس المعروض
+   والكانفاس بيطلع مموّه مهما عملنا في الإضاءة أو الضباب.
+   الحل: نستنتج النسبة من screen.width / innerWidth، ونفرض حد أدنى ٣ على
+   الشاشات الصغيرة، وبعدها نعمل سقف للمساحة عشان الذاكرة ما تتعبّاش. */
+function effectiveDpr() {
+  let d = window.devicePixelRatio || 1;
+  const sw = (window.screen && window.screen.width) || 0;
+  const iw = window.innerWidth || 0;
+  if (d < 2 && sw && iw && sw / iw >= 2) d = sw / iw;
+  const small = Math.min(iw || 9999, window.innerHeight || 9999) < 900;
+  if (small && d < 3) d = 3;
+  return Math.round(clamp(d, 1, 3) * 100) / 100;
+}
+
 function resize() {
   if (!G.renderer || !G.cv) return;
+  /* مقاس الحاوية الفعلي (مش innerWidth)، والكانفاس مالوش أي transform في الـCSS */
   const w = G.cv.clientWidth || 1, h = G.cv.clientHeight || 1;
-  /* نسبة البكسل بنعيد ضبطها كل مرة: بعض متصفحات الموبايل بتغيّرها بعد أول رسم،
-     ولو الفرق كبير الكانفاس بيترسم بدقة أقل من الشاشة فيطلع مموّه */
-  const wantDpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  let wantDpr = effectiveDpr();
+  const cap = Math.sqrt(4.6e6 / Math.max(1, w * h));   /* سقف ~٤.٦ ميجابكسل في البفر */
+  if (wantDpr > cap) wantDpr = Math.max(1, Math.round(cap * 100) / 100);
   if (G.dpr !== wantDpr) { G.dpr = wantDpr; G.renderer.setPixelRatio(wantDpr); }
   G.renderer.setSize(w, h, false);
   G.camera.aspect = w / h;
@@ -296,7 +344,7 @@ function frame(now) {
   placeLabels();
   if (G.dbg) {
     const el = document.getElementById('hint');
-    if (el) el.textContent = 'dpr=' + (window.devicePixelRatio || 1) + ' buf=' + G.cv.width + 'x' + G.cv.height +
+    if (el) el.textContent = 'dpr=' + (window.devicePixelRatio || 1) + ' eff=' + effectiveDpr() + ' buf=' + G.cv.width + 'x' + G.cv.height +
       ' css=' + G.cv.clientWidth + 'x' + G.cv.clientHeight + ' dist=' + Math.round(G.cam.dist) + ' fov=' + Math.round(G.camera.fov) +
       ' pr=' + G.renderer.getPixelRatio();
   }
