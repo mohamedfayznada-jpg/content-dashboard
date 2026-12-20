@@ -69,8 +69,7 @@
       kpi((st.pct == null ? '—' : u.ar(st.pct) + '%'), 'نسبة الإنجاز', 'ok') +
       kpi(u.ar(blocked), 'متعطل', blocked ? 'bad' : '') +
       kpi(u.ar(waiting), 'مستني قرار', waiting ? 'warn' : '') +
-      kpi(u.ar((S.flow && S.flow.total) || 0), 'كريدت Flow', fl.stale ? 'warn' : '',
-        fl.last_read_at ? (fl.stale ? 'قراءة قديمة ' + u.dhm(fl.last_read_at).split(' ')[0] : u.age(fl.last_read_at)) : 'مفيش قراءة');
+      kpi(u.ar((S.flow && S.flow.total) || 0), 'آخر رصيد معروف', fl.stale ? 'warn' : '', flowSub(fl));
     const badge = document.getElementById('meetBadge');
     if (badge) {
       badge.style.display = meet ? 'inline-flex' : 'none';
@@ -78,6 +77,22 @@
     }
     const sub = document.getElementById('hsub');
     if (sub) sub.textContent = 'شركة محمد فايز للمحتوى · ' + u.ar(HQ.DEPTS.length) + ' أقسام · ' + u.ar(HQ.agents.length) + ' موظف ومستشار' + (up ? ' · آخر تحديث ' + u.hm(up) : '');
+  }
+
+  /* سطر كارت الأرصدة: الرقم الكبير «آخر رصيد معروف» لكل الحسابات،
+     والسطر الصغير بيقول منهم كام مقروء النهاردة وكام حساب قراءته قديمة. */
+  function flowSub(fl) {
+    const accs = (fl && fl.accounts) || [];
+    if (!accs.length) return 'مفيش قراءة';
+    const today = accs.filter(a => !a.stale).reduce((s2, a) => s2 + Number(a.balance || 0), 0);
+    const old = accs.filter(a => a.stale);
+    let txt = u.ar(today) + ' منهم النهاردة';
+    if (old.length) {
+      const o = old[0];
+      txt += ' · ' + u.ar(old.length) + ' قديم';
+      if (old.length === 1) txt += ' (' + u.alias(o.email) + ' · ' + u.dhm(o.reading_at).split(' ')[0] + ')';
+    }
+    return txt;
   }
 
   function kpi(val, label, cls, sub) {

@@ -5,7 +5,7 @@
    المنطق وربط المهام والبانلات ما بيتلمسوش: الطبقة دي عرض بس.
    ========================================================================== */
 import * as THREE from '../vendor/three.module.min.js';
-import { buildRoom, buildStudio, frameObject, PAL } from './room-dollhouse.js?v=2';
+import { buildRoom, addRoomProps, buildStudio, frameObject, PAL } from './room-dollhouse.js?v=3';
 
 const G = {
   ready: false, renderer: null, scene: null, camera: null, cv: null,
@@ -32,7 +32,7 @@ function applyCamera() {
     sp * c.dist,
     G.center.z + c.tz + Math.cos(c.yaw) * cp * c.dist
   );
-  cam.lookAt(G.center.x + c.tx, 0.6, G.center.z + c.tz);
+  cam.lookAt(G.center.x + c.tx, -2.2, G.center.z + c.tz);
   cam.updateMatrixWorld();
 }
 
@@ -44,7 +44,7 @@ function fitView(animate) {
   const aspect = (G.cv && G.cv.clientWidth && G.cv.clientHeight) ? G.cv.clientWidth / G.cv.clientHeight : 1.4;
   const fovV = THREE.MathUtils.degToRad(G.camera.fov);
   const fovH = 2 * Math.atan(Math.tan(fovV / 2) * aspect);
-  const k = aspect < 1.35 ? 1.0 : 0.8;   /* الشاشة الضيقة محتاجة هامش أكبر */
+  const k = aspect < 1.35 ? 1.06 : 0.88;   /* الشاشة الضيقة محتاجة هامش أكبر */
   const needV = (b.size.z * k) / Math.tan(fovV / 2);
   const needH = (b.size.x * k) / Math.tan(fovH / 2);
   G.cam.dist = clamp(Math.max(needV, needH) * 1.08, 26, 240);
@@ -121,6 +121,9 @@ function build() {
 
   const st = buildStudio(cv, { background: '#DCCFB8', ground: '#CDBFA6' });
   G.renderer = st.renderer; G.scene = st.scene; G.camera = st.camera;
+  /* إضاءة أدفأ وأقل تعريض من الاستوديو الافتراضي عشان الدفء بتاع العينة */
+  G.renderer.toneMappingExposure = 1.12;
+  if (st.key) { st.key.intensity = 3.1; st.key.color.set('#FFDFB4'); }
   G.scene.fog = new THREE.Fog('#DCCFB8', 130, 300);
 
   /* لافتات HTML فوق الكانفاس */
@@ -162,6 +165,7 @@ function build() {
       notes: r.type === 'flow' ? 2 : (r.type === 'dept' ? 6 : 4),
       wallH: r.type === 'flow' ? 2.0 : 2.4
     });
+    addRoomProps(g, r, {});
     g.position.set(r.x + r.w / 2 - cx, 0, r.y + r.h / 2 - cz);
     G.scene.add(g);
     G.rooms.push({ room: r, group: g });

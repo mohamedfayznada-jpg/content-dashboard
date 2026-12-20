@@ -874,6 +874,130 @@ export function buildRoom(room, agents, opts) {
   return g;
 }
 
+
+/* ==========================================================================
+   أثاث حسب نوع الغرفة — بيتركّب فوق الطقم الأساسي في buildRoom.
+   كل نوع غرفة بياخد قطعة أو اتنين بتخليها تتعرّف من بعيد:
+   طربيزة اجتماعات، كاونتر استقبال، دواليب ملفات، رينج لايت، أرائك…
+   ========================================================================== */
+export function addRoomProps(g, room, opts) {
+  opts = opts || {};
+  const W = room.w, H = room.h;
+  const zBack = -H / 2, xBack = -W / 2;
+  const t = room.type;
+
+  const longTable = (w, d, x, z, seats) => {
+    const tb = deskUnit(w, d, {});
+    tb.position.set(x, 0, z);
+    g.add(tb);
+    const n = seats || Math.max(2, Math.round(w / 0.85));
+    for (let i = 0; i < n; i++) {
+      const px = x - w / 2 + 0.45 + i * (w - 0.9) / Math.max(1, n - 1);
+      const a = chairUnit(PAL.fabric); a.position.set(px, 0, z + d / 2 + 0.26); a.rotation.y = Math.PI; g.add(a);
+      const b = chairUnit(PAL.fabric); b.position.set(px, 0, z - d / 2 - 0.26); g.add(b);
+    }
+  };
+
+  const counter = (w, x, z) => {
+    const c = new THREE.Group();
+    box(c, w, 1.02, 0.52, M('counter', { color: PAL.wood, roughness: 0.55 }), 0, 0.51, 0);
+    box(c, w + 0.08, 0.06, 0.6, M('counterTop', { color: '#E9E2D2', roughness: 0.4 }), 0, 1.05, 0);
+    const m = monitorUnit(0.75); m.position.set(-w * 0.2, 1.08, 0.02); c.add(m);
+    const m2 = monitorUnit(0.7); m2.position.set(w * 0.2, 1.08, 0.02); c.add(m2);
+    c.position.set(x, 0, z); g.add(c);
+  };
+
+  const sofa = (w, x, z, ry) => {
+    const s2 = new THREE.Group();
+    const fab = M('sofaFab', { map: fabricTex(), color: PAL.sage, roughness: 0.96 });
+    box(s2, w, 0.34, 0.82, fab, 0, 0.22, 0);
+    box(s2, w, 0.42, 0.16, fab, 0, 0.52, -0.32);
+    box(s2, 0.16, 0.4, 0.82, fab, -w / 2 + 0.08, 0.4, 0);
+    box(s2, 0.16, 0.4, 0.82, fab, w / 2 - 0.08, 0.4, 0);
+    s2.position.set(x, 0, z); s2.rotation.y = ry || 0; g.add(s2);
+  };
+
+  const cabinet = (x, z, h) => {
+    const c = new THREE.Group();
+    box(c, 0.9, h || 1.5, 0.45, M('cabinet2', { color: '#8E9098', roughness: 0.6, metalness: 0.25 }), 0, (h || 1.5) / 2, 0);
+    for (let i = 0; i < 4; i++) box(c, 0.78, 0.02, 0.02, M('cabLine', { color: '#5E6167', roughness: 0.7 }), 0, 0.3 + i * 0.32, 0.23);
+    c.position.set(x, 0, z); g.add(c);
+  };
+
+  const ringLight = (x, z) => {
+    const r = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.045, 8, 26),
+      new THREE.MeshStandardMaterial({ color: '#FFF6E2', emissive: '#FFE9BE', emissiveIntensity: 1.1, roughness: 0.4 }));
+    ring.position.y = 1.5; r.add(ring);
+    const pole = mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.5, 8), M('stand', { color: '#2A2A2E', roughness: 0.5, metalness: 0.6 }));
+    pole.position.y = 0.75; r.add(pole);
+    const base = mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 12), M('stand', { color: '#2A2A2E', roughness: 0.5, metalness: 0.6 }));
+    base.position.y = 0.03; r.add(base);
+    const phone = mesh(boxGeo(0.1, 0.18, 0.02), M('phone', { color: '#1E1E22', roughness: 0.4 }));
+    phone.position.set(0, 1.5, 0.06); r.add(phone);
+    r.position.set(x, 0, z); g.add(r);
+  };
+
+  const wallScreen = (w, x, y, z) => {
+    const s3 = new THREE.Group();
+    box(s3, w, w * 0.56, 0.06, M('screenBig', { color: '#22262B', roughness: 0.4 }), 0, 0, 0);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.08, w * 0.56 - 0.08),
+      new THREE.MeshStandardMaterial({ map: screenTex(), roughness: 0.35, emissive: '#243040', emissiveIntensity: 0.25 }));
+    face.position.z = 0.04; s3.add(face);
+    s3.position.set(x, y, z); g.add(s3);
+  };
+
+  if (t === 'meet') {
+    longTable(Math.min(3.4, W - 1.6), 1.25, 0.1, 0.4, 4);
+    wallScreen(Math.min(2.2, W - 2), 0.2, 1.65, zBack + 0.08);
+    const p = plantUnit(0.85, 31); p.position.set(W / 2 - 0.6, 0, H / 2 - 0.7); g.add(p);
+  } else if (t === 'recep') {
+    counter(Math.min(2.4, W - 1.4), 0, H / 2 - 1.0);
+    sofa(1.5, xBack + 1.1, H / 2 - 1.2, Math.PI / 2);
+    const p = plantUnit(1.0, 5); p.position.set(W / 2 - 0.7, 0, zBack + 0.8); g.add(p);
+  } else if (t === 'hr') {
+    cabinet(xBack + 0.9, zBack + 0.45, 1.6);
+    cabinet(xBack + 1.9, zBack + 0.45, 1.6);
+    const d2 = deskUnit(1.4, 0.8, {}); d2.position.set(0.6, 0, 0.5); g.add(d2);
+    const c1 = chairUnit(PAL.fabric); c1.position.set(0.6, 0, 1.15); c1.rotation.y = Math.PI; g.add(c1);
+  } else if (t === 'tiktok') {
+    ringLight(0.4, H / 2 - 1.1);
+    const d3 = deskUnit(1.5, 0.8, {}); d3.position.set(-0.6, 0, H / 2 - 2.0); g.add(d3);
+    const c2 = chairUnit(PAL.fabric); c2.position.set(-0.6, 0, H / 2 - 1.35); g.add(c2);
+    const m3 = monitorUnit(0.9); m3.position.set(-0.6, 0.79, H / 2 - 2.05); g.add(m3);
+  } else if (t === 'rest') {
+    sofa(1.9, -0.5, 0.9, 0);
+    sofa(1.4, 1.5, 0.2, Math.PI / 2);
+    const ct = deskUnit(1.0, 0.6, {}); ct.position.set(0.5, 0, 0.9); g.add(ct);
+    const p2 = plantUnit(1.1, 41); p2.position.set(W / 2 - 0.7, 0, H / 2 - 0.8); g.add(p2);
+  } else if (t === 'montage') {
+    const d4 = deskUnit(1.9, 0.9, {}); d4.position.set(0, 0, 0.4); g.add(d4);
+    const m4 = monitorUnit(1.0); m4.position.set(-0.35, 0.79, 0.2); g.add(m4);
+    const m5 = monitorUnit(0.85); m5.position.set(0.45, 0.79, 0.25); g.add(m5);
+    const c3 = chairUnit(PAL.fabric); c3.position.set(0, 0, 1.1); c3.rotation.y = Math.PI; g.add(c3);
+  } else if (t === 'pubdesk') {
+    const wb = whiteboard(Math.min(1.8, W - 1)); wb.position.set(0, 1.55, zBack + 0.07); g.add(wb);
+    const d5 = deskUnit(1.6, 0.8, {}); d5.position.set(0, 0, 0.5); g.add(d5);
+    const m6 = monitorUnit(0.9); m6.position.set(0, 0.79, 0.5); g.add(m6);
+  } else if (t === 'flowbal') {
+    counter(Math.min(2.2, W - 1.6), -0.3, 0.4);
+    const safe = new THREE.Group();
+    box(safe, 0.7, 0.8, 0.7, M('safe', { color: '#3A3E44', roughness: 0.5, metalness: 0.4 }), 0, 0.4, 0);
+    safe.position.set(W / 2 - 0.9, 0, zBack + 0.7); g.add(safe);
+  } else if (t === 'blocked') {
+    const wb2 = whiteboard(Math.min(1.6, W - 1.2)); wb2.position.set(-0.4, 1.5, zBack + 0.07); g.add(wb2);
+    longTable(1.6, 0.85, 0.1, 0.6, 2);
+  } else if (t === 'reports') {
+    wallScreen(Math.min(2.4, W - 2), 0, 1.7, zBack + 0.08);
+    longTable(Math.min(2.6, W - 2), 1.0, 0, 0.6, 3);
+  } else if (t === 'flow') {
+    const d6 = deskUnit(1.4, 0.7, {}); d6.position.set(0, 0, 0.25); g.add(d6);
+    const m7 = monitorUnit(0.8); m7.position.set(-0.25, 0.79, 0.2); g.add(m7);
+    const c4 = chairUnit(PAL.fabric); c4.position.set(0.15, 0, 0.85); c4.rotation.y = Math.PI; g.add(c4);
+  }
+  return g;
+}
+
 /* ---------- إضاءة الاستوديو ---------- */
 export function buildStudio(canvas, opts) {
   opts = opts || {};
