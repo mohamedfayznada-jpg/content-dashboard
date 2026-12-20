@@ -5,7 +5,7 @@
    المنطق وربط المهام والبانلات ما بيتلمسوش: الطبقة دي عرض بس.
    ========================================================================== */
 import * as THREE from '../vendor/three.module.min.js';
-import { buildRoom, addRoomProps, buildStudio, frameObject, PAL } from './room-dollhouse.js?v=3';
+import { buildRoom, addRoomProps, buildStudio, frameObject, PAL } from './room-dollhouse.js?v=4';
 
 const G = {
   ready: false, renderer: null, scene: null, camera: null, cv: null,
@@ -119,7 +119,14 @@ function build() {
   G.cv = cv;
   G.stage = cv.parentElement;
 
-  const st = buildStudio(cv, { background: '#DCCFB8', ground: '#CDBFA6' });
+  /* WebGL مش متاح (موبايل قديم أو متصفح جوّه تطبيق) → نرمي خطأ مفهوم عشان الـloader يرجع للـ٢د */
+  let st;
+  try {
+    st = buildStudio(cv, { background: '#DCCFB8', ground: '#CDBFA6' });
+  } catch (e) {
+    throw new Error('webgl-unavailable: ' + ((e && e.message) || e));
+  }
+  cv.addEventListener('webglcontextlost', ev => { ev.preventDefault(); G.ready = false; }, false);
   G.renderer = st.renderer; G.scene = st.scene; G.camera = st.camera;
   /* إضاءة أدفأ وأقل تعريض من الاستوديو الافتراضي عشان الدفء بتاع العينة */
   G.renderer.toneMappingExposure = 1.12;

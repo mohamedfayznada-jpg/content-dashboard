@@ -30,8 +30,20 @@
     if (!view) return false;
     if (active && active !== view && active.dispose) { try { active.dispose(); } catch (e) { } }
     const canvas = document.getElementById('cv');
-    view.init(canvas);
-    active = view;   /* ← ده اللي كان ناقص: من غيره مفيش dispose ولا مرة والاتنين يشتغلوا مع بعض */
+    /* الطبقة اللي بتفشل في التركيب (WebGL مقفول على موبايل مثلاً) ما تسيبش الشاشة فاضية:
+       بنرجع للـ٢د وبنسجّل السبب */
+    try {
+      const ok = view.init(canvas);
+      if (ok === false) throw new Error('init رجّع false');
+    } catch (e) {
+      HQ.viewError = (e && e.message) || String(e);
+      console.warn('view "' + name + '" failed:', HQ.viewError);
+      if (name !== '2d' && list['2d']) {
+        try { list['2d'].init(canvas); active = list['2d']; proxy(list['2d']); return true; } catch (e2) { }
+      }
+      return false;
+    }
+    active = view;
     proxy(view);
     return true;
   }
