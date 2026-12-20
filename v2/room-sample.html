@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عينة الغرفة — الاتجاه الجديد</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+:root{--ink:#241F19;--cream:#F7F1E4;--sand:#E6DCCB;--line:#D6C9B0;--gold:#C9A23F;--muted:#7A6F5E;--ok:#1F7A54}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#E6DCCB;color:var(--ink);font-family:"Noto Kufi",system-ui,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+
+header{position:relative;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(36,31,25,.94);color:var(--cream);flex:none}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-family:"Lemonada",sans-serif;font-size:11px;flex:none}
+.ht{flex:1;min-width:0}
+header b{display:block;font-family:"Lemonada",sans-serif;font-size:13px;line-height:1.4}
+header small{display:block;font-size:9.5px;opacity:.72;line-height:1.5}
+.tag{font-size:9.5px;padding:3px 9px;border-radius:999px;background:rgba(201,162,63,.2);border:1px solid rgba(201,162,63,.5);color:#F3E3B8;white-space:nowrap}
+
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;
+  background:radial-gradient(120% 90% at 50% 22%,#F1E8D8 0%,#E4D9C6 45%,#CDBFA6 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(115% 85% at 50% 45%,rgba(0,0,0,0) 52%,rgba(58,42,26,.20) 100%)}
+#lbl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lbl .p{position:absolute;left:0;top:0;white-space:nowrap;font-size:9px;line-height:1.4;
+  padding:1px 6px;border-radius:6px;background:rgba(36,31,25,.80);color:#F6EEDC;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#lbl .p b{font-weight:600}
+#lbl .p i{font-style:normal;display:block;font-size:8px;opacity:.72;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+#lbl .p.mgr{background:rgba(201,162,63,.92);color:#2B2205;border-color:rgba(255,255,255,.35)}
+#lbl .p.mgr i{opacity:.8}
+#lbl .p.bot{background:rgba(30,42,52,.82);border-color:rgba(120,200,230,.35);color:#DFF2FA}
+
+#card{position:absolute;inset-inline-start:10px;bottom:10px;z-index:15;width:min(300px,72vw);
+  background:rgba(247,241,228,.94);border:1px solid var(--line);border-radius:13px;padding:9px 11px;
+  box-shadow:0 8px 24px rgba(58,42,26,.18);backdrop-filter:blur(4px)}
+#card h3{margin:0 0 6px;font-family:"Lemonada",sans-serif;font-size:11.5px;line-height:1.4;display:flex;align-items:center;gap:6px}
+#card h3 .dot{width:8px;height:8px;border-radius:50%;flex:none}
+#card .row{display:flex;align-items:center;gap:7px;padding:4px 0;border-top:1px solid #E7DECB;font-size:10px}
+#card .row:first-of-type{border-top:0}
+#card .row .nm{font-weight:600;flex:none;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#card .row .tk{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px}
+#card .row .st{font-size:8.5px;padding:1px 6px;border-radius:999px;background:#EFE7D4;color:#5C5240;flex:none}
+#card .row .st.done{background:#DDEBE0;color:#1F7A54}
+#card .row .st.blocked{background:#F4DFDC;color:#A23A2E}
+#card .foot{margin-top:6px;font-size:8.5px;color:var(--muted);line-height:1.5}
+
+#hint{position:absolute;bottom:12px;inset-inline-end:12px;z-index:15;font-size:9.5px;color:#4A4133;
+  background:rgba(247,241,228,.82);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+#pad{position:absolute;top:12px;inset-inline-end:12px;z-index:15;display:flex;flex-direction:column;gap:5px}
+#pad button{width:31px;height:31px;border-radius:9px;border:1px solid rgba(90,70,45,.22);background:rgba(247,241,228,.9);
+  color:#3A3225;font-size:14px;font-family:inherit;cursor:pointer}
+#pad button:active{transform:scale(.96)}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:#E6DCCB;color:#5C5240;font-size:12px;z-index:30}
+@media (max-width:640px){
+  #card{width:min(260px,64vw)}
+  #hint{display:none}
+  header small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">م</div>
+  <div class="ht">
+    <b id="hTitle">عينة الغرفة — الاتجاه الجديد</b>
+    <small>غرفة واحدة كاملة قبل ما نعمّم على ٢٤ غرفة · كل الناس والمهام هنا حقيقية من بيانات النهاردة</small>
+  </div>
+  <span class="tag" id="hTag">عينة</span>
+</header>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="vignette"></div>
+  <div id="lbl"></div>
+  <div id="card"><h3><span class="dot" id="cDot"></span><span id="cTitle">—</span></h3><div id="cBody"></div><div class="foot" id="cFoot"></div></div>
+  <div id="pad">
+    <button id="bIn" type="button" aria-label="تكبير">+</button>
+    <button id="bOut" type="button" aria-label="تصغير">−</button>
+    <button id="bRot" type="button" aria-label="لف">⟳</button>
+  </div>
+  <div id="hint">اسحب للف · عجلة الماوس للزووم</div>
+  <div id="load">بيتبني المشهد…</div>
+</div>
+
+<script src="./js/core.js?v=3"></script>
+<script src="./js/company-core.js?v=3"></script>
+<script type="module">
+import { buildRoom, buildStudio, frameObject, three as THREE, PAL } from './js/room-dollhouse.js?v=1';
+
+const qs = new URLSearchParams(location.search);
+const ROOM_ID = qs.get('room') || 'dep-eng';
+
+const S = {
+  studio: null, room: null, group: null, cam: { yaw: 0.62, pitch: 0.45, dist: 30, target: new THREE.Vector3(0, 0.9, 0) },
+  fitDist: 30, labels: [], ready: false
+};
+
+function statusOf(t) {
+  if (!t) return { label: 'من غير مهمة', cls: '' };
+  const k = (t.state && t.state.k) || '';
+  const map = { done: ['خلصت', 'done'], blocked: ['متعطلة', 'blocked'], failed: ['فشلت', 'blocked'], pending: ['مستنية', ''], scheduled: ['مجدولة', ''], inprogress: ['شغالة', ''] };
+  const m = map[k] || [k || '—', ''];
+  return { label: m[0], cls: m[1] };
+}
+function taskTitle(t) {
+  if (!t || !t.task) return '—';
+  const x = t.task;
+  return x.title || x.name || x.t || (x.id ? 'مهمة ' + x.id : '—');
+}
+
+async function boot() {
+  /* نفس مسار الشركة: بيانات حقيقية من المصفوفة */
+  try { await CD.loadMatrix(); } catch (e) { }
+  try { await CD.loadAll({ force: true }); } catch (e) { }
+  HQ.init();
+  build();
+}
+
+function build() {
+  const room = (HQ.rooms || []).find(r => r.id === ROOM_ID) || (HQ.rooms || [])[0];
+  if (!room) { document.getElementById('load').textContent = 'مفيش بيانات غرف'; return; }
+  const agents = (HQ.agents || []).filter(a => a.roomId === room.id);
+  const tasks = agents.map(a => a.task).filter(Boolean);
+
+  const cv = document.getElementById('cv');
+  S.studio = buildStudio(cv, { background: '#E7DDCB', ground: '#DED3BE' });
+
+  S.group = buildRoom(room, agents, { notes: Math.max(3, Math.min(9, tasks.length + 2)) });
+  S.studio.scene.add(S.group);
+
+  /* تأطير */
+  const f = frameObject(S.studio.camera, S.group, { margin: 1.05 });
+  S.cam.target.copy(f.center);
+  const zf = parseFloat(qs.get('zoom') || '1');
+  S.cam.dist = f.dist * (isFinite(zf) ? zf : 1);
+  if (qs.get('ty')) S.cam.target.y = parseFloat(qs.get('ty'));
+  S.fitDist = f.dist;
+  resize();
+  applyCam();
+
+  /* التسميات */
+  const layer = document.getElementById('lbl');
+  const showLabels = qs.get('labels') !== '0';
+  S.group.userData.spots.forEach(sp => {
+    if (!showLabels) return;
+    const el = document.createElement('div');
+    el.className = 'p' + (sp.data.manager ? ' mgr' : '') + (sp.data.kind === 'robot' ? ' bot' : '');
+    const st = statusOf(sp.data.task);
+    el.innerHTML = '<b></b><i></i>';
+    el.querySelector('b').textContent = sp.data.name || '—';
+    el.querySelector('i').textContent = sp.data.kind === 'robot' ? 'مستشار AI' : taskTitle(sp.data.task) + (st.label ? ' · ' + st.label : '');
+    layer.appendChild(el);
+    S.labels.push({ el, sp });
+  });
+
+  /* الكارت */
+  document.getElementById('cTitle').textContent = room.name;
+  document.getElementById('cDot').style.background = room.color || '#B5623C';
+  document.getElementById('hTitle').textContent = 'عينة: ' + room.name;
+  const body = document.getElementById('cBody');
+  agents.slice(0, 7).forEach(a => {
+    const st = statusOf(a.task);
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<span class="nm"></span><span class="tk"></span><span class="st ' + st.cls + '"></span>';
+    row.querySelector('.nm').textContent = a.name || '—';
+    row.querySelector('.tk').textContent = a.kind === 'robot' ? 'مستشار AI' : taskTitle(a.task);
+    row.querySelector('.st').textContent = a.kind === 'robot' ? 'AI' : st.label;
+    body.appendChild(row);
+  });
+  document.getElementById('cFoot').textContent = agents.length + ' شخص في الغرفة · ' + tasks.length + ' مهمة مربوطة · ألوان القسم ' + (room.dept || room.type);
+
+  if (qs.get('dbg')) {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:6px;top:6px;z-index:99;background:#000;color:#0f0;font:10px monospace;padding:4px;direction:ltr;max-width:60vw';
+    let at = 0; try { at = CD.allTasks().length; } catch (e) { at = 'ERR ' + e.message; }
+    const a0 = agents[0] || {};
+    d.textContent = 'tasks=' + at + ' agents=' + agents.length + ' a0.task=' + (a0.task ? 'yes' : 'null') + ' a0.id=' + a0.id + ' base=' + CD.CFG.base + ' mErr=' + String(CD.S.matrixErr).slice(0,50) + ' cErr=' + String(CD.S.cellsErr).slice(0,50) + ' cells=' + (CD.S.cells ? Object.keys(CD.S.cells).length : 'null') + ' mat=' + (CD.S.matrix ? Object.keys(CD.S.matrix).length : 'null');
+    document.body.appendChild(d);
+  }
+  if (qs.get('card') === '0') document.getElementById('card').style.display = 'none';
+  bindInput();
+  document.getElementById('load').style.display = 'none';
+  S.ready = true;
+  loop();
+}
+
+function applyCam() {
+  const c = S.cam;
+  const p = c.target;
+  S.studio.camera.position.set(
+    p.x + c.dist * Math.cos(c.pitch) * Math.sin(c.yaw),
+    p.y + c.dist * Math.sin(c.pitch),
+    p.z + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw)
+  );
+  S.studio.camera.lookAt(p);
+}
+
+function resize() {
+  const cv = document.getElementById('cv');
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 600;
+  S.studio.renderer.setSize(w, h, false);
+  S.studio.camera.aspect = w / Math.max(1, h);
+  S.studio.camera.updateProjectionMatrix();
+  applyCam();
+}
+
+function zoom(f) {
+  S.cam.dist = Math.max(6, Math.min(S.fitDist * 2.2, S.cam.dist * f));
+  applyCam();
+}
+
+function bindInput() {
+  const cv = document.getElementById('cv');
+  let drag = null;
+  const loc = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => { drag = loc(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const p = loc(e);
+    S.cam.yaw -= (p.x - drag.x) * 0.006;
+    S.cam.pitch = Math.max(0.16, Math.min(1.15, S.cam.pitch + (p.y - drag.y) * 0.004));
+    drag = p;
+    applyCam();
+  });
+  const end = () => { drag = null; };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.08 : 0.92); }, { passive: false });
+  document.getElementById('bIn').addEventListener('click', () => zoom(0.85));
+  document.getElementById('bOut').addEventListener('click', () => zoom(1.18));
+  document.getElementById('bRot').addEventListener('click', () => { S.cam.yaw += Math.PI / 6; applyCam(); });
+  window.addEventListener('resize', resize);
+}
+
+const _v = new THREE.Vector3();
+function loop() {
+  if (!S.ready) return;
+  const cv = document.getElementById('cv');
+  const w = cv.clientWidth, h = cv.clientHeight;
+  S.labels.forEach(l => {
+    _v.set(l.sp.x, l.sp.y, l.sp.z).project(S.studio.camera);
+    const on = _v.z < 1;
+    l.el.style.display = on ? '' : 'none';
+    if (!on) return;
+    l.el.style.transform = 'translate(-50%,-100%) translate(' + ((_v.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-_v.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+  });
+  S.studio.renderer.render(S.studio.scene, S.studio.camera);
+  requestAnimationFrame(loop);
+}
+
+/* خطّاف للقطات: ?yaw=&pitch=&dist= */
+if (qs.get('yaw')) S.cam.yaw = parseFloat(qs.get('yaw'));
+if (qs.get('pitch')) S.cam.pitch = parseFloat(qs.get('pitch'));
+window.SAMPLE = { S, zoom, applyCam };
+
+boot();
+</script>
+</body>
+</html>
