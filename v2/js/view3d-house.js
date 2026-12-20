@@ -1,0 +1,310 @@
+/* ==========================================================================
+   view3d-house.js — مقر الشركة ٣د بالاتجاه الجديد (dollhouse دافئ).
+   بيبني الـ٢٤ غرفة من نفس بيانات company-core (HQ.rooms / HQ.agents)
+   على بلاطة واحدة، كل غرفة بأثاثها ولونها، بكاميرا بتلف وتزوّم على المؤشر.
+   المنطق وربط المهام والبانلات ما بيتلمسوش: الطبقة دي عرض بس.
+   ========================================================================== */
+import * as THREE from '../vendor/three.module.min.js';
+import { buildRoom, buildStudio, frameObject, PAL } from './room-dollhouse.js?v=2';
+
+const G = {
+  ready: false, renderer: null, scene: null, camera: null, cv: null,
+  stage: null, labelLayer: null, labels: [],
+  pickers: [], rooms: [], bounds: null, center: new THREE.Vector3(),
+  cam: { yaw: -Math.PI * 0.25, pitch: 0.92, dist: 70, tx: 0, tz: 0 },
+  userYaw: false, drag: null, pointers: new Map(), pinch: null, raf: 0, t: 0
+};
+
+/* ---------- مساعدات ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const agentRoom = a => a.roomId;
+
+function roomAgents(r) {
+  return (window.HQ.agents || []).filter(a => agentRoom(a) === r.id);
+}
+
+/* ---------- الكاميرا ---------- */
+function applyCamera() {
+  const c = G.cam, cam = G.camera;
+  const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+  cam.position.set(
+    G.center.x + c.tx + Math.sin(c.yaw) * cp * c.dist,
+    sp * c.dist,
+    G.center.z + c.tz + Math.cos(c.yaw) * cp * c.dist
+  );
+  cam.lookAt(G.center.x + c.tx, 0.6, G.center.z + c.tz);
+  cam.updateMatrixWorld();
+}
+
+function fitView(animate) {
+  const b = G.bounds || { size: new THREE.Vector3(44, 0, 32) };
+  const span = Math.max(b.size.x, b.size.z);
+  const aspect = (G.cv && G.cv.clientWidth && G.cv.clientHeight) ? G.cv.clientWidth / G.cv.clientHeight : 1.4;
+  G.cam.dist = clamp(span * (aspect < 1 ? 2.6 : 2.05), 26, 190);
+  G.cam.tx = 0; G.cam.tz = 0;
+  if (!G.userYaw) G.cam.yaw = -Math.PI * 0.25;
+  G.cam.pitch = 0.92;
+  applyCamera();
+}
+
+/* نقطة على مستوى الأرض تحت مؤشر الشاشة */
+function floorPoint(px, py) {
+  const rect = G.cv.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((px - rect.left) / rect.width) * 2 - 1, -((py - rect.top) / rect.height) * 2 + 1);
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(ndc, G.camera);
+  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const hit = new THREE.Vector3();
+  return ray.ray.intersectPlane(plane, hit) ? hit : null;
+}
+
+function projectPoint(p) {
+  const rect = G.cv.getBoundingClientRect();
+  const v = p.clone().project(G.camera);
+  return { x: rect.left + (v.x + 1) / 2 * rect.width, y: rect.top + (-v.y + 1) / 2 * rect.height };
+}
+
+/* الزوم مثبّت على المؤشر: بنصوّر النقطة اللي تحت المؤشر قبل وبعد وبنصحّح الهدف */
+function zoomAt(px, py, factor) {
+  const before = floorPoint(px, py);
+  G.cam.dist = clamp(G.cam.dist * factor, 10, 150);
+  applyCamera();
+  if (!before) return;
+  for (let i = 0; i < 3; i++) {
+    const after = projectPoint(before);
+    const dx = px - after.x, dy = py - after.y;
+    if (Math.abs(dx) < 0.6 && Math.abs(dy) < 0.6) break;
+    const scale = G.cam.dist / Math.max(240, G.cv.clientHeight) * 2.6;
+    const right = new THREE.Vector3().setFromMatrixColumn(G.camera.matrixWorld, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(G.camera.matrixWorld, 1);
+    G.cam.tx -= (right.x * dx - up.x * dy) * scale;
+    G.cam.tz -= (right.z * dx - up.z * dy) * scale;
+    applyCamera();
+  }
+}
+
+/* ---------- اللافتات ---------- */
+function makeLabel(text, cls, onClick) {
+  const el = document.createElement('div');
+  el.className = 'hq-label ' + (cls || '');
+  el.textContent = text;
+  el.addEventListener('click', ev => { ev.stopPropagation(); if (onClick) onClick(); });
+  G.labelLayer.appendChild(el);
+  return el;
+}
+
+function placeLabels() {
+  const rect = G.cv.getBoundingClientRect();
+  const mobile = rect.width < 560;
+  G.labels.forEach(L => {
+    if (mobile && L.room.type !== 'dept' && L.room.type !== 'recep') { L.el.style.display = 'none'; return; }
+    const p = projectPoint(new THREE.Vector3(L.pos.x, 2.9, L.pos.z));
+    const onScreen = p.x > rect.left - 40 && p.x < rect.right + 40 && p.y > rect.top - 20 && p.y < rect.bottom + 20;
+    L.el.style.display = onScreen ? 'block' : 'none';
+    L.el.style.transform = 'translate(-50%,-50%) translate(' + (p.x - rect.left) + 'px,' + (p.y - rect.top) + 'px)';
+  });
+}
+
+/* ---------- البناء ---------- */
+function build() {
+  const cv = document.getElementById('cv');
+  if (!cv) return false;
+  G.cv = cv;
+  G.stage = cv.parentElement;
+
+  const st = buildStudio(cv, { background: '#DCCFB8', ground: '#CDBFA6' });
+  G.renderer = st.renderer; G.scene = st.scene; G.camera = st.camera;
+  G.scene.fog = new THREE.Fog('#DCCFB8', 130, 300);
+
+  /* لافتات HTML فوق الكانفاس */
+  G.labelLayer = document.createElement('div');
+  G.labelLayer.className = 'hq-labels';
+  G.labelLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
+  if (G.stage) { G.stage.style.position = G.stage.style.position || 'relative'; G.stage.appendChild(G.labelLayer); }
+
+  const rooms = window.HQ.rooms || [];
+  /* المركز والأبعاد من مخطط الشركة */
+  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  rooms.forEach(r => { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x + r.w); minZ = Math.min(minZ, r.y); maxZ = Math.max(maxZ, r.y + r.h); });
+  const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+  G.center.set(0, 0, 0);
+  G.bounds = { size: new THREE.Vector3(maxX - minX, 0, maxZ - minZ) };
+
+  /* بلاطة واحدة تحت المبنى كله */
+  const slabW = (maxX - minX) + 2.2, slabD = (maxZ - minZ) + 2.2;
+  const slab = new THREE.Mesh(
+    new THREE.BoxGeometry(slabW, 0.34, slabD),
+    new THREE.MeshStandardMaterial({ color: PAL.stoneDark, roughness: 0.95 })
+  );
+  slab.position.set(0, -0.2, 0);
+  slab.receiveShadow = true;
+  G.scene.add(slab);
+  const slabTop = new THREE.Mesh(
+    new THREE.BoxGeometry(slabW - 0.5, 0.1, slabD - 0.5),
+    new THREE.MeshStandardMaterial({ color: PAL.stone, roughness: 0.9 })
+  );
+  slabTop.position.set(0, -0.02, 0);
+  slabTop.receiveShadow = true;
+  G.scene.add(slabTop);
+
+  /* الغرف */
+  rooms.forEach(r => {
+    const g = buildRoom(r, roomAgents(r), {
+      plinth: false,
+      accent: r.color,
+      notes: r.type === 'flow' ? 2 : (r.type === 'dept' ? 6 : 4),
+      wallH: r.type === 'flow' ? 2.0 : 2.4
+    });
+    g.position.set(r.x + r.w / 2 - cx, 0, r.y + r.h / 2 - cz);
+    G.scene.add(g);
+    G.rooms.push({ room: r, group: g });
+    if (g.userData.picker) { g.userData.picker.userData.room = r; G.pickers.push(g.userData.picker); }
+
+    const L = makeLabel(r.name, 'room' + (r.type === 'dept' ? ' dept' : ''), () => window.HQ.onPick && window.HQ.onPick({ kind: 'room', ref: r }));
+    G.labels.push({ el: L, room: r, pos: { x: g.position.x, z: g.position.z } });
+  });
+
+  fitView(false);
+  bindInput();
+
+  /* هوك للمعاينة والاختبار: ?room=<id> يقرّب على غرفة معيّنة */
+  const qs = new URLSearchParams(location.search);
+  const want = qs.get('room');
+  if (want) setTimeout(() => api.focusRoom(want), 60);
+  G.ready = true;
+  G.t = performance.now();
+  G.raf = requestAnimationFrame(frame);
+  return true;
+}
+
+/* ---------- الإدخال ---------- */
+function pick(px, py) {
+  const rect = G.cv.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((px - rect.left) / rect.width) * 2 - 1, -((py - rect.top) / rect.height) * 2 + 1);
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(ndc, G.camera);
+  const hits = ray.intersectObjects(G.pickers, false);
+  if (hits.length) {
+    const r = hits[0].object.userData.room;
+    if (r && window.HQ.onPick) window.HQ.onPick({ kind: 'room', ref: r });
+  }
+}
+
+function bindInput() {
+  const cv = G.cv;
+  cv.style.touchAction = 'none';
+  cv.style.cursor = 'grab';
+
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+    G.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (G.pointers.size === 2) {
+      const [a, b] = [...G.pointers.values()];
+      G.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+      G.drag = null;
+    } else {
+      G.drag = { x: e.clientX, y: e.clientY, moved: 0 };
+      cv.style.cursor = 'grabbing';
+    }
+  });
+
+  cv.addEventListener('pointermove', e => {
+    if (G.pointers.has(e.pointerId)) G.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (G.pointers.size === 2 && G.pinch) {
+      const [a, b] = [...G.pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (G.pinch.d > 4) zoomAt(cx, cy, clamp(G.pinch.d / Math.max(4, d), 0.8, 1.25));
+      G.pinch = { d, cx, cy };
+      return;
+    }
+    if (!G.drag) return;
+    const dx = e.clientX - G.drag.x, dy = e.clientY - G.drag.y;
+    G.drag.x = e.clientX; G.drag.y = e.clientY;
+    G.drag.moved += Math.abs(dx) + Math.abs(dy);
+    G.cam.yaw -= dx * 0.006;
+    G.cam.pitch = clamp(G.cam.pitch + dy * 0.004, 0.35, 1.42);
+    G.userYaw = true;
+    applyCamera();
+  });
+
+  const up = e => {
+    G.pointers.delete(e.pointerId);
+    if (G.pointers.size < 2) G.pinch = null;
+    if (G.drag && G.drag.moved < 6) pick(e.clientX, e.clientY);
+    G.drag = null;
+    if (!G.pointers.size) cv.style.cursor = 'grab';
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY > 0 ? 1.12 : 0.89);
+  }, { passive: false });
+
+  window.addEventListener('resize', () => { resize(); });
+}
+
+function resize() {
+  if (!G.renderer || !G.cv) return;
+  const w = G.cv.clientWidth || 1, h = G.cv.clientHeight || 1;
+  G.renderer.setSize(w, h, false);
+  G.camera.aspect = w / h;
+  G.camera.updateProjectionMatrix();
+  applyCamera();
+}
+
+function frame(now) {
+  if (!G.ready) return;
+  resize();
+  G.renderer.render(G.scene, G.camera);
+  placeLabels();
+  G.raf = requestAnimationFrame(frame);
+}
+
+/* ---------- واجهة الطبقة (نفس عقد company3d) ---------- */
+const api = {
+  name: '3d',
+  init() { return build(); },
+  dispose() {
+    G.ready = false;
+    if (G.raf) cancelAnimationFrame(G.raf);
+    G.raf = 0;
+    if (G.labelLayer && G.labelLayer.parentNode) G.labelLayer.parentNode.removeChild(G.labelLayer);
+    if (G.renderer) { try { G.renderer.dispose(); } catch (e) { } }
+    G.labels = []; G.pickers = []; G.rooms = [];
+  },
+  rebuild() { fitView(false); },
+  zoomIn: () => zoomAt(G.cv.clientWidth / 2 + G.cv.getBoundingClientRect().left, G.cv.clientHeight / 2 + G.cv.getBoundingClientRect().top, 0.82),
+  zoomOut: () => zoomAt(G.cv.clientWidth / 2 + G.cv.getBoundingClientRect().left, G.cv.clientHeight / 2 + G.cv.getBoundingClientRect().top, 1.22),
+  fit: () => fitView(true),
+  rotate: () => { G.userYaw = true; G.cam.yaw += Math.PI / 4; applyCamera(); },
+  focusRoom: id => {
+    const r = (window.HQ.rooms || []).find(x => x.id === id);
+    if (!r) return;
+    const cx = G.bounds ? 0 : 0;
+    const c = (G.rooms.find(x => x.room.id === id) || {}).group;
+    if (!c) return;
+    G.cam.tx = c.position.x; G.cam.tz = c.position.z;
+    G.cam.dist = clamp(Math.max(r.w, r.h) * 4.2, 9, 30);
+    applyCamera();
+  },
+  selftest: () => {
+    const rect = G.cv.getBoundingClientRect();
+    const px = rect.left + rect.width / 2, py = rect.top + rect.height / 2;
+    const before = floorPoint(px, py);
+    const p0 = before ? projectPoint(before) : null;
+    zoomAt(px, py, 1.6);
+    const after = floorPoint(px, py);
+    const p1 = after ? projectPoint(after) : null;
+    return 'anchor_drift=' + (p0 && p1 ? Math.hypot(p1.x - p0.x, p1.y - p0.y).toFixed(2) : 'n/a') + 'px';
+  },
+  cam: { get: () => G.cam }
+};
+
+window.HQ_VIEWS = window.HQ_VIEWS || {};
+window.HQ_VIEWS['3d'] = api;
+
+export function init() { return build(); }
+export const three = THREE;

@@ -572,11 +572,14 @@ export function buildRoom(room, agents, opts) {
   const WALL_H = opts.wallH || 2.4;
   const WALL_T = 0.26;
 
-  /* ---------- القاعدة (بيت مقطوع على ستاند) ---------- */
-  const plinth1 = mesh(boxGeo(W + 0.7, 0.24, H + 0.7), M('stone', { color: PAL.stone, roughness: 0.9 }));
-  plinth1.position.y = -0.24; g.add(plinth1);
-  const plinth2 = mesh(boxGeo(W + 1.15, 0.16, H + 1.15), M('stone2', { color: PAL.stoneDark, roughness: 0.92 }));
-  plinth2.position.y = -0.44; g.add(plinth2);
+  /* ---------- القاعدة (بيت مقطوع على ستاند) ----------
+     opts.plinth === false لما الغرفة تتركّب جوّه مبنى كامل على بلاطة واحدة. */
+  if (opts.plinth !== false) {
+    const plinth1 = mesh(boxGeo(W + 0.7, 0.24, H + 0.7), M('stone', { color: PAL.stone, roughness: 0.9 }));
+    plinth1.position.y = -0.24; g.add(plinth1);
+    const plinth2 = mesh(boxGeo(W + 1.15, 0.16, H + 1.15), M('stone2', { color: PAL.stoneDark, roughness: 0.92 }));
+    plinth2.position.y = -0.44; g.add(plinth2);
+  }
 
   /* ---------- الأرضية ---------- */
   const floorMat = new THREE.MeshStandardMaterial({ map: woodFloorTex(), color: '#AC9680', roughness: 0.68 });
