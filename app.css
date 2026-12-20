@@ -379,3 +379,7 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 
 /* سطر «التجديد» في صفوف الأرصدة */
 .frow .rn{display:block;font-size:10.5px;color:#8A8A90;margin-top:2px;font-style:normal}
+
+/* رقم مش لايف: الرصيد المعروف القديم بلون تحذيري بدل ما يتقري كأنه صفر */
+.big b.warn{color:#C0392B}
+.big span.warn{color:#8E2B20}

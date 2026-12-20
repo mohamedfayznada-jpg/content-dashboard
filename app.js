@@ -42,6 +42,8 @@ function prevLine(){
 const NAV=[['home','الرئيسية','▦'],['content','المحتوى','▶'],['tasks','المهام','✓'],['production','الإنتاج','◈'],['deliveries','التسليم','⤓'],['accounts','الحسابات','◎'],['balances','الأرصدة','◍'],['company','الشركة','▤']];
 
 let D={m:null,v:{items:{}},mt:{items:{}},c:[],f:{},cellsReady:false};
+/* بنود النهاردة لسه ما وصلتش؟ نعرض «بيحمّل» بدل أرقام من المصدر الاحتياطي (كانت بتوري ٠ من ٤١) */
+function contentPending(){return !D.contentReady && !(D.content||[]).length && !D.contentErr;}
 let __seq=0,__cellsSeq=0,__flowSeq=0;
 
 function navHTML(cur){
@@ -154,22 +156,37 @@ async function loadFlow(){
     const ts=x=>{const v=iso(x.read_at); return v?new Date(v).getTime():0;};
     const isToday=x=>ts(x)>=t0;
     const fresh=rows.filter(isToday);
-    /* أساس واحد: الرقم الكبير والعدّاد و«آخر تحديث» كلهم من قراءات النهاردة */
+    /* الأساس: قراءات النهاردة لو فيه. لو مفيش، آخر يوم فيه قراءة — الرقم الكبير مايبقاش صفر كاذب */
+    const latestTs=rows.map(ts).filter(Boolean).sort().pop()||0;
+    const basis=fresh.length?fresh:rows.filter(x=>ts(x)===latestTs);
+    const basisAt=basis.map(x=>x.read_at).filter(Boolean).sort().pop()||null;
     D.f={note:D.flowNote||'',accounts:rows.map(x=>({email:x.alias,balance:x.balance,reading_at:x.read_at,stale:!isToday(x)})),
-         total:fresh.reduce((s,x)=>s+Number(x.balance||0),0),
+         total:basis.reduce((s,x)=>s+Number(x.balance||0),0),
+         total_is_today:fresh.length>0,
          read_today:fresh.length, rows_total:rows.length,
-         updated_at:fresh.map(x=>x.read_at).filter(Boolean).sort().pop()||null,
+         updated_at:basisAt,
          fetched_at:new Date().toISOString()};
     window.__flowFetchedAt=D.f.fetched_at;
   }
   return D.f;
 }
 const FLOW_STALE_MIN=60;
+/* التاريخ بالعربي — عشان الرقم الكبير يبان جنبه يوم القراءة الفعلي */
+function flowDayLabel(u){
+  const v=iso(u); if(!v) return '';
+  const d=new Date(v); if(isNaN(d)) return '';
+  return d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'});
+}
+function flowIsToday(){
+  const u=D.f&&D.f.updated_at; if(!u) return false;
+  const d=new Date(iso(u)), n=new Date();
+  return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
+}
 function flowStamp(){
   const u=D.f&&D.f.updated_at;
   if(!u) return 'مفيش قراءة مسجلة';
-  const m=Math.round((Date.now()-new Date(iso(u)))/60000);
-  return (m>FLOW_STALE_MIN ? 'آخر تحديث من ' : 'آخر تحديث ') + hm(u) + ' · ' + age(u);
+  const head=flowIsToday()?'آخر قراءة النهاردة':'آخر قراءة '+flowDayLabel(u);
+  return head+' '+hm(u)+' · '+age(u);
 }
 const SB_URL='https://vfxuclytapxjgxgbnprp.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
@@ -253,7 +270,7 @@ function dayStats(){
 /* ===== الرئيسية ===== */
 window.__routes={home:()=>renderHome(),content:()=>renderContent(),tasks:()=>renderTasks(),accounts:()=>renderAccounts(),balances:()=>renderBalances(),production:()=>{window.renderProduction?window.renderProduction():renderHome();},deliveries:()=>renderDeliveries()};
 function renderHome(){
-  if(!D.cellsReady && !(D.content||[]).length && !D.contentErr){
+  if(contentPending() || (!D.cellsReady && !(D.content||[]).length && !D.contentErr)){
     $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>شغل النهاردة</span><b>بيحمّل…</b></div>'+
       '<div class="big"><b>—</b><span>بنجيب بيانات النهاردة</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
       '<div class="wrap"><div class="skel"></div><div class="skel"></div></div></div>';
@@ -375,6 +392,12 @@ function renderContent(){
 /* ===== المهام ===== */
 function renderTasks(){
   const items=(D.content||[]);
+  if(contentPending()){
+    $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>بيحمّل…</b></div>'+
+      '<div class="big"><b>—</b><span>بنجيب بنود النهاردة</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
+      '<div class="wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>';
+    return;
+  }
   if(items.length) return renderToday(items);
   if(!D.cellsReady){
     $('#page').innerHTML='<div class="wrap"><section class="card sum"><div class="k"><span>نسبة اللي خلص النهاردة</span><b>بيحمّل…</b></div>'+
@@ -432,10 +455,18 @@ function renderToday(items){
 
 /* ===== الحسابات ===== */
 function renderAccounts(){
+  if(contentPending()){
+    $('#page').innerHTML='<div class="wrap">'+
+      '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
+      '<section class="card sum"><div class="k"><span>شغل النهاردة</span><b>بيحمّل…</b></div><div class="big"><b>—</b><span>بنجيب بنود النهاردة</span></div><div class="bar"><i style="width:0%"></i></div></section>'+
+      '<div class="wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>';
+    return;
+  }
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الحسابات</h2><span>'+ar(D.m.accounts.length)+' حساب · آخر تحديث '+hm(D.m.updated_at)+'</span></div>'+
     (function(){const st=dayStats();
-      return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+ar(st.done)+' من '+ar(st.activeN)+'</b></div><div class="big"><b>'+ar(st.pct)+'٪</b><span>نسبة التحقيق — نفس رقم الرئيسية والمهام</span></div></div>';})()+
+      const pctTxt=(st.pct==null)?'—':(ar(st.pct)+'٪');
+      return '<div class="card sum"><div class="k"><span>شغل النهاردة</span><b>'+(st.pct==null?'مش معروفة':(ar(st.done)+' من '+ar(st.activeN)))+'</b></div><div class="big"><b>'+pctTxt+'</b><span>نسبة التحقيق — نفس رقم الرئيسية والمهام</span></div></div>';})()+
     D.m.accounts.map(a=>{
       /* المصدر واحد للصفحة كلها: لو فيه محتوى النهاردة نعدّ منه (من غير الملغي)، وإلا الخانات */
       const useC=(D.content||[]).length>0;
@@ -463,11 +494,13 @@ function renderBalances(){
   const hasTwin=names.some(n=>n.replace(/[0-9]+$/,'')==='mohamedfayeznada'||n==='mohamedfayznada')&&names.includes('mohamedfayeznada')&&names.includes('mohamedfayznada');
   $('#page').innerHTML='<div class="wrap">'+
     '<div class="ptitle"><h2>الأرصدة</h2><button id="pRefFlow" class="btn-ghost pRefreshBtn">تحديث الأرصدة</button></div>'+
-    '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
-    '<div class="big"><b>'+ar(D.f.total)+'</b><span>كريدت متاح</span></div>'+
-    '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+' · '+ar(D.f.read_today!=null?D.f.read_today:accs.length)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة</div>'+
-    (stale?'<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>':'')+
-    '</section>'+
+    (function(){const td=flowIsToday();const cnt=td?(' · '+ar(D.f.read_today)+' من '+ar(D.f.rows_total||accs.length)+' حساب مقروء النهاردة'):' · مفيش قراءة النهاردة';
+      return '<section class="card sum"><div class="k"><span>إجمالي أرصدة Flow</span><b>'+age(D.f.updated_at)+'</b></div>'+
+      '<div class="big"><b'+(td?'':' class="warn"')+'>'+ar(D.f.total)+'</b><span'+(td?'':' class="warn"')+'>'+(td?'كريدت متاح':'كريدت متاح · آخر قراءة '+flowDayLabel(D.f.updated_at))+'</span></div>'+
+      '<div class="small" id="pFlowStamp" style="margin-top:6px">'+esc(flowStamp())+esc(cnt)+'</div>'+
+      (td?'':('<div class="flowwarn">مفيش قراءة أرصدة النهاردة — الرقم فوق هو آخر رصيد معروف من '+flowDayLabel(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب قراءة جديدة.</div>'))+
+      (td&&stale?('<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة '+hm(D.f.updated_at)+' ('+age(D.f.updated_at)+'). دوس «تحديث الأرصدة» عشان تجيب أحدث حاجة.</div>'):'')+
+      '</section>';})()+
     '<div class="card" style="margin-top:12px"><div class="flow">'+accs.map(flowRow).join('')+'</div></div>'+
     '<p class="hint">'+esc(D.f.note||'')+' · تحديث تلقائي كل ٣٠ دقيقة</p>'+
     (hasTwin?'<p class="hint" style="margin-top:6px">فيه حسابين أسماءهم قريبة جدًا: <bdi dir="ltr" class="ltr">mohamedfayeznada</bdi> (بحرف e) و<bdi dir="ltr" class="ltr">mohamedfayznada</bdi> (من غير e) — دول حسابين مختلفين مش تكرار.</p>':'')+'</div>';
