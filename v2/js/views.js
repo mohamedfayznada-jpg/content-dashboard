@@ -1,0 +1,420 @@
+/* ==========================================================================
+   views.js — صفحات النسخة ٢
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const CD = global.CD, u = CD.u, S = CD.S;
+  const ui = CD.ui;
+  const V = {};
+
+  const STATUS_LBL = { done: 'تمت', scheduled: 'مجدولة', failed: 'واقفة', blocked: 'واقفة', pending: 'مستنية', canceled: 'ملغية', in_progress: 'قيد الإنتاج' };
+  const STATUS_COL = { done: '#1F7A54', scheduled: '#B8860B', failed: '#B3261E', blocked: '#B3261E', pending: '#8A8579', canceled: '#8A8579', in_progress: '#B8860B' };
+
+  function srcWarn() {
+    const bad = [];
+    if (S.sources.cells === 'err') bad.push('حالة المهام مش محمّلة — الحالات المعروضة من آخر نسخة محفوظة');
+    if (S.sources.flow === 'err') bad.push('أرصدة Flow مش محمّلة دلوقتي');
+    if (S.sources.content === 'err') bad.push('بنود محتوى النهاردة مش محمّلة');
+    if (S.sources.matrix === 'err') bad.push('ملف المصفوفة مش محمّل');
+    if (!bad.length) return '';
+    return '<div class="errwarn">' + bad.map(u.esc).join(' · ') + '</div>';
+  }
+
+  function viewsLine(vv) {
+    if (!vv || vv.views == null) return { txt: '', meta: 'مفيش قراءة — الرقم مش متاح', ok: false };
+    return { txt: u.ar(vv.views) + ' مشاهدة', meta: (vv.frozen ? 'قراءة متوقفة · آخر قراءة ' : 'آخر قراءة ') + u.hm(vv.fetched_at) + ' · ' + u.age(vv.fetched_at), ok: true };
+  }
+
+  function flowRows(n) {
+    const f = S.flow || { accounts: [] };
+    const accs = f.accounts || [];
+    if (!accs.length) return '<div class="card"><div class="empty">مفيش أرصدة مقروءة لسه</div></div>';
+    const rows = accs.slice(0, n || accs.length).map(a => {
+      const nm = u.alias(a.email);
+      const mins = u.mins(a.reading_at);
+      let note = '', cls = '';
+      if (a.balance == null) { note = 'مش متاح — محتاج قراءة'; cls = 'zero'; }
+      else if (a.stale) { note = 'قراءة قديمة · ' + u.age(a.reading_at) + ' (مش محسوبة في الإجمالي)'; cls = 'zero'; }
+      else if (!Number(a.balance)) { note = 'مستني تجديد'; cls = 'zero'; }
+      else if (mins != null && mins > CD.CFG.flowStaleMin) { note = 'اتقرأت ' + u.age(a.reading_at); }
+      const rn = (S.renewals || {})[nm];
+      let renew = 'مش معروف';
+      if (rn && rn.renews_at) {
+        const ms = new Date(u.iso(rn.renews_at)).getTime() - Date.now();
+        if (!isNaN(ms)) {
+          const h = Math.floor(ms / 3600000);
+          renew = (h < 1 ? 'بعد أقل من ساعة' : h < 24 ? 'بعد ' + u.ar(h) + ' ساعة' : h < 48 ? 'بكرة' : 'بعد ' + u.ar(Math.round(h / 24)) + ' يوم') + ' · ' + u.hm(rn.renews_at);
+        }
+      } else if (rn && rn.note) renew = rn.note;
+      return '<div class="frow"><span class="e"><b>' + u.esc(nm) + '</b>' +
+        (note ? '<em class="' + cls + '">' + u.esc(note) + '</em>' : '') +
+        '<small>التجديد: ' + u.esc(renew) + '</small></span>' +
+        '<span class="b">' + (a.balance == null ? '<span class="muted">—</span>' : u.ar(a.balance)) + '</span></div>';
+    }).join('');
+    const more = accs.length > (n || accs.length) ? '<div class="frow"><span class="e"><b>و' + u.ar(accs.length - n) + ' حسابات تانية</b></span><span class="b">…</span></div>' : '';
+    return '<div class="card"><div class="flow">' + rows + more + '</div>' +
+      '<div class="total"><span>إجمالي أرصدة Flow · ' + u.ar(f.read_today != null ? f.read_today : accs.length) + ' من ' + u.ar(f.rows_total || accs.length) + ' حساب مقروء النهاردة · ' + u.age(f.updated_at) + '</span><b>' + u.ar(f.total) + '</b></div></div>';
+  }
+
+  /* ======================= الرئيسية ======================= */
+  V.home = function (page) {
+    const st = CD.dayStats();
+    const pubs = CD.publishedToday();
+    const items = [];
+    CD.allTasks().forEach(t => { const vv = CD.viewsFor(t); if (vv && vv.views != null) items.push({ t, vv }); });
+    items.sort((a, b) => b.vv.views - a.vv.views);
+
+    const waiting = st.items.length
+      ? st.items.filter(x => x.status !== 'done' && x.status !== 'canceled').sort((a, b) => u.tmin(a.time) - u.tmin(b.time)).slice(0, 4)
+        .map(x => {
+          const bad = x.status === 'failed' || x.status === 'blocked';
+          const t = CD.taskForItem(x);
+          return ui.row({
+            title: x.title || '',
+            sub: (x.time || '') + ' · ' + (x.platform || '') + (x.reason ? ' · ' + x.reason : ''),
+            status: bad ? 'failed' : (x.status || 'pending'),
+            color: bad ? '#B3261E' : STATUS_COL[x.status] || '#8A8579',
+            attrs: t ? ' data-task="' + u.esc(t.id) + '"' : ' data-content="' + u.esc(x.url || '') + '"'
+          });
+        }).join('')
+      : CD.allTasks().filter(t => CD.realState(t).k !== 'done').slice(0, 4)
+        .map(t => ui.row({ title: t.title, sub: CD.realState(t).sub, status: CD.realState(t).k, attrs: ' data-task="' + u.esc(t.id) + '"' })).join('');
+
+    page.innerHTML = '<div class="wrap">' +
+      ui.hero({
+        pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'بند' : 'خانة',
+        prev: S.prevContent || (S.matrix && S.matrix.prev) || null,
+        counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
+        foot: st.src === 'content' && S.contentMeta && S.contentMeta.updated_at ? 'آخر قراءة للمحتوى ' + u.hm(S.contentMeta.updated_at) : ''
+      }) +
+      srcWarn() +
+      ui.section('أعلى مشاهدات', items.length + ' عنصر', { href: '#/content', text: 'كل المحتوى' }) +
+      '<div class="feed">' + (items.slice(0, 2).map(({ t, vv }) => ui.postCard({
+        account: t.account.name, platform: t.account.platform, title: t.title,
+        thumb: u.ytThumb(t.url, vv && vv.video_id), viewsTxt: u.ar(vv.views) + ' مشاهدة',
+        meta: viewsLine(vv).meta, metaOk: true, url: t.url || (vv && vv.url), taskHref: '#/tasks'
+      })).join('') || '<div class="card"><div class="empty">مفيش مشاهدات مسجلة لسه</div></div>') + '</div>' +
+      '<a class="card door" href="./company.html"><span class="dic">▤</span><span class="dtx"><b>مقر الشركة</b><small>الأقسام · الموظفين · المستشارين — شاشة لايف</small></span><span class="dgo">›</span></a>' +
+      ui.section('مهام مستنية', '', { href: '#/tasks', text: 'كل المهام' }) +
+      '<div class="card tight">' + (waiting || '<div class="empty">كل حاجة النهاردة خلصت</div>') + '</div>' +
+      ui.section('أرصدة Flow', '', { href: '#/balances', text: 'التفاصيل' }) +
+      flowRows(3) +
+      ui.section('نزل النهاردة', pubs.length + ' لينك') +
+      '<div class="card tight">' + (pubs.length ? pubs.slice(0, 6).map(p =>
+        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#1F7A54"></span>' +
+        '<span class="tx"><b>' + u.esc(p.title) + '</b><small>' + u.esc(p.platform || '') + '</small></span><span class="go">↗</span></a>').join('')
+        : '<div class="empty">مفيش نشر النهاردة</div>') + '</div>' +
+      '</div>';
+  };
+
+  /* ======================= المحتوى ======================= */
+  V.content = function (page) {
+    const items = [];
+    CD.allTasks().forEach(t => {
+      const vv = CD.viewsFor(t);
+      if (vv || t.url) items.push({ t, vv, account: t.account });
+    });
+    items.sort((a, b) => ((b.vv && b.vv.views) || -1) - ((a.vv && a.vv.views) || -1));
+    const plats = ['الكل'].concat([...new Set(items.map(x => String(x.account.platform || '').split('·')[0].trim()).filter(Boolean))]);
+    const pubs = CD.publishedToday();
+
+    page.innerHTML = '<div class="wrap">' +
+      '<div class="ptitle"><h2>المحتوى</h2><span class="sub">' + u.ar(items.length) + ' عنصر · ' + u.ar(pubs.length) + ' نازل النهاردة</span></div>' +
+      '<div class="search"><span aria-hidden="true">⌕</span><input id="cSearch" type="search" placeholder="دوّر بعنوان أو حساب" aria-label="بحث في المحتوى"></div>' +
+      '<div class="chips" id="cChips">' + plats.map((p, i) => '<button class="chip" type="button" data-plat="' + u.esc(p) + '" aria-pressed="' + (i === 0) + '">' + u.esc(p) + '</button>').join('') + '</div>' +
+      '<div class="feed" id="cFeed"></div>' +
+      ui.section('نزل النهاردة', u.ar(pubs.length) + ' لينك') +
+      '<div class="card tight">' + (pubs.length ? pubs.map(p =>
+        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#1F7A54"></span>' +
+        '<span class="tx"><b>' + u.esc(p.title) + '</b><small>' + u.esc(p.platform || '') + '</small></span><span class="go">↗</span></a>').join('')
+        : '<div class="empty">مفيش نشر النهاردة — اللينكات بتظهر هنا أول ما تتنشر</div>') + '</div>' +
+      '</div>';
+
+    const feed = page.querySelector('#cFeed');
+    let plat = 'الكل', q = '';
+    function draw() {
+      const list = items.filter(({ t, account }) => {
+        const p = String(account.platform || '').split('·')[0].trim();
+        if (plat !== 'الكل' && p !== plat) return false;
+        if (q && (String(t.title) + ' ' + String(account.name)).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      feed.innerHTML = list.length ? list.map(({ t, vv, account }) => {
+        const v = viewsLine(vv);
+        return ui.postCard({
+          account: account.name, platform: account.platform, title: t.title,
+          thumb: u.ytThumb(t.url, vv && vv.video_id), viewsTxt: v.txt,
+          meta: v.meta, metaOk: v.ok, url: t.url || (vv && vv.url), taskHref: '#/tasks'
+        });
+      }).join('') : '<div class="card"><div class="empty">مفيش عناصر بالفلتر ده</div></div>';
+    }
+    draw();
+    page.querySelectorAll('[data-plat]').forEach(b => b.addEventListener('click', () => {
+      plat = b.getAttribute('data-plat');
+      page.querySelectorAll('[data-plat]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      draw();
+    }));
+    page.querySelector('#cSearch').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
+  };
+
+  /* ======================= المهام ======================= */
+  V.tasks = function (page) {
+    const st = CD.dayStats();
+    const items = st.items.slice().sort((a, b) => u.tmin(a.time) - u.tmin(b.time));
+    let body = '';
+
+    if (items.length) {
+      const groups = {};
+      items.forEach(it => {
+        const g = String(it.platform || '—').split('·')[0].trim();
+        (groups[g] = groups[g] || []).push(it);
+      });
+      body = Object.keys(groups).map(g =>
+        ui.section(g, u.ar(groups[g].length) + ' بند') +
+        '<div class="card tight">' + groups[g].map(it => {
+          const s = it.status || 'pending';
+          const t = CD.taskForItem(it);
+          return ui.row({
+            title: it.title || '',
+            sub: (it.time || '') + ' · ' + (STATUS_LBL[s] || '') + (it.method ? ' · ' + it.method : '') + (it.reason ? ' · ' + it.reason : ''),
+            status: s,
+            attrs: (t ? ' data-task="' + u.esc(t.id) + '"' : ' data-content="' + u.esc(it.url || '') + '"')
+          });
+        }).join('') + '</div>').join('');
+    } else if (!S.cellsReady && !S.cellsErr) {
+      body = ui.skels(3);
+    } else {
+      body = (S.matrix.accounts || []).map(a => {
+        const tasks = a.tasks || [];
+        const d = tasks.filter(t => CD.realState(t).k === 'done').length;
+        const p = tasks.length ? Math.round(d / tasks.length * 100) : 0;
+        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '٪') +
+          '<div class="t"><b>' + u.esc(a.name) + '</b><span>' + u.esc(a.platform) + ' · نسبة التحقيق</span></div>' +
+          '<span class="cnt" dir="ltr">' + u.ar(d) + '/' + u.ar(tasks.length) + '</span></div>' +
+          tasks.map(t => ui.row({ title: t.title, sub: CD.realState(t).sub, status: CD.realState(t).k, attrs: ' data-task="' + u.esc(t.id) + '"' })).join('') +
+          '</div>';
+      }).join('');
+    }
+
+    page.innerHTML = '<div class="wrap">' +
+      ui.hero({
+        label: items.length ? 'شغل النهاردة' : 'خانات المهام',
+        pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة',
+        counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
+        foot: st.canceled ? u.ar(st.canceled) + ' بند ملغي مش داخل في النسبة' : ''
+      }) +
+      srcWarn() +
+      body +
+      '<p class="hint">دوس على أي بند عشان تشوف تفاصيله وتعدّل حالته. أي حاجة ملهاش دليل مش بتتحسب «تم».</p></div>';
+  };
+
+  /* ======================= الحسابات ======================= */
+  V.accounts = function (page) {
+    const accounts = (S.matrix && S.matrix.accounts) || [];
+    const st = CD.dayStats();
+    page.innerHTML = '<div class="wrap">' +
+      '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب</span></div>' +
+      ui.hero({ label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'بند' : 'خانة' }) +
+      srcWarn() +
+      accounts.map(a => {
+        const tasks = a.tasks || [];
+        const mine = st.items.filter(x => x.status !== 'canceled' && String(x.platform || '').indexOf(String(a.name)) >= 0);
+        const n = mine.length || tasks.length;
+        const d = mine.length ? mine.filter(x => x.status === 'done').length : tasks.filter(t => CD.realState(t).k === 'done').length;
+        const p = n ? Math.round(d / n * 100) : 0;
+        const vs = tasks.map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
+        const totalViews = vs.reduce((s, v) => s + Number(v.views || 0), 0);
+        const last = vs.map(v => v.fetched_at).sort().pop();
+        return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '٪') +
+          '<div class="t"><b>' + u.esc(a.name) + '</b><span>' + u.esc(a.platform) + ' · ' + u.ar(n) + (mine.length ? ' بند النهاردة' : ' مهمة') + '</span></div>' +
+          '<span class="cnt" dir="ltr">' + u.ar(d) + '/' + u.ar(n) + '</span></div>' +
+          '<div class="kv"><span>مشاهدات الحساب</span><b>' + (vs.length ? u.ar(totalViews) + ' · ' + u.age(last) : 'مش متاح') + '</b></div>' +
+          '<div class="kv"><span>حالة المهام</span><b>' + u.ar(d) + ' تم · ' + u.ar(Math.max(0, n - d)) + ' لسه</b></div>' +
+          '</div>';
+      }).join('') + '</div>';
+  };
+
+  /* ======================= الأرصدة ======================= */
+  V.balances = function (page) {
+    const f = S.flow || { accounts: [], total: 0 };
+    const mins = u.mins(f.updated_at);
+    const stale = mins == null || mins > CD.CFG.flowStaleMin;
+    const names = (f.accounts || []).map(a => u.alias(a.email));
+    const twin = names.indexOf('mohamedfayeznada') >= 0 && names.indexOf('mohamedfayznada') >= 0;
+    const lastKnown = (f.accounts || []).reduce((s, a) => s + Number(a.balance || 0), 0);
+    const lastAt = (f.accounts || []).map(a => a.reading_at).filter(Boolean).sort().pop();
+
+    page.innerHTML = '<div class="wrap">' +
+      '<div class="ptitle"><h2>الأرصدة</h2><button class="btn sm ghost" id="bRefresh" type="button">تحديث الأرصدة</button></div>' +
+      '<section class="hero"><div class="top"><span>إجمالي أرصدة Flow</span><b>' + (f.updated_at ? u.age(f.updated_at) : 'مفيش قراءة النهاردة') + '</b></div>' +
+      '<div class="big"><b>' + u.ar(f.total) + '</b><span>كريدت متاح</span></div>' +
+      '<div class="prevline">' + u.ar(f.read_today != null ? f.read_today : 0) + ' من ' + u.ar(f.rows_total || 0) + ' حساب مقروء النهاردة' + (lastAt ? ' · آخر قراءة مسجلة: ' + u.ar(lastKnown) + ' كريدت (' + u.age(lastAt) + ')' : '') + '</div>' +
+      (stale ? '<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة ' + u.hm(f.updated_at) + ' (' + u.age(f.updated_at) + '). دوس «تحديث الأرصدة».</div>' : '') +
+      (S.flowErr ? '<div class="errwarn">مش قادر أقرأ الأرصدة دلوقتي</div>' : '') +
+      '</section>' +
+      flowRows() +
+      '<p class="hint">' + u.esc(S.flowNote || 'القراءة بتيجي من وكيل الأرصدة — التحديث التلقائي كل ٣٠ دقيقة.') + '</p>' +
+      (twin ? '<p class="hint">فيه حسابين أسماءهم قريبة: <bdi class="ltr">mohamedfayeznada</bdi> (بحرف e) و<bdi class="ltr">mohamedfayznada</bdi> (من غير e) — دول حسابين مختلفين مش تكرار.</p>' : '') +
+      '</div>';
+
+    const b = page.querySelector('#bRefresh');
+    b.addEventListener('click', async () => {
+      b.disabled = true; b.textContent = 'بيحدّث…';
+      try { await CD.loadFlow(); await CD.router.render('balances'); }
+      catch (e) { b.disabled = false; b.textContent = 'مش قادر — جرّب تاني'; }
+    });
+  };
+
+  /* ======================= التسليمات ======================= */
+  V.deliveries = function (page) {
+    const eps = (S.deliveries || []).slice().sort((a, b) => String(b.added_at || '').localeCompare(String(a.added_at || '')));
+    const base = new URL('../', location.href).href;
+    const dl = f => base + String(f || '').replace(/^\.?\//, '');
+    const size = b => !b ? '' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو';
+    const dur = s => { if (!s) return ''; const m = Math.floor(s / 60), ss = Math.round(s % 60); return (m ? u.ar(m) + ' د ' : '') + u.ar(ss) + ' ث'; };
+
+    page.innerHTML = '<div class="wrap">' +
+      '<div class="ptitle"><h2>تسليمات الحلقة</h2><span class="sub">' + (eps.length ? u.ar(eps.length) + ' حلقة · آخر إضافة ' + u.age(eps[0].added_at) : 'مفيش ملف') + '</span></div>' +
+      (eps.length ? eps.map(e => {
+        const v = e.video || {}, cv = e.cover || {}, cp = e.caption || {};
+        const info = [dur(v.duration), (v.w && v.h) ? v.w + '×' + v.h : '', size(v.size)].filter(Boolean).join(' · ');
+        return '<div class="card">' +
+          '<div class="ah" style="display:flex;align-items:center;gap:9px"><span class="cnt">الحلقة ' + u.ar(e.ep) + '</span>' +
+          '<div class="t" style="flex:1"><b style="font-size:12.5px">' + u.esc(e.title || e.series || '') + '</b>' +
+          '<span style="display:block;font-size:10px;color:var(--ink-2)">' + u.esc(e.series || '') + (e.published_at ? ' · اتنشرت ' + u.hm(e.published_at) : ' · مستنية النشر') + '</span></div></div>' +
+          (v.file ? '<video controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;background:#111" poster="' + u.esc(dl(cv.thumb || cv.file)) + '"><source src="' + u.esc(dl(v.file)) + '" type="' + u.esc(v.mime || 'video/mp4') + '"></video>' +
+            '<div class="kv"><span>' + u.esc(info) + '</span><b id="vs-' + u.esc(e.id) + '">بيتحقق…</b></div>' +
+            '<a class="btn ghost wide" style="margin-top:8px" href="' + u.esc(dl(v.file)) + '" download="' + u.esc(v.name || 'final.mp4') + '">⤓ تحميل الفيديو</a>' : '') +
+          (cv.file ? '<div style="margin-top:10px"><img src="' + u.esc(dl(cv.thumb || cv.file)) + '" alt="غلاف الحلقة ' + u.esc(e.ep) + '" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line)"></div>' : '') +
+          (cp.file ? '<div style="margin-top:10px"><div class="sec" style="margin:0 0 6px"><h3>الكابشن</h3><button class="btn sm gold" type="button" data-copy="' + u.esc(e.id) + '" disabled>نسخ</button></div>' +
+            '<div id="cap-' + u.esc(e.id) + '" dir="auto" style="font-size:11.5px;line-height:1.9;white-space:pre-wrap;background:#FBF7EC;border:1px solid var(--line-2);border-radius:12px;padding:10px">بيحمّل الكابشن…</div></div>' : '') +
+          (e.links && Object.keys(e.links).length ? '<div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">' + Object.keys(e.links).map(k =>
+            '<a class="btn sm ghost" href="' + u.esc(u.safeUrl(e.links[k])) + '" target="_blank" rel="noopener">' + u.esc(k) + ' ↗</a>').join('') + '</div>' : '') +
+          '</div>';
+      }).join('') : '<div class="card"><div class="empty">مفيش تسليمات منشورة لسه — أول حلقة تخلص هتظهر هنا لوحدها</div></div>') +
+      '</div>';
+
+    /* التحقق من الفيديو والكابشن */
+    const caps = {};
+    eps.forEach(e => {
+      const vid = page.querySelector('video');
+      if (vid) {
+        const st = page.querySelector('#vs-' + e.id);
+        const ok = () => { if (st) { st.textContent = 'الفيديو اتقرأ ✓'; st.style.color = 'var(--ok)'; } };
+        const bad = () => { if (st) { st.textContent = 'مش قادر أقرا الفيديو'; st.style.color = 'var(--bad)'; } };
+        if (vid.readyState >= 2) ok(); else { vid.addEventListener('loadeddata', ok, { once: true }); vid.addEventListener('error', bad, { once: true }); }
+      }
+      if (e.caption && e.caption.file) {
+        fetch(dl(e.caption.file) + '?x=' + Date.now(), { cache: 'no-store' })
+          .then(r => r.ok ? r.text() : '')
+          .then(t => {
+            const box = page.querySelector('#cap-' + e.id);
+            const btn = page.querySelector('[data-copy="' + e.id + '"]');
+            if (!t || !t.trim()) { if (box) box.textContent = 'مش متاح'; return; }
+            caps[e.id] = t;
+            if (box) box.textContent = t;
+            if (btn) btn.disabled = false;
+          }).catch(() => { const box = page.querySelector('#cap-' + e.id); if (box) box.textContent = 'مش متاح'; });
+      }
+    });
+    page.addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-copy]'); if (!b) return;
+      const t = caps[b.getAttribute('data-copy')] || '';
+      if (!t) return;
+      const ok = await u.copy(t);
+      const old = b.textContent;
+      b.textContent = ok ? 'اتنسخ ✓' : 'مش قادر';
+      setTimeout(() => { b.textContent = old; }, 1600);
+    });
+  };
+
+  /* ======================= الإنتاج (صفحة مستقلة بنفس الوحدة الأصلية) ======================= */
+  V.production = function (page) {
+    location.replace('./production.html');
+    return Promise.resolve();
+  };
+
+  /* ======================= شيت المهمة ======================= */
+  function taskSheet(id) {
+    const t = CD.allTasks().find(x => x.id === id);
+    if (!t) return;
+    const c = CD.cellOf(t) || {};
+    const r = CD.realState(t);
+    const shot = (S.shots || {})[id];
+    const kv = [
+      ['الحالة', u.esc(r.label)],
+      ['التفاصيل', u.esc(r.sub)],
+      c.scheduled_at || c.scheduled_label ? ['ميعاد النشر', u.esc((c.scheduled_label || '') + ' ' + (c.scheduled_at ? u.hm(c.scheduled_at) : ''))] : null,
+      c.done_at ? ['اتنشرت', u.esc(u.hm(c.done_at) + ' · ' + u.age(c.done_at))] : null,
+      c.blocker ? ['سبب الوقفة', u.esc(c.blocker)] : null,
+      c.updated_at ? ['آخر تحديث للحالة', u.esc(u.hm(c.updated_at) + ' · ' + u.age(c.updated_at))] : null
+    ].filter(Boolean).map(([k, v]) => '<div class="kv"><span>' + u.esc(k) + '</span><b>' + v + '</b></div>').join('');
+
+    ui.sheet({
+      title: t.title,
+      body: '<div class="sub" style="font-size:10.5px;color:var(--ink-2);margin-bottom:6px">' + u.esc(t.account ? t.account.name + ' · ' + t.account.platform : '') + '</div>' +
+        kv +
+        (c.url || t.url ? '<a class="btn ghost wide" style="margin-top:10px" href="' + u.esc(u.safeUrl(c.url || t.url)) + '" target="_blank" rel="noopener">افتح المحتوى ↗</a>' : '') +
+        (shot ? '<img src="' + u.esc(shot) + '" alt="صورة من الأكونت" style="width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--line)">' : '') +
+        '<div class="sec" style="margin-top:16px"><h3>تعديل الحالة</h3></div>' +
+        '<div class="seg" id="stSeg">' +
+        ['pending', 'scheduled', 'done', 'blocked'].map(k => '<button type="button" data-st="' + k + '" aria-pressed="' + ((c.status || 'pending') === k) + '">' + STATUS_LBL[k] + '</button>').join('') +
+        '</div>' +
+        '<label class="field"><span>ميعاد النشر (زي ٧:٣٠ م)</span><input id="stTime" value="' + u.esc(c.scheduled_label || '') + '" placeholder="٧:٣٠ م"></label>' +
+        '<label class="field"><span>لينك المحتوى</span><input id="stUrl" dir="ltr" value="' + u.esc(c.url || t.url || '') + '" placeholder="https://..."></label>' +
+        '<label class="field"><span>سبب الوقفة (لو واقفة)</span><input id="stBlock" value="' + u.esc(c.blocker || '') + '" placeholder="مثال: محتاج كريدت"></label>' +
+        '<button class="btn gold wide" id="stSave" style="margin-top:12px">حفظ الحالة</button>' +
+        '<p class="hint">الحفظ بيتكتب في قاعدة البيانات فورًا وبيبان في كل الصفحات.</p>',
+      onMount(body, close) {
+        let st = c.status || 'pending';
+        body.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+          st = b.getAttribute('data-st');
+          body.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        }));
+        body.querySelector('#stSave').addEventListener('click', async ev => {
+          const btn = ev.currentTarget;
+          btn.disabled = true; btn.textContent = 'بيحفظ…';
+          const time = body.querySelector('#stTime').value.trim();
+          const url = body.querySelector('#stUrl').value.trim();
+          const block = body.querySelector('#stBlock').value.trim();
+          const now = new Date().toISOString();
+          try {
+            await CD.saveCell(t.id, {
+              status: st,
+              scheduled_label: time || null,
+              url: url || null,
+              blocker: block || null,
+              done_at: st === 'done' ? now : null
+            });
+            ui.toast('الحالة اتحفظت');
+            close();
+            CD.router.render();
+          } catch (e) {
+            btn.disabled = false; btn.textContent = 'حفظ الحالة';
+            ui.toast('مش قادر أحفظ — ' + e.message);
+          }
+        });
+      }
+    });
+  }
+
+  /* ---------- أحداث عامة ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-task]');
+    if (t) { taskSheet(t.getAttribute('data-task')); return; }
+    const c = e.target.closest('[data-content]');
+    if (c) {
+      const url = c.getAttribute('data-content');
+      if (url) window.open(u.safeUrl(url), '_blank', 'noopener');
+      else ui.toast('البند ده مش مربوط بمهمة في المصفوفة — مفيش تفاصيل أكتر');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest && e.target.closest('[data-task]');
+    if (t) { e.preventDefault(); taskSheet(t.getAttribute('data-task')); }
+  });
+
+  CD.views = V;
+  CD.taskSheet = taskSheet;
+})(window);
