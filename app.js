@@ -453,7 +453,7 @@ function renderToday(items){
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
     (function(){const rest=Math.max(0,activeN-done-sch-bad-nc);
       return '<div class="mini"><div class="d"><b>'+ar(done)+'</b><span>تمت</span></div><div class="s"><b>'+ar(sch)+'</b><span>مجدولة</span></div>'+
-        (nc?'<div class="b"><b>'+ar(nc)+'</b><span>محتاج تأكيد</span></div>':'')+
+        (nc?'<div class="s"><b style="color:#B98A0B">'+ar(nc)+'</b><span>محتاج تأكيد</span></div>':'')+
         (bad?'<div class="b"><b>'+ar(bad)+'</b><span>واقفة</span></div>':'')+
         (rest?'<div class="p"><b>'+ar(rest)+'</b><span>مستنية / قيد الإنتاج</span></div>':'')+'</div>';})()+
     '<div class="small" style="margin-top:6px">آخر قراءة '+hm((D.contentMeta||{}).updated_at||D.m.updated_at)+'</div></section>'+
