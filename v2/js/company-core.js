@@ -458,7 +458,9 @@
 
   function drawLabels() {
     const drawn = [];
+    const mobile = CW < 560;   /* على الموبايل: أسماء الأقسام بس — الباقي في القايمة تحت */
     HQ.rooms.forEach(r => {
+      if (mobile && r.type !== 'dept') return;
       const c = toScreen(r.x + r.w / 2, r.y + 0.15);
       if (drawn.some(p => Math.abs(p.x - c.x) < 30 && Math.abs(p.y - c.y) < 13)) return;
       drawn.push(c);

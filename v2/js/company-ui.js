@@ -61,6 +61,7 @@
     const waiting = st.pending != null ? st.pending : tasks.filter(x => x.state.k === 'pending').length;
     const up = (S.contentMeta && S.contentMeta.updated_at) || (S.matrix && S.matrix.updated_at);
     const meet = HQ.state.meeting;
+    const fl = S.flow || {};
     const el = document.getElementById('kpis');
     if (!el) return;
     el.innerHTML =
@@ -68,7 +69,8 @@
       kpi((st.pct == null ? '—' : u.ar(st.pct) + '%'), 'نسبة الإنجاز', 'ok') +
       kpi(u.ar(blocked), 'متعطل', blocked ? 'bad' : '') +
       kpi(u.ar(waiting), 'مستني قرار', waiting ? 'warn' : '') +
-      kpi(u.ar((S.flow && S.flow.total) || 0), 'كريدت Flow', '');
+      kpi(u.ar((S.flow && S.flow.total) || 0), 'كريدت Flow', fl.stale ? 'warn' : '',
+        fl.last_read_at ? (fl.stale ? 'قراءة قديمة ' + u.dhm(fl.last_read_at).split(' ')[0] : u.age(fl.last_read_at)) : 'مفيش قراءة');
     const badge = document.getElementById('meetBadge');
     if (badge) {
       badge.style.display = meet ? 'inline-flex' : 'none';
@@ -78,8 +80,9 @@
     if (sub) sub.textContent = 'شركة محمد فايز للمحتوى · ' + u.ar(HQ.DEPTS.length) + ' أقسام · ' + u.ar(HQ.agents.length) + ' موظف ومستشار' + (up ? ' · آخر تحديث ' + u.hm(up) : '');
   }
 
-  function kpi(val, label, cls) {
-    return '<div class="kpi ' + (cls || '') + '"><b>' + val + '</b><span>' + label + '</span></div>';
+  function kpi(val, label, cls, sub) {
+    return '<div class="kpi ' + (cls || '') + '"><b>' + val + '</b><span>' + label + '</span>' +
+      (sub ? '<i class="ksub">' + sub + '</i>' : '') + '</div>';
   }
 
   /* ---------- الشرائح ---------- */
@@ -193,7 +196,7 @@
     const accs = (S.flow && S.flow.accounts) || [];
     const zero = accs.filter(a => Number(a.balance) === 0);
     sheet('مكتب أرصدة Flow',
-      '<div class="row"><span class="tx"><b>' + u.ar((S.flow && S.flow.total) || 0) + ' كريدت</b><small>' + u.ar(accs.length) + ' حساب · ' + u.ar(zero.length) + ' رصيدهم صفر · آخر قراءة ' + u.age(S.flow && S.flow.updated_at) + '</small></span></div>' +
+      '<div class="row"><span class="tx"><b>' + u.ar((S.flow && S.flow.total) || 0) + ' كريدت</b><small>' + u.ar(accs.length) + ' حساب · ' + u.ar(zero.length) + ' رصيدهم صفر · آخر قراءة ' + u.age(S.flow && S.flow.last_read_at) + '</small></span></div>' +
       accs.map(a => '<div class="row"><span class="dot" style="background:' + (a.stale ? '#B3261E' : '#1F7A54') + '"></span>' +
         '<span class="tx"><b dir="ltr" style="text-align:right">' + u.esc(u.alias(a.email)) + '</b><small>آخر قراءة ' + u.age(a.reading_at) + '</small></span>' +
         '<span class="pill">' + (a.balance == null ? '—' : u.ar(a.balance)) + '</span></div>').join('') || '<div class="row"><span class="tx"><b>مفيش بيانات أرصدة</b></span></div>');
@@ -297,7 +300,7 @@
       '<div class="row"><span class="tx"><b>التارجت اليومي</b><small>ريل ' + u.ar(targets.reel || 0) + ' · حلقة ' + u.ar(targets.episode || 0) + ' · فيديو ' + u.ar(targets.video || 0) + '</small></span></div>' +
       '<div class="sec"><h3>لكل حساب</h3></div>' + (rows || '<div class="row"><span class="tx"><b>مفيش بيانات</b></span></div>') +
       '<div class="sec"><h3>Flow والتوظيف</h3></div>' +
-      '<div class="row"><span class="tx"><b>' + u.ar((S.flow && S.flow.total) || 0) + ' كريدت</b><small>' + u.ar(((S.flow && S.flow.accounts) || []).length) + ' حساب · آخر قراءة ' + u.age(S.flow && S.flow.updated_at) + '</small></span></div>' +
+      '<div class="row"><span class="tx"><b>' + u.ar((S.flow && S.flow.total) || 0) + ' كريدت</b><small>' + u.ar(((S.flow && S.flow.accounts) || []).length) + ' حساب · آخر قراءة ' + u.age(S.flow && S.flow.last_read_at) + '</small></span></div>' +
       '<div class="row"><span class="tx"><b>' + u.ar(hires.filter(h => h.status === 'active').length) + ' متعيّن</b><small>من ' + u.ar(hires.length) + ' نموذج</small></span></div>');
   }
 

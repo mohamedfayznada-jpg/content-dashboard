@@ -34,7 +34,7 @@
       const mins = u.mins(a.reading_at);
       let note = '', cls = '';
       if (a.balance == null) { note = 'مش متاح — محتاج قراءة'; cls = 'zero'; }
-      else if (a.stale) { note = 'قراءة قديمة · ' + u.age(a.reading_at) + ' (مش محسوبة في الإجمالي)'; cls = 'zero'; }
+      else if (a.stale) { note = 'قراءة قديمة · ' + u.age(a.reading_at); cls = 'zero'; }
       else if (!Number(a.balance)) { note = 'مستني تجديد'; cls = 'zero'; }
       else if (mins != null && mins > CD.CFG.flowStaleMin) { note = 'اتقرأت ' + u.age(a.reading_at); }
       const rn = (S.renewals || {})[nm];
@@ -53,7 +53,7 @@
     }).join('');
     const more = accs.length > (n || accs.length) ? '<div class="frow"><span class="e"><b>و' + u.ar(accs.length - n) + ' حسابات تانية</b></span><span class="b">…</span></div>' : '';
     return '<div class="card"><div class="flow">' + rows + more + '</div>' +
-      '<div class="total"><span>إجمالي أرصدة Flow · ' + u.ar(f.read_today != null ? f.read_today : accs.length) + ' من ' + u.ar(f.rows_total || accs.length) + ' حساب مقروء النهاردة · ' + u.age(f.updated_at) + '</span><b>' + u.ar(f.total) + '</b></div></div>';
+      '<div class="total"><span>إجمالي أرصدة Flow · ' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || accs.length) + ' حساب مقروء النهاردة' : 'آخر قراءة ' + u.dhm(f.last_read_at)) + ' · ' + u.age(f.last_read_at) + '</span><b>' + u.ar(f.total) + '</b></div></div>';
   }
 
   /* ======================= الرئيسية ======================= */
@@ -247,8 +247,8 @@
     page.innerHTML = '<div class="wrap">' +
       '<div class="ptitle"><h2>الأرصدة</h2><button class="btn sm ghost" id="bRefresh" type="button">تحديث الأرصدة</button></div>' +
       '<section class="hero"><div class="top"><span>إجمالي أرصدة Flow</span><b>' + (f.updated_at ? u.age(f.updated_at) : 'مفيش قراءة النهاردة') + '</b></div>' +
-      '<div class="big"><b>' + u.ar(f.total) + '</b><span>كريدت متاح</span></div>' +
-      '<div class="prevline">' + u.ar(f.read_today != null ? f.read_today : 0) + ' من ' + u.ar(f.rows_total || 0) + ' حساب مقروء النهاردة' + (lastAt ? ' · آخر قراءة مسجلة: ' + u.ar(lastKnown) + ' كريدت (' + u.age(lastAt) + ')' : '') + '</div>' +
+      '<div class="big"><b>' + u.ar(f.total) + '</b><span>' + (stale ? 'كريدت · قراءة قديمة' : 'كريدت متاح') + '</span></div>' +
+      '<div class="prevline">' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || 0) + ' حساب مقروء النهاردة' : 'مفيش قراءة النهاردة') + (lastAt ? ' · آخر قراءة مسجلة من ' + u.dhm(lastAt) + ' (' + u.age(lastAt) + ')' : '') + '</div>' +
       (stale ? '<div class="flowwarn">الأرقام دي مش لايف — آخر قراءة مسجلة ' + u.hm(f.updated_at) + ' (' + u.age(f.updated_at) + '). دوس «تحديث الأرصدة».</div>' : '') +
       (S.flowErr ? '<div class="errwarn">مش قادر أقرأ الأرصدة دلوقتي</div>' : '') +
       '</section>' +

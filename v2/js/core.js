@@ -40,6 +40,11 @@
       if (h < 24) return 'من ' + u.ar(h) + ' ساعة';
       return 'من ' + u.ar(Math.round(h / 24)) + ' يوم';
     },
+    dhm(s) {
+      const v = u.iso(s); if (!v) return '—';
+      const t = new Date(v); if (isNaN(t)) return '—';
+      return t.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'numeric' }) + ' ' + u.hm(s);
+    },
     mins(s) {
       const v = u.iso(s); if (!v) return null;
       const ms = new Date(v).getTime();
@@ -182,13 +187,19 @@
       const rows = await u.withTimeout(sb('flow_public?select=alias,balance,read_at&order=alias'), 8000, 'flow');
       const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t0 = d0.getTime();
       const ts = x => { const v = u.iso(x.read_at); return v ? new Date(v).getTime() : 0; };
-      const today = (rows || []).filter(x => ts(x) >= t0);
+      const all = rows || [];
+      const today = all.filter(x => ts(x) >= t0);
+      const lastRead = all.map(x => x.read_at).filter(Boolean).sort().pop() || null;
       S.flow = {
-        accounts: (rows || []).map(x => ({ email: x.alias, balance: x.balance, reading_at: x.read_at, stale: !(ts(x) >= t0) })),
-        total: today.reduce((s, x) => s + Number(x.balance || 0), 0),
+        accounts: all.map(x => ({ email: x.alias, balance: x.balance, reading_at: x.read_at, stale: !(ts(x) >= t0) })),
+        /* الإجمالي = مجموع آخر رصيد معروف لكل حساب — نفس مصدر غرف الحسابات */
+        total: all.reduce((s, x) => s + Number(x.balance || 0), 0),
+        total_today: today.reduce((s, x) => s + Number(x.balance || 0), 0),
         read_today: today.length,
-        rows_total: (rows || []).length,
-        updated_at: today.map(x => x.read_at).filter(Boolean).sort().pop() || null
+        rows_total: all.length,
+        updated_at: lastRead,
+        last_read_at: lastRead,
+        stale: today.length === 0
       };
       S.flowErr = false; S.sources.flow = 'ok';
     } catch (e) { S.flowErr = true; S.sources.flow = 'err'; }
