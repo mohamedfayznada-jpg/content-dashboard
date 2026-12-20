@@ -317,8 +317,16 @@
   let running = false;
   let lastT = 0;
 
-  function px(x, y) { return (x - y) * (TILE / 2); }
-  function py(x, y) { return (x + y) * (TILE / 4); }
+  function rotXY(x, y) {
+    switch (HQ.state.rot || 0) {
+      case 1: return [y, GW - x];
+      case 2: return [GW - x, GH - y];
+      case 3: return [GH - y, x];
+      default: return [x, y];
+    }
+  }
+  function px(x, y) { const r = rotXY(x, y); return (r[0] - r[1]) * (TILE / 2); }
+  function py(x, y) { const r = rotXY(x, y); return (r[0] + r[1]) * (TILE / 4); }
   function toScreen(x, y) {
     return { x: px(x, y) * cam.zoom + CW / 2 + cam.panX, y: py(x, y) * cam.zoom + CH * 0.42 + cam.panY };
   }
@@ -445,7 +453,11 @@
       const c = toScreen(r.x + r.w / 2, r.y + 0.15);
       if (drawn.some(p => Math.abs(p.x - c.x) < 30 && Math.abs(p.y - c.y) < 13)) return;
       drawn.push(c);
-      const label = r.name.length > 20 ? r.name.slice(0, 19) + '…' : r.name;
+      let label = r.name.length > 20 ? r.name.slice(0, 19) + '…' : r.name;
+      if (r.type === 'flow') {
+        const ag = HQ.agents.find(a => a.roomId === r.id && a.flow);
+        if (ag && ag.flow) label = u.alias(ag.flow.email) + ' · ' + (ag.flow.balance == null ? '—' : ag.flow.balance);
+      }
       ctx.font = '600 9px "Noto Kufi", sans-serif';
       const w = ctx.measureText(label).width + 10;
       ctx.fillStyle = 'rgba(15,15,20,.68)';
@@ -658,6 +670,7 @@
     }, { passive: false });
   };
 
+  HQ.rotate = () => { HQ.state.rot = ((HQ.state.rot || 0) + 1) % 4; fit(); };
   HQ.zoomIn = () => { cam.zoom = Math.min(3, cam.zoom * 1.2); };
   HQ.zoomOut = () => { cam.zoom = Math.max(0.3, cam.zoom / 1.2); };
   HQ.fit = fit;

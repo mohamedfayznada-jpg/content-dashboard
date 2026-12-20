@@ -338,6 +338,45 @@
       });
   }
 
+
+  /* ---------- خط الإنتاج ---------- */
+  function openPipeline() {
+    const all = HQ.allTasks();
+    const stages = ['create', 'review', 'improve', 'publish', 'track'];
+    const names = { create: 'إنشاء', review: 'مراجعة', improve: 'تحسين', publish: 'نشر', track: 'متابعة أداء' };
+    const counts = {};
+    stages.forEach(k => counts[k] = 0);
+    all.forEach(x => { const st = HQ.stageOf(x.state.k); const key = stages[st.n - 1]; counts[key]++; });
+    const max = Math.max(1, ...stages.map(k => counts[k]));
+    sheet('خط الإنتاج',
+      '<div class="row"><span class="tx"><b>' + u.ar(all.length) + ' مهمة على الخط</b><small>كل مرحلة وعدد المهام اللي فيها دلوقتي</small></span></div>' +
+      stages.map(k => '<div class="row"><span class="tx"><b>' + names[k] + '</b><small>' + u.ar(counts[k]) + ' مهمة</small></span>' +
+        '<span class="pg" style="width:70px;height:6px;border-radius:99px;background:#EFEADF;overflow:hidden"><i style="display:block;height:100%;width:' + Math.round(counts[k] / max * 100) + '%;background:#C9A23F"></i></span></div>').join(''));
+  }
+
+  /* ---------- بانل المدير ---------- */
+  function openManager() {
+    const rows = HQ.DEPTS.map(d => {
+      const st = deptStats(d);
+      return '<div class="row"><span class="dot" style="background:' + d.color + '"></span>' +
+        '<span class="tx"><b>' + u.esc(d.name) + '</b><small>' + u.esc(d.manager) + ' · ' + u.ar(st.done) + ' من ' + u.ar(st.total) + (st.blocked ? ' · ' + u.ar(st.blocked) + ' متعطل' : '') + '</small></span></div>';
+    }).join('');
+    sheet('محمد فايز — المدير',
+      '<div class="row"><span class="tx"><b>بيلف على الأقسام ويسأل كل مدير</b><small>اضغط «اسأل المدراء» وكل مدير هيقول موقفه في المشهد</small></span></div>' +
+      rows + '<button class="btn gold wide" style="margin-top:10px" id="askMgrs">اسأل المدراء</button>',
+      body => {
+        const b = body.querySelector('#askMgrs');
+        if (b) b.addEventListener('click', () => {
+          HQ.DEPTS.forEach((d, i) => {
+            const mgr = HQ.agents.find(a => a.id === 'm-' + d.id);
+            const st = deptStats(d);
+            if (mgr) setTimeout(() => HQ.say(mgr, d.name + ': ' + st.done + ' من ' + st.total, 6000), i * 700);
+          });
+          ui_toast('المدراء بيردّوا في المشهد');
+        });
+      });
+  }
+
   /* ---------- جولة المدير ---------- */
   function startTour() {
     if (UI.tour) { stopTour(); return; }
@@ -412,6 +451,9 @@
     document.getElementById('btnToday').addEventListener('click', openToday);
     document.getElementById('btnReports').addEventListener('click', openReports);
     document.getElementById('btnHR').addEventListener('click', openHR);
+    document.getElementById('btnPipeline').addEventListener('click', openPipeline);
+    document.getElementById('btnManager').addEventListener('click', openManager);
+    document.getElementById('btnRot').addEventListener('click', () => HQ.rotate());
     document.getElementById('btnAsk').addEventListener('click', () => {
       const d = HQ.DEPTS[0];
       askPrompt(d);
@@ -445,6 +487,7 @@
       const r = HQ.rooms.find(x => x.id === id);
       if (r) { HQ.focusRoom(id); openRoom(r); }
     }
+    if (location.hash === '#hq') HQ.fit();
     if (location.hash === '#lite') HQ.toggleLite(true);
     if (location.hash === '#meet') setTimeout(() => HQ.startMeeting(HQ.DEPTS[0].id), 800);
   }
