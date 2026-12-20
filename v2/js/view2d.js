@@ -15,6 +15,9 @@
   let running = false;
   let lastT = 0;
 
+  /* الأسماء المختصرة: نفس دالة core، بدون ما نفترض إن u موجود جوه الملف ده */
+  const aliasOf = e => (window.CD && CD.u && CD.u.alias) ? CD.u.alias(e) : String(e || '').split('@')[0];
+
   function rotXY(x, y) {
     switch (HQ.state.rot || 0) {
       case 1: return [y, GW - x];
@@ -175,7 +178,7 @@
       let label = r.name.length > 20 ? r.name.slice(0, 19) + '…' : r.name;
       if (r.type === 'flow') {
         const ag = HQ.agents.find(a => a.roomId === r.id && a.flow);
-        if (ag && ag.flow) label = u.alias(ag.flow.email) + ' · ' + (ag.flow.balance == null ? '—' : ag.flow.balance);
+        if (ag && ag.flow) label = aliasOf(ag.flow.email) + ' · ' + (ag.flow.balance == null ? '—' : ag.flow.balance);
       }
       ctx.font = '600 9px "Noto Kufi", sans-serif';
       const w = ctx.measureText(label).width + 10;

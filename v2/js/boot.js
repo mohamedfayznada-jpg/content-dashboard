@@ -11,20 +11,38 @@
   async function start() {
     CD.ui.shell();
     skeleton();
-    /* رسم فوري من الملفات المحلية، وبعدين الشبكة */
-    await CD.loadMatrix();
-    CD.ui.paintNav(CD.router.parse());
-    await CD.router.render(CD.router.parse());
+    /* التنقل بيتوصل قبل أي شبكة — لو طلب علّق، الصفحة تفضل قابلة للتنقل */
+    window.addEventListener('hashchange', () => { try { CD.router.render(CD.router.parse()); } catch (e) { } });
+
+    try { await CD.loadMatrix(); } catch (e) { }
+    try { CD.ui.paintNav(CD.router.parse()); } catch (e) { }
+    try { await CD.router.render(CD.router.parse()); } catch (e) { }
+
+    /* حارس: لو الصفحة فضلت سكيليتون بعد ١٢ ثانية، بنقول للمستخدم بدل «بيحمّل» الأبدية */
+    const watchdog = setTimeout(() => {
+      const page = document.getElementById('page');
+      if (!page || page.querySelector('.card, .hero, .empty, .errwarn, .ptitle')) return;
+      page.innerHTML = '<div class="wrap"><div class="card"><div class="empty">التحميل واقف</div>' +
+        '<p class="hint">مفيش رد من السيرفر. جرّب تحديث الصفحة، أو دوس على أي قسم من القايمة.</p>' +
+        '<button class="btn gold wide" id="bootRetry" type="button">جرّب تاني</button></div></div>';
+      const b = document.getElementById('bootRetry');
+      if (b) b.addEventListener('click', () => location.reload());
+    }, 12000);
+
     try { await CD.loadAll({ force: true }); } catch (e) { }
-    await CD.router.render(CD.router.current);
+    clearTimeout(watchdog);
+    try { await CD.router.render(CD.router.current); } catch (e) { }
 
-    window.addEventListener('hashchange', () => CD.router.render(CD.router.parse()));
-
-    /* تحديث الحالات كل ٣٠ ثانية على صفحة المهام */
+    /* تحديث الحالات كل ٣٠ ثانية على صفحة المهام (وبنشوف لو اليوم اتغيّر) */
     setInterval(async () => {
       if (document.body.dataset.page !== 'tasks' || document.hidden) return;
       const y = window.scrollY;
-      try { await CD.loadCells(); await CD.router.render('tasks'); window.scrollTo(0, y); } catch (e) { }
+      try {
+        const newDay = CD.ensureDay();
+        await CD.loadCells(newDay);
+        await CD.router.render('tasks');
+        window.scrollTo(0, y);
+      } catch (e) { }
     }, 30000);
 
     /* أرصدة Flow كل ٣٠ دقيقة */
@@ -39,7 +57,7 @@
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
       if (Date.now() - S.bootAt < 5 * 60 * 1000) return;
-      try { await CD.loadCells(true); await CD.loadFlow(); await CD.router.render(); } catch (e) { }
+      try { CD.ensureDay(); await CD.loadCells(true); await CD.loadFlow(); await CD.router.render(); } catch (e) { }
     });
 
     /* service worker */

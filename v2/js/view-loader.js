@@ -28,9 +28,10 @@
     const list = views();
     const view = list[name];
     if (!view) return false;
-    if (active && active.dispose) { try { active.dispose(); } catch (e) { } }
+    if (active && active !== view && active.dispose) { try { active.dispose(); } catch (e) { } }
     const canvas = document.getElementById('cv');
     view.init(canvas);
+    active = view;   /* ← ده اللي كان ناقص: من غيره مفيش dispose ولا مرة والاتنين يشتغلوا مع بعض */
     proxy(view);
     return true;
   }

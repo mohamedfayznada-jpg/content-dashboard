@@ -124,6 +124,17 @@
     bootAt: Date.now()
   };
 
+  /* اليوم بيتحسب مرة واحدة وقت التحميل. لو الصفحة فضلت مفتوحة بعد نص الليل،
+     بنحدّثه ونرمي كاش اليوم القديم — عشان ما نكتبش على صف امبارح. */
+  function ensureDay() {
+    const d = u.dayStr();
+    if (d === S.day) return false;
+    S.day = d;
+    S.cells = {}; S.cellsReady = false; S.cellsErr = false; S.cellsAt = 0;
+    S.content = []; S.contentErr = false; S.prevContent = null;
+    return true;
+  }
+
   const SOURCES = ['matrix', 'content', 'cells', 'flow', 'views', 'deliveries'];
 
   /* ---------- التحميل ---------- */
@@ -139,6 +150,7 @@
 
   async function loadCells(force) {
     if (!force && S.cellsReady && Date.now() - S.cellsAt < CFG.cellsTtl) return;
+    ensureDay();
     S.sources.cells = 'wait';
     try {
       const rows = await u.withTimeout(sb('task_cells?select=task_id,status,scheduled_at,scheduled_label,blocker,url,done_at,updated_at&day=eq.' + S.day), 8000, 'cells');
@@ -156,6 +168,7 @@
   }
 
   async function loadContent() {
+    ensureDay();
     S.sources.content = 'wait';
     try {
       const rc = await u.withTimeout(sb('app_settings?select=key,value&key=eq.' + encodeURIComponent('content:' + S.day)), 8000, 'content');
@@ -244,6 +257,7 @@
 
   /* ---------- الكتابة ---------- */
   async function saveCell(taskId, patch) {
+    ensureDay();
     const now = new Date().toISOString();
     const row = Object.assign({
       id: taskId + '@' + S.day,
@@ -298,7 +312,14 @@
 
   /* مصدر واحد للأرقام: بنود محتوى النهاردة، وإلا خانات المهام */
   function dayStats() {
-    const items = S.content || [];
+    const raw = S.content || [];
+    /* بنود المحتوى بتيجي من app_settings بحالتها وقت الكتابة. لو المستخدم عدّل الحالة
+       من اللوحة، الحقيقة بقت في task_cells — فبنقراها من هناك عشان الحفظ يبان في كل الصفحات. */
+    const items = raw.map(x => {
+      const t = taskForItem(x);
+      const c = t ? cellOf(t) : null;
+      return c && c.status ? Object.assign({}, x, { status: c.status }) : x;
+    });
     if (items.length) {
       const canceled = items.filter(x => x.status === 'canceled').length;
       const activeN = Math.max(0, items.length - canceled);
@@ -321,9 +342,17 @@
   function taskForItem(item) {
     const all = allTasks();
     const plat = String(item.platform || '');
-    return all.find(t => t.title === item.title) ||
-      all.find(t => String(t.title).trim() === String(item.title).trim() && plat.indexOf(String(t.account.name)) >= 0) ||
-      all.find(t => plat.indexOf(String(t.account.name)) >= 0 && String(item.title || '').indexOf(String(t.title)) >= 0) || null;
+    const title = String(item.title || '').trim();
+    const sameAcc = t => { const n = String((t.account && t.account.name) || ''); return !!n && plat.indexOf(n) >= 0; };
+    /* ١) نفس العنوان على نفس الحساب */
+    let hit = all.find(t => String(t.title).trim() === title && sameAcc(t));
+    if (hit) return hit;
+    /* ٢) نفس الحساب والعنوان جوه بعض (بند أطول/أقصر) */
+    hit = all.find(t => sameAcc(t) && title && (title.indexOf(String(t.title)) >= 0 || String(t.title).indexOf(title) >= 0));
+    if (hit) return hit;
+    /* ٣) عنوان مطابق ومفيش غيره خالص — عشان بند ما يفتحش مهمة حساب تاني */
+    const same = all.filter(t => String(t.title).trim() === title);
+    return same.length === 1 ? same[0] : null;
   }
 
   function statusMeta(k) {
@@ -382,5 +411,5 @@
     }
   };
 
-  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadDeliveries, loadAll, saveCell, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, statusMeta, ROUTES, router, views: {} };
+  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadDeliveries, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, statusMeta, ROUTES, router, views: {} };
 })(window);
