@@ -581,20 +581,22 @@
   "time": "١:٣٠م",
   "title": "بوست Datum — TPM",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "note": "EP22 نزل ١:٣٠م — post 122111850345572024"
  },
  {
   "date": "2026-12-21",
   "time": "١:٣٠م",
   "title": "TPM EP22 — تيك توك",
   "platform": "تيك توك · pixelbrain12",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "tt-pixelbrain12"
-  ]
+  ],
+  "url": "https://www.tiktok.com/@pixelbrain12/video/7721508605526248725"
  },
  {
   "date": "2026-12-21",
@@ -664,5 +666,17 @@
    "yt-athar"
   ],
   "reason": "موقوف على قرار محمد ينشرها ولا لأ"
+ },
+ {
+  "date": "2026-12-21",
+  "time": "١:٣٠م",
+  "title": "نزل برّه الخطة — TPM EP22 | Datum يوتيوب",
+  "platform": "يوتيوب · Datum الهندسية",
+  "status": "done",
+  "accounts": [
+   "yt-datum"
+  ],
+  "url": "https://youtube.com/shorts/VVBi9mah81A",
+  "note": "نزل ١:٣٠م"
  }
 ]
