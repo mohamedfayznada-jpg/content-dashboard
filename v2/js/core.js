@@ -343,7 +343,9 @@
     const items = raw.map(x => {
       const t = taskForItem(x);
       const c = t ? cellOf(t) : null;
-      return c && c.status ? Object.assign({}, x, { status: c.status }) : x;
+      /* خلية 'pending' معناها «محدش لمس المهمة» — مش معناها إن البند رجع لسه.
+         بنسيب حالة البند زي ما هي لحد ما حد يغيّر الخلية فعلاً (تم/مجدول/واقف). */
+      return c && c.status && c.status !== 'pending' ? Object.assign({}, x, { status: c.status }) : x;
     });
     if (items.length) {
       const canceled = items.filter(x => x.status === 'canceled').length;

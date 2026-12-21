@@ -156,6 +156,7 @@
   .Dren{color:#A9BAC2}
   .Dren.soon{color:#E9B24C}
   .Drmiss{color:#E2603F}
+  .Dno{font-size:9.5px;color:#7B8C94;border:1px dashed #2A353B;border-radius:2px;padding:5px 9px;white-space:nowrap}
   .Dunit{background:#101619;border:1px solid #202B31;border-radius:2px;padding:10px;margin-bottom:10px}
   .Dunit header{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
   .Dep{font-family:'IBM Plex Mono';font-weight:600;font-size:10px;color:#0C1013;background:#E9B24C;padding:2px 6px;border-radius:2px}
@@ -294,7 +295,7 @@
     const sub = [it.time ? t12(it.time) : '', it.platform, it.reason].filter(Boolean).join(' · ');
     return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
       '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small></div>' +
-      '<div class="Dbtns">' + (opts.quick !== false ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '') +
+      '<div class="Dbtns">' + (opts.quick !== false ? (a.quick ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '<span class="Dno" title="مفيش مهمة مربوطة بالبند ده">مش مربوط</span>') : '') +
       '<button type="button"' + a.open + '>' + (opts.openLabel || 'فتح') + '</button></div></div>';
   }
 
