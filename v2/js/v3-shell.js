@@ -495,8 +495,9 @@
             const box = page.querySelector('#cap-' + cssEsc(e.id));
             const btn = page.querySelector('[data-copy="' + cssEsc(e.id) + '"]');
             if (!t || !t.trim()) { if (box) box.textContent = 'مش متاح'; return; }
-            caps[e.id] = t;
-            if (box) box.textContent = t;
+            const tcl = String(t).replace(/<\/?bdi[^>]*>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/?[a-z][^>]*>/gi, '');
+            caps[e.id] = tcl;
+            if (box) box.textContent = tcl;
             if (btn) btn.disabled = false;
           }).catch(() => { const box = page.querySelector('#cap-' + cssEsc(e.id)); if (box) box.textContent = 'مش متاح'; });
       }
