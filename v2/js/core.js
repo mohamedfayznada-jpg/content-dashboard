@@ -92,12 +92,28 @@
   async function sb(path, opt) {
     opt = opt || {};
     const headers = Object.assign({ apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, Accept: 'application/json' }, opt.headers || {});
-    const res = await fetch(CFG.sb + '/rest/v1/' + path, {
-      method: opt.method || 'GET',
-      headers: headers,
-      body: opt.body,
-      cache: 'no-store'
-    });
+    /* مهلة حقيقية: من غيرها أي تعليق في الشبكة بيسيب الصفحة «بيحمّل…» للأبد.
+       بنقطع الطلب نفسه (AbortController) مش بس بنستنى بسباق وعود. */
+    const ms = Number(opt.timeout || 15000);
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) { } }, ms) : 0;
+    let res;
+    try {
+      res = await fetch(CFG.sb + '/rest/v1/' + path, {
+        method: opt.method || 'GET',
+        headers: headers,
+        body: opt.body,
+        cache: 'no-store',
+        signal: ctl ? ctl.signal : undefined
+      });
+    } catch (e) {
+      if (e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))) {
+        throw new Error('timeout ' + ms + 'ms · ' + path.split('?')[0]);
+      }
+      throw e;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     if (!res.ok) throw new Error('supabase ' + res.status + ' · ' + path.split('?')[0]);
     if (res.status === 204) return null;
     const txt = await res.text();
@@ -243,16 +259,25 @@
 
   async function loadAll(opts) {
     opts = opts || {};
+    /* المصادر الأساسية الأول (المصفوفة + بنود اليوم + الخلايا) وبعدها نرسم،
+       والأرصدة والمشاهدات بيكمّلوا في الخلفية — مش لازم يعطّلوا أول رسم.
+       وكل مصدر بيفشل لوحده (allSettled) فمصدر واحد واقع ما يوقفش الباقي. */
+    const fast = [
+      loadMatrix().catch(() => { }),
+      loadContent().catch(() => { }),
+      loadCells(opts.force).catch(() => { })
+    ];
+    const first = Promise.all(fast);
+    if (typeof opts.onFast === 'function') first.then(() => { try { opts.onFast(); } catch (e) { } });
+    await first;
     await Promise.all([
-      loadMatrix(),
-      loadContent(),
-      loadCells(opts.force),
-      loadFlow(),
-      loadViews(opts.force),
-      loadDeliveries()
+      loadFlow().catch(() => { }),
+      loadViews(opts.force).catch(() => { }),
+      loadDeliveries().catch(() => { })
     ]);
     try { S.metrics = await file('metrics.json'); } catch (e) { }
     try { const c = await file('comments.json'); S.comments = (c && c.items) || []; } catch (e) { }
+    if (typeof opts.onDone === 'function') { try { opts.onDone(); } catch (e) { } }
   }
 
   /* ---------- الكتابة ---------- */
@@ -341,18 +366,27 @@
   /* مطابقة بند محتوى مع مهمة في المصفوفة — عشان نسمح بالتعديل */
   function taskForItem(item) {
     const all = allTasks();
-    const plat = String(item.platform || '');
     const title = String(item.title || '').trim();
-    const sameAcc = t => { const n = String((t.account && t.account.name) || ''); return !!n && plat.indexOf(n) >= 0; };
-    /* ١) نفس العنوان على نفس الحساب */
-    let hit = all.find(t => String(t.title).trim() === title && sameAcc(t));
-    if (hit) return hit;
-    /* ٢) نفس الحساب والعنوان جوه بعض (بند أطول/أقصر) */
-    hit = all.find(t => sameAcc(t) && title && (title.indexOf(String(t.title)) >= 0 || String(t.title).indexOf(title) >= 0));
-    if (hit) return hit;
-    /* ٣) عنوان مطابق ومفيش غيره خالص — عشان بند ما يفتحش مهمة حساب تاني */
-    const same = all.filter(t => String(t.title).trim() === title);
-    return same.length === 1 ? same[0] : null;
+    /* ١) لو البند شايل id المهمة، المطابقة بيه وبس — أدق حاجة ومفيش لبس */
+    const id = item.task_id || item.taskId || item.task || null;
+    if (id) { const byId = all.find(t => String(t.id) === String(id)); if (byId) return byId; }
+    if (!title) return null;
+    /* ٢) عنوان مطابق بالظبط + نفس الحساب بالظبط (اسم أو id) — مفيش مطابقة جزئية
+       عشان بند محتوى ما يعدّلش مهمة حساب تاني */
+    const plat = String(item.platform || '');
+    const accId = item.account_id || item.accountId || null;
+    const sameAcc = t => {
+      const a = t.account || {};
+      if (accId && String(a.id) === String(accId)) return true;
+      const n = String(a.name || '');
+      return !!n && plat === n;
+    };
+    const exact = all.filter(t => String(t.title).trim() === title);
+    const onAcc = exact.filter(sameAcc);
+    if (onAcc.length === 1) return onAcc[0];
+    if (onAcc.length > 1) return null;
+    /* ٣) عنوان مطابق ومفيش غيره خالص على كل الحسابات */
+    return exact.length === 1 ? exact[0] : null;
   }
 
   function statusMeta(k) {

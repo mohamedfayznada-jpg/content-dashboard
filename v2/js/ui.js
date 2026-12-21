@@ -77,6 +77,13 @@
   };
 
   ui.hero = function (o) {
+    /* لسه بنجيب حالة المهام: ما نعرضش «٠٪ · ٠ من ٤١» — رقم غلط بيقرا كأن مفيش شغل */
+    if (o.loading) {
+      return '<section class="hero"><div class="top"><span>' + u.esc(o.label || 'شغل النهاردة') + '</span><b>بيحسب…</b></div>' +
+        '<div class="big"><b>—</b><span>بنقرا حالة المهام دلوقتي</span></div>' +
+        '<div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>' +
+        '<div class="errwarn">الأرقام بتظهر أول ما حالة المهام توصل.</div></section>';
+    }
     /* الرقم الكبير والنسبة والعدّادات كلهم من نفس المصدر: done ÷ total المعروضين */
     const total = Number(o.total || 0);
     const done = Number(o.done || 0);
@@ -143,9 +150,28 @@
       '<div class="sh"><b>' + u.esc(o.title || '') + '</b><button type="button" data-close aria-label="إغلاق">×</button></div>' +
       '<div id="sheetBody">' + (o.body || '') + '</div></div>';
     document.body.appendChild(host);
-    requestAnimationFrame(() => host.classList.add('on'));
+    /* نرجّع الفوكس لمكانه بعد الإغلاق */
+    ui._lastFocus = document.activeElement;
+    requestAnimationFrame(() => {
+      host.classList.add('on');
+      const first = host.querySelector('.sheet button, .sheet [href], .sheet input, .sheet select, .sheet textarea');
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) { } }
+    });
     host.addEventListener('click', e => { if (e.target.closest('[data-close]')) ui.closeSheet(); });
-    if (!ui._esc) ui._esc = e => { if (e.key === 'Escape') ui.closeSheet(); };
+    if (!ui._esc) {
+      ui._esc = e => {
+        if (e.key === 'Escape') { ui.closeSheet(); return; }
+        /* حبس الفوكس جوّه الشيت: Tab ما يخرجش للصفحة اللي تحته */
+        if (e.key !== 'Tab') return;
+        const h2 = document.getElementById('sheetHost');
+        if (!h2) return;
+        const f = h2.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      };
+    }
     document.removeEventListener('keydown', ui._esc);
     document.addEventListener('keydown', ui._esc);
     if (o.onMount) o.onMount(document.getElementById('sheetBody'), () => ui.closeSheet());
@@ -158,6 +184,9 @@
     h.classList.remove('on');
     if (ui._esc) document.removeEventListener('keydown', ui._esc);
     setTimeout(() => h.remove(), 240);
+    const back = ui._lastFocus;
+    ui._lastFocus = null;
+    if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) { } }
   };
 
   ui.toast = function (msg, ms) {

@@ -29,7 +29,8 @@
       if (b) b.addEventListener('click', () => location.reload());
     }, 12000);
 
-    try { await CD.loadAll({ force: true }); } catch (e) { }
+    /* أول رسم بمجرد ما المصفوفة والخلايا والبنود توصل — الأرصدة والمشاهدات بيكمّلوا بعدها */
+    try { await CD.loadAll({ force: true, onFast: () => { try { CD.router.render(CD.router.current); } catch (e) { } } }); } catch (e) { }
     clearTimeout(watchdog);
     try { await CD.router.render(CD.router.current); } catch (e) { }
 
@@ -39,6 +40,8 @@
       const y = window.scrollY;
       try {
         const newDay = CD.ensureDay();
+        /* بعد نص الليل: اليوم بيتغيّر، فلازم نعيد البنود والمصفوفة كمان مش الخلايا بس */
+        if (newDay) { await CD.loadContent(); await CD.loadMatrix(); }
         await CD.loadCells(newDay);
         await CD.router.render('tasks');
         window.scrollTo(0, y);
@@ -57,7 +60,11 @@
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
       if (Date.now() - S.bootAt < 5 * 60 * 1000) return;
-      try { CD.ensureDay(); await CD.loadCells(true); await CD.loadFlow(); await CD.router.render(); } catch (e) { }
+      try {
+        const newDay = CD.ensureDay();
+        if (newDay) { await CD.loadContent(); await CD.loadMatrix(); }
+        await CD.loadCells(true); await CD.loadFlow(); await CD.router.render();
+      } catch (e) { }
     });
 
     /* service worker */

@@ -420,7 +420,8 @@
     HQ.grid = buildGrid(HQ.rooms);
     HQ.desks = [];
     HQ.agents = buildTeam(HQ.rooms);
-    setInterval(tickSchedules, 1000);
+    /* مؤقت واحد بس: init بيتنادى أكتر من مرة (تبديل نسخة/إعادة بناء) وكان بيضيف مؤقت كل مرة */
+    if (!HQ._tick) HQ._tick = setInterval(tickSchedules, 1000);
     if (window.HQ_mountView) window.HQ_mountView();
   };
 

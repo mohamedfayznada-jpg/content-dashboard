@@ -136,7 +136,8 @@ function build() {
   } catch (e) {
     throw new Error('webgl-unavailable: ' + ((e && e.message) || e));
   }
-  cv.addEventListener('webglcontextlost', ev => { ev.preventDefault(); G.ready = false; }, false);
+  G._onLost = ev => { ev.preventDefault(); G.ready = false; };
+  cv.addEventListener('webglcontextlost', G._onLost, false);
   G.renderer = st.renderer; G.scene = st.scene; G.camera = st.camera;
   /* إضاءة أدفأ وأقل تعريض من الاستوديو الافتراضي عشان الدفء بتاع العينة */
   G.renderer.toneMappingExposure = 1.02;
@@ -255,7 +256,7 @@ function bindInput() {
   cv.style.touchAction = 'none';
   cv.style.cursor = 'grab';
 
-  cv.addEventListener('pointerdown', e => {
+  G._onDown = e => {
     cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
     G.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (G.pointers.size === 2) {
@@ -266,9 +267,10 @@ function bindInput() {
       G.drag = { x: e.clientX, y: e.clientY, moved: 0 };
       cv.style.cursor = 'grabbing';
     }
-  });
+  };
+  cv.addEventListener('pointerdown', G._onDown);
 
-  cv.addEventListener('pointermove', e => {
+  G._onMove = e => {
     if (G.pointers.has(e.pointerId)) G.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (G.pointers.size === 2 && G.pinch) {
       const [a, b] = [...G.pointers.values()];
@@ -286,24 +288,27 @@ function bindInput() {
     G.cam.pitch = clamp(G.cam.pitch + dy * 0.004, 0.35, 1.42);
     G.userYaw = true;
     applyCamera();
-  });
+  };
+  cv.addEventListener('pointermove', G._onMove);
 
-  const up = e => {
+  G._onUp = e => {
     G.pointers.delete(e.pointerId);
     if (G.pointers.size < 2) G.pinch = null;
     if (G.drag && G.drag.moved < 6) pick(e.clientX, e.clientY);
     G.drag = null;
     if (!G.pointers.size) cv.style.cursor = 'grab';
   };
-  cv.addEventListener('pointerup', up);
-  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerup', G._onUp);
+  cv.addEventListener('pointercancel', G._onUp);
 
-  cv.addEventListener('wheel', e => {
+  G._onWheel = e => {
     e.preventDefault();
     zoomAt(e.clientX, e.clientY, e.deltaY > 0 ? 1.12 : 0.89);
-  }, { passive: false });
+  };
+  cv.addEventListener('wheel', G._onWheel, { passive: false });
 
-  window.addEventListener('resize', () => { resize(); });
+  G._onResize = () => { resize(); };
+  window.addEventListener('resize', G._onResize);
 }
 
 /* نسبة البكسل الفعلية للشاشة.
@@ -325,16 +330,22 @@ function effectiveDpr() {
 
 function resize() {
   if (!G.renderer || !G.cv) return;
-  /* مقاس الحاوية الفعلي (مش innerWidth)، والكانفاس مالوش أي transform في الـCSS */
+  /* مقاس الحاوية الفعلي (مش innerWidth)، والكانفاس مالوش أي transform في الـCSS.
+     setSize مش رخيص، فبنعيده بس لما المقاس أو النسبة يتغيّروا فعلًا —
+     الدالة دي بتتنادى كل فريم. */
   const w = G.cv.clientWidth || 1, h = G.cv.clientHeight || 1;
   let wantDpr = effectiveDpr();
   const cap = Math.sqrt(4.6e6 / Math.max(1, w * h));   /* سقف ~٤.٦ ميجابكسل في البفر */
   if (wantDpr > cap) wantDpr = Math.max(1, Math.round(cap * 100) / 100);
-  if (G.dpr !== wantDpr) { G.dpr = wantDpr; G.renderer.setPixelRatio(wantDpr); }
-  G.renderer.setSize(w, h, false);
-  G.camera.aspect = w / h;
-  G.camera.updateProjectionMatrix();
-  applyCamera();
+  const same = (G.dpr === wantDpr && G.w === w && G.h === h);
+  if (!same) {
+    G.dpr = wantDpr; G.w = w; G.h = h;
+    G.renderer.setPixelRatio(wantDpr);
+    G.renderer.setSize(w, h, false);
+    G.camera.aspect = w / h;
+    G.camera.updateProjectionMatrix();
+    applyCamera();
+  }
 }
 
 function frame(now) {
@@ -359,9 +370,36 @@ const api = {
     G.ready = false;
     if (G.raf) cancelAnimationFrame(G.raf);
     G.raf = 0;
+    /* المستمعين: كانت بتفضل مربوطة بالـwindow/الكانفاس بعد التبديل */
+    try {
+      if (G._onResize) window.removeEventListener('resize', G._onResize);
+      if (G._onLost && G.cv) G.cv.removeEventListener('webglcontextlost', G._onLost);
+      if (G._onWheel && G.cv) G.cv.removeEventListener('wheel', G._onWheel);
+      if (G._onDown && G.cv) {
+        G.cv.removeEventListener('pointerdown', G._onDown);
+        window.removeEventListener('pointermove', G._onMove);
+        window.removeEventListener('pointerup', G._onUp);
+        window.removeEventListener('pointercancel', G._onUp);
+      }
+    } catch (e) { }
+    /* موارد الـGPU: هندسات ومواد وتكستشرات — من غيرها كل init بيسرّب ذاكرة */
+    try {
+      if (G.scene) {
+        G.scene.traverse(o => {
+          if (o.geometry && o.geometry.dispose) { try { o.geometry.dispose(); } catch (e) { } }
+          const mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+          mats.forEach(m => {
+            Object.keys(m).forEach(k => { const v = m[k]; if (v && v.isTexture && v.dispose) { try { v.dispose(); } catch (e) { } } });
+            if (m.dispose) { try { m.dispose(); } catch (e) { } }
+          });
+        });
+        G.scene.clear && G.scene.clear();
+      }
+      if (G.renderer) { G.renderer.dispose(); if (G.renderer.forceContextLoss) G.renderer.forceContextLoss(); }
+    } catch (e) { }
     if (G.labelLayer && G.labelLayer.parentNode) G.labelLayer.parentNode.removeChild(G.labelLayer);
-    if (G.renderer) { try { G.renderer.dispose(); } catch (e) { } }
-    G.labels = []; G.pickers = []; G.rooms = [];
+    G.labels = []; G.pickers = []; G.rooms = []; G.scene = null; G.renderer = null;
+    G.dpr = 0; G.w = 0; G.h = 0;
   },
   rebuild() { fitView(false); },
   zoomIn: () => zoomAt(G.cv.clientWidth / 2 + G.cv.getBoundingClientRect().left, G.cv.clientHeight / 2 + G.cv.getBoundingClientRect().top, 0.82),

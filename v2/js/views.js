@@ -82,6 +82,7 @@
 
     page.innerHTML = '<div class="wrap">' +
       ui.hero({
+        loading: !S.cellsReady && !S.cellsErr,
         pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'بند' : 'خانة',
         prev: S.prevContent || (S.matrix && S.matrix.prev) || null,
         counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
@@ -265,7 +266,7 @@
 
     page.innerHTML = '<div class="wrap">' +
       '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب · ' + u.ar(sum) + ' بند النهاردة</span></div>' +
-      ui.hero({ label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة', counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending } }) +
+      ui.hero({ loading: !S.cellsReady && !S.cellsErr, label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة', counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending } }) +
       srcWarn() +
       cards.join('') + '</div>';
   };
@@ -331,7 +332,9 @@
       '</div>';
 
     /* التحقق من الفيديو والكابشن */
-    const caps = {};
+    /* الكابشنات بتتحفظ على عنصر الصفحة نفسه: المستمع بيتضاف مرة واحدة بس،
+       فلو خلّيناه في متغير محلي كل زيارة كانت هتقرا نسخة قديمة/فاضية */
+    const caps = page._caps = {};
     const cssEsc = s2 => (window.CSS && CSS.escape) ? CSS.escape(String(s2)) : String(s2).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
     eps.forEach(e => {
       const vid = page.querySelector('#vid-' + cssEsc(e.id));
@@ -360,15 +363,18 @@
           }).catch(() => { const box = page.querySelector('#cap-' + e.id); if (box) box.textContent = 'مش متاح'; });
       }
     });
-    page.addEventListener('click', async ev => {
+    if (!page._copyBound) {
+      page._copyBound = true;
+      page.addEventListener('click', async ev => {
       const b = ev.target.closest('[data-copy]'); if (!b) return;
-      const t = caps[b.getAttribute('data-copy')] || '';
+      const t = (page._caps || {})[b.getAttribute('data-copy')] || '';
       if (!t) return;
       const ok = await u.copy(t);
       const old = b.textContent;
       b.textContent = ok ? 'اتنسخ ✓' : 'مش قادر';
       setTimeout(() => { b.textContent = old; }, 1600);
-    });
+      });
+    }
   };
 
   /* ======================= الإنتاج (صفحة مستقلة بنفس الوحدة الأصلية) ======================= */
@@ -431,14 +437,17 @@
           const url = body.querySelector('#stUrl').value.trim();
           const block = body.querySelector('#stBlock').value.trim();
           const now = new Date().toISOString();
+          /* ما نكتبش null على حقول الداتا وهي لسه ما اتحمّلتش — بنكتب بس اللي المستخدم
+             عبّاه، وبنمسح حقل لما الخلايا تكون متحمّلة وهو سابه فاضي بنفسه.
+             و done_at بيتكتب وقت النشر لما الحالة «تمت» وما يتمسحش أبدًا. */
+          const ready = !!S.cellsReady;
+          const patch = { status: st };
+          if (ready || time) patch.scheduled_label = time || null;
+          if (ready || url) patch.url = url || null;
+          if (ready || block) patch.blocker = block || null;
+          if (st === 'done') patch.done_at = now;
           try {
-            await CD.saveCell(t.id, {
-              status: st,
-              scheduled_label: time || null,
-              url: url || null,
-              blocker: block || null,
-              done_at: st === 'done' ? now : null
-            });
+            await CD.saveCell(t.id, patch);
             ui.toast('الحالة اتحفظت');
             close();
             CD.router.render();

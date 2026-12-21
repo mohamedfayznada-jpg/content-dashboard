@@ -76,7 +76,11 @@
       if (meet) badge.textContent = 'اجتماع: ' + meet.dept;
     }
     const sub = document.getElementById('hsub');
-    if (sub) sub.textContent = 'شركة محمد فايز للمحتوى · ' + u.ar(HQ.DEPTS.length) + ' أقسام · ' + u.ar(HQ.agents.length) + ' موظف ومستشار' + (up ? ' · آخر تحديث ' + u.hm(up) : '');
+    if (sub) {
+      const nAg = (HQ.agents || []).length;
+      sub.textContent = 'شركة محمد فايز للمحتوى · ' + u.ar((HQ.DEPTS || []).length) + ' أقسام' +
+        (nAg ? ' · ' + u.ar(nAg) + ' موظف ومستشار' : ' · بنجيب عدد الفريق…') + (up ? ' · آخر تحديث ' + u.hm(up) : '');
+    }
   }
 
   /* سطر كارت الأرصدة: الرقم الكبير «آخر رصيد معروف» لكل الحسابات،
@@ -108,7 +112,8 @@
       .concat(HQ.DEPTS.map(d => ({ id: 'dep-' + d.id, label: d.name })))
       .concat([{ id: 'meet', label: 'الاجتماعات' }, { id: 'flowbal', label: 'أرصدة Flow' }, { id: 'hr', label: 'HR' }, { id: 'blocked', label: 'المتعطلات' }, { id: 'reports', label: 'التقارير' }]);
     el.innerHTML = items.map((x, i) => '<button type="button" data-room="' + x.id + '"' + (i === 0 ? ' class="on"' : '') + '>' + u.esc(x.label) + '</button>').join('');
-    el.addEventListener('click', e => {
+    /* onclick مش addEventListener: الدالة دي بتتنادى أكتر من مرة فالمستمعين كانوا بيتراكموا */
+    el.onclick = e => {
       const b = e.target.closest('[data-room]'); if (!b) return;
       el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
       const id = b.getAttribute('data-room');
@@ -116,7 +121,7 @@
       HQ.focusRoom(id);
       const room = HQ.rooms.find(r => r.id === id);
       if (room) openRoom(room);
-    });
+    };
   }
 
   /* ---------- البانلات ---------- */
@@ -439,7 +444,7 @@
         '<span class="tx"><b>' + u.esc(name) + '</b><small>' + u.esc(s.label) + '</small></span></div>';
     }).join('');
     el.innerHTML = rows + units;
-    el.addEventListener('click', e => {
+    el.onclick = e => {
       const d = e.target.closest('[data-dep]');
       if (d) { const dep = HQ.DEPTS.find(x => x.id === d.getAttribute('data-dep')); if (dep) { HQ.focusRoom('dep-' + dep.id); openDept(dep); } return; }
       const un = e.target.closest('[data-unit]');
@@ -447,7 +452,7 @@
         const id = un.getAttribute('data-unit');
         if (id === 'flow') openFlow(); else if (id === 'hr') openHR(); else openTikTok();
       }
-    });
+    };
   }
 
   /* ---------- توست ---------- */
@@ -489,8 +494,9 @@
     await CD.loadMatrix();
     await CD.loadAll({ force: true });
     await loadExtra();
-    renderKpis();
     HQ.init(document.getElementById('cv'));
+    /* بعد HQ.init بس: قبله مفيش غرف ولا وكلاء، فالهيدر كان بيكتب «٠ موظف ومستشار» */
+    renderKpis();
     HQ.onPick = hit => {
       if (hit.kind === 'agent') openAgent(hit.ref);
       else if (hit.kind === 'room') openRoom(hit.ref);
