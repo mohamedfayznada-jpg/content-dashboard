@@ -109,7 +109,7 @@
 
 <div class="warn" id="warn" hidden>مش قادر أقرا داتا الشركة دلوقتي — الأرقام اللي تحت مش محدّثة.</div>
 <div class="kpis" id="kpis">
-  <div class="kpi"><b>—</b><span>مهام النهاردة</span></div>
+  <div class="kpi"><b>—</b><span>بنود النهاردة</span></div>
   <div class="kpi ok"><b>—</b><span>نسبة الإنجاز</span></div>
   <div class="kpi bad"><b>—</b><span>واقف</span></div>
   <div class="kpi wt"><b>—</b><span>مستني</span></div>
@@ -119,7 +119,7 @@
 <main class="wrap">
   <div class="lead">
     <h2>الأدوار</h2>
-    <small>كل دور = حساب. الأرقام من مهام النهاردة نفسها اللي في اللوحة — مفيش رقم مكتوب بالإيد.</small>
+    <small>كل دور = حساب. الأرقام من بنود النهاردة نفسها اللي في اللوحة — مفيش رقم مكتوب بالإيد.</small>
   </div>
   <div class="bld" id="bld" aria-label="أدوار الشركة"></div>
   <div class="foot" id="foot">بيتحمّل…</div>
@@ -202,7 +202,7 @@
         const s2 = itemState(it);
         return '<span class="chip"><i class="k ' + cls(s2) + '"></i>' + esc(String(it.title || '').slice(0, 30)) + '</span>';
       }).join('') + '</span>' : '';
-      const sub = bad && !tot ? 'مش معروف — الداتا مش راجعة' : tot ? (stoppedN ? num(stoppedN) + ' واقف · ' + num(doneN) + ' تم من ' + num(tot) : num(doneN) + ' تم من ' + num(tot)) : 'مفيش مهام مسجّلة';
+      const sub = bad && !tot ? 'مش معروف — الداتا مش راجعة' : tot ? (stoppedN ? num(stoppedN) + ' واقف · ' + num(doneN) + ' تم من ' + num(tot) : num(doneN) + ' تم من ' + num(tot)) : 'مفيش بنود النهاردة';
       return '<button class="flr' + (stoppedN ? ' hot' : '') + '" type="button" data-acc="' + esc(a.id) + '" aria-expanded="false">' +
         '<span class="fno">' + num(String(i + 1).padStart(2, '0')) + '</span>' +
         '<span class="fmain"><span class="fname">' + esc(a.name || a.id) + '</span>' +
