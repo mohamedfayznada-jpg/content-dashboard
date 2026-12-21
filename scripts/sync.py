@@ -302,6 +302,16 @@ def write_content(matrix, views, feeds=None):
         plan = _json.load(open("content_plan.json", encoding="utf-8"))
     except Exception:
         plan = []
+    # فيديوهات متستثناة صريح (مجدولة/Private عند صاحبها) — ماتتطابقش ولا تظهر «تمت»
+    try:
+        holds = set((_json.load(open("plan_holds.json", encoding="utf-8")).get("ids") or []))
+    except Exception:
+        holds = set()
+
+    def _vid(u):
+        m = re.search(r"([A-Za-z0-9_-]{11})$", str(u or ""))
+        return m.group(1) if m else ""
+
     published = {}
     for it in (views.get("items") or {}).values():
         if it.get("url") and it.get("published"):
@@ -315,6 +325,8 @@ def write_content(matrix, views, feeds=None):
         _aid = _acc_obj.get("id")
         for _e in ((feeds or {}).get(_aid) or []):
             if not (_e.get("id") and _e.get("published")):
+                continue
+            if _e["id"] in holds:
                 continue
             try:
                 _pdt = datetime.fromisoformat(_e["published"].replace("Z", "+00:00"))
@@ -382,6 +394,8 @@ def write_content(matrix, views, feeds=None):
     _urls_in_items = {i.get("url") for i in items if i.get("url")}
     for pv in pub_today:
         if pv["url"] in used_urls or pv["url"] in _urls_in_items:
+            continue
+        if _vid(pv["url"]) in holds:
             continue
         _pfx = "نزل برّه الخطة — "
         _t = (pv["title"] or pv["url"])
