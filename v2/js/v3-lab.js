@@ -190,61 +190,82 @@
 
 
   const CSS_D = `
-  .D{background:#0C1013;color:#C7D3D9;overflow-x:hidden}
-  .D .Dbar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #1B2429;font-size:11px;color:#8DA0A8}
-  .D .Dbar b{font-family:'IBM Plex Mono';font-weight:600;color:#E9B24C;font-size:13px}
+  .D{background:#0C1013;color:#D3DEE4;overflow-x:hidden}
+  /* شريط ثابت: «واقف» والساعة وزرار التحديث دايمًا في الشاشة */
+  .D .Dbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;padding:11px 14px;background:rgba(12,16,19,.96);backdrop-filter:blur(6px);border-bottom:1px solid #202B31;font-size:11px;color:#9DB0B8}
   .D .Dlive{width:6px;height:6px;border-radius:50%;background:#35D0A5;box-shadow:0 0 7px #35D0A5;animation:pulse2 2.4s ease-in-out infinite}
-  @keyframes pulse2{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes pulse2{0%,100%{opacity:1}50%{opacity:.3}}
   .D .Dsp{flex:1}
-  .D .Dline{padding:12px 10px 6px;position:relative}
+  .D .Dchip{display:flex;align-items:center;gap:5px;border:1px solid #3A2024;background:#1A1012;color:#E2603F;font-size:10px;padding:3px 7px;border-radius:2px}
+  .D .Dchip b{font-family:'IBM Plex Mono';font-weight:600;font-size:12px}
+  .D .Dchip.pulse{animation:stopglow2 2.6s ease-in-out infinite}
+  @keyframes stopglow2{0%,100%{box-shadow:0 0 0 rgba(226,96,63,0)}50%{box-shadow:0 0 10px rgba(226,96,63,.35)}}
+  .D .Dclk{font-family:'IBM Plex Mono';font-weight:500;font-size:11.5px;color:#C7D3D9;letter-spacing:.02em}
+  .D .Dref{width:28px;height:28px;border:1px solid #26333A;background:#131B1F;color:#9DB0B8;border-radius:2px;font-size:13px;line-height:1;cursor:pointer;padding:0}
+  .D .Dref:active{background:#1B2429}
+  .D .Dref.spin{animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .D .Dline{padding:10px 10px 4px;position:relative}
   .D .Dstoprail{display:flex;align-items:center;gap:7px;background:#1A1012;border:1px solid #3A2024;color:#E2603F;font-size:10.5px;padding:7px 10px;border-radius:2px;margin:0 2px 10px}
   .D .Dstoprail i{font-style:normal;font-family:'IBM Plex Mono';font-weight:600}
   .D .Dstoprail.pulse{animation:stopglow 2.6s ease-in-out infinite}
-  @keyframes stopglow{0%,100%{box-shadow:inset 0 0 0 0 rgba(226,96,63,0)}50%{box-shadow:inset 0 0 22px rgba(226,96,63,.18)}}
-  .D .Dtrack{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative}
+  @keyframes stopglow{0%,100%{box-shadow:inset 0 0 0 0 rgba(226,96,63,0)}50%{box-shadow:inset 0 0 22px rgba(226,96,63,.2)}}
+
+  .D .Dtrack{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:relative}
   .D .Dst{position:relative;z-index:2;cursor:pointer}
-  .D .Dpost{font-size:10px;color:#7B8C94;text-align:center;padding-bottom:5px;letter-spacing:.04em}
-  .D .Dpost b{display:block;font-family:'IBM Plex Mono';font-weight:600;font-size:14px;color:#DCE7EC;margin-top:1px}
-  .D .Dst.on .Dpost b,.D .Dst.on .Dpost{color:#E9B24C}
-  .D .Dbin{height:118px;background:#101619;border:1px solid #1B2429;border-radius:2px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;position:relative;overflow:hidden}
-  .D .Dst.on .Dbin{border-color:#3A3018;background:#141A16}
-  .D .Dtok{width:18px;height:18px;border-radius:2px;background:linear-gradient(160deg,#2A3439,#1B2429);border:1px solid #2E3A40;animation:bob 3.4s ease-in-out infinite;padding:0;cursor:pointer}
+  .D .Dpost{font-size:10.5px;color:#A8BAC2;text-align:center;padding-bottom:6px;letter-spacing:.02em;font-weight:400}
+  .D .Dpost b{display:block;font-family:'IBM Plex Mono';font-weight:600;font-size:18px;color:#F0F6F9;margin-top:2px;line-height:1.1}
+  .D .Dst.on .Dpost{color:#E9B24C}
+  .D .Dst.on .Dpost b{color:#E9B24C}
+  .D .Dst.st .Dpost{color:#E2603F}
+  .D .Dst.st .Dpost b{color:#E2603F}
+  .D .Dbin{height:112px;background:#101619;border:1px solid #202B31;border-radius:2px;padding:3px;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start;position:relative;overflow:hidden}
+  .D .Dst.on .Dbin{border-color:#4A3B1A;background:#151B15;box-shadow:inset 0 0 0 1px rgba(233,178,76,.18)}
+  .D .Dst.st .Dbin{border-color:#E2603F;background:#170F10;animation:binpulse 2.4s ease-in-out infinite}
+  @keyframes binpulse{0%,100%{box-shadow:inset 0 0 0 rgba(226,96,63,0)}50%{box-shadow:inset 0 0 18px rgba(226,96,63,.25)}}
+  .D .Dst.st:before{content:'';position:absolute;top:0;right:0;left:0;height:2px;background:#E2603F;opacity:.9}
+  .D .Dtok{width:30px;height:30px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .D .Dtok i{width:18px;height:18px;border-radius:2px;display:block;background:linear-gradient(160deg,#334046,#1E282D);border:1px solid #3A474D;animation:bob 3.4s ease-in-out infinite}
+  .D .Dtok.q i{background:linear-gradient(160deg,#3A361F,#26220F);border-color:#7E6A2B}
+  .D .Dtok.st i{background:#431B15;border-color:#E2603F;animation:none}
+  .D .Dtok.ok i{background:linear-gradient(160deg,#1D3A31,#12261F);border-color:#35D0A5;animation:none}
+  .D .Dtok:active i{transform:scale(.88)}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-  .D .Dtok.q{background:linear-gradient(160deg,#33301C,#26220F);border-color:#6B5A24}
-  .D .Dtok.stop{background:#3A1A16;border-color:#E2603F;animation:none}
-  .D .Dtok.ok{background:linear-gradient(160deg,#1D3A31,#12261F);border-color:#35D0A5;animation:none}
-  .D .Dmore{width:100%;font-size:8.5px;color:#6B7C84;font-family:'IBM Plex Mono';padding-top:2px}
-  .D .Dbelt{height:6px;margin:6px 2px 0;border-radius:1px;background:#161E22;position:relative;overflow:hidden}
-  .D .Dbelt:before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,#2B373D 0 8px,transparent 8px 18px);animation:beltmove 1.1s linear infinite}
+  .D .Dmore{width:100%;font-size:9px;color:#7B8C94;font-family:'IBM Plex Mono';padding:2px 4px}
+
+  .D .Dbelt{height:8px;margin:7px 2px 0;border-radius:1px;background:#161E22;position:relative;overflow:visible}
+  .D .Dbelt:before{content:'';position:absolute;inset:0;border-radius:1px;overflow:hidden;background-image:repeating-linear-gradient(90deg,#2E3B41 0 8px,transparent 8px 18px);animation:beltmove 1.1s linear infinite}
   @keyframes beltmove{from{background-position-x:0}to{background-position-x:-36px}}
-  .D .Dneedle{position:absolute;top:0;bottom:0;width:2px;background:#E9B24C;box-shadow:0 0 8px rgba(233,178,76,.6);animation:needle 9s linear infinite;right:0}
-  @keyframes needle{0%{right:2%}100%{right:96%}}
+  .D .Dnow{position:absolute;top:-4px;bottom:-4px;width:2px;background:#E9B24C;box-shadow:0 0 8px rgba(233,178,76,.7)}
+  .D .Dnow:after{content:attr(data-t);position:absolute;top:-13px;right:50%;transform:translateX(50%);font-family:'IBM Plex Mono';font-weight:500;font-size:8.5px;color:#E9B24C;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.D *{animation:none!important}}
+
   .D .Dpanel{flex:1;padding:4px 12px 0;display:flex;flex-direction:column}
-  .D .Dph{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}
-  .D .Dph h4{margin:0;font-size:11.5px;color:#E9B24C;font-weight:400}
-  .D .Dph small{font-size:9.5px;color:#6B7C84}
+  .D .Dph{display:flex;align-items:baseline;gap:8px;margin:8px 0 6px}
+  .D .Dph h4{margin:0;font-size:12.5px;color:#E9B24C;font-weight:400}
+  .D .Dph small{font-size:10px;color:#7B8C94}
   .D .Drow{display:flex;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #171F23}
   .D .Drow .Dk{width:6px;height:6px;flex:0 0 auto;background:#4E7F92}
-  .D .Drow .Dk.stop{background:#E2603F}
+  .D .Drow .Dk.st{background:#E2603F}
   .D .Drow .Dk.ok{background:#35D0A5}
   .D .Drow .Dx{flex:1;min-width:0}
-  .D .Drow b{display:block;font-size:11.5px;font-weight:400;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .D .Drow small{display:block;font-size:9.5px;color:#6B7C84;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .D .Drow b{display:block;font-size:12px;font-weight:400;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .D .Drow small{display:block;font-size:9.5px;color:#7B8C94;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .D .Drow .Dbtns{display:flex;gap:5px}
-  .D .Drow .Dbtns button{font:inherit;font-size:10px;padding:5px 9px;border-radius:2px;cursor:pointer;border:1px solid #26333A;background:transparent;color:#A9BAC2}
+  .D .Drow .Dbtns button{font:inherit;font-size:10px;padding:6px 10px;border-radius:2px;cursor:pointer;border:1px solid #26333A;background:transparent;color:#A9BAC2}
   .D .Drow .Dbtns button.Dgo{background:#E9B24C;border-color:#E9B24C;color:#0C1013;font-weight:700}
-  .D .Dempty{font-size:11px;color:#6B7C84;padding:10px 0}
-  .D .Dhint{margin:14px 2px 10px;font-size:9.5px;color:#4F6068;letter-spacing:.02em}
-  .D .Dlegend{margin-top:auto;border-top:1px solid #171F23;padding:12px 2px 14px;display:flex;flex-wrap:wrap;gap:12px;font-size:9.5px;color:#6B7C84}
+  .D .Dempty{font-size:11px;color:#7B8C94;padding:10px 0}
+  .D .Dhint{margin:14px 2px 10px;font-size:9.5px;color:#546870;letter-spacing:.02em}
+  .D .Dlegend{margin-top:auto;border-top:1px solid #171F23;padding:12px 2px 14px;display:flex;flex-wrap:wrap;gap:12px;font-size:9.5px;color:#7B8C94}
   .D .Dlegend span{display:flex;align-items:center;gap:5px}
-  .D .Dlegend i{width:9px;height:9px;border-radius:2px;display:inline-block;border:1px solid #2E3A40;background:#1B2429}
-  .D .Dlegend i.q{background:#26220F;border-color:#6B5A24}
-  .D .Dlegend i.s{background:#3A1A16;border-color:#E2603F}
+  .D .Dlegend i{width:9px;height:9px;border-radius:2px;display:inline-block;border:1px solid #3A474D;background:#1E282D}
+  .D .Dlegend i.q{background:#26220F;border-color:#7E6A2B}
+  .D .Dlegend i.s{background:#431B15;border-color:#E2603F}
   .D .Dlegend i.o{background:#12261F;border-color:#35D0A5}
-  .D .Dsrc{width:100%;color:#4F6068;font-size:9px}
-  .D .lab-nav{border-top:1px solid #1B2429;background:#101619;padding:6px 0 10px}
-  .D .lab-nav a{color:#5F757D}
+  .D .Dsrc{width:100%;color:#546870;font-size:9px}
+  .D .lab-nav{position:sticky;bottom:0;border-top:1px solid #202B31;background:rgba(16,22,25,.97);padding:6px 0 10px}
+  .D .lab-nav a{color:#6B7C84}
   .D .lab-nav a[aria-current="page"]{color:#E9B24C}
   `;
 
@@ -374,23 +395,25 @@
   /* ======================= D) خط إنتاج ======================= */
   L.D = function (page) {
     const d = prep();
-    const now = nowMin();
+    /* المحطات + «واقف» كعمود أحمر على طرف اللاين — بيبان حتى لو الشريط العلوي
+       اتخفى بالسكرول */
     const ST = [
       { k: 'make', t: 'الإنتاج' },
       { k: 'queue', t: 'الجدولة' },
       { k: 'publish', t: 'النشر' },
-      { k: 'confirm', t: 'التأكيد' }
+      { k: 'confirm', t: 'التأكيد' },
+      { k: 'stop', t: 'واقف' }
     ];
     const stageOf = it => {
       const st = it.status || 'pending';
-      /* «واقف» مش بس حالة blocked: بنود كتير بتتحجز بسبب مكتوب في السبب
-         («موقوفة على موافقة…») وحالتها لسه scheduled — دي واقفة فعليًا */
+      /* «واقف» مش بس blocked: بنود كتير حالتها scheduled وسببها مكتوب فيه
+         «موقوفة على موافقة…» — دي واقفة فعليًا على اللاين */
       const held = st !== 'done' && /موقوف|محتاج|مستني|قرار|واقف/.test(String(it.reason || ''));
       if (st === 'failed' || st === 'blocked' || held) return 'stop';
       if (st === 'done') return 'confirm';
       if (st === 'scheduled' || st === 'in_progress') {
         const m = mins(it.time);
-        return (m != null && m < now) ? 'publish' : 'queue';
+        return (m != null && m < nowMin()) ? 'publish' : 'queue';
       }
       return 'make';
     };
@@ -398,26 +421,32 @@
     d.items.forEach(it => buckets[stageOf(it)].push(it));
     let sel = ['stop', 'publish', 'queue', 'make', 'confirm'].find(k => buckets[k].length) || 'make';
 
+    /* موضع «الآن» على السير = موقع الساعة الحالية في يوم العمل (٦ص → ١٢م) */
+    const DAY0 = 6 * 60, DAY1 = 24 * 60;
+    const nowPos = () => Math.max(3, Math.min(97, (nowMin() - DAY0) / (DAY1 - DAY0) * 100));
+    const clock = () => String(new Date().getHours()).padStart(2, '0') + ':' + String(new Date().getMinutes()).padStart(2, '0');
+
     function hash(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return h; }
 
     function tok(it) {
       const a = attrs(it, false);
       const k = stageOf(it);
-      const cls = k === 'stop' ? ' stop' : k === 'confirm' ? ' ok' : k === 'queue' ? ' q' : '';
+      const cls = k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : k === 'queue' ? ' q' : '';
       const delay = (Math.abs(hash(it.title || '')) % 24) / 10;
-      return '<button type="button" class="Dtok' + cls + '" style="animation-delay:' + delay + 's" aria-label="' + u.esc(it.title || '') + '"' + a.open + '></button>';
+      return '<button type="button" class="Dtok' + cls + '" style="animation-delay:' + delay + 's" aria-label="' + u.esc(it.title || '') + '"' + a.open + '><i></i></button>';
     }
 
     function lineHtml() {
       return '<div class="Dtrack">' + ST.map(st => {
         const arr = buckets[st.k];
-        const shown = arr.slice(0, 8);
-        return '<div class="Dst' + (sel === st.k ? ' on' : '') + '" data-dst="' + st.k + '">' +
+        const shown = arr.slice(0, 4);
+        const cls = st.k === 'stop' ? ' st' : '';
+        return '<div class="Dst' + (sel === st.k ? ' on' : '') + cls + '" data-dst="' + st.k + '">' +
           '<div class="Dpost">' + st.t + '<b>' + u.ar(arr.length) + '</b></div>' +
           '<div class="Dbin">' + shown.map(tok).join('') +
-          (arr.length > 8 ? '<span class="Dmore">+' + u.ar(arr.length - 8) + '</span>' : '') + '</div></div>';
+          (arr.length > 4 ? '<span class="Dmore">+' + u.ar(arr.length - 4) + '</span>' : '') + '</div></div>';
       }).join('') + '</div>' +
-        '<div class="Dbelt"><span class="Dneedle"></span></div>';
+        '<div class="Dbelt"><span class="Dnow" data-t="' + clock() + '" style="right:' + nowPos() + '%"></span></div>';
     }
 
     function panelHtml() {
@@ -427,7 +456,7 @@
       const rows = arr.length ? arr.map(it => {
         const a = attrs(it, true);
         const k = stageOf(it);
-        return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' stop' : k === 'confirm' ? ' ok' : '') + '"></span>' +
+        return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
           '<div class="Dx"><b>' + u.esc(it.title || '') + '</b>' +
           '<small>' + u.esc([it.time, it.platform, it.reason].filter(Boolean).join(' · ')) + '</small></div>' +
           '<div class="Dbtns"><button type="button" class="Dgo"' + a.quick + '>تم</button>' +
@@ -436,28 +465,55 @@
       return head + rows;
     }
 
+    function stopRail() {
+      return buckets.stop.length
+        ? '<div class="Dstoprail pulse"><i>' + u.ar(buckets.stop.length) + '</i> واقف — محتاج قرار</div>'
+        : '';
+    }
+
     page.innerHTML = '<div class="lab-root D">' +
-      '<div class="Dbar"><span class="Dlive"></span>خط الإنتاج<span class="Dsp"></span><b>' + u.ar(d.items.length) + '</b> بند على اللاين</div>' +
-      '<section class="Dline">' +
-      (buckets.stop.length ? '<div class="Dstoprail pulse"><i>' + u.ar(buckets.stop.length) + '</i> واقف — محتاج قرار</div>' : '') +
-      lineHtml() + '</section>' +
+      '<div class="Dbar"><span class="Dlive"></span>خط الإنتاج<span class="Dsp"></span>' +
+      (buckets.stop.length ? '<span class="Dchip pulse">واقف <b>' + u.ar(buckets.stop.length) + '</b></span>' : '') +
+      '<span class="Dclk">' + clock() + '</span>' +
+      '<button type="button" class="Dref" data-dref aria-label="تحديث">⟳</button></div>' +
+      '<section class="Dline">' + stopRail() + lineHtml() + '</section>' +
       '<section class="Dpanel">' + panelHtml() +
-      '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على أي محطة تشوف اللي فيها</p>' +
+      '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على توكن يفتح شيت المهمة · دوس على اسم المحطة تشوف اللي فيها</p>' +
       '<div class="Dlegend"><span><i></i>في الإنتاج</span><span><i class="q"></i>مستني ميعاده</span>' +
       '<span><i class="s"></i>واقف</span><span><i class="o"></i>اتنشر واتأكد</span>' +
       '<span class="Dsrc">الداتا: بنود المحتوى النهاردة + حالات المهام. المحطة بتتحدد من الحالة والسبب المسجّل — مفيش مرحلة مخترعة.</span></div>' +
-      '</section>' +
-      NAV('#/home') + '</div>';
+      '</section>' + NAV('#/home') + '</div>';
 
     page.onclick = e => {
+      const rf = e.target.closest && e.target.closest('[data-dref]');
+      if (rf) {
+        e.preventDefault();
+        rf.classList.add('spin');
+        try {
+          CD.loadAll({ force: true, onFast: () => { try { CD.router.render(CD.router.current); } catch (err) { } } });
+        } catch (err) { }
+        return;
+      }
       const s2 = e.target.closest && e.target.closest('[data-dst]');
       if (!s2) return;
       sel = s2.getAttribute('data-dst');
-      page.querySelector('.Dline').innerHTML = (buckets.stop.length ? '<div class="Dstoprail pulse"><i>' + u.ar(buckets.stop.length) + '</i> واقف — محتاج قرار</div>' : '') + lineHtml();
-      page.querySelector('.Dpanel').innerHTML = panelHtml();
+      page.querySelector('.Dline').innerHTML = stopRail() + lineHtml();
+      page.querySelector('.Dpanel').innerHTML = panelHtml() +
+        '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على توكن يفتح شيت المهمة · دوس على اسم المحطة تشوف اللي فيها</p>';
     };
+
+    /* الساعة ومؤشر «الآن» بيتحدّثوا كل دقيقة من غير ما نلمس الداتا */
+    clearInterval(D.timer);
+    D.timer = setInterval(() => {
+      const c = page.querySelector('.Dclk');
+      if (!c || !document.body.classList.contains('lab')) { clearInterval(D.timer); return; }
+      c.textContent = clock();
+      const n = page.querySelector('.Dnow');
+      if (n) { n.style.right = nowPos() + '%'; n.setAttribute('data-t', clock()); }
+    }, 30000);
     return '';
   };
+  const D = { timer: null };
 
   /* ---------- تشغيل ---------- */
   const m = /[?&]v3([abcd])\b/.exec(location.search);
