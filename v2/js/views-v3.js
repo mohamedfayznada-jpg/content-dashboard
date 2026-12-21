@@ -21,9 +21,27 @@
     return '<bdi dir="ltr">' + h12 + ':' + String(mm).padStart(2, '0') + '</bdi> ' + (h < 12 ? 'ص' : 'م');
   }
 
-  function taskAttr(it) {
+  /* البند اللي لسه مش مربوط بمهمة في المصفوفة بيفتح شيت معلومات بسيط
+     (قراية بس، مفيش أي كتابة) بدل ما الزرار يبقى ميت */
+  function openAttr(it) {
     const t = CD.taskForItem(it);
-    return t ? ' data-task="' + u.esc(t.id) + '"' : ' data-content="' + u.esc(it.url || '') + '"';
+    if (t) return ' data-task="' + u.esc(t.id) + '"';
+    const idx = (CD.dayStats().items || []).indexOf(it);
+    return ' data-v3item="' + idx + '"';
+  }
+
+  function itemSheet(it) {
+    const st = CD.statusMeta(it.status || 'pending');
+    const row = (k, v) => '<div class="kv"><span>' + u.esc(k) + '</span><b>' + v + '</b></div>';
+    ui.sheet({
+      title: it.title || '',
+      body:
+        (it.platform ? row('المنصة', u.esc(it.platform)) : '') +
+        (it.time ? row('الوقت', fmtTime(it.time) || u.esc(it.time)) : '') +
+        row('الحالة', u.esc(st.label)) +
+        (it.reason ? row('السبب', u.esc(it.reason)) : '') +
+        '<p class="hint" style="margin-top:12px">البند ده لسه مش مربوط بمهمة في المصفوفة، فمفيش شيت مهمة يفتح. أول ما يتربط، «افتح» و«تم» بيشتغلوا عليه.</p>'
+    });
   }
 
   /* «قرار» = بند متعطّل أو موقوف ومحتاج حد يقرر — مش أي بند مجدول */
@@ -36,18 +54,23 @@
   function decCard(it) {
     const why = String(it.reason || it.blocker || '').trim() || 'مستني قرارك';
     const meta = [it.time, it.platform].filter(Boolean).join(' · ');
-    return '<article class="d3"' + taskAttr(it) + '>' +
+    const t = CD.taskForItem(it);
+    const oa = openAttr(it);
+    /* «تم» بيفتح نفس الشيت والحالة «تم» مختارة — والكتابة في الداتا لسه محتاجة
+       دوسة «حفظ الحالة» جوه الشيت، مفيش كتابة من الزرار نفسه */
+    const quick = t ? '<button type="button" class="ghost" data-done-task="' + u.esc(t.id) + '">تم</button>' : '';
+    return '<article class="d3">' +
       '<b>' + u.esc(it.title || '') + '</b>' +
       '<span class="why">' + u.esc(why) + '</span>' +
       (meta ? '<span class="meta">' + u.esc(meta) + '</span>' : '') +
-      '<span class="acts"><i class="pri">افتح</i><i class="ghost">حدّد الحالة</i></span>' +
+      '<span class="acts"><button type="button" class="pri"' + oa + '>افتح</button>' + quick + '</span>' +
       '</article>';
   }
 
   function runRow(it) {
     const m = mins(it.time);
     const when = m == null ? (it.time || '—') : (m < nowMin() ? 'فات ميعاده ' + it.time : it.time);
-    return '<button class="r3" type="button"' + taskAttr(it) + '>' +
+    return '<button class="r3" type="button"' + openAttr(it) + '>' +
       '<span class="tm">' + (fmtTime(it.time) || '—') + '</span>' +
       '<span class="tx"><b>' + u.esc(it.title || '') + '</b><small>' + u.esc(it.platform || '') +
       (m != null && m < nowMin() ? ' · لسه ما اتسجلش تنفيذ' : '') + '</small></span>' +
@@ -55,7 +78,7 @@
   }
 
   function doneRow(it) {
-    return '<button class="r3 done" type="button"' + taskAttr(it) + '>' +
+    return '<button class="r3 done" type="button"' + openAttr(it) + '>' +
       '<span class="tm">' + (fmtTime(it.time) || '—') + '</span>' +
       '<span class="tx"><b>' + u.esc(it.title || '') + '</b><small>' + u.esc(it.platform || '') + '</small></span>' +
       '<span class="tick">✓</span></button>';
@@ -104,6 +127,26 @@
   V3.tasks = function (page) {
     return renderPage(page, 'المهام', 'قرارك الأول، وبعدين اللي ماشي');
   };
+
+  /* بند مش مربوط: شيت معلومات قراية بس */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-v3item]');
+    if (!b) return;
+    const i = Number(b.getAttribute('data-v3item'));
+    const it = (CD.dayStats().items || [])[i];
+    if (!it) return;
+    e.preventDefault(); e.stopPropagation();
+    itemSheet(it);
+  }, true);
+
+  /* زرار «تم» السريع: بيفتح شيت المهمة والحالة «تم» مختارة مقدمًا */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-done-task]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (CD.taskSheet) CD.taskSheet(b.getAttribute('data-done-task'), 'done');
+  }, true);
 
   /* بنستخدم العيّنة بس لما ?v3 يبقى في اللينك */
   if (/[?&]v3\b/.test(location.search)) {

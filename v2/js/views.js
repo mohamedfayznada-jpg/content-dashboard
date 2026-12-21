@@ -394,7 +394,7 @@
   };
 
   /* ======================= شيت المهمة ======================= */
-  function taskSheet(id) {
+  function taskSheet(id, preset) {
     const t = CD.allTasks().find(x => x.id === id);
     if (!t) return;
     const c = CD.cellOf(t) || {};
@@ -417,7 +417,7 @@
         (shot ? '<img src="' + u.esc(shot) + '" alt="صورة من الأكونت" style="width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--line)">' : '') +
         '<div class="sec" style="margin-top:16px"><h3>تعديل الحالة</h3></div>' +
         '<div class="seg" id="stSeg">' +
-        ['pending', 'scheduled', 'done', 'blocked'].map(k => '<button type="button" data-st="' + k + '" aria-pressed="' + ((c.status || 'pending') === k) + '">' + STATUS_LBL[k] + '</button>').join('') +
+        ['pending', 'scheduled', 'done', 'blocked'].map(k => '<button type="button" data-st="' + k + '" aria-pressed="' + ((preset || c.status || 'pending') === k) + '">' + STATUS_LBL[k] + '</button>').join('') +
         '</div>' +
         '<label class="field"><span>ميعاد النشر (زي ٧:٣٠ م)</span><input id="stTime" value="' + u.esc(c.scheduled_label || '') + '" placeholder="٧:٣٠ م"></label>' +
         '<label class="field"><span>لينك المحتوى</span><input id="stUrl" dir="ltr" value="' + u.esc(c.url || t.url || '') + '" placeholder="https://..."></label>' +
@@ -425,7 +425,7 @@
         '<button class="btn gold wide" id="stSave" style="margin-top:12px">حفظ الحالة</button>' +
         '<p class="hint">الحفظ بيتكتب في قاعدة البيانات فورًا وبيبان في كل الصفحات.</p>',
       onMount(body, close) {
-        let st = c.status || 'pending';
+        let st = preset || c.status || 'pending';
         body.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
           st = b.getAttribute('data-st');
           body.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -477,6 +477,7 @@
     if (t) { e.preventDefault(); taskSheet(t.getAttribute('data-task')); }
   });
 
+  CD.taskSheet = taskSheet;
   CD.views = V;
   CD.taskSheet = taskSheet;
 })(window);

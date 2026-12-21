@@ -367,35 +367,54 @@
   function taskForItem(item) {
     const all = allTasks();
     const title = String(item.title || '').trim();
-    /* ١) لو البند شايل id المهمة، المطابقة بيه وبس — أدق حاجة ومفيش لبس */
+    /* ١) لو البند شايل id المهمة، المطابقة بيه وبس */
     const id = item.task_id || item.taskId || item.task || null;
     if (id) { const byId = all.find(t => String(t.id) === String(id)); if (byId) return byId; }
     if (!title) return null;
-    /* ٢) عنوان مطابق بالظبط + نفس الحساب بالظبط (اسم أو id) — مفيش مطابقة جزئية
-       عشان بند محتوى ما يعدّلش مهمة حساب تاني */
-    const plat = String(item.platform || '');
+    /* ٢) الحسابات بتيجي مع البند نفسه (accounts: ['fb-story','yt-horror'])
+       وده أدق من اسم الحساب في نص المنصة، لأن نص المنصة بيسمّي القسم
+       («الرعب») مش الحساب («رعب مصري») */
+    const accIds = Array.isArray(item.accounts) ? item.accounts.map(String) : [];
     const accId = item.account_id || item.accountId || null;
+    if (accId && accIds.indexOf(String(accId)) < 0) accIds.push(String(accId));
+    const plat = String(item.platform || '');
+    const segs = plat.split('·').map(x => x.trim()).filter(Boolean);
     const sameAcc = t => {
       const a = t.account || {};
-      if (accId && String(a.id) === String(accId)) return true;
-      const n = String(a.name || '');
-      return !!n && plat === n;
+      if (accIds.length && accIds.indexOf(String(a.id)) >= 0) return true;
+      if (accIds.length) return false;
+      const n = String(a.name || '').trim();
+      return !!n && segs.indexOf(n) >= 0;
     };
+    /* ٣) عنوان مطابق بالظبط على نفس الحساب */
     const exact = all.filter(t => String(t.title).trim() === title);
     const onAcc = exact.filter(sameAcc);
-    if (onAcc.length === 1) return onAcc[0];
-    if (onAcc.length > 1) return null;
-    /* ٣) عنوان مطابق ومفيش غيره خالص على كل الحسابات */
-    return exact.length === 1 ? exact[0] : null;
+    if (onAcc.length) return onAcc[0];
+    if (exact.length === 1) return exact[0];
+    /* ٤) عنوان المهمة جوه عنوان البند («قصة رعب ١ — ريل الأسطورة» ← «ريل الأسطورة»)
+       على حسابات البند بس، وأول مرشّح بترتيب حسابات البند — مفيش لبس */
+    if (title.length >= 6) {
+      const near = all.filter(t => {
+        if (!sameAcc(t)) return false;
+        const tt = String(t.title || '').trim();
+        return tt.length >= 6 && (title.indexOf(tt) >= 0 || tt.indexOf(title) >= 0);
+      });
+      if (near.length) return near[0];
+      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس — يبقى هي، مفيش لبس */
+      const onAccs = all.filter(sameAcc);
+      if (onAccs.length === 1) return onAccs[0];
+    }
+    return null;
   }
+
 
   function statusMeta(k) {
     return {
       done: { label: 'تم', cls: 'done', color: '#1F7A54' },
       scheduled: { label: 'مجدول', cls: 'scheduled', color: '#B8860B' },
-      blocked: { label: 'متعطّل', cls: 'blocked', color: '#B3261E' },
+      blocked: { label: 'واقف', cls: 'blocked', color: '#B3261E' },
       failed: { label: 'واقف', cls: 'failed', color: '#B3261E' },
-      pending: { label: 'لم يتم', cls: 'pending', color: '#8A8579' },
+      pending: { label: 'مستني', cls: 'pending', color: '#8A8579' },
       in_progress: { label: 'قيد الإنتاج', cls: 'scheduled', color: '#B8860B' },
       canceled: { label: 'ملغي', cls: 'pending', color: '#8A8579' }
     }[k] || { label: '—', cls: 'pending', color: '#8A8579' };
