@@ -11,7 +11,15 @@
     flowStaleMin: 60,
     cellsTtl: 45 * 1000,
     viewsTtl: 5 * 60 * 1000,
-    base: new URL('../', location.href).href
+    /* base بتتحسب من مكان core.js نفسه — تشتغل من الجذر ومن /v2/ ومن أي مسار
+       من غير ما نفترض إن الصفحة جوّه فولدر. */
+    base: (function () {
+      try {
+        const src = (document.currentScript && document.currentScript.src) || '';
+        if (src) return new URL('..', src).href;
+      } catch (e) { }
+      return new URL('./', location.href).href;
+    })()
   };
 
   /* ---------- أدوات ---------- */

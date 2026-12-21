@@ -447,7 +447,7 @@
   /* ======================= التسليم ======================= */
   V3D.deliveries = function (page) {
     const eps = (S.deliveries || []).slice().sort((a, b) => String(b.added_at || '').localeCompare(String(a.added_at || '')));
-    const base = new URL('../', location.href).href;
+    const base = new URL('./', location.href).href;
     const dl = f => base + String(f || '').replace(/^\.?\//, '');
     const size = b => !b ? '' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو';
     const dur = s => { if (!s) return ''; const m = Math.floor(s / 60), ss = Math.round(s % 60); return (m ? m + ' د ' : '') + ss + ' ث'; };
