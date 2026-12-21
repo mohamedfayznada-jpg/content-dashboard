@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مقر الشركة</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{
+    --ink:#0B0F12; --panel:#101619; --panel2:#0E1417; --line:#1B2429; --line2:#202B31;
+    --txt:#E6EEF2; --mut:#7B8C94; --dim:#4E5C63;
+    --gold:#E9B24C; --goldDim:#4A3B1A; --ok:#35D0A5; --bad:#E2603F; --wait:#C9A23F;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--txt);font-family:'Noto Kufi',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  bdi{font-family:var(--mono)}
+  button{font:inherit;color:inherit}
+
+  /* ---------- bar ---------- */
+  .bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+       padding:11px 14px;background:rgba(11,15,18,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line2)}
+  .live{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 7px var(--ok);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}
+  .ttl{font-size:12.5px}
+  .ttl small{color:var(--mut);font-size:9.5px;margin-inline-start:6px}
+  .sp{flex:1}
+  .clk{font-family:var(--mono);font-size:11.5px;color:#C7D3D9}
+  .btn{font-size:10.5px;color:#A9BAC2;background:#131B1F;border:1px solid #26333A;border-radius:2px;padding:6px 10px;cursor:pointer}
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  .warn{background:#2A1A0E;border-bottom:1px solid var(--bad);color:#F3C08A;font-size:10.5px;padding:8px 14px;text-align:center;line-height:1.7}
+
+  /* ---------- sections ---------- */
+  .wrap{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:12px 12px 26px}
+  .sec{margin-bottom:20px}
+  .head{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}
+  .head h2{margin:0;font-size:12.5px;color:var(--gold)}
+  .head small{font-size:9.5px;color:var(--mut)}
+  .head .sp{flex:1}
+
+  /* ---------- الصالة: مكاتب ---------- */
+  .hall{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+        background:radial-gradient(120% 90% at 50% 0%,rgba(233,178,76,.08),transparent 62%),#090D10}
+  .wall{height:54px;border-bottom:1px solid #1A2328;position:relative;background:linear-gradient(#0E1518,#0A1013)}
+  .wall:before{content:"";position:absolute;inset-inline:14px;top:12px;height:26px;
+        background:repeating-linear-gradient(90deg,rgba(233,178,76,.10) 0 2px,transparent 2px 46px);
+        border:1px solid #1D2A30;border-radius:2px}
+  .wall span{position:absolute;inset-inline-end:16px;top:18px;font-size:9px;color:var(--dim)}
+  .floor{display:grid;border:0;border-radius:0;grid-template-columns:repeat(2,1fr);gap:16px 6px;padding:20px 10px 18px;
+         border:1px solid var(--line);border-radius:3px;
+         background:
+           radial-gradient(120% 90% at 50% 0%,rgba(233,178,76,.08),transparent 62%),
+           repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 52px),
+           repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 38px),
+           #090D10}
+  .desk{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;position:relative}
+  .desk:hover .nm{color:var(--gold)}
+  .desk[aria-expanded="true"] .nm{color:var(--gold)}
+  /* الشخص */
+  .person{position:relative;width:36px;height:32px}
+  .person i{position:absolute;display:block;background:var(--dim);left:50%;transform:translateX(-50%)}
+  .person i.hd{width:12px;height:12px;border-radius:50%;top:0}
+  .person i.bd{width:26px;height:14px;border-radius:12px 12px 2px 2px;top:13px}
+  .desk.d .person i,.desk.d .person i{background:#2E7F68}
+  .desk.s .person i{background:#6B5A2C}
+  .desk.b .person i{background:#7A3A28}
+  .desk.p .person i{background:#3A464C}
+  .desk.d .lamp{box-shadow:0 0 12px rgba(53,208,165,.5)}
+  /* المكتب */
+  .tbl{position:relative;width:104px;height:9px;margin-top:5px;border-radius:2px;
+       background:linear-gradient(#33281A,#1B150E);box-shadow:0 3px 0 #0A0806}
+  .mon{position:absolute;bottom:9px;inset-inline-start:50%;transform:translateX(-50%);
+       width:44px;height:30px;background:#0D1417;border:1px solid #2C3A41;border-radius:2px;
+       display:flex;align-items:center;justify-content:center}
+  .mon span{font-family:var(--mono);font-size:9.5px;color:#9FB3BB}
+  .desk.d .mon{border-color:#2E7F68} .desk.d .mon span{color:var(--ok)}
+  .desk.b .mon{border-color:#7A3A28} .desk.b .mon span{color:var(--bad)}
+  .desk.s .mon span{color:var(--wait)}
+  .lamp{position:absolute;bottom:9px;inset-inline-end:-6px;width:8px;height:8px;border-radius:50%;
+        background:#E9B24C;opacity:.85}
+  .papers{position:absolute;bottom:9px;inset-inline-start:-6px;width:16px;display:flex;flex-direction:column-reverse;gap:1px}
+  .papers i{height:2px;border-radius:1px;background:#2B383E;display:block}
+  .papers i.d{background:var(--ok)} .papers i.s{background:var(--wait)} .papers i.b{background:var(--bad)}
+  .nm{display:block;margin-top:7px;font-size:10.5px;color:#CFDCE2;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st{display:block;margin-top:2px;font-family:var(--mono);font-size:9px;color:var(--dim)}
+  .tag{position:absolute;top:-6px;inset-inline-end:2px;font-size:8.5px;padding:1px 5px;border-radius:2px;
+       background:#2A1A0E;color:#F3C08A;border:1px solid #4A2A18}
+
+  /* ---------- غرفة الاجتماعات ---------- */
+  .room{border:1px solid var(--line);border-radius:3px;padding:14px 10px 12px;
+        background:radial-gradient(90% 120% at 50% 0%,rgba(233,178,76,.06),transparent 60%),#0A0E11}
+  .line{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .mtg{flex:0 0 168px;background:var(--panel);border:1px solid var(--line2);border-radius:3px;padding:9px 10px;text-align:right}
+  .mtg .t{font-family:var(--mono);font-size:10px;color:var(--wait);display:flex;align-items:center;gap:5px}
+  .mtg .t i{width:5px;height:5px;border-radius:50%;background:var(--wait)}
+  .mtg .n{font-size:10.5px;margin-top:5px;line-height:1.7;color:#D6E2E8;height:36px;overflow:hidden}
+  .mtg .a{font-size:9px;color:var(--dim);margin-top:4px}
+  .mtg.done{border-color:#254B41} .mtg.done .t{color:var(--ok)} .mtg.done .t i{background:var(--ok)}
+  .mtg.hot{border-color:#5A2A1C} .mtg.hot .t{color:var(--bad)} .mtg.hot .t i{background:var(--bad)}
+  .none{color:var(--dim);font-size:10px;padding:6px 2px}
+
+  /* ---------- باب الخروج ---------- */
+  .dock{border:1px solid var(--line);border-radius:3px;padding:12px 10px;
+        background:repeating-linear-gradient(90deg,rgba(233,178,76,.05) 0 10px,transparent 10px 20px),#0A0E11}
+  .box{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid #23463C;
+       border-radius:2px;padding:7px 9px;margin:0 0 6px 6px;font-size:10px;max-width:100%}
+  .box b{font-family:var(--mono);font-size:10px;color:var(--ok)}
+  .box span{color:#C9D7DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+
+  /* ---------- اللي واقف ---------- */
+  .stoprow{border:1px solid #3A2118;border-radius:3px;padding:10px;background:#120C0A}
+  .stoprow .row{border-bottom:1px solid #24140F}
+  .stoprow .row .t{white-space:normal;line-height:1.7}
+  .stoprow .why{font-size:9px;color:#F3A98A;margin-inline-start:6px}
+
+  /* ---------- sheet ---------- */
+  .sheet{visibility:hidden;position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--panel2);
+         border-top:1px solid var(--goldDim);max-height:72vh;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .2s}
+  .sheet.open{transform:translateY(0);visibility:visible}
+  .sh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sh h3{margin:0;font-size:12.5px;color:var(--gold)}
+  .sh small{font-size:9.5px;color:var(--mut)}
+  .sh .sp{flex:1}
+  .sb{overflow:auto;padding:4px 14px 18px}
+  .row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #171F23;font-size:11px}
+  .row:last-child{border-bottom:0}
+  .row .k{width:5px;height:5px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+  .row .k.d{background:var(--ok)} .row .k.s{background:var(--wait)} .row .k.b{background:var(--bad)}
+  .row .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .v{font-size:9.5px;color:var(--mut);font-family:var(--mono);flex:0 0 auto}
+  .foot{padding:12px 14px;border-top:1px solid var(--line);font-size:9.5px;color:var(--dim);line-height:1.8}
+
+  @media (min-width:720px){
+    .floor{grid-template-columns:repeat(4,1fr);gap:20px 4px;padding:18px 10px 22px}
+    .tbl{width:132px} .mon{width:56px;height:36px} .mon span{font-size:11px}
+    .person{width:42px;height:38px} .person i.hd{width:14px;height:14px} .person i.bd{width:31px;height:17px;top:15px}
+    .nm{font-size:11.5px;max-width:150px}
+  }
+  @media (min-width:900px){
+    .wrap{padding:18px 20px 30px}
+    .sheet{inset-inline-start:auto;inset-inline-end:0;top:45px;bottom:0;width:420px;max-height:none;
+           border-top:0;border-inline-start:1px solid var(--line2);transform:translateX(101%)}
+    .sheet.open{transform:translateX(0)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="live" aria-hidden="true"></span>
+  <span class="ttl">مقر الشركة<small id="floorNo">الدور الثالث</small></span>
+  <span class="sp"></span>
+  <span class="clk" id="clk">—</span>
+  <button class="btn" id="btnBack" type="button">← اللوحة</button>
+</div>
+<div class="warn" id="warn" hidden>مش قادر أقرا داتا الشركة دلوقتي — اللي تحت مش محدّث.</div>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="head"><h2>الصالة</h2>
+      <small>كل مكتب = حساب، والورق اللي على المكتب هو بنود النهاردة</small>
+      <span class="sp"></span><small id="halls"></small></div>
+    <div class="hall"><div class="wall"><span>الدور الثالث · محتوى</span></div>
+      <div class="floor" id="floor"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="head"><h2>غرفة الاجتماعات</h2>
+      <small>كل بند مجدول له وقت = اجتماع النهاردة</small>
+      <span class="sp"></span><small id="mtgs"></small></div>
+    <div class="room"><div class="line" id="mtg"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="head"><h2>باب الخروج</h2>
+      <small>اللي خلص ونزل فعلًا النهاردة</small>
+      <span class="sp"></span><small id="dks"></small></div>
+    <div class="dock" id="dock"></div>
+  </section>
+  <section class="sec" id="stopSec">
+    <div class="head"><h2>اللي واقف</h2>
+      <small>بنود محتاجة قرار عشان تتحرك</small>
+      <span class="sp"></span><small id="stops"></small></div>
+    <div class="stoprow" id="stop"></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sh"><h3 id="shT">—</h3><small id="shS"></small><span class="sp"></span>
+    <button class="btn" id="shX" type="button">قفل</button></div>
+  <div class="sb" id="shB"></div>
+</div>
+
+<script src="./js/core.js?v=12"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lat = v => String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+                                                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+  const num = n => n == null || n === '' ? '—' : '<bdi dir="ltr">' + Number(n).toLocaleString('en-US') + '</bdi>';
+  const clock = () => { const d = new Date(), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    return '<bdi dir="ltr">' + ((h % 12) || 12) + ':' + m + '</bdi> ' + (h < 12 ? 'ص' : 'م'); };
+
+  const cls = s => s === 'done' ? 'd' : (s === 'scheduled' || s === 'in_progress') ? 's' : (s === 'failed' || s === 'blocked') ? 'b' : 'p';
+  const label = s => ({ done: 'تم', scheduled: 'مجدول', in_progress: 'شغال', failed: 'واقف', blocked: 'واقف', pending: 'لسه' }[s] || 'لسه');
+  const isStopped = it => /موقوف|محتاج|قرار|واقف/.test(String(it.reason || ''));
+
+  let ACC = [], TASKS = [], ITEMS = [], openId = null;
+
+  const norm = s2 => String(s2 || '').replace(/[«»@]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  function itemsFor(a) {
+    const id = String(a.id || ''), nm = norm(a.name);
+    return ITEMS.filter(it => {
+      const ids = Array.isArray(it.accounts) ? it.accounts.map(String) : [];
+      if (ids.indexOf(id) >= 0) return true;
+      const plat = norm(it.platform);
+      return nm && plat && plat.indexOf(nm) >= 0;
+    });
+  }
+  const stateOf = it => isStopped(it) && it.status !== 'done' ? 'blocked' : (it.status || 'pending');
+
+  function deskHtml(a, i) {
+    const mine = itemsFor(a);
+    const by = { d: 0, s: 0, b: 0, p: 0 };
+    mine.forEach(it => { by[cls(stateOf(it))]++; });
+    const tot = mine.length, doneN = by.d, badN = by.b;
+    // الشخص بيقف على أسوأ حالة في يومه
+    const mood = badN ? 'b' : (by.s ? 's' : (by.p && !doneN ? 'p' : (doneN ? 'd' : 'p')));
+    const papers = mine.slice(0, 5).map(it => '<i class="' + cls(stateOf(it)) + '"></i>').join('');
+    return '<button class="desk ' + mood + '" type="button" data-acc="' + esc(a.id) + '" aria-expanded="false">' +
+      (badN ? '<span class="tag">' + num(badN) + ' واقف</span>' : '') +
+      '<span class="person" aria-hidden="true"><i class="hd"></i><i class="bd"></i></span>' +
+      '<span class="tbl"><span class="papers">' + papers + '</span>' +
+        '<span class="mon"><span>' + (tot ? doneN + '/' + tot : '—') + '</span></span>' +
+        '<span class="lamp" aria-hidden="true"></span></span>' +
+      '<span class="nm">' + esc(a.name || a.id) + '</span>' +
+      '<span class="st">' + (tot ? num(doneN) + ' تم · ' + num(tot - doneN) + ' باقي' : 'مفيش بنود') + '</span>' +
+      '</button>';
+  }
+
+  function render() {
+    const bad = !!(CD.S && (CD.S.contentErr || CD.S.matrixErr));
+    $('#warn').hidden = !bad;
+    const done = ITEMS.filter(x => x.status === 'done');
+    const sched = ITEMS.filter(x => x.status !== 'done' && x.status !== 'pending' && !isStopped(x));
+    const schedT = ITEMS.filter(x => x.status === 'scheduled');
+    const rest = ITEMS.filter(x => x.status === 'pending');
+
+    $('#floor').innerHTML = ACC.map(deskHtml).join('') ||
+      '<div class="none">مصفوفة الحسابات مش راجعة دلوقتي.</div>';
+    $('#halls').innerHTML = num(ACC.length) + ' مكتب · ' + num(ITEMS.length) + ' بند النهاردة';
+
+    const withTime = schedT.filter(it => it.time);
+    const noTime = schedT.filter(it => !it.time);
+    const cards = withTime.concat(noTime).map(it => {
+      const st2 = stateOf(it);
+      return '<div class="mtg ' + (st2 === 'blocked' ? 'hot' : '') + '">' +
+        '<div class="t"><i></i>' + (it.time ? esc(lat(it.time)) : 'من غير وقت') + '</div>' +
+        '<div class="n">' + esc(String(it.title || '')) + '</div>' +
+        '<div class="a">' + esc(it.platform || '') + '</div></div>';
+    }).join('');
+    $('#mtg').innerHTML = cards || '<div class="none">مفيش اجتماعات مجدولة النهاردة.</div>';
+    $('#mtgs').innerHTML = num(schedT.length) + ' مجدول' + (rest.length ? ' · ' + num(rest.length) + ' لسه' : '');
+
+    $('#dock').innerHTML = done.length ? done.map(it =>
+      '<span class="box"><b>✓</b><span>' + esc(String(it.title || '')) + '</span></span>').join('')
+      : '<div class="none">لسه مفيش حاجة خرجت النهاردة.</div>';
+    $('#dks').innerHTML = num(done.length) + ' خرجوا';
+
+    const stopped = ITEMS.filter(it => isStopped(it) && it.status !== 'done');
+    $('#stop').innerHTML = stopped.length ? stopped.map(it =>
+      '<div class="row"><span class="k b"></span><span class="t">' + esc(String(it.title || '')) +
+      '<span class="why">' + esc(String(it.reason || '')) + '</span></span>' +
+      '<span class="v">' + esc(it.platform || '') + '</span></div>').join('')
+      : '<div class="none">مفيش حاجة واقفة النهاردة.</div>';
+    $('#stops').innerHTML = num(stopped.length) + ' بند';
+
+    if (openId) openAcc(openId);
+  }
+
+  function openAcc(id) {
+    const a = ACC.find(x => String(x.id) === String(id));
+    if (!a) return;
+    openId = id;
+    const mine = itemsFor(a);
+    const tasks = TASKS.filter(t => t.account && String(t.account.id) === String(id));
+    $('#shT').textContent = a.name || a.id;
+    $('#shS').innerHTML = num(mine.length) + ' بند النهاردة · ' + num(tasks.length) + ' مهمة في المصفوفة';
+    const html = mine.length ? mine.map(it => {
+      const st2 = stateOf(it);
+      return '<div class="row"><span class="k ' + cls(st2) + '"></span><span class="t">' + esc(it.title || '') + '</span>' +
+        '<span class="v">' + (it.time ? esc(lat(it.time)) + ' · ' : '') + label(st2) + '</span></div>';
+    }).join('') : '<div class="row"><span class="t">مفيش بنود للحساب ده النهاردة.</span></div>';
+    $('#shB').innerHTML = html + (tasks.length ? '<div class="foot">مهام المصفوفة: ' + tasks.map(t => esc(t.title)).join(' · ') + '</div>' : '');
+    $('#sheet').classList.add('open');
+    $('#sheet').setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('.desk').forEach(b => b.setAttribute('aria-expanded', String(b.getAttribute('data-acc') === String(id))));
+  }
+  function closeSheet() {
+    openId = null;
+    $('#sheet').classList.remove('open');
+    $('#sheet').setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('.desk').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  $('#floor').addEventListener('click', e => {
+    const b = e.target.closest('[data-acc]');
+    if (b) openAcc(b.getAttribute('data-acc'));
+  });
+  $('#shX').addEventListener('click', closeSheet);
+  $('#btnBack').addEventListener('click', () => { location.href = './index.html'; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  function boot() {
+    const m = (CD.S && CD.S.matrix) || {};
+    ACC = m.accounts || [];
+    TASKS = (CD.allTasks && CD.allTasks()) || [];
+    ITEMS = (CD.dayStats().items || []);
+    render();
+  }
+
+  $('#clk').innerHTML = clock();
+  setInterval(() => { $('#clk').innerHTML = clock(); }, 20000);
+  CD.loadAll({ force: true, onFast: boot }).then(boot).catch(boot);
+})();
+</script>
+</body>
+</html>
