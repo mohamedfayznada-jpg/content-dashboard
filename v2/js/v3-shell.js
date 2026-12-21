@@ -449,7 +449,7 @@
     const base = new URL('../', location.href).href;
     const dl = f => base + String(f || '').replace(/^\.?\//, '');
     const size = b => !b ? '' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو';
-    const dur = s => { if (!s) return ''; const m = Math.floor(s / 60), ss = Math.round(s % 60); return (m ? hind(m) + ' د ' : '') + hind(ss) + ' ث'; };
+    const dur = s => { if (!s) return ''; const m = Math.floor(s / 60), ss = Math.round(s % 60); return (m ? m + ' د ' : '') + ss + ' ث'; };
 
     page.innerHTML = shell('#/deliveries', 'التسليم',
       '<section class="Dpanel"><div class="Dph"><h4>وحدات منتج تامة</h4><small>' + (eps.length ? hind(eps.length) + ' حلقة · آخر إضافة ' + u.age(eps[0].added_at) : 'مفيش ملف لسه') + '</small></div>' +
