@@ -7,7 +7,7 @@
   const ui = CD.ui;
   const V = {};
 
-  const STATUS_LBL = { done: 'تمت', scheduled: 'مجدولة', failed: 'واقفة', blocked: 'واقفة', pending: 'مستنية', canceled: 'ملغية', in_progress: 'قيد الإنتاج' };
+  const STATUS_LBL = { done: 'تم', scheduled: 'مجدول', failed: 'واقف', blocked: 'واقف', pending: 'مستني', canceled: 'ملغي', in_progress: 'قيد الإنتاج' };
   const STATUS_COL = { done: '#1F7A54', scheduled: '#B8860B', failed: '#B3261E', blocked: '#B3261E', pending: '#8A8579', canceled: '#8A8579', in_progress: '#B8860B' };
 
   function srcWarn() {
@@ -83,7 +83,7 @@
     page.innerHTML = '<div class="wrap">' +
       ui.hero({
         loading: !S.cellsReady && !S.cellsErr,
-        pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'بند' : 'خانة',
+        pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'مهمة' : 'خانة',
         prev: S.prevContent || (S.matrix && S.matrix.prev) || null,
         counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
         foot: st.src === 'content' && S.contentMeta && S.contentMeta.updated_at ? 'آخر قراءة للمحتوى ' + u.hm(S.contentMeta.updated_at) : ''
@@ -120,7 +120,7 @@
     const pubs = CD.publishedToday();
 
     page.innerHTML = '<div class="wrap">' +
-      '<div class="ptitle"><h2>المحتوى</h2><span class="sub">' + u.ar(items.length) + ' عنصر · ' + u.ar(pubs.length) + ' نازل النهاردة</span></div>' +
+      '<div class="ptitle"><h2>المحتوى</h2><span class="sub">' + u.ar(items.length) + ' بند محتوى · ' + u.ar(pubs.length) + ' نازل النهاردة</span></div>' +
       '<div class="search"><span aria-hidden="true">⌕</span><input id="cSearch" type="search" placeholder="دوّر بعنوان أو حساب" aria-label="بحث في المحتوى"></div>' +
       '<div class="chips" id="cChips">' + plats.map((p, i) => '<button class="chip" type="button" data-plat="' + u.esc(p) + '" aria-pressed="' + (i === 0) + '">' + u.esc(p) + '</button>').join('') + '</div>' +
       '<div class="feed" id="cFeed"></div>' +
@@ -171,7 +171,7 @@
         (groups[g] = groups[g] || []).push(it);
       });
       body = Object.keys(groups).map(g =>
-        ui.section(g, u.ar(groups[g].length) + ' بند') +
+        ui.section(g, u.ar(groups[g].length) + ' مهمة') +
         '<div class="card tight">' + groups[g].map(it => {
           const s = it.status || 'pending';
           const t = CD.taskForItem(it);
@@ -200,7 +200,7 @@
     page.innerHTML = '<div class="wrap">' +
       ui.hero({
         label: items.length ? 'شغل النهاردة' : 'خانات المهام',
-        pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة',
+        pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'مهمة' : 'خانة',
         counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
         foot: st.canceled ? u.ar(st.canceled) + ' بند ملغي مش داخل في النسبة' : ''
       }) +
@@ -254,7 +254,7 @@
       }, 0);
       const last = lastTs ? new Date(lastTs).toISOString() : null;
       return '<div class="card acc"><div class="ah">' + ui.ring(p, p + '%') +
-        '<div class="t"><b>' + u.esc(name) + '</b><span>' + u.esc(platform) + ' · ' + u.ar(n) + ' بند النهاردة</span></div>' +
+        '<div class="t"><b>' + u.esc(name) + '</b><span>' + u.esc(platform) + ' · ' + u.ar(n) + ' مهمة النهاردة</span></div>' +
         '<span class="cnt" dir="ltr">' + u.ar(done) + '/' + u.ar(n) + '</span></div>' +
         '<div class="kv"><span>مشاهدات الحساب</span><b>' + (totalViews ? u.ar(totalViews) + ' · ' + u.age(last) : 'مش متاح') + '</b></div>' +
         '<div class="kv"><span>حالة البنود</span><b>' + u.ar(done) + ' تم · ' + u.ar(Math.max(0, n - done)) + ' لسه</b></div>' +
@@ -265,8 +265,8 @@
     const sum = cards.length ? items.length : 0;
 
     page.innerHTML = '<div class="wrap">' +
-      '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب · ' + u.ar(sum) + ' بند النهاردة</span></div>' +
-      ui.hero({ loading: !S.cellsReady && !S.cellsErr, label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'بند' : 'خانة', counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending } }) +
+      '<div class="ptitle"><h2>الحسابات</h2><span class="sub">' + u.ar(accounts.length) + ' حساب · ' + u.ar(sum) + ' مهمة النهاردة</span></div>' +
+      ui.hero({ loading: !S.cellsReady && !S.cellsErr, label: 'شغل النهاردة', pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'مهمة' : 'خانة', counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending } }) +
       srcWarn() +
       cards.join('') + '</div>';
   };

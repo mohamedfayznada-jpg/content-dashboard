@@ -308,12 +308,12 @@
     if (!c && S.cellsErr) return { k: 'nodata', label: 'غير معروفة', sub: 'حالة المهام مش محمّلة', color: '#B7C1CE' };
     if (!c) {
       const t = String(task.status || '').toLowerCase();
-      if (t === 'done') return { k: 'done', label: 'تمت', sub: task.url ? 'اللينك موجود' : 'من غير لينك', color: '#1F7A54' };
+      if (t === 'done') return { k: 'done', label: 'تم', sub: task.url ? 'اللينك موجود' : 'من غير لينك', color: '#1F7A54' };
       if (t === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'مجدولة', color: '#B8860B' };
       return { k: 'pending', label: 'لم يتم', sub: 'مفيش حالة متسجلة — لسه ما اتنشرتش', color: '#8A8579' };
     }
     const st = String(c.status || '').toLowerCase();
-    if (st === 'done') return { k: 'done', label: 'تمت', sub: (c.done_at ? u.hm(c.done_at) + ' · ' : '') + (c.url ? 'اللينك موجود' : 'من غير لينك'), color: '#1F7A54' };
+    if (st === 'done') return { k: 'done', label: 'تم', sub: (c.done_at ? u.hm(c.done_at) + ' · ' : '') + (c.url ? 'اللينك موجود' : 'من غير لينك'), color: '#1F7A54' };
     if (st === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'هتنزل ' + (c.scheduled_label || u.hm(c.scheduled_at)), color: '#B8860B' };
     if (st === 'failed' || st === 'blocked') return { k: 'failed', label: 'واقفة', sub: c.blocker || 'السبب مش مكتوب', color: '#B3261E' };
     if (c.scheduled_at || c.scheduled_label || c.url || c.blocker) return { k: 'pending', label: 'لسه', sub: c.blocker || (c.scheduled_label ? 'معاد ' + c.scheduled_label : 'لسه ما اتنشرتش'), color: '#8A8579' };

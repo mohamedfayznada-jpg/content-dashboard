@@ -92,7 +92,7 @@
     const prev = o.prev ? '<div class="prevline">أمس: ' + u.ar(o.prev.done) + ' من ' + u.ar(o.prev.total) + '</div>' : '';
     return '<section class="hero">' +
       '<div class="top"><span>' + u.esc(o.label || 'شغل النهاردة') + '</span><b>' +
-        (pct === null ? 'غير معروفة' : 'نسبة التحقيق <bdi dir="ltr">' + u.ar(pct) + '%</bdi>') + '</b></div>' +
+        (pct === null ? 'غير معروفة' : 'نسبة الإنجاز <bdi dir="ltr">' + u.ar(pct) + '%</bdi>') + '</b></div>' +
       prev +
       '<div class="big"><b>' + u.ar(done) + '</b><span>من ' + u.ar(total) + ' ' + u.esc(o.unit || 'خانة') + '</span></div>' +
       '<div class="bar" role="progressbar" aria-valuenow="' + (pct || 0) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (pct || 0) + '%"></i></div>' +

@@ -25,8 +25,27 @@
   const stColor = k => k === 'done' ? '#1F7A54' : k === 'scheduled' ? '#C08A12' : (k === 'failed' || k === 'blocked') ? '#B3261E' : '#8A8579';
   const stLabel = k => ({ done: 'تم', scheduled: 'مجدول', failed: 'واقف', blocked: 'واقف', pending: 'مستني', in_progress: 'قيد الإنتاج', canceled: 'ملغي' }[k] || '—');
 
+  /* كروت الأقسام بتقرا نفس dayStats بتاع اللوحة (مهام اليوم + تعديل الخلايا)،
+     مش حالة الخلايا لوحدها — عشان رقم القسم ما يخالفش الرقم الكبير فوقه */
   function deptStats(d) {
-    const list = HQ.tasksForAccountIds(d.accounts || []);
+    const day = (CD.dayStats && CD.dayStats()) || {};
+    const ids = d.accounts || [];
+    if (day.items && day.items.length) {
+      const list = [];
+      day.items.forEach(it => {
+        const t = CD.taskForItem(it);
+        if (!t || ids.indexOf(t.account && t.account.id) < 0) return;
+        const st = it.status || 'pending';
+        const k = (st === 'failed' || st === 'blocked') ? 'failed' : st;
+        list.push({ task: t, account: t.account, state: { k, sub: it.reason || it.time || '' } });
+      });
+      const done = list.filter(x => x.state.k === 'done').length;
+      const blocked = list.filter(x => x.state.k === 'failed').length;
+      const scheduled = list.filter(x => x.state.k === 'scheduled').length;
+      const total = list.filter(x => x.state.k !== 'canceled').length;
+      return { list, done, blocked, scheduled, total, pct: total ? Math.round(done / total * 100) : 0 };
+    }
+    const list = HQ.tasksForAccountIds(ids);
     const done = list.filter(x => x.state.k === 'done').length;
     const blocked = list.filter(x => x.state.k === 'failed' || x.state.k === 'blocked').length;
     const scheduled = list.filter(x => x.state.k === 'scheduled').length;
@@ -67,8 +86,8 @@
     el.innerHTML =
       kpi(u.ar(st.activeN), 'مهام النهاردة', '') +
       kpi((st.pct == null ? '—' : u.ar(st.pct) + '%'), 'نسبة الإنجاز', 'ok') +
-      kpi(u.ar(blocked), 'متعطل', blocked ? 'bad' : '') +
-      kpi(u.ar(waiting), 'مستني قرار', waiting ? 'warn' : '') +
+      kpi(u.ar(blocked), 'واقف', blocked ? 'bad' : '') +
+      kpi(u.ar(waiting), 'مستني', waiting ? 'warn' : '') +
       kpi(u.ar((S.flow && S.flow.total) || 0), 'آخر رصيد معروف', fl.stale ? 'warn' : '', flowSub(fl));
     const badge = document.getElementById('meetBadge');
     if (badge) {
@@ -382,7 +401,7 @@
     const rows = HQ.DEPTS.map(d => {
       const st = deptStats(d);
       return '<div class="row"><span class="dot" style="background:' + d.color + '"></span>' +
-        '<span class="tx"><b>' + u.esc(d.name) + '</b><small>' + u.esc(d.manager) + ' · ' + u.ar(st.done) + ' من ' + u.ar(st.total) + (st.blocked ? ' · ' + u.ar(st.blocked) + ' متعطل' : '') + '</small></span></div>';
+        '<span class="tx"><b>' + u.esc(d.name) + '</b><small>' + u.esc(d.manager) + ' · ' + u.ar(st.done) + ' من ' + u.ar(st.total) + (st.blocked ? ' · ' + u.ar(st.blocked) + ' واقف' : '') + '</small></span></div>';
     }).join('');
     sheet('محمد فايز — المدير',
       '<div class="row"><span class="tx"><b>بيلف على الأقسام ويسأل كل مدير</b><small>اضغط «اسأل المدراء» وكل مدير هيقول موقفه في المشهد</small></span></div>' +
