@@ -212,6 +212,15 @@
   }
 
   function shell(active, title, body, stopN) {
+    if (stopN == null) { try { stopN = (CD.dayStats().items || []).filter(function (it) { return stageOf(it) === 'stop'; }).length; } catch (e) { stopN = 0; }
+      if (!stopN) setTimeout(function () {
+        var n = 0; try { n = (CD.dayStats().items || []).filter(function (it) { return stageOf(it) === 'stop'; }).length; } catch (e) { n = 0; }
+        var b = document.querySelector('.Dbar');
+        if (n > 0 && b && !b.querySelector('.Dchip')) {
+          var c = document.createElement('span'); c.className = 'Dchip pulse'; c.innerHTML = 'واقف <b>' + hind(n) + '</b>';
+          var clk = b.querySelector('.Dclk'); if (clk) b.insertBefore(c, clk); else b.appendChild(c);
+        }
+      }, 500); }
     document.body.classList.add('lab');
     document.body.style.background = '#0C1013';
     return '<div class="lab-root D">' + bar(title, stopN) + '<main class="Dmain">' + body + '</main>' + nav(active) + '</div>';
@@ -231,13 +240,24 @@
   let timer = null;
   function tickClock(page) {
     clearInterval(timer);
-    timer = setInterval(() => {
+    const tick = () => {
       const c = page.querySelector('.Dclk');
       if (!c || !document.body.classList.contains('lab')) { clearInterval(timer); return; }
       c.textContent = clock();
+      try {
+        const nn = (CD.dayStats().items || []).filter(function (it) { return stageOf(it) === 'stop'; }).length;
+        const b = page.querySelector('.Dbar');
+        let ch = b && b.querySelector('.Dchip');
+        if (nn > 0 && b) {
+          if (!ch) { ch = document.createElement('span'); ch.className = 'Dchip pulse'; b.insertBefore(ch, c); }
+          ch.innerHTML = 'واقف <b>' + hind(nn) + '</b>';
+        } else if (ch) { ch.remove(); }
+      } catch (e) { }
       const n = page.querySelector('.Dnow');
       if (n) { n.style.right = nowPos() + '%'; n.setAttribute('data-t', clock()); }
-    }, 30000);
+    };
+    tick();
+    timer = setInterval(tick, 20000);
   }
 
   /* ---------- اللاين ---------- */
