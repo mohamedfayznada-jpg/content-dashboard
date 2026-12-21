@@ -181,6 +181,57 @@ function workOf(a) {
   return { all: all, open: open, out: out, cur: cur, typeTxt: typeTxt };
 }
 
+/* آخر حاجة نزلت للحساب ده — من published في المصفوفة، وإلا من مهامه اللي ليها لينك */
+function lastPub(a) {
+  const nm = norm(a && a.name);
+  const pub = (CD.S && CD.S.matrix && CD.S.matrix.published) || [];
+  const mine = pub.filter(p => {
+    const plat = norm(p.platform);
+    return nm && plat && (plat.indexOf(nm) >= 0 || nm.indexOf(plat) >= 0);
+  }).sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+  const ts = tasksFor(a);
+  const byId = {};
+  ts.forEach(t => { if (t.content_id) byId[String(t.content_id)] = t; });
+  const hit = mine.find(p => p.content_id && byId[String(p.content_id)]) || mine[0];
+  if (hit) return { title: String(hit.title || ''), date: String(hit.date || ''), url: String(hit.url || '') };
+  const t = ts.find(x => x.url);
+  if (t) return { title: String(t.title || ''), date: '', url: String(t.url || '') };
+  return null;
+}
+
+function screenTexture(a, colorHex) {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 184;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#06100d'; c.fillRect(0, 0, 320, 184);
+  c.strokeStyle = colorHex; c.lineWidth = 6; c.strokeRect(3, 3, 314, 178);
+  const p2 = lastPub(a);
+  c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  c.fillStyle = colorHex; c.font = 'bold 27px "Noto Kufi", sans-serif';
+  c.fillText('آخر اللي نزل', 302, 36);
+  if (p2) {
+    c.fillStyle = '#EAF3F6'; c.font = 'bold 33px "Noto Kufi", sans-serif';
+    let t = p2.title, line1 = t, line2 = '';
+    if (c.measureText(t).width > 284) {
+      let cut = t.length;
+      while (cut > 6 && c.measureText(t.slice(0, cut)).width > 284) cut--;
+      line1 = t.slice(0, cut).trim(); line2 = t.slice(cut).trim();
+      if (line2.length > 20) line2 = line2.slice(0, 20) + '…';
+    }
+    c.fillText(line1, 302, 88);
+    if (line2) c.fillText(line2, 302, 128);
+    if (p2.date) {
+      c.direction = 'ltr'; c.textAlign = 'left';
+      c.fillStyle = '#9FB3BD'; c.font = 'bold 23px "IBM Plex Mono", monospace';
+      c.fillText(p2.date, 20, 164);
+    }
+  } else {
+    c.fillStyle = '#7B8C94'; c.font = '27px "Noto Kufi", sans-serif';
+    c.fillText('مفيش حاجة نزلت لسه', 302, 100);
+  }
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
 /* ---------------- renderer ---------------- */
 const canvas = $('#gl');
 const aspect0 = innerWidth / innerHeight;
@@ -271,7 +322,7 @@ function tray(parent, x, y, z, colorHex, n, cap) {
   return t;
 }
 
-function cardLabel(l1, l2, l3, colorHex, w = 300, h = 128, k = 215) {
+function cardLabel(l1, l2, l3, l4, colorHex, w = 300, h = 168, k = 215) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const c = cv.getContext('2d');
   c.fillStyle = 'rgba(8,13,16,.66)';
@@ -288,7 +339,8 @@ function cardLabel(l1, l2, l3, colorHex, w = 300, h = 128, k = 215) {
   c.fillStyle = colorHex; c.font = 'bold 21px "Noto Kufi", sans-serif';
   c.fillText(l2, w / 2, 66);
   c.fillStyle = '#9FB3BD'; c.font = 'bold 20px "Noto Kufi", sans-serif';
-  c.fillText(l3, w / 2, 100);
+  c.fillText(l3, w / 2, 98);
+  if (l4) { c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Noto Kufi", sans-serif'; c.fillText(l4, w / 2, 134); }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   sp.scale.set(w / k, h / k, 1);
@@ -384,11 +436,12 @@ function buildDesk(parent, acc, items, x, z, face) {
     : (items.some(i => stateOf(i) === 'scheduled') ? 's' : (items.some(i => stateOf(i) === 'done') ? 'd' : 'p'));
   const sc = COL[mood];
   const stand = new THREE.Mesh(new THREE.BoxGeometry(.1, .16, .1), mat.metal); stand.position.set(0, .88, -.14); g.add(stand);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(.64, .4, .04), mat.dark);
-  frame.position.set(0, 1.12, -.14); frame.castShadow = true; g.add(frame);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.56, .32),
-    new THREE.MeshStandardMaterial({ color: 0x08120f, emissive: sc, emissiveIntensity: .8, roughness: .5 }));
-  screen.position.set(0, 1.12, -.115); g.add(screen);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(.78, .48, .04), mat.dark);
+  frame.position.set(0, 1.16, -.16); frame.castShadow = true; g.add(frame);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.7, .4),
+    new THREE.MeshBasicMaterial({ map: screenTexture(acc, CSS[mood]) }));
+  screen.position.set(0, 1.16, -.135); g.add(screen);
+  const glow = new THREE.PointLight(sc, 2.4, 2.6, 2.0); glow.position.set(0, 1.18, .1); g.add(glow);
   const kb = new THREE.Mesh(new THREE.BoxGeometry(.46, .03, .16), mat.dark);
   kb.position.set(0, .81, .16); g.add(kb);
   /* مدخلات ومخرجات على المكتب */
@@ -396,11 +449,14 @@ function buildDesk(parent, acc, items, x, z, face) {
   tray(g, -.52, .8, .02, '#E9B24C', w.open.length, 5);
   tray(g, .52, .8, .02, '#35D0A5', w.out.length, 5);
   const curT = w.cur ? String(w.cur.title || '') : '';
+  const lp = lastPub(acc);
+  const lpS = lp ? String(lp.title || '') : '';
   const card = cardLabel(
     'شغال على: ' + (curT ? (curT.length > 18 ? curT.slice(0, 18) + '…' : curT) : 'مفيش شغل'),
     'طالع ' + w.out.length + ' من ' + w.all.length + ' مهمة',
-    'بيطلّع: ' + w.typeTxt, CSS[mood], 300, 128, narrow ? 195 : 222);
-  card.position.set(0, 1.5, -.12); g.add(card);
+    'بيطلّع: ' + w.typeTxt, '',
+    CSS[mood], 300, 128, narrow ? 200 : 226);
+  card.position.set(0, 1.76, -.12); g.add(card);
   if (w.all.length) {
     const sheet = new THREE.Mesh(new THREE.BoxGeometry(.26, .008, .2),
       new THREE.MeshStandardMaterial({ color: 0xEAF2F5, emissive: 0xE9B24C, emissiveIntensity: .25, roughness: .9 }));
@@ -416,7 +472,7 @@ function buildDesk(parent, acc, items, x, z, face) {
   const name = String(acc.name || acc.id);
   const lb = spriteLabel([name.length > 16 ? name.slice(0, 16) + '…' : name,
                           items.length ? done + '/' + items.length : '—'], CSS[mood], 256, 92, narrow ? 205 : 235);
-  lb.position.set(0, 2.16, -.1); g.add(lb);
+  lb.position.set(0, 2.42, -.1); g.add(lb);
   g.userData = { acc: acc.id };
   pickable.push(top, frame, screen, kb, pr);
   parent.add(g);
@@ -631,6 +687,31 @@ function stairs() {
   });
   const lb = spriteLabel(['السلم', '٣ أدوار'], '#9FB3BD', 256, 92, narrow ? 195 : 225);
   lb.position.set(SX0 + SW / 2, 2.5, 1.9); g.add(lb);
+
+  /* ناس طالعة ونازلة على السلم فعلاً */
+  const xA2 = SX0 + LANE / 2, xB2 = SX0 + SW - LANE / 2;
+  const pts = [];
+  [0, 1].forEach(L => {
+    const base = L * (FH + GAP);
+    if (L) pts.push(new THREE.Vector3(xA2, base, 1.45));
+    pts.push(new THREE.Vector3(xA2, base, 0.3));
+    pts.push(new THREE.Vector3(xA2, base + FH / 2, SZB + 0.15));
+    pts.push(new THREE.Vector3(xB2, base + FH / 2, SZB + 0.15));
+    pts.push(new THREE.Vector3(xB2, base + FH, 0.3));
+    pts.push(new THREE.Vector3(xB2, base + FH, 1.45));
+  });
+  pts.push(new THREE.Vector3(SX0 - 1.4, 2 * (FH + GAP), 1.0));
+  const segs = []; let TL = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const len = pts[i].distanceTo(pts[i - 1]); segs.push({ a: pts[i - 1], b: pts[i], len: len }); TL += len;
+  }
+  const crew = [];
+  [0, .38, .68].forEach((off, i) => {
+    const pr = person(i === 1 ? COL.d : COL.s);
+    pr.scale.set(.82, .82, .82); g.add(pr);
+    crew.push({ p: pr, off: off, down: i === 2 });
+  });
+  anim.push({ kind: 'walk', crew: crew, segs: segs, T: TL, speed: 1.35 });
 }
 
 /* ---------------- build ---------------- */
@@ -682,10 +763,11 @@ function buildScene() {
 
 /* ---------------- camera views ---------------- */
 const VIEWS = {
-  '-1': { pos: [narrow ? 18.5 : 23, narrow ? 15.5 : 9.6, narrow ? 32 : 33], tgt: [narrow ? 1.4 : 1.4, narrow ? 7.2 : 6.4, 0], fov: narrow ? 50 : 34 },
-  '0':  { pos: [narrow ? 11 : 0, narrow ? 9.5 : 8.6, narrow ? 12.5 : 15], tgt: [0, 1.2, -1.0], fov: narrow ? 54 : 34 },
-  '1':  { pos: [narrow ? 11 : 0, FH + GAP + (narrow ? 9.5 : 8.6), narrow ? 12.5 : 15], tgt: [0, FH + GAP + 1.2, -1.0], fov: narrow ? 54 : 34 },
-  '2':  { pos: [narrow ? 11 : 0, (FH + GAP) * 2 + (narrow ? 9.5 : 8.6), narrow ? 12.5 : 15], tgt: [0, (FH + GAP) * 2 + 1.2, -1.0], fov: narrow ? 54 : 34 }
+  '-1': { pos: [narrow ? 18.5 : 23, narrow ? 15.5 : 9.6, narrow ? 32 : 33], tgt: [narrow ? 1.4 : 1.4, narrow ? 7.2 : 6.4, 0], fov: narrow ? 58 : 34 },
+  '0':  { pos: [narrow ? 11.5 : 0, narrow ? 7.5 : 8.6, narrow ? 13 : 15], tgt: [0, narrow ? 1.9 : 1.2, narrow ? -2.6 : -1.0], fov: narrow ? 58 : 34 },
+  '1':  { pos: [narrow ? 13 : 0, FH + GAP + (narrow ? 8.4 : 8.6), narrow ? 15 : 15], tgt: [0, FH + GAP + (narrow ? 2.0 : 1.2), narrow ? -1.6 : -1.0], fov: narrow ? 58 : 34 },
+  's':  { pos: [20.5, 12.5, 15.5], tgt: [8.4, 3.8, -1.2], fov: 36 },
+  '2':  { pos: [narrow ? 13 : 0, (FH + GAP) * 2 + (narrow ? 8.4 : 8.6), narrow ? 15 : 15], tgt: [0, (FH + GAP) * 2 + (narrow ? 2.0 : 1.2), narrow ? -1.6 : -1.0], fov: narrow ? 58 : 34 }
 };
 let curFloor = '-1';
 function setView(key, animate) {
@@ -695,12 +777,13 @@ function setView(key, animate) {
   camera.position.set(v.pos[0], v.pos[1], v.pos[2]);
   controls.target.set(v.tgt[0], v.tgt[1], v.tgt[2]);
   // في العرض المفرد نخفي باقي الأدوار
-  floors.forEach((g, i) => { g.visible = (key === '-1') || (String(i) === key); });
+  floors.forEach((g, i) => { g.visible = (key === '-1' || key === 's') || (String(i) === key); });
   controls.autoRotate = key === '-1';
   controls.minDistance = key === '-1' ? 22 : 10;
   controls.maxDistance = key === '-1' ? 60 : 30;
   controls.update();
   $('#flr').textContent = key === '-1' ? 'المبنى · 3 أدوار'
+    : key === 's' ? 'السلم · يوصّل ٣ أدوار'
     : (['الدور الأرضي · الصالة', 'الدور الأول · الاجتماعات', 'الدور التاني · خط الشغل'][Number(key)]);
   document.querySelectorAll('#floors .btn').forEach(b => b.classList.toggle('on', b.dataset.f === key));
 }
@@ -782,6 +865,26 @@ function tick(t) {
       o.m.position.set(-.52 + 1.04 * e, .84 + Math.sin(Math.PI * Math.min(1, k / .5)) * .18, .02);
       o.m.rotation.z = -.25 + .5 * e;
       o.m.visible = k < .52;
+    } else if (o.kind === 'walk') {
+      for (let j = 0; j < o.crew.length; j++) {
+        const c2 = o.crew[j];
+        let d = ((t / 1000) * o.speed + c2.off * o.T) % o.T;
+        if (c2.down) d = o.T - d;
+        let acc2 = 0, pos = o.segs[0].a, dirv = null;
+        for (let k = 0; k < o.segs.length; k++) {
+          const sg = o.segs[k];
+          if (d <= acc2 + sg.len || k === o.segs.length - 1) {
+            const f = sg.len ? Math.min(1, (d - acc2) / sg.len) : 0;
+            pos = new THREE.Vector3().lerpVectors(sg.a, sg.b, f);
+            dirv = sg.b.clone().sub(sg.a); break;
+          }
+          acc2 += sg.len;
+        }
+        c2.p.position.copy(pos);
+        c2.p.position.y += Math.abs(Math.sin(t / 170 + j)) * .045;
+        if (dirv && dirv.lengthSq() > 1e-6) c2.p.rotation.y = Math.atan2(dirv.x, dirv.z) + Math.PI;
+        c2.p.visible = d > .35 && d < o.T - .5;
+      }
     } else if (o.kind === 'belt') {
       const k = ((t / 9000) + o.off) % 1;
       o.m.position.x = -4.7 + k * 9.4;
