@@ -395,7 +395,7 @@ function sitPose(obj){
 }
 async function buildPeople(){
   const L=new GLTFLoader();
-  const gl=await Promise.all([L.loadAsync('./assets/models/male-casual.glb'),L.loadAsync('./assets/models/female-casual.glb')]);
+  const gl=await Promise.all([L.loadAsync('../assets/models/male-casual.glb'),L.loadAsync('../assets/models/female-casual.glb')]);
   const srcs=gl.map(g=>{
     g.scene.updateMatrixWorld(true);
     let lo=1e9,hi=-1e9,v=new THREE.Vector3();

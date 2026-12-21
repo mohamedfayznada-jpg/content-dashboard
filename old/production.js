@@ -369,7 +369,7 @@ async function loadMedia() {
   /* تسليمات الحلقة: هل الحلقة دي اتسلمت وظهرت في صفحة التسليمات؟ */
   P.delivery = null;
   try {
-    const dm = await fetch('./deliveries/index.json?x=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+    const dm = await fetch('../deliveries/index.json?x=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
     const want = (P.series || '') + '-' + P.ep;
     P.delivery = ((dm && dm.episodes) || []).find(function (e) { return e.id === want; }) || null;
   } catch (e) { }

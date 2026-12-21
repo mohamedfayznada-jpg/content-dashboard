@@ -23,7 +23,7 @@
     d.appendChild(b);
     document.body.appendChild(d);
   }
-  navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('../sw.js', {updateViaCache:'none'}).then(function(reg){
     if(reg.waiting && navigator.serviceWorker.controller) banner();
     reg.addEventListener('updatefound', function(){
       var w = reg.installing;

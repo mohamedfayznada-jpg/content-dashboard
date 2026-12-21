@@ -69,7 +69,7 @@ document.addEventListener('click',e=>{
 });
 function topHTML(){
   return '<header class="top"><div class="me">'+
-    '<span class="ava"><img src="./portrait.jpg" alt="محمد فايز"></span>'+
+    '<span class="ava"><img src="../portrait.jpg" alt="محمد فايز"></span>'+
     '<div class="who"><h1>محمد فايز</h1><p>مدير إنتاج وصانع محتوى</p></div>'+
     '<button class="ico burger" id="burger" type="button" aria-label="القائمة">☰</button></div>'+
     '<div class="datebar"><span class="dot"></span><span id="today">—</span></div>'+
@@ -89,10 +89,10 @@ async function boot(){
   const __my=++__seq;
   try{
     const [m,v,mt,c]=await Promise.all([
-      fetch('./matrix.json?x='+Date.now()).then(r=>r.json()).catch(()=>null),
+      fetch('../matrix.json?x='+Date.now()).then(r=>r.json()).catch(()=>null),
       fetch('./views.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
-      fetch('./metrics.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
-      fetch('./comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]}))
+      fetch('../metrics.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:{}})),
+      fetch('../comments.json?x='+Date.now()).then(r=>r.json()).catch(()=>({items:[]}))
     ]);
     const partial=!m;
     const mm=m||{date:new Date().toISOString().slice(0,10),accounts:[],updated_at:new Date().toISOString()};
@@ -673,7 +673,7 @@ async function renderDeliveries(){
     '<div class="small" id="dlStamp" style="margin:2px 0 10px">بيحمّل…</div>'+
     '<div id="dlBody"><div class="card"><div class="empty">بيحمّل التسليمات…</div></div></div></div>';
   let man=null;
-  try{ const r=await fetch('./deliveries/index.json?x='+Date.now(),{cache:'no-store'}); if(r.ok) man=await r.json(); }catch(e){}
+  try{ const r=await fetch('../deliveries/index.json?x='+Date.now(),{cache:'no-store'}); if(r.ok) man=await r.json(); }catch(e){}
   const eps=((man&&man.episodes)||[]).slice().sort((a,b)=>String(b.added_at||'').localeCompare(String(a.added_at||'')));
   if(!eps.length){
     $('#dlBody').innerHTML='<div class="card"><div class="empty">مفيش تسليمات منشورة لسه — أول حلقة تخلص وتتحط في مجلد التسليمات هتظهر هنا لوحدها</div></div>';
