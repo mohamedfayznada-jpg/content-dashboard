@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مقر الشركة</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{
+    --ink:#0C1013; --panel:#101619; --panel2:#0E1417; --line:#1B2429; --line2:#202B31;
+    --txt:#E6EEF2; --mut:#7B8C94; --dim:#4E5C63;
+    --gold:#E9B24C; --goldDim:#4A3B1A; --ok:#35D0A5; --bad:#E2603F; --wait:#C9A23F;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--txt);font-family:'Noto Kufi',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  bdi{font-family:var(--mono)}
+
+  /* ---------- top bar ---------- */
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+       padding:11px 14px;background:rgba(12,16,19,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line2)}
+  .live{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 7px var(--ok);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .ttl{font-size:12.5px;color:var(--txt)}
+  .sp{flex:1}
+  .clk{font-family:var(--mono);font-size:11.5px;color:#C7D3D9}
+  .btn{font:inherit;font-size:10.5px;color:#A9BAC2;background:#131B1F;border:1px solid #26333A;
+       border-radius:2px;padding:6px 10px;cursor:pointer}
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  .warn{background:#2A1A0E;border-bottom:1px solid var(--bad);color:#F3C08A;font-size:10.5px;
+        padding:8px 14px;text-align:center;line-height:1.7}
+  /* ---------- kpis ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+  .kpi{background:var(--ink);padding:10px 6px;text-align:center}
+  .kpi b{display:block;font-family:var(--mono);font-size:19px;font-weight:600;color:var(--txt);line-height:1.2}
+  .kpi span{font-size:9px;color:var(--mut)}
+  .kpi.ok b{color:var(--ok)} .kpi.bad b{color:var(--bad)} .kpi.wt b{color:var(--wait)}
+
+  /* ---------- the building ---------- */
+  .wrap{flex:1;padding:12px 12px 18px;max-width:1180px;margin:0 auto;width:100%}
+  .lead{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
+  .lead h2{font-size:13px;margin:0;color:var(--gold)}
+  .lead small{font-size:10px;color:var(--mut)}
+
+  .bld{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .flr{display:grid;grid-template-columns:46px 1fr 84px;gap:10px;align-items:center;
+       background:var(--panel);padding:12px 12px;cursor:pointer;position:relative;border:0;width:100%;
+       font:inherit;color:inherit;text-align:right;transition:background .15s}
+  .flr:hover{background:#141C20}
+  .flr[aria-expanded="true"]{background:#151E23}
+  .flr:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:transparent}
+  .flr.hot:before{background:var(--bad)}
+  .fno{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .fmain{min-width:0}
+  .fname{display:block;font-size:12.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fsub{display:block;font-size:9.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fbar{display:flex;gap:2px;margin-top:7px;height:4px}
+  .fbar i{display:block;height:4px;border-radius:1px;background:#22303a}
+  .fbar i.d{background:var(--ok)} .fbar i.s{background:var(--wait)} .fbar i.b{background:var(--bad)}
+  .fchips{display:none}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--mut);
+        background:#0C1113;border:1px solid var(--line);padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .chip i.k{width:5px;height:5px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+  .chip i.k.d{background:var(--ok)} .chip i.k.s{background:var(--wait)} .chip i.k.b{background:var(--bad)}
+  .fstat{text-align:left;font-family:var(--mono);font-size:12px;color:var(--txt)}
+  .fstat small{display:block;font-family:'Noto Kufi';font-size:8.5px;color:var(--mut);margin-top:2px}
+
+  /* ---------- floor sheet ---------- */
+  .sheet{visibility:hidden;position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--panel2);border-top:1px solid var(--goldDim);
+         max-height:74vh;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .22s ease}
+  .sheet.open{transform:translateY(0);visibility:visible}
+  .sh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sh h3{margin:0;font-size:12.5px;color:var(--gold)}
+  .sh small{font-size:9.5px;color:var(--mut)}
+  .sh .sp{flex:1}
+  .sb{overflow:auto;padding:6px 14px 16px}
+  .row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #171F23;font-size:11.5px}
+  .row:last-child{border-bottom:0}
+  .row .k{width:5px;height:5px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+  .row .k.d{background:var(--ok)} .row .k.s{background:var(--wait)} .row .k.b{background:var(--bad)}
+  .row .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .v{font-size:9.5px;color:var(--mut);font-family:var(--mono)}
+  .empty{padding:22px 8px;text-align:center;color:var(--mut);font-size:11px;line-height:1.9}
+  .foot{padding:12px 14px;border-top:1px solid var(--line);font-size:9.5px;color:var(--dim);line-height:1.8}
+
+  @media (min-width:900px){
+    .wrap{padding:18px 20px 24px}
+    .flr{grid-template-columns:56px 1fr 120px;padding:14px 16px}
+    .fname{font-size:13.5px}
+    .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .sheet{position:fixed;inset-inline-start:auto;inset-inline-end:0;top:45px;bottom:0;width:420px;max-height:none;
+           border-top:0;border-inline-start:1px solid var(--line2);transform:translateX(101%)}
+    .sheet.open{transform:translateX(0)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="live" aria-hidden="true"></span>
+  <span class="ttl">مقر الشركة</span>
+  <span class="sp"></span>
+  <span class="clk" id="clk">—</span>
+  <button class="btn" id="btnBack" type="button">← اللوحة</button>
+</div>
+
+<div class="warn" id="warn" hidden>مش قادر أقرا داتا الشركة دلوقتي — الأرقام اللي تحت مش محدّثة.</div>
+<div class="kpis" id="kpis">
+  <div class="kpi"><b>—</b><span>مهام النهاردة</span></div>
+  <div class="kpi ok"><b>—</b><span>نسبة الإنجاز</span></div>
+  <div class="kpi bad"><b>—</b><span>واقف</span></div>
+  <div class="kpi wt"><b>—</b><span>مستني</span></div>
+  <div class="kpi"><b>—</b><span>كريدت</span></div>
+</div>
+
+<main class="wrap">
+  <div class="lead">
+    <h2>الأدوار</h2>
+    <small>كل دور = حساب. الأرقام من مهام النهاردة نفسها اللي في اللوحة — مفيش رقم مكتوب بالإيد.</small>
+  </div>
+  <div class="bld" id="bld" aria-label="أدوار الشركة"></div>
+  <div class="foot" id="foot">بيتحمّل…</div>
+</main>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sh">
+    <h3 id="shT">—</h3><small id="shS"></small><span class="sp"></span>
+    <button class="btn" id="shX" type="button">قفل</button>
+  </div>
+  <div class="sb" id="shB"></div>
+</div>
+
+<script src="./js/core.js?v=12"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lat = v => String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+                                                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+  const num = n => n == null || n === '' ? '—' : '<bdi dir="ltr">' + Number(n).toLocaleString('en-US') + '</bdi>';
+
+  function clock() {
+    const d = new Date();
+    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    return '<bdi dir="ltr">' + ((h % 12) || 12) + ':' + m + '</bdi> ' + (h < 12 ? 'ص' : 'م');
+  }
+
+  const stateOf = t => {
+    const c = CD.cellOf(t);
+    const s = (c && c.status && c.status !== 'pending') ? c.status : (t.status || 'pending');
+    return s;
+  };
+  const cls = s => s === 'done' ? 'd' : (s === 'scheduled' || s === 'in_progress') ? 's' : (s === 'failed' || s === 'blocked') ? 'b' : 'p';
+  const label = s => ({ done: 'تم', scheduled: 'مجدول', in_progress: 'شغال', failed: 'واقف', blocked: 'واقف', pending: 'لسه' }[s] || 'لسه');
+
+  let ACC = [], TASKS = [], openId = null;
+
+  /* بند النهاردة بيتبع الحساب عن طريق account ids اللي جوه البند نفسه،
+     ولو مفيش، باسم الحساب جوه نص المنصة. */
+  const norm = s2 => String(s2 || '').replace(/[«»@]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  function itemsFor(a) {
+    const items = (CD.dayStats().items || []);
+    const id = String(a.id || ''), nm = norm(a.name);
+    return items.filter(it => {
+      const ids = Array.isArray(it.accounts) ? it.accounts.map(String) : [];
+      if (ids.indexOf(id) >= 0) return true;
+      const plat = norm(it.platform);
+      return nm && plat && plat.indexOf(nm) >= 0;
+    });
+  }
+  const itemState = it => it.status || 'pending';
+
+  function render() {
+    const st = CD.dayStats();
+    const items = st.items || [];
+    const done = items.filter(x => x.status === 'done').length;
+    const stopped = items.filter(x => /موقوف|محتاج|مستني|قرار|واقف/.test(String(x.reason || ''))).length;
+    const waiting = items.filter(x => x.status === 'scheduled' || x.status === 'pending').length;
+    const pct = items.length ? Math.round(done / items.length * 100) : null;
+    const flow = (CD.S && CD.S.flow) || {};
+    const bad = !!(CD.S && (CD.S.contentErr || CD.S.matrixErr));
+    const warnEl = $('#warn'); if (warnEl) warnEl.hidden = !bad;
+    const k = $('#kpis').children;
+    k[0].firstElementChild.innerHTML = num(items.length);
+    k[1].firstElementChild.innerHTML = pct == null ? '—' : '<bdi dir="ltr">' + pct + '%</bdi>';
+    k[2].firstElementChild.innerHTML = num(stopped);
+    k[3].firstElementChild.innerHTML = num(waiting);
+    k[4].firstElementChild.innerHTML = flow.credits == null ? '—' : num(flow.credits);
+
+    const rows = ACC.map((a, i) => {
+      const mine = itemsFor(a);
+      const by = { d: 0, s: 0, b: 0, p: 0 };
+      mine.forEach(it => { by[cls(itemState(it))] = (by[cls(itemState(it))] || 0) + 1; });
+      const tot = mine.length;
+      const doneN = by.d, stoppedN = by.b;
+      const bar = tot ? ['d', 's', 'b', 'p'].map(c2 => by[c2] ? '<i class="' + (c2 === 'p' ? '' : c2) + '" style="flex:' + by[c2] + '"></i>' : '').join('') : '';
+      const chips = tot ? '<span class="fchips">' + mine.slice(0, 7).map(it => {
+        const s2 = itemState(it);
+        return '<span class="chip"><i class="k ' + cls(s2) + '"></i>' + esc(String(it.title || '').slice(0, 30)) + '</span>';
+      }).join('') + '</span>' : '';
+      const sub = bad && !tot ? 'مش معروف — الداتا مش راجعة' : tot ? (stoppedN ? num(stoppedN) + ' واقف · ' + num(doneN) + ' تم من ' + num(tot) : num(doneN) + ' تم من ' + num(tot)) : 'مفيش مهام مسجّلة';
+      return '<button class="flr' + (stoppedN ? ' hot' : '') + '" type="button" data-acc="' + esc(a.id) + '" aria-expanded="false">' +
+        '<span class="fno">' + num(String(i + 1).padStart(2, '0')) + '</span>' +
+        '<span class="fmain"><span class="fname">' + esc(a.name || a.id) + '</span>' +
+        '<span class="fsub">' + sub + '</span><span class="fbar">' + bar + '</span>' + chips + '</span>' +
+        '<span class="fstat">' + (tot ? '<bdi dir="ltr">' + doneN + '/' + tot + '</bdi>' : '—') + '<small>تم / الكل</small></span>' +
+        '</button>';
+    }).join('');
+
+    $('#bld').innerHTML = rows || '<div class="empty">مفيش حسابات في المصفوفة لسه.</div>';
+    $('#foot').innerHTML = bad ? 'الداتا مش راجعة دلوقتي — جرّب تحديث الصفحة بعد شوية.'
+      : 'الداتا: مصفوفة ' + num(ACC.length) + ' حساب · ' + num(TASKS.length) + ' مهمة · بنود النهاردة ' + num(items.length) +
+      ' — آخر تحديث ' + clock() + '. الأرقام بتتحسب من نفس المصدر اللي اللوحة بتقرا منه.';
+    if (openId) openAcc(openId);
+  }
+
+  function openAcc(id) {
+    const a = ACC.find(x => String(x.id) === String(id));
+    if (!a) return;
+    openId = id;
+    const mine = itemsFor(a);
+    const tasks = TASKS.filter(t => t.account && String(t.account.id) === String(id));
+    $('#shT').textContent = a.name || a.id;
+    $('#shS').innerHTML = num(mine.length) + ' بند النهاردة · ' + num(tasks.length) + ' مهمة في المصفوفة';
+    const itemsHtml = mine.length ? mine.map(it => {
+      const st2 = itemState(it);
+      return '<div class="row"><span class="k ' + cls(st2) + '"></span><span class="t">' + esc(it.title || '') +
+        (it.time ? ' <span class="v">' + esc(lat(it.time)) + '</span>' : '') + '</span>' +
+        '<span class="v">' + label(st2) + '</span></div>';
+    }).join('') : '<div class="empty">مفيش بنود محتوى للحساب ده النهاردة.</div>';
+    const tasksHtml = tasks.length ? '<div class="foot">مهام المصفوفة: ' + tasks.map(t => esc(t.title)).join(' · ') + '</div>' : '';
+    $('#shB').innerHTML = itemsHtml + tasksHtml;
+    $('#sheet').classList.add('open');
+    $('#sheet').setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('.flr').forEach(b => b.setAttribute('aria-expanded', String(b.getAttribute('data-acc') === String(id))));
+  }
+  function closeSheet() {
+    openId = null;
+    $('#sheet').classList.remove('open');
+    $('#sheet').setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('.flr').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  $('#bld').addEventListener('click', e => {
+    const b = e.target.closest('[data-acc]');
+    if (b) openAcc(b.getAttribute('data-acc'));
+  });
+  $('#shX').addEventListener('click', closeSheet);
+  $('#btnBack').addEventListener('click', () => { location.href = './index.html'; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  function boot() {
+    const m = (CD.S && CD.S.matrix) || {};
+    ACC = m.accounts || [];
+    TASKS = (CD.allTasks && CD.allTasks()) || [];
+    render();
+    if (!ACC.length) {
+      $('#bld').innerHTML = '<div class="empty">مصفوفة الحسابات مش متاحة دلوقتي.<br>جرّب تحدّث الصفحة بعد شوية.</div>';
+    }
+  }
+
+  $('#clk').innerHTML = clock();
+  setInterval(() => { $('#clk').innerHTML = clock(); }, 20000);
+
+  CD.loadAll({ force: true, onFast: boot }).then(boot).catch(() => {
+    boot();
+    if (!ACC.length) $('#foot').textContent = 'تعذر تحميل الداتا — الصفحة شغالة بس الأرقام مش متاحة دلوقتي.';
+  });
+})();
+</script>
+</body>
+</html>
