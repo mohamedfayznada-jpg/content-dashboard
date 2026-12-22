@@ -11,8 +11,6 @@
 | `home.html` | الرئيسية (بيترسم جواها بـ`app.js`) | |
 | `content.html` | المحتوى والمشاهدات | |
 | `tasks.html` | مهام النهاردة | |
-| `production.html` | إنتاج Flow (خط إنتاج الحلقة) | |
-| `deliveries.html` | تسليمات الحلقة (فيديو + غلاف + كابشن) | |
 | `accounts.html` | الحسابات | |
 | `balances.html` | أرصدة Flow | |
 | `company.html` | مقر الشركة (رسم أيزومتري على Canvas) | |

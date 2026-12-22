@@ -54,7 +54,6 @@ def feed(channel_id):
 
 SECRETS = "/tmp/.secrets/sb_keys.json"
 SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
-DELIVERIES_URL = "https://mohamedfayznada-jpg.github.io/content-dashboard/deliveries.html"
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
@@ -410,27 +409,7 @@ def write_content(matrix, views, feeds=None):
     # بنود الخطوة ١ اللي الخطة غطّتها بنفس اللينك تتشال (مافيش تكرار)
     items = [i for i in items if not (i.get("_auto") and i.get("url") in used_urls)]
 
-    # 3) صفحة التسليمات اتشالت من اللايف (طلب محمد ٢٢ ديسمبر) — مفيش بنود تسليم على اللوحة
-    for e in ():
-        added = e.get("added_at") or ""
-        try:
-            local = datetime.fromisoformat(added.replace("Z", "+00:00"))
-            if local.tzinfo and cairo:
-                local = local.astimezone(cairo)
-        except Exception:
-            continue
-        if local.date().isoformat() != today:
-            continue
-        if any(i.get("url") == DELIVERIES_URL + "#" + str(e.get("id")) for i in items):
-            continue
-        items.append({
-            "time": local.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م").translate(AR_DIGITS),
-            "title": "تسليم الحلقة %s — %s" % (e.get("ep"), e.get("title") or e.get("series") or ""),
-            "platform": "تسليمات · فيديو + غلاف + كابشن",
-            "status": "done",
-            "url": DELIVERIES_URL + "#" + str(e.get("id")),
-            "at": added,
-        })
+    # 3) صفحة التسليمات اتشالت من اللايف بطلب محمد (٢٢ ديسمبر) — مفيش بنود تسليم على اللوحة
 
     # أي بند بيشاور على صفحة اتشالت (تسليمات/إنتاج) يتشال من اللوحة
     _dead = ("deliveries.html", "production.html")
