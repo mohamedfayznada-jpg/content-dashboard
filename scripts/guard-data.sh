@@ -9,5 +9,18 @@ for f in $DATA; do
     *D*|*R*) echo "STOP: $f اتشال أو اتنقل ($st)"; bad=1 ;;
   esac
 done
+# حارس تاني: أي علامة تعارض جيت جوه ملف داتا = الملف مش JSON سليم والصفحة هتقع
+for f in $DATA; do
+  if [ -f "$f" ] && grep -q "^<<<<<<< " "$f"; then
+    echo "STOP: $f فيه علامات تعارض جيت"; bad=1
+  fi
+done
+for f in $DATA; do
+  case "$f" in
+    *.json) if [ -f "$f" ] && ! python3 -c "import json,sys;json.load(open(sys.argv[1],encoding='utf-8'))" "$f" 2>/dev/null; then
+      echo "STOP: $f مش JSON سليم"; bad=1
+    fi ;;
+  esac
+done
 [ "$bad" = 0 ] && echo "ok: ملفات الداتا سليمة"
 exit $bad
