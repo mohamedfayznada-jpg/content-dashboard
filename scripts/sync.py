@@ -450,11 +450,10 @@ def write_content(matrix, views, feeds=None):
         _room = max(10, 60 - len(_pfx))
         if len(_t) > _room:
             _t = _t[:_room - 1].rstrip() + "…"
-        _plat = "يوتيوب · " + pv["platform"]
         if not _is_short(_vid(pv["url"]), _KINDS):
-            _plat += " · فيديو طويل"
+            _pfx = "نزل برّه الخطة — فيديو: "
         items.append({"time": pv["time"], "title": _pfx + _t,
-                      "platform": _plat, "status": "done",
+                      "platform": "يوتيوب · " + pv["platform"], "status": "done",
                       "url": pv["url"], "at": pv["at"],
                       "accounts": [pv["account"]] if pv.get("account") else []})
         _urls_in_items.add(pv["url"])
