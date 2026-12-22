@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-12-22T07:43:11+00:00",
+  "items": {
+    "yt-datum-3": {
+      "account": "yt-datum",
+      "video_id": "7M5i7tw6u_I",
+      "url": "https://youtube.com/shorts/7M5i7tw6u_I",
+      "title": "الفواقد الـ16 في المصنع: فين بتروح أرباحك؟ | سلسلة الصيانة الذاتية — الحلقة 18",
+      "published": "2026-12-15T13:00:04+00:00",
+      "views": 28,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    },
+    "yt-lise-2": {
+      "account": "yt-lise",
+      "video_id": "Heb1zbg3g6I",
+      "url": "https://youtube.com/shorts/Heb1zbg3g6I",
+      "title": "الألوان للأطفال | الكتكوت بيلوّن الدنيا",
+      "published": "2026-12-15T13:13:30+00:00",
+      "views": 534,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    },
+    "yt-athar-1": {
+      "account": "yt-athar",
+      "video_id": "87HkjQ5oLj0",
+      "url": "https://youtube.com/shorts/87HkjQ5oLj0",
+      "title": "التثبت من الأخبار قبل ما تنشر | أثر باقي ١",
+      "published": "2026-12-15T16:30:01+00:00",
+      "views": 1307,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-22T07:24:34+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "yt-horror-2": {
+      "account": "yt-horror",
+      "video_id": "WtFFz-x9ef4",
+      "url": "https://youtube.com/shorts/WtFFz-x9ef4",
+      "title": "لعنة الفراعنة… اللي فتحوا المقبرة ماتوا | حكايات رعب صعيدية",
+      "published": "2026-12-15T11:52:13+00:00",
+      "views": 58,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    }
+  },
+  "channels": {
+    "yt-datum": {
+      "name": "Datum الهندسية",
+      "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-rss"
+    },
+    "yt-lise": {
+      "name": "Lise world",
+      "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-rss"
+    },
+    "yt-athar": {
+      "name": "أثر باقي",
+      "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-rss"
+    },
+    "yt-horror": {
+      "name": "رعب مصري",
+      "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-22T07:43:11+00:00",
+      "source": "youtube-rss"
+    }
+  },
+  "fresh": [
+    "yt-datum-3",
+    "yt-horror-2",
+    "yt-lise-2"
+  ],
+  "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
+}

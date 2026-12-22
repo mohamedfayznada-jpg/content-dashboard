@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# دورة الأبلكيشن الكاملة — سكربت واحد بيتشغّل بجدولة كل ٢٠ دقيقة.
+# الترتيب: sync → metrics → agents-feed → hr-github → deliver → refresh_matrix
+# كل خطوة بتسجّل نتيجتها؛ اللي بيفشل ما بيوقّفش اللي بعده.
+# المفاتيح بتتقرا من البيئة (SUPABASE_SERVICE_KEY / GH_TOKEN) وبتتكتب في /tmp/.secrets
+# (بره الريبو) عشان السكربتات القديمة تشتغل زي ما هي.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+ROOT="$(pwd)"
+STAMP="$(date -Iseconds)"
+LOG="/tmp/pipeline-$(date +%Y%m%d).log"
+REPO="https://x-access-token:${GH_TOKEN:-}@github.com/mohamedfayznada-jpg/content-dashboard.git"
+
+mkdir -p /tmp/.secrets
+if [ -n "${SUPABASE_SERVICE_KEY:-}" ]; then
+  printf '{"service_role": "%s"}' "$SUPABASE_SERVICE_KEY" > /tmp/.secrets/sb_keys.json
+  chmod 600 /tmp/.secrets/sb_keys.json
+fi
+if [ -n "${GH_TOKEN:-}" ]; then
+  printf '%s' "$GH_TOKEN" > /tmp/.secrets/gh_token
+  chmod 600 /tmp/.secrets/gh_token
+fi
+
+steps_ok=""
+steps_fail=""
+run() {
+  local name="$1"; shift
+  local t0 t1 code tail
+  t0=$(date +%s)
+  echo "=== $(date -Iseconds) $name" >> "$LOG"
+  "$@" >> "$LOG" 2>&1
+  code=$?
+  t1=$(date +%s)
+  tail=$(tail -n 3 "$LOG" | tr '\n' ' ' | cut -c1-240)
+  if [ "$code" = 0 ]; then steps_ok="$steps_ok $name"; else steps_fail="$steps_fail $name:$code"; fi
+  python3 - "$name" "$code" "$((t1 - t0))" "$tail" <<'PY' >> /tmp/.pipeline_steps
+import json, sys
+print(json.dumps({"name": sys.argv[1], "code": int(sys.argv[2]), "secs": int(sys.argv[3]), "tail": sys.argv[4]}))
+PY
+}
+
+rm -f /tmp/.pipeline_steps
+git fetch -q origin main 2>/dev/null && git rebase -q origin/main 2>/dev/null || true
+
+run sync python3 scripts/sync.py
+run metrics python3 scripts/metrics.py
+run agents-feed python3 scripts/agents-feed.py
+run hr-github python3 scripts/hr-github.py
+run deliver python3 scripts/deliver.py
+run refresh-matrix python3 scripts/refresh_matrix.py
+run production python3 scripts/production.py
+run chain python3 scripts/chain.py
+
+# بصمة الداتا: الصفحات بتقراها وتعرف إن فيه تغيير
+FP=$(python3 - <<'PY'
+import json, hashlib
+h = hashlib.sha1()
+for f in ("matrix.json", "agents_feed.json", "hr_feed.json", "views.json", "metrics.json"):
+    try:
+        h.update(open(f, "rb").read())
+    except Exception:
+        pass
+print(h.hexdigest()[:16])
+PY
+)
+
+python3 - "$STAMP" "$FP" "$steps_ok" "$steps_fail" <<'PY' > pipeline_last.json
+import json, sys, datetime
+stamp, fp, ok, fail = sys.argv[1], sys.argv[2], sys.argv[3].split(), sys.argv[4].split()
+steps = []
+try:
+    steps = [json.loads(l) for l in open("/tmp/.pipeline_steps", encoding="utf-8") if l.strip()]
+except Exception:
+    pass
+print(json.dumps({
+    "ran_at": stamp,
+    "fingerprint": fp,
+    "ok": ok,
+    "failed": fail,
+    "steps": steps,
+    "state": "تمام" if not fail else "فيه خطوة فشلت",
+    "source": "scripts/pipeline.sh",
+}, ensure_ascii=False, indent=1))
+PY
+
+sh scripts/guard-data.sh || { echo "STOP: guard-data رفض الدورة"; exit 1; }
+git add -A matrix.json metrics.json views.json agents_feed.json hr_feed.json chain.json content_plan.json content_today.json deliveries pipeline_last.json 2>/dev/null
+if git diff --cached --quiet; then
+  echo "no-changes"
+  STATUS="مفيش تغيير في الداتا"
+else
+  git -c user.name="pipeline-bot" -c user.email="actions@users.noreply.github.com" \
+      commit -q -m "دورة الأبلكيشن $(date +%H:%M) — ${steps_ok:-لا شيء}${steps_fail:+ | فشل:$steps_fail}" 2>/dev/null
+  STATUS=""
+  for i in 1 2 3; do
+    git fetch -q origin main 2>/dev/null && git rebase -q origin/main 2>/dev/null || true
+    if [ -n "${GH_TOKEN:-}" ]; then
+      git push -q "$REPO" main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
+    else
+      git push -q origin main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
+    fi
+    STATUS="push-failed"
+    sleep 3
+  done
+fi
+echo "$STATUS"

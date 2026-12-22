@@ -1,0 +1,55 @@
+/* palette A — حِبر */
+:root{
+  --bg:#050505;
+  --bg2:#08080A;
+  --surface:#0C0D10;
+  --surface2:#121317;
+  --surface3:#181A1F;
+  --line:#24262C;
+  --line2:#33363D;
+  --text:#F3F0E7;
+  --text2:#B5B3AB;
+  --text3:#8A8880;
+  --text4:#6A6862;
+  --gold:#F5C542;
+  --gold-dim:#C9A23F;
+  --gold-line:#6B5518;
+  --gold-tint:#1F1A08;
+  --ink-on-gold:#171208;
+  --ok:#35D0A5;
+  --ok-dim:#1F8A6C;
+  --ok-line:#1E4A3B;
+  --ok-tint:#0C1F1A;
+  --bad:#F2604A;
+  --bad-dim:#B3402F;
+  --bad-line:#4A211A;
+  --bad-tint:#1E0F0C;
+  --warn:#FF9F45;
+  --warn-line:#4A3018;
+  --warn-tint:#20150A;
+  --info:#6FA9F0;
+  --info-dim:#3D6E9E;
+  --info-line:#1E3348;
+  --info-tint:#0C1520;
+  --paper:#F3F0E7;
+  --paper-line:#D8D2C2;
+  --paper-ink:#151518;
+  --paper-ink2:#55545A;
+  --paper-ink3:#B9AE97;
+}
+.Dspend{font:inherit!important;font-size:11.5px;font-weight:700;padding:9px 14px;border-radius:6px;
+  border:1px solid var(--gold-line)!important;background:transparent!important;color:var(--gold)!important;cursor:pointer}
+.Dspend:disabled{opacity:.6}
+.DspendRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.DspendRow small{font-size:10px;color:var(--text3)}
+.DspendSt{font-size:10.5px;padding:3px 8px;border-radius:3px;border:1px solid var(--line2);color:var(--text2)}
+.DspendSt.done{color:var(--ok);border-color:var(--ok-line);background:var(--ok-tint)}
+.DspendSt.work{color:var(--gold);border-color:var(--gold-line);background:var(--gold-tint)}
+.DspendSt.req{color:var(--info);border-color:var(--info-line);background:var(--info-tint)}
+/* قواعد استخدام الذهبي: للفعل الأساسي والرقم المهم بس — مش لكل زرار */
+.Dph h4{color:var(--text)!important}
+.Dbtns button.Dgo{background:transparent!important;color:var(--gold)!important;border-color:var(--gold-line)!important}
+.Dst.on .Dbin{border-color:var(--gold-line)!important;background:var(--surface2)!important;box-shadow:none!important}
+.Dst.st .Dbin{border-color:var(--bad-line)!important;animation:none!important}
+.Dst.st:before{background:var(--bad)!important}
+
