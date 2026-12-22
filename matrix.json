@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-21T22:14:28+00:00",
+  "updated_at": "2026-12-22T07:24:19+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -377,12 +377,12 @@
       "url": null,
       "tasks": [
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ١",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -401,24 +401,24 @@
           "link": null
         },
         {
-          "title": "ريل الأسطورة",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "ريل ١",
+          "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -473,18 +473,6 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
@@ -497,12 +485,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
+          "title": "ريل ٣",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -533,12 +521,12 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
+          "title": "فيديو عرضي ٢",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -551,6 +539,18 @@
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,

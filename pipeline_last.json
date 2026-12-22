@@ -1,0 +1,53 @@
+{
+ "ran_at": "2026-12-22T09:24:12+02:00",
+ "fingerprint": "b9794f27231b1fb2",
+ "ok": [
+  "sync",
+  "metrics",
+  "agents-feed",
+  "hr-github",
+  "deliver",
+  "refresh-matrix"
+ ],
+ "failed": [],
+ "steps": [
+  {
+   "name": "sync",
+   "code": 0,
+   "secs": 2,
+   "tail": "db: ok 41 cells, 4 view rows content: 13 items · 0 slot matches nochange "
+  },
+  {
+   "name": "metrics",
+   "code": 0,
+   "secs": 1,
+   "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
+  },
+  {
+   "name": "agents-feed",
+   "code": 0,
+   "secs": 1,
+   "tail": "done 4 عنصر === 2026-12-22T09:24:16+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 95 messages "
+  },
+  {
+   "name": "hr-github",
+   "code": 0,
+   "secs": 1,
+   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 95 messages === 2026-12-22T09:24:17+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 2 | q: video automation | found 20 | new 20 | added 0 | err None "
+  },
+  {
+   "name": "deliver",
+   "code": 0,
+   "secs": 0,
+   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 2 | q: video automation | found 20 | new 20 | added 0 | err None === 2026-12-22T09:24:18+02:00 deliver nothing new "
+  },
+  {
+   "name": "refresh-matrix",
+   "code": 0,
+   "secs": 1,
+   "tail": "nothing new === 2026-12-22T09:24:18+02:00 refresh-matrix accounts 7 tasks 41 "
+  }
+ ],
+ "state": "تمام",
+ "source": "scripts/pipeline.sh"
+}
