@@ -149,6 +149,7 @@ function renderCycle() {
     '<span class="chip ' + (late ? 'bad' : 'ok') + '">' + (late ? 'الدورة متأخرة' : 'الدورة شغالة') +
       ' · آخر تحديث <b>' + (c.last_at ? hhmm(c.last_at) : '—') + '</b></span>' +
     '<span class="chip">الدورة الجاية <b>' + (c.next_due ? hhmm(c.next_due) : '—') + '</b></span>' +
+    '<span class="chip' + (c.changed ? ' ok' : '') + '">' + (c.changed ? 'شغل جديد اتقرا' : 'مفيش شغل جديد') + '</span>' +
     '<span class="chip">رسايل الشات <b>' + msgs.length + '</b></span>' +
     (last ? '<span class="chip">آخر رسالة <b>' + hhmm(last.ts) + '</b></span>' : '');
 }

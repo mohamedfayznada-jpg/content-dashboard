@@ -4,7 +4,7 @@
 كل رسالة مربوطة بحدث في بيانات الأبلكيشن (content + matrix).
 مفيش رسالة بتتكتب بالإيد ومفيش حوار متألّف: لو مفيش شغل، الشات بيقول كده.
 """
-import json, os, re, sys, urllib.request, datetime, pathlib
+import json, os, re, sys, urllib.request, datetime, pathlib, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SB = 'https://vfxuclytapxjgxgbnprp.supabase.co'
@@ -193,13 +193,28 @@ def main():
                 % (len(sched), ('%d واقف على قرارك' % len(stopped)) if stopped else 'مفيش حاجة واقفة'),
                 reply=last_id)
 
+    # بصمة الشغل الحقيقي: لو مفيش تغيير، الفيد بيفضل زي ما هو وبيقول كده بصراحة
+    try:
+        prev = json.loads((ROOT / 'agents_feed.json').read_text(encoding='utf-8'))
+    except Exception:
+        prev = None
+    fp_src = json.dumps({'d': {d: by_day[d] for d in days},
+                         'p': [(p.get('date'), p.get('title'), p.get('url')) for p in published]},
+                        ensure_ascii=False, sort_keys=True)
+    fingerprint = hashlib.sha1(fp_src.encode('utf-8')).hexdigest()[:16]
+    changed = not (prev and prev.get('cycle', {}).get('fingerprint') == fingerprint)
+    if prev and not changed:
+        msgs = prev.get('messages') or []
+
     now = datetime.datetime.now(CAIRO).replace(microsecond=0)
     feed = {
         'generated_at': now.isoformat(),
         'day': today.isoformat(),
         'cycle': {'state': 'idle', 'interval_minutes': 60,
                   'last_at': now.isoformat(),
-                  'next_due': (now + datetime.timedelta(minutes=60)).isoformat()},
+                  'next_due': (now + datetime.timedelta(minutes=60)).isoformat(),
+                  'fingerprint': fingerprint, 'changed': changed,
+                  'note': ('فيه شغل جديد اتقرا في الدورة دي' if changed else 'مفيش شغل جديد في الدورة دي')},
         'manager': MANAGER,
         'agents': [{k: a[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')} for a in AGENTS],
         'messages': msgs,

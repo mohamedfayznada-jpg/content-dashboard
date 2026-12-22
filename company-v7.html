@@ -1080,13 +1080,18 @@ function buildScene() {
 }
 
 /* ---------------- camera views ---------------- */
+const FLOORLBL = ['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل', 'الدور التالت · ورشة الأدوات'];
+/* كاميرا الموبايل: قريبة وعلى الدور نفسه عشان الغرفة تملأ الشاشة من غير سواد ميت */
+const MB = { pos: [1.6, 7.6, 9.6], tgt: [-0.9, -0.9, -3.6], fov: 62 };
+function floorView(level) {
+  const base = level * (FH + GAP);
+  if (narrow) return { pos: [MB.pos[0], base + MB.pos[1], MB.pos[2]], tgt: [MB.tgt[0], base + MB.tgt[1], MB.tgt[2]], fov: MB.fov };
+  return { pos: [0, base + 8.6, 15], tgt: [0, base + 1.2, -1.0], fov: 34 };
+}
 const VIEWS = {
   '-1': { pos: [narrow ? 22 : 27, narrow ? 19 : 12.5, narrow ? 38 : 38], tgt: [narrow ? 1.4 : 1.4, narrow ? 9 : 8.4, 0], fov: narrow ? 58 : 34 },
-  '0':  { pos: [narrow ? 2.4 : 0, narrow ? 8.4 : 8.6, narrow ? 17.6 : 15], tgt: [0, narrow ? 1.3 : 1.2, narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
-  '1':  { pos: [narrow ? 2.4 : 0, FH + GAP + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, FH + GAP + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
-  's':  { pos: [20.5, 15.5, 16.5], tgt: [8.4, 5.2, -1.2], fov: 38 },
-  '3':  { pos: [narrow ? 2.4 : 0, (FH + GAP) * 3 + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, (FH + GAP) * 3 + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
-  '2':  { pos: [narrow ? 2.4 : 0, (FH + GAP) * 2 + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, (FH + GAP) * 2 + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 }
+  's': { pos: [20.5, 15.5, 16.5], tgt: [8.4, 5.2, -1.2], fov: 38 },
+  '0': floorView(0), '1': floorView(1), '2': floorView(2), '3': floorView(3)
 };
 let curFloor = '-1';
 function setView(key, animate) {
