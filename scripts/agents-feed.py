@@ -77,6 +77,59 @@ def main():
 
     days = [(today - datetime.timedelta(days=i)).isoformat() for i in range(4, -1, -1)]
     by_day = {}
+    # ---- طلبات صرف النقاط (زرار «استغل النقاط») → دورة شغل في المكتب ----
+    point_requests = []
+    try:
+        pr = [r for r in (sb_get('app_settings?select=key,value') or [])
+              if str(r.get('key') or '').startswith('point_request:')]
+    except Exception as e:
+        print('warn: point requests', e, file=sys.stderr)
+        pr = []
+    try:
+        flow_rows = sb_get('flow_public?select=alias,balance,read_at') or []
+    except Exception:
+        flow_rows = []
+    bal_now = {str(r.get('alias')): r.get('balance') for r in flow_rows}
+
+    def patch_req(key, value):
+        """تحديث حالة الطلب — محتاج مفتاح الخدمة، ولو مش موجود بنسيبها زي ما هي."""
+        k = os.environ.get('SUPABASE_SERVICE_KEY')
+        if not k:
+            return False
+        try:
+            body = json.dumps([{'key': key, 'value': value}]).encode()
+            req = urllib.request.Request(SB + '/rest/v1/app_settings?on_conflict=key', data=body, method='POST',
+                                         headers={'apikey': k, 'Authorization': 'Bearer ' + k,
+                                                  'Content-Type': 'application/json',
+                                                  'Prefer': 'resolution=merge-duplicates,return=minimal'})
+            urllib.request.urlopen(req, timeout=20).read()
+            return True
+        except Exception as e:
+            print('warn: patch point request failed', e, file=sys.stderr)
+            return False
+
+    for row in pr:
+        key = str(row.get('key') or '')
+        v = row.get('value') or {}
+        acc = v.get('account') or key.replace('point_request:', '')
+        pts = v.get('points')
+        st = v.get('status') or 'requested'
+        before = v.get('balance_before')
+        now_bal = bal_now.get(acc)
+        if st in ('requested', 'working') and before is not None and now_bal is not None and now_bal < before:
+            v.update({'status': 'done', 'done_at': datetime.datetime.now(CAIRO).replace(microsecond=0).isoformat(),
+                      'balance_after': now_bal,
+                      'result_note': 'الرصيد نقص من %s لـ %s — الناتج نفسه مش متسجّل بلينك' % (before, now_bal)})
+            patch_req(key, v)
+            st = 'done'
+        elif st == 'requested':
+            v.update({'status': 'working', 'taken_at': datetime.datetime.now(CAIRO).replace(microsecond=0).isoformat()})
+            patch_req(key, v)
+            st = 'working'
+        point_requests.append({'key': key, 'account': acc, 'points': pts, 'status': st,
+                               'at': v.get('at'), 'balance_before': before,
+                               'balance_after': v.get('balance_after')})
+
     for d in days:
         items = live_day(d)
         if not items:
@@ -201,6 +254,23 @@ def main():
                 'تمام. أول عيّنة بلندر تتعمل على جهاز تتحط هنا بلينكها، والمجلس يراجعها ويحدد الشغل اللي بعدها.',
                 reply=ask['id'])
 
+        # طلبات صرف النقاط: المدير بيوزّعها على المكتب
+        for i, rq in enumerate(point_requests[:3]):
+            hh = '09:%02d' % (30 + i * 2)
+            if rq['status'] == 'requested':
+                add(d, 'manager', 'assign', hh,
+                    'طلب صرف %s نقطة من حساب %s. المكتب، خدوا أنسب شغل ممكن بالـ%s نقطة دي وارجعوا بالنتيجة.' %
+                    (rq['points'], rq['account'], rq['points']),
+                    src=[], reactions=[{'e': '💳', 'n': 1}])
+            elif rq['status'] == 'working':
+                add(d, 'manager', 'status', hh,
+                    'صرف %s نقطة من %s شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.' %
+                    (rq['points'], rq['account']))
+            else:
+                add(d, 'manager', 'executed', hh,
+                    'صرف %s نقطة من %s خلص. الرصيد بقى %s.' % (rq['points'], rq['account'], rq.get('balance_after')),
+                    reactions=[{'e': '✅', 'n': 1}])
+
         if stopped:
             add(d, 'manager', 'answer', '08:30',                'الوقوف ده مش شغل ناقص — %d %s مستني قرار محمد نفسه: %s. مش هعدّي حاجة من غير قراره.'
                 % (len(stopped), pl(len(stopped), 'بند', 'بنود'), str(stopped[0].get('reason') or '')),
@@ -271,7 +341,7 @@ def main():
         prev = None
     fp_src = json.dumps({'d': {d: by_day[d] for d in days},
                          'p': [(p.get('date'), p.get('title'), p.get('url')) for p in published],
-                         'bl': bl_loop,
+                         'bl': bl_loop, 'pr': [(p['account'], p['status'], p['points']) for p in point_requests],
                          'c': [(m.get('id'), m.get('at'), m.get('text')) for m in ((cj or {}).get('messages') or [])]},
                         ensure_ascii=False, sort_keys=True)
     fingerprint = hashlib.sha1(fp_src.encode('utf-8')).hexdigest()[:16]
@@ -297,6 +367,7 @@ def main():
                     'color': '#9FB3BD', 'url': ''}],
         'blender': bl_loop,
         'council': council,
+        'point_requests': point_requests,
         'messages': msgs,
         'source': 'content:' + today.isoformat() + ' + matrix.json (published)',
     }

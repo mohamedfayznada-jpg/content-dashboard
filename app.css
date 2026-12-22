@@ -388,3 +388,15 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 .spin{display:inline-block;width:10px;height:10px;border:2px solid #4A3B1A;border-top-color:#E9B24C;
       border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-inline-end:5px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* صف استغل النقاط */
+.DspendRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;padding-top:7px}
+.DspendRow small{font-size:9px;color:#6C7A81}
+.Dspend{font:inherit;font-size:10.5px;background:#171208;color:#E9B24C;border:1px solid #4A3B1A;border-radius:4px;
+        padding:5px 10px;cursor:pointer}
+.Dspend:hover{border-color:#E9B24C}
+.DspendSt{font-size:9.5px;border-radius:99px;padding:3px 9px;border:1px solid #26333A;color:#A9BAC2}
+.DspendSt.req{color:#E9B24C;border-color:#4A3B1A}
+.DspendSt.work{color:#6E9BD6;border-color:#26405c}
+.DspendSt.done{color:#35D0A5;border-color:#1f5c46}
+.DspendL{font-size:9.5px;color:#35D0A5}

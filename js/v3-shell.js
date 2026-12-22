@@ -446,6 +446,22 @@
       return '<span class="Dren' + (h <= 24 ? ' soon' : '') + '">التجديد <bdi dir="ltr">' + u.hm(r.renews_at) + '</bdi> · فاضل ' + left + '</span>';
     }
 
+    /* صف «استغل النقاط»: الزرار = موافقة محمد على صرف نقاط الحساب ده */
+    const REQ = S.pointReqs || {};
+    function spendRow(nm, a) {
+      const r = REQ[nm];
+      const bal = Number(a.balance || 0);
+      if (r && r.status === 'done') {
+        return '<div class="DspendRow"><span class="DspendSt done">خلص · ' + (r.points || 0) + ' نقطة اتصرفوا</span>' +
+          (r.result_url ? '<a class="DspendL" href="' + esc(r.result_url) + '" target="_blank" rel="noopener">افتح اللي اتعمل ↗</a>' : '') + '</div>';
+      }
+      if (r && r.status === 'working') return '<div class="DspendRow"><span class="DspendSt work">شغال عليه في المكتب · ' + (r.points || 0) + ' نقطة</span></div>';
+      if (r && r.status === 'requested') return '<div class="DspendRow"><span class="DspendSt req">مطلوب · مستني المكتب يستلم</span></div>';
+      if (!a.reading_at || bal <= 0) return '';
+      return '<div class="DspendRow"><button type="button" class="Dspend" data-spend="' + esc(nm) + '" data-pts="' + bal + '">' +
+        'استغل ' + hind(bal) + ' نقطة</button><small>هيتسجّل طلب صرف للمكتب — مش صرف أوتوماتيك</small></div>';
+    }
+
     page.innerHTML = shell('#/balances', 'الأرصدة',
       '<section class="Dpanel">' +
       '<div class="Dph"><h4>أرصدة Flow</h4><small>' + (f.updated_at ? 'آخر قراءة ' + u.age(f.updated_at) : 'مفيش قراءة مسجلة') + '</small></div>' +
@@ -457,7 +473,8 @@
             : a.stale ? '<span class="Dstale">مقروء قبل كده · مش النهاردة</span>'
             : '<span class="Dfresh">مقروء النهاردة</span>') + '</div>' +
           '<div class="Dbalv"><b>' + (a.balance == null || !a.reading_at ? '—' : hind(a.balance)) + '</b><span>كريدت</span></div>' +
-          '<div class="Dbalf">' + renewLine(nm) + '<span class="Drd">قراءة ' + (a.reading_at ? u.age(a.reading_at) : '—') + '</span></div></div>';
+          '<div class="Dbalf">' + renewLine(nm) + '<span class="Drd">قراءة ' + (a.reading_at ? u.age(a.reading_at) : '—') + '</span></div>' +
+          spendRow(nm, a) + '</div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
       '<p class="Dhint" id="bNote">' +
         (f.updated_at
@@ -467,6 +484,27 @@
         ' — الزرار ⟳ بيعيد قراءة آخر قراءة مسجّلة من الداتا، ومش بيشغّل قراءة من Flow نفسه.' + '</p>' +
       '</section>', 0);
     bindRefresh(page); tickClock(page);
+    page.querySelectorAll('[data-spend]').forEach(btn => btn.addEventListener('click', async () => {
+      const nm = btn.getAttribute('data-spend');
+      const pts = Number(btn.getAttribute('data-pts') || 0);
+      if (!confirm('هيتسجّل طلب صرف ' + pts + ' نقطة من حساب ' + nm + ' ويتبعت للمكتب كشغل. متأكد؟')) return;
+      btn.disabled = true; btn.textContent = 'بيسجّل…';
+      const at = new Date().toISOString();
+      const val = { account: nm, points: pts, at: at, status: 'requested', balance_before: pts,
+                    source: 'زر استغل النقاط', requested_by: 'محمد' };
+      try {
+        await CD.sb('app_settings?on_conflict=key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ key: 'point_request:' + nm, value: val }])
+        });
+        S.pointReqs = Object.assign({}, S.pointReqs || {});
+        S.pointReqs[nm] = val;
+        CD.router.render('balances');
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'مش قادر أسجّل — جرّب تاني';
+      }
+    }));
     /* ⟳ على صفحة الأرصدة: نتيجة صريحة بدل ما الزرار يبان كأنه مش بيعمل حاجة */
     const rf = page.querySelector('[data-dref]');
     if (rf) rf.addEventListener('click', async () => {

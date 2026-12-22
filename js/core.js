@@ -220,6 +220,18 @@
         if (x.key === 'flow_renewals') S.renewals = v.items || {};
       });
     } catch (e) { }
+    /* طلبات صرف النقاط المسجّلة (بتتكتب من زرار «استغل النقاط») */
+    try {
+      const rq = await u.withTimeout(sb('app_settings?select=key,value'), 8000, 'flowreq');
+      const map = {};
+      (rq || []).forEach(x => {
+        const key = String(x.key || '');
+        if (key.indexOf('point_request:') !== 0) return;
+        const k = key.slice('point_request:'.length);
+        if (k) map[k] = x.value || {};
+      });
+      S.pointReqs = map;
+    } catch (e) { S.pointReqs = S.pointReqs || {}; }
     try {
       const rows = await u.withTimeout(sb('flow_public?select=alias,balance,read_at&order=alias'), 8000, 'flow');
       const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t0 = d0.getTime();
