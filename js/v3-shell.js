@@ -416,8 +416,25 @@
   /* ======================= الأرصدة ======================= */
   V3D.balances = function (page) {
     const f = S.flow || { accounts: [] };
-    const accs = (f.accounts || []).slice().sort((a, b) => Number(b.balance || 0) - Number(a.balance || 0));
     const rn = S.renewals || {};
+    /* الترتيب بيتحسب وقت العرض: اللي له رصيد وتجديده أقرب يطلع الأول،
+       واللي مش مقروء أو رصيده صفر ينزل تحت. مفيش ترتيب ثابت في الكود. */
+    const renewAt = nm => { const r = rn[nm]; const t = r && r.renews_at ? new Date(u.iso(r.renews_at)).getTime() : null; return t && !isNaN(t) ? t : null; };
+    const rank = a => {
+      const nm = u.alias(a.email);
+      const bal = Number(a.balance || 0);
+      const unread = !a.reading_at || a.balance == null;
+      const t = renewAt(nm);
+      const soon = t ? t - Date.now() : null;
+      if (unread || bal <= 0) return [2, soon == null ? 1e15 : soon, -bal];
+      return [soon != null && soon > 0 ? 0 : 1, soon == null ? 1e15 : soon, -bal];
+    };
+    const accs = (f.accounts || []).slice().sort((a, b) => {
+      const ra = rank(a), rb = rank(b);
+      return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
+    });
+    const readCount = accs.filter(a => a.reading_at).length;
+    const unreadCount = accs.length - readCount;
 
     function renewLine(name) {
       const r = rn[name];
@@ -436,11 +453,18 @@
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
         return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' +
-          (a.stale ? '<span class="Dstale">مش مقروء النهاردة</span>' : '<span class="Dfresh">مقروء النهاردة</span>') + '</div>' +
-          '<div class="Dbalv"><b>' + (a.balance == null ? '—' : hind(a.balance)) + '</b><span>كريدت</span></div>' +
+          ((!a.reading_at) ? '<span class="Dstale">مش مقروء</span>'
+            : a.stale ? '<span class="Dstale">مقروء قبل كده · مش النهاردة</span>'
+            : '<span class="Dfresh">مقروء النهاردة</span>') + '</div>' +
+          '<div class="Dbalv"><b>' + (a.balance == null || !a.reading_at ? '—' : hind(a.balance)) + '</b><span>كريدت</span></div>' +
           '<div class="Dbalf">' + renewLine(nm) + '<span class="Drd">قراءة ' + (a.reading_at ? u.age(a.reading_at) : '—') + '</span></div></div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
-      '<p class="Dhint" id="bNote">' + esc(S.flowNote || 'القراءة بتيجي من وكيل الأرصدة — بتتحصل أوتوماتيك. الزرار ⟳ بيعيد قراءة آخر قراءة مسجّلة من الداتا، ومش بيشغّل قراءة من Flow نفسه.') + '</p>' +
+      '<p class="Dhint" id="bNote">' +
+        (f.updated_at
+          ? 'آخر قراءة فعلية <bdi dir="ltr">' + u.dhm(f.updated_at) + '</bdi> (' + u.age(f.updated_at) + ') · اتقرأ ' +
+            hind(readCount) + ' من ' + hind(accs.length) + ' حساب' + (unreadCount ? ' · ' + hind(unreadCount) + ' حساب مش مقروء' : '')
+          : 'مفيش قراءة مسجّلة لسه · ' + hind(accs.length) + ' حساب كلهم مش مقروءين') +
+        ' — الزرار ⟳ بيعيد قراءة آخر قراءة مسجّلة من الداتا، ومش بيشغّل قراءة من Flow نفسه.' + '</p>' +
       '</section>', 0);
     bindRefresh(page); tickClock(page);
     /* ⟳ على صفحة الأرصدة: نتيجة صريحة بدل ما الزرار يبان كأنه مش بيعمل حاجة */
