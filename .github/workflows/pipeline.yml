@@ -1,6 +1,8 @@
 name: دورة الأبلكيشن
 # المشغّل الأساسي: GitHub Actions كل ٢٠ دقيقة — مستقل تمامًا عن أي وكيل.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '*/20 * * * *'
   workflow_dispatch:
@@ -11,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cycle:
+    # أي كوميت من أي وكيل يشغّل دورة كاملة — ما عدا كوميتات الدورة نفسها (عشان ما يبقاش فيه حلقة)
+    if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, 'دورة الأبلكيشن')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
