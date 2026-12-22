@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-22T16:06:09+02:00",
- "fingerprint": "35a640509780fa93",
+ "ran_at": "2026-12-22T16:26:37+02:00",
+ "fingerprint": "639d66792a4b57a0",
  "ok": [
   "sync",
   "metrics",
@@ -22,32 +22,32 @@
   {
    "name": "metrics",
    "code": 0,
-   "secs": 8,
+   "secs": 7,
    "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-22T16:06:23+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 107 messages "
+   "tail": "done 4 عنصر === 2026-12-22T16:26:50+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 107 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 107 messages === 2026-12-22T16:06:28+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 44 | q: video automation | found 20 | new 7 | added 0 | err None "
+   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 107 messages === 2026-12-22T16:26:55+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 45 | q: arabic text to speech | found 2 | new 2 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 44 | q: video automation | found 20 | new 7 | added 0 | err None === 2026-12-22T16:06:29+02:00 ensure-tasks بنود مربوطة 23 · صفوف جديدة 0 "
+   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 45 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-22T16:26:56+02:00 ensure-tasks بنود مربوطة 23 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 1,
-   "tail": "بنود مربوطة 23 · صفوف جديدة 0 === 2026-12-22T16:06:32+02:00 refresh-matrix accounts 7 tasks 58 "
+   "tail": "بنود مربوطة 23 · صفوف جديدة 0 === 2026-12-22T16:26:59+02:00 refresh-matrix accounts 7 tasks 58 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T16:06:33+02:00 chain chain.json: {'rows': 58, 'with_plan': 28, 'with_result': 5, 'with_views': 57} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T16:27:00+02:00 chain chain.json: {'rows': 58, 'with_plan': 28, 'with_result': 5, 'with_views': 57} | council: True "
   }
  ],
  "state": "تمام",
