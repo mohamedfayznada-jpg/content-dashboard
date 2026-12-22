@@ -283,7 +283,10 @@
       (S.flowErr ? '<div class="errwarn">مش قادر أقرأ الأرصدة دلوقتي</div>' : '') +
       '</section>' +
       flowRows() +
-      '<p class="hint">' + u.esc(S.flowNote || 'القراءة بتيجي من وكيل الأرصدة — التحديث التلقائي كل ٣٠ دقيقة.') + '</p>' +
+      '<p class="hint">' + u.esc((f.accounts || []).length
+        ? 'إجمالي ' + u.ar((f.accounts || []).reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + ' كريدت · ' +
+          u.ar((f.accounts || []).filter(a => !a.stale && a.reading_at).length) + ' من ' + u.ar((f.accounts || []).length) + ' حساب مقروء النهاردة'
+        : 'مفيش حسابات مسجّلة لسه') + '</p>' +
       (twin ? '<p class="hint">فيه حسابين أسماءهم قريبة: <bdi class="ltr">mohamedfayeznada</bdi> (بحرف e) و<bdi class="ltr">mohamedfayznada</bdi> (من غير e) — دول حسابين مختلفين مش تكرار.</p>' : '') +
       '</div>';
 

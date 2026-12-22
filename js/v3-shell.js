@@ -146,6 +146,10 @@
   .Dcx b{display:block;font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .Dcx small{display:block;font-size:9.5px;color:#6E6147;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .Dgo2{color:#2F4A6B;font-size:12px}
+  .Dsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid #D3C4A4;background:#FBF6EA;border-radius:12px;margin-bottom:10px}
+  .Dsum b{font-size:20px}
+  .Dsum span{font-size:10px;color:#6E6147}
+  .Dsum i{font-size:10px;color:#6E6147;font-style:normal;margin-inline-start:auto}
   .Dbal{background:#FBF6EA;border:1px solid #D3C4A4;border-radius:2px;padding:12px;margin-bottom:8px}
   .Dbalh{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#6E6147}
   .Dbaln{font-family:'IBM Plex Mono';font-weight:500;font-size:11px;color:#16130C}
@@ -470,6 +474,9 @@
     page.innerHTML = shell('#/balances', 'الأرصدة',
       '<section class="Dpanel">' +
       '<div class="Dph"><h4>أرصدة Flow</h4><small>' + (f.updated_at ? 'آخر قراءة ' + u.age(f.updated_at) : 'مفيش قراءة مسجلة') + '</small></div>' +
+      /* الإجمالي وعدد المقروء بيتحسبوا من صفوف الحسابات نفسها — مش من نص محفوظ */
+      '<div class="Dsum"><b>' + hind(accs.reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت إجمالي</span>' +
+      '<i>' + hind(accs.filter(a => !a.stale && a.reading_at).length) + ' من ' + hind(accs.length) + ' حساب مقروء النهاردة</i></div>' +
       (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة الجديدة من Flow بتحصل أوتوماتيك كل ٣ ساعات؛ ⟳ بيقرا آخر قراءة مسجّلة بس.</div>' : '') +
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
