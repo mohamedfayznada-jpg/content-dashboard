@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T20:16:12+00:00",
+  "updated_at": "2026-12-22T20:21:53+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -142,6 +142,32 @@
           "url": null,
           "content_id": "auto-fb-datum-3034fd7e87",
           "id": "auto-fb-datum-3034fd7e87",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum — «باريتو: عندك ٥٠ عيب في الوردية؟»",
+          "type": "post",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-485e284bf0",
+          "id": "auto-fb-datum-485e284bf0",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum — كوتشينج EP2",
+          "type": "post",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-5e63604c74",
+          "id": "auto-fb-datum-5e63604c74",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -754,24 +780,12 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل ١",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -790,12 +804,24 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ١",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -838,6 +864,18 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
@@ -862,12 +900,12 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
+          "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -886,18 +924,6 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
@@ -910,24 +936,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1565,7 +1591,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-22T22:16:12+02:00",
+    "generated_at": "2026-12-22T22:21:53+02:00",
     "days": [
       {
         "date": "2026-12-22",
@@ -1614,7 +1640,7 @@
           {
             "n": 3,
             "id": "prod-2026-12-22-3",
-            "title": "بوست Datum — TPM",
+            "title": "بوست Datum — «باريتو: عندك ٥٠ عيب في الوردية؟»",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -1623,8 +1649,8 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
+            "status": "done",
+            "status_label": "تم",
             "url": null,
             "source": "plan",
             "note": null
@@ -1676,7 +1702,7 @@
           {
             "n": 1,
             "id": "prod-2026-12-23-1",
-            "title": "ريل ١",
+            "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -1685,34 +1711,36 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 2,
             "id": "prod-2026-12-23-2",
-            "title": "فيديو عرضي ١ (مانوس)",
+            "title": "قصة رعب ١ — ريل الأسطورة",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
-              "فيسبوك · «الرواية الأخيرة»"
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
             ],
             "accounts": [
-              "fb-story"
+              "fb-story",
+              "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 3,
             "id": "prod-2026-12-23-3",
-            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+            "title": "بوست Datum — TPM",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -1721,10 +1749,10 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
@@ -1739,28 +1767,28 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 5,
             "id": "prod-2026-12-23-5",
-            "title": "ريل ٣",
+            "title": "TPM EP24 — تيك توك",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
-              "يوتيوب · Lise world"
+              "تيك توك · @pixelbrain12"
             ],
             "accounts": [
-              "yt-lise"
+              "tt-pixelbrain12"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           }
         ]

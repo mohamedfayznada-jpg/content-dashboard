@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-22T22:16:12+02:00",
+ "generated_at": "2026-12-22T22:21:53+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 70,
-  "with_plan": 28,
+  "rows": 72,
+  "with_plan": 30,
   "with_result": 5,
-  "with_views": 69
+  "with_views": 71
  },
  "council": {
   "id": "c-m7",
@@ -28,8 +28,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالأسطورة",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلالأسطورة",
+    "day": "2026-12-23",
     "title": "قصة رعب ١ — ريل الأسطورة",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -63,8 +63,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالقصةالحق",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلالقصةالحق",
+    "day": "2026-12-23",
     "title": "قصة رعب ٢ — ريل القصة الحقيقية",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -98,8 +98,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١(م",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي١(م",
+    "day": "2026-12-23",
     "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -133,8 +133,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢(م",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي٢(م",
+    "day": "2026-12-23",
     "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -337,8 +337,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-بوستDatum—(ا",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-بوستDatum—(ا",
+    "day": "2026-12-23",
     "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
     "time": "٩:٣٠م",
     "platform": "فيسبوك · Datum"
@@ -365,6 +365,76 @@
    }
   },
   {
+   "id": "ch-auto-fb-datum-485e284bf0",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-22-بوستDatum—«ب",
+    "day": "2026-12-22",
+    "title": "بوست Datum — «باريتو: عندك ٥٠ عيب في الوردية؟»",
+    "time": "١:٣٠م",
+    "platform": "فيسبوك · Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "post"
+   },
+   "task": {
+    "id": "auto-fb-datum-485e284bf0",
+    "title": "بوست Datum — «باريتو: عندك ٥٠ عيب في الوردية؟»",
+    "status": "pending",
+    "type": "post",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-5e63604c74",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-22-بوستDatum—كو",
+    "day": "2026-12-22",
+    "title": "بوست Datum — كوتشينج EP2",
+    "time": "٩:٣٠م",
+    "platform": "فيسبوك · Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "post"
+   },
+   "task": {
+    "id": "auto-fb-datum-5e63604c74",
+    "title": "بوست Datum — كوتشينج EP2",
+    "status": "pending",
+    "type": "post",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-horror-1",
    "decision": {
     "id": "مش متاح",
@@ -372,8 +442,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالأسطورة",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلالأسطورة",
+    "day": "2026-12-23",
     "title": "قصة رعب ١ — ريل الأسطورة",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -407,8 +477,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالقصةالحق",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلالقصةالحق",
+    "day": "2026-12-23",
     "title": "قصة رعب ٢ — ريل القصة الحقيقية",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -443,8 +513,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١(م",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي١(م",
+    "day": "2026-12-23",
     "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -478,8 +548,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢(م",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي٢(م",
+    "day": "2026-12-23",
     "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -1478,8 +1548,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي١",
+    "day": "2026-12-23",
     "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -1513,8 +1583,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي٢",
+    "day": "2026-12-23",
     "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -1548,8 +1618,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلأطفال—Lis",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلأطفال—Lis",
+    "day": "2026-12-23",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -1583,8 +1653,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلأطفال—Lis",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلأطفال—Lis",
+    "day": "2026-12-23",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -1618,8 +1688,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلأطفال—Lis",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلأطفال—Lis",
+    "day": "2026-12-23",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -1653,8 +1723,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلأطفال—Lis",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلأطفال—Lis",
+    "day": "2026-12-23",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -1688,8 +1758,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلأطفال—Lis",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلأطفال—Lis",
+    "day": "2026-12-23",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -1823,8 +1893,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوأثرباقي",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوأثرباقي",
+    "day": "2026-12-23",
     "title": "فيديو أثر باقي",
     "time": null,
     "platform": "يوتيوب · أثر باقي"
@@ -1851,19 +1921,51 @@
    }
   },
   {
-   "id": "ch-tt-kids-1",
+   "id": "ch-tt-athar-1",
    "decision": {
-    "id": "m023",
-    "text": "القرار: نمشي على الـ3 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 9.",
-    "at": "2026-12-18T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-18-ريل١",
-    "day": "2026-12-18",
-    "title": "ريل تيك توك — ريل ١",
-    "time": "١:٠٠م",
-    "platform": "تيك توك · pixelbrain12"
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 1000,
+    "type": "video"
+   },
+   "task": {
+    "id": "tt-athar-1",
+    "title": "فيديو اليوم",
+    "status": "pending",
+    "type": "video",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-horror-1",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-23-ريلالأسطورة",
+    "day": "2026-12-23",
+    "title": "قصة رعب ١ — ريل الأسطورة",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -1871,8 +1973,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-kids-1",
-    "title": "ريل ١",
+    "id": "tt-horror-1",
+    "title": "ريل الأسطورة",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -1923,18 +2025,19 @@
    }
   },
   {
-   "id": "ch-tt-horror-1",
+   "id": "ch-tt-kids-1",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m023",
+    "text": "القرار: نمشي على الـ3 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 9.",
+    "at": "2026-12-18T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالأسطورة",
-    "day": "2026-12-22",
-    "title": "قصة رعب ١ — ريل الأسطورة",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
+    "id": "plan-2026-12-18-ريل١",
+    "day": "2026-12-18",
+    "title": "ريل تيك توك — ريل ١",
+    "time": "١:٠٠م",
+    "platform": "تيك توك · pixelbrain12"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -1942,43 +2045,10 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-horror-1",
-    "title": "ريل الأسطورة",
+    "id": "tt-kids-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-athar-1",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-22",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
-   },
-   "task": {
-    "id": "tt-athar-1",
-    "title": "فيديو اليوم",
-    "status": "pending",
-    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -2031,8 +2101,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالقصةالحق",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-ريلالقصةالحق",
+    "day": "2026-12-23",
     "title": "قصة رعب ٢ — ريل القصة الحقيقية",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -2092,6 +2162,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
+    "status": "pending",
+    "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-horror-3",
    "decision": {
     "id": "مش متاح",
@@ -2099,8 +2202,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي١",
+    "day": "2026-12-23",
     "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -2160,7 +2263,7 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
+   "id": "ch-tt-datum-4",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -2177,8 +2280,8 @@
     "type": "episode"
    },
    "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
+    "id": "tt-datum-4",
+    "title": "TPM حلقة ٢",
     "status": "pending",
     "type": "episode",
     "account": "tt-pixelbrain12",
@@ -2226,39 +2329,6 @@
    }
   },
   {
-   "id": "ch-tt-datum-4",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-22",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-4",
-    "title": "TPM حلقة ٢",
-    "status": "pending",
-    "type": "episode",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-horror-4",
    "decision": {
     "id": "مش متاح",
@@ -2266,8 +2336,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي٢",
+    "day": "2026-12-23",
     "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
@@ -2280,6 +2350,41 @@
    "task": {
     "id": "tt-horror-4",
     "title": "فيديو عرضي ٢",
+    "status": "pending",
+    "type": "video",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-23-فيديوعرضي١",
+    "day": "2026-12-23",
+    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 1000,
+    "type": "video"
+   },
+   "task": {
+    "id": "tt-kids-5",
+    "title": "فيديو عرضي ١",
     "status": "pending",
     "type": "video",
     "account": "tt-pixelbrain12",
@@ -2327,41 +2432,6 @@
    }
   },
   {
-   "id": "ch-tt-kids-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١",
-    "day": "2026-12-22",
-    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
-   },
-   "task": {
-    "id": "tt-kids-5",
-    "title": "فيديو عرضي ١",
-    "status": "pending",
-    "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-kids-6",
    "decision": {
     "id": "مش متاح",
@@ -2369,8 +2439,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢",
-    "day": "2026-12-22",
+    "id": "plan-2026-12-23-فيديوعرضي٢",
+    "day": "2026-12-23",
     "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
