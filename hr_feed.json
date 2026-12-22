@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-22T22:21:48+02:00",
- "scan_no": 65,
- "scans_total": 65,
+ "generated_at": "2026-12-22T22:23:33+02:00",
+ "scan_no": 66,
+ "scans_total": 66,
  "query": {
-  "q": "subtitle generator",
-  "why": "ترجمة وتوقيت الحوار",
+  "q": "content generation",
+  "why": "توليد محتوى",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 10,
- "found_new": 8,
+ "found_now": 20,
+ "found_new": 15,
  "error": null,
  "candidates": [
   {
    "full_name": "Anil-matcha/Open-Generative-AI",
    "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-   "stars": 39800,
+   "stars": 39812,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
@@ -54,7 +54,7 @@
   {
    "full_name": "YILS-LIN/short-video-factory",
    "url": "https://github.com/YILS-LIN/short-video-factory",
-   "stars": 6530,
+   "stars": 6532,
    "lang": "TypeScript",
    "license": "AGPL-3.0",
    "desc": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool",
@@ -392,7 +392,7 @@
   {
    "full_name": "ALwrity/ALwrity",
    "url": "https://github.com/ALwrity/ALwrity",
-   "stars": 1249,
+   "stars": 1250,
    "lang": "Python",
    "license": "—",
    "desc": "ALwrity - AI-first Digital Marketing Platform. AI Content Strategy and Planning, Multimodal content generation, Publishing, Analytics, AI SEO, Connect & Manage Social Accounts. Marketing OS - WIP",
@@ -536,7 +536,7 @@
  "last": {
   "full_name": "Anil-matcha/Open-Generative-AI",
   "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-  "stars": 39800,
+  "stars": 39812,
   "lang": "JavaScript",
   "license": "MIT",
   "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 10 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
