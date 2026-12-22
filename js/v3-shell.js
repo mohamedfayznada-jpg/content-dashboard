@@ -432,7 +432,7 @@
     page.innerHTML = shell('#/balances', 'الأرصدة',
       '<section class="Dpanel">' +
       '<div class="Dph"><h4>أرصدة Flow</h4><small>' + (f.updated_at ? 'آخر قراءة ' + u.age(f.updated_at) : 'مفيش قراءة مسجلة') + '</small></div>' +
-      (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. دوس ⟳ فوق.</div>' : '') +
+      (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة الجديدة من Flow بتحصل أوتوماتيك كل ٣ ساعات؛ ⟳ بيقرا آخر قراءة مسجّلة بس.</div>' : '') +
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
         return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' +
@@ -440,9 +440,32 @@
           '<div class="Dbalv"><b>' + (a.balance == null ? '—' : hind(a.balance)) + '</b><span>كريدت</span></div>' +
           '<div class="Dbalf">' + renewLine(nm) + '<span class="Drd">قراءة ' + (a.reading_at ? u.age(a.reading_at) : '—') + '</span></div></div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
-      '<p class="Dhint">' + esc(S.flowNote || 'القراءة بتيجي من وكيل الأرصدة — التحديث التلقائي كل ٣٠ دقيقة.') + '</p>' +
+      '<p class="Dhint" id="bNote">' + esc(S.flowNote || 'القراءة بتيجي من وكيل الأرصدة — بتتحصل أوتوماتيك. الزرار ⟳ بيعيد قراءة آخر قراءة مسجّلة من الداتا، ومش بيشغّل قراءة من Flow نفسه.') + '</p>' +
       '</section>', 0);
     bindRefresh(page); tickClock(page);
+    /* ⟳ على صفحة الأرصدة: نتيجة صريحة بدل ما الزرار يبان كأنه مش بيعمل حاجة */
+    const rf = page.querySelector('[data-dref]');
+    if (rf) rf.addEventListener('click', async () => {
+      let n2 = page.querySelector('#bNote');
+      if (n2) n2.innerHTML = '<span class="spin" aria-hidden="true"></span> بقرا آخر قراءة مسجّلة…';
+      try { await CD.loadAll({ force: true }); } catch (e) { }
+      await new Promise(r => setTimeout(r, 400));
+      n2 = page.querySelector('#bNote');
+      if (!n2) return;
+      const accs2 = (S.flow && S.flow.accounts) || [];
+      const readAt = (S.flow && S.flow.updated_at) || null;
+      const fresh = (S.flow && S.flow.read_today) || 0;
+      if (S.flowErr || !accs2.length) {
+        n2.innerHTML = '<b style="color:#E2603F">الحساب مش مقروء</b> — مفيش صف أرصدة متسجّل دلوقتي. القراءة الجديدة بتحصل أوتوماتيك، مش من المتصفح.';
+      } else if (!fresh) {
+        n2.innerHTML = '<b style="color:#E9B24C">محتاج قراءة جديدة</b> — آخر قراءة مسجّلة ' +
+          (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : 'غير معروفة') +
+          '، ومفيش قراءة النهاردة. الأرقام اللي فوق آخر رصيد معروف، مش لايف.';
+      } else {
+        n2.innerHTML = '<b style="color:#35D0A5">اتقرأ</b> — آخر قراءة ' +
+          (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : '—') + ' · ' + hind(fresh) + ' من ' + hind(accs2.length) + ' حساب.';
+      }
+    });
   };
 
   /* ======================= التسليم ======================= */

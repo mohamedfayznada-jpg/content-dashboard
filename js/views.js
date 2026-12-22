@@ -282,11 +282,12 @@
     const lastAt = (f.accounts || []).map(a => a.reading_at).filter(Boolean).sort().pop();
 
     page.innerHTML = '<div class="wrap">' +
-      '<div class="ptitle"><h2>الأرصدة</h2><button class="btn sm ghost" id="bRefresh" type="button">تحديث الأرصدة</button></div>' +
+      '<div class="ptitle"><h2>الأرصدة</h2><button class="btn sm ghost" id="bRefresh" type="button">اقرأ آخر قراءة مسجّلة</button></div>' +
+      '<p class="hint" id="bNote">الزرار ده بيعيد قراءة <b>آخر قراءة مسجّلة</b> من الداتا. قراءة Flow نفسها مش بتشتغل من المتصفح — بتتحصل أوتوماتيك كل ٣ ساعات من وكيل الأرصدة، وآخر قراءة بتظهر تحت.</p>' +
       '<section class="hero"><div class="top"><span>آخر رصيد معروف</span><b>' + (lastAt ? u.age(lastAt) : 'مفيش قراءة') + '</b></div>' +
       '<div class="big"><b>' + u.ar(f.total) + '</b><span>' + (lastAt ? 'كريدت · قراءة ' + u.dhm(lastAt) : 'كريدت') + '</span></div>' +
       '<div class="prevline">' + (f.read_today ? u.ar(f.read_today) + ' من ' + u.ar(f.rows_total || 0) + ' حساب اتقرأ النهاردة' : 'مفيش قراءة النهاردة — الرقم فوق آخر رصيد معروف، مش صفر') + '</div>' +
-      (stale ? '<div class="flowwarn">الرقم ده مش لايف — آخر قراءة مسجلة ' + u.dhm(lastAt || f.updated_at) + ' (' + u.age(lastAt || f.updated_at) + '). دوس «تحديث الأرصدة».</div>' : '') +
+      (stale ? '<div class="flowwarn">الرقم ده مش لايف — آخر قراءة مسجلة ' + u.dhm(lastAt || f.updated_at) + ' (' + u.age(lastAt || f.updated_at) + '). القراءة الجديدة بتحصل أوتوماتيك كل ٣ ساعات؛ الزرار بيقرا آخر قراءة مسجّلة بس.</div>' : '') +
       (S.flowErr ? '<div class="errwarn">مش قادر أقرأ الأرصدة دلوقتي</div>' : '') +
       '</section>' +
       flowRows() +
@@ -296,9 +297,30 @@
 
     const b = page.querySelector('#bRefresh');
     b.addEventListener('click', async () => {
-      b.disabled = true; b.textContent = 'بيحدّث…';
-      try { await CD.loadFlow(); await CD.router.render('balances'); }
-      catch (e) { b.disabled = false; b.textContent = 'مش قادر — جرّب تاني'; }
+      if (b.disabled) return;
+      b.disabled = true; b.textContent = 'جاري القراءة…';
+      const note = page.querySelector('#bNote');
+      if (note) note.innerHTML = '<span class="spin" aria-hidden="true"></span> بقرا آخر قراءة مسجّلة من الداتا…';
+      try {
+        await CD.loadFlow();
+        const accs = (S.flow && S.flow.accounts) || [];
+        const readAt = (S.flow && S.flow.updated_at) || null;
+        const nToday = (S.flow && S.flow.read_today) || 0;
+        if (S.flowErr || !accs.length) {
+          if (note) note.innerHTML = '<b style="color:#E2603F">الحساب مش مقروء</b> — مفيش صف أرصدة متسجّل دلوقتي. القراءة الجديدة بتحصل أوتوماتيك كل ٣ ساعات.';
+        } else if (!nToday) {
+          if (note) note.innerHTML = '<b style="color:#E9B24C">محتاج قراءة جديدة</b> — آخر قراءة مسجّلة ' +
+            (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : 'غير معروفة') +
+            '، ومفيش قراءة النهاردة. اللي فوق آخر رصيد معروف، مش رصيد لايف.';
+        } else {
+          if (note) note.innerHTML = '<b style="color:#35D0A5">اتقرأ</b> — آخر قراءة مسجّلة ' +
+            (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : '—') + ' · ' + u.ar(nToday) + ' من ' + u.ar(accs.length) + ' حساب.';
+        }
+        await CD.router.render('balances');
+      } catch (e) {
+        if (note) note.innerHTML = '<b style="color:#E2603F">مش قادر أقرا</b> — جرّب تاني بعد شوية.';
+        b.disabled = false; b.textContent = 'اقرأ آخر قراءة مسجّلة';
+      }
     });
   };
 

@@ -383,3 +383,8 @@ body{background-image:radial-gradient(120% 55% at 100% 0%,#F2ECDF 0,transparent 
 /* رقم مش لايف: الرصيد المعروف القديم بلون تحذيري بدل ما يتقري كأنه صفر */
 .big b.stalenum{color:#C0392B}
 .big span.stalenum{color:#8E2B20}
+
+/* سبينر القراءة (زرار الأرصدة) */
+.spin{display:inline-block;width:10px;height:10px;border:2px solid #4A3B1A;border-top-color:#E9B24C;
+      border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-inline-end:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
