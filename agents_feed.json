@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-23T00:38:57+02:00",
+ "generated_at": "2026-12-23T00:59:20+02:00",
  "day": "2026-12-23",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-23T00:38:57+02:00",
-  "next_due": "2026-12-23T00:58:57+02:00",
-  "fingerprint": "d09ecd36ce436283",
-  "changed": false,
-  "note": "مفيش شغل جديد في الدورة دي"
+  "last_at": "2026-12-23T00:59:20+02:00",
+  "next_due": "2026-12-23T01:19:20+02:00",
+  "fingerprint": "783a2cf66bd69dc1",
+  "changed": true,
+  "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
  "manager": {
   "id": "manager",
@@ -183,6 +183,15 @@
    "status": "working",
    "at": "2026-12-22T17:50:16.199Z",
    "balance_before": 50,
+   "balance_after": null
+  },
+  {
+   "key": "point_request:pixelbrain79",
+   "account": "pixelbrain79",
+   "points": 50,
+   "status": "working",
+   "at": "2026-12-22T22:54:47.509584+00:00",
+   "balance_before": null,
    "balance_after": null
   },
   {
