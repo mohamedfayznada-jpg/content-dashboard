@@ -954,5 +954,27 @@
    "yt-athar"
   ],
   "reason": "موقوف على قرار محمد ينشرها ولا لأ"
+ },
+ {
+  "date": "2026-12-23",
+  "time": "١١:٠٠ص",
+  "title": "بوست Datum — TPM 12",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ],
+  "note": "من تبويب Scheduled — متأكد (وكيل Datum)"
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٣:٠٠م",
+  "title": "بوست Datum — TPM 13",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ],
+  "note": "من تبويب Scheduled — متأكد (وكيل Datum)"
  }
 ]
