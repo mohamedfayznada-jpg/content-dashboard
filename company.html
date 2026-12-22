@@ -1159,7 +1159,7 @@ function blenderStudio(parent) {
   const L = blenderLoop();
   const head = spriteLabel(['استوديو بلندر · التشغيل على جهاز', 'الوكيل بيجهّز ويجرّب · مفيش رندر في السحابة'],
     '#E9B24C', 420, 118, narrow ? 235 : 285);
-  head.position.set(0, 3.1, 0); g.add(head);
+  head.position.set(0.5, 3.25, .6); g.add(head);
   const lb = spriteLabel(['عيّنات بلندر', L.samples.length ? num(L.samples.length) + ' معروضة للمجلس' : 'لسه مفيش عيّنة'],
     L.samples.length ? '#35D0A5' : '#E2603F', 256, 92, narrow ? 175 : 195);
   lb.position.set(0, 1.42, 1.62); g.add(lb);
