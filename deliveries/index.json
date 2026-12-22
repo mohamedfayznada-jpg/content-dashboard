@@ -1,0 +1,27 @@
+{
+  "keep": 2,
+  "episodes": [
+    {
+      "id": "mcoach-10",
+      "ep": 10,
+      "series": "mcoach",
+      "title": "حلقة 10",
+      "added_at": "2026-12-22T11:14:57+00:00",
+      "video": {
+        "file": "deliveries/mcoach-10/final.mp4",
+        "size": 13387473,
+        "mime": "video/mp4",
+        "name": "mcoach-10.mp4",
+        "w": 1080,
+        "h": 1920,
+        "duration": 50.12
+      },
+      "cover": {
+        "file": "deliveries/mcoach-10/cover.jpg",
+        "size": 270471,
+        "name": "cover-mcoach-10.jpg"
+      }
+    }
+  ],
+  "updated_at": "2026-12-22T11:14:58+00:00"
+}
