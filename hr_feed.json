@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-22T11:37:45+02:00",
- "scan_no": 9,
- "scans_total": 9,
+ "generated_at": "2026-12-22T11:41:01+02:00",
+ "scan_no": 10,
+ "scans_total": 10,
  "query": {
-  "q": "arabic text to speech",
-  "why": "صوت عربي للمحتوى",
+  "q": "ffmpeg tool",
+  "why": "أدوات معالجة فيديو",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=arabic%20text%20to%20speech%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 2,
- "found_new": 2,
+ "found_now": 20,
+ "found_new": 8,
  "error": null,
  "candidates": [
   {
    "full_name": "kajisho5/ffmpeg-skill",
    "url": "https://github.com/kajisho5/ffmpeg-skill",
-   "stars": 18455,
+   "stars": 18472,
    "lang": "Python",
    "license": "MIT",
    "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
@@ -327,7 +327,7 @@
   {
    "full_name": "eternityspring/reelbench-skills",
    "url": "https://github.com/eternityspring/reelbench-skills",
-   "stars": 1298,
+   "stars": 1297,
    "lang": "JavaScript",
    "license": "Apache-2.0",
    "desc": "Learning notes and tooling skills for AI video - AI 视频相关的学习与工具 skill",
@@ -536,7 +536,7 @@
  "last": {
   "full_name": "kajisho5/ffmpeg-skill",
   "url": "https://github.com/kajisho5/ffmpeg-skill",
-  "stars": 18455,
+  "stars": 18472,
   "lang": "Python",
   "license": "MIT",
   "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 2 مشروع (2 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
