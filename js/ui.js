@@ -134,7 +134,7 @@
       (plat ? '<span class="badge ' + cls + '">' + u.esc(plat.split('·')[0].trim()) + '</span>' : '') + '</div>' +
       '<div class="thumb">' + thumb + (o.viewsTxt ? '<span class="views">' + u.esc(o.viewsTxt) + '</span>' : '') + '</div>' +
       '<div class="ttl">' + u.esc(o.title || '') + '</div>' +
-      (o.meta ? '<div class="meta"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:' + (o.metaOk ? '#1F7A54' : '#B3261E') + '"></span>' + u.esc(o.meta) + '</div>' : '') +
+      (o.meta ? '<div class="meta"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:' + (o.metaOk ? '#2E7D5B' : '#A32A1C') + '"></span>' + u.esc(o.meta) + '</div>' : '') +
       '<div class="acts">' + (o.url ? '<a class="pri" href="' + u.esc(u.safeUrl(o.url)) + '" target="_blank" rel="noopener">افتح المحتوى ↗</a>' : '') +
       '<a href="' + (o.taskHref || '#/tasks') + '">التفاصيل</a></div></article>';
   };

@@ -8,7 +8,7 @@
   const V = {};
 
   const STATUS_LBL = { done: 'تم', scheduled: 'مجدول', failed: 'واقف', blocked: 'واقف', pending: 'مستني', canceled: 'ملغي', in_progress: 'قيد الإنتاج' };
-  const STATUS_COL = { done: '#1F7A54', scheduled: '#B8860B', failed: '#B3261E', blocked: '#B3261E', pending: '#8A8579', canceled: '#8A8579', in_progress: '#B8860B' };
+  const STATUS_COL = { done: '#2E7D5B', scheduled: '#6B4E0C', failed: '#A32A1C', blocked: '#A32A1C', pending: '#4A3F2C', canceled: '#4A3F2C', in_progress: '#6B4E0C' };
 
   function srcWarn() {
     const bad = [];
@@ -73,7 +73,7 @@
             title: x.title || '',
             sub: (x.time || '') + ' · ' + (x.platform || '') + (x.reason ? ' · ' + x.reason : ''),
             status: bad ? 'failed' : (x.status || 'pending'),
-            color: bad ? '#B3261E' : STATUS_COL[x.status] || '#8A8579',
+            color: bad ? '#A32A1C' : STATUS_COL[x.status] || '#4A3F2C',
             attrs: t ? ' data-task="' + u.esc(t.id) + '"' : ' data-content="' + u.esc(x.url || '') + '"'
           });
         }).join('')
@@ -102,7 +102,7 @@
       flowRows(3) +
       ui.section('نزل النهاردة', pubs.length + ' لينك') +
       '<div class="card tight">' + (pubs.length ? pubs.slice(0, 6).map(p =>
-        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#1F7A54"></span>' +
+        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#2E7D5B"></span>' +
         '<span class="tx"><b>' + u.esc(p.title) + '</b><small>' + u.esc(p.platform || '') + '</small></span><span class="go">↗</span></a>').join('')
         : '<div class="empty">مفيش نشر النهاردة</div>') + '</div>' +
       '</div>';
@@ -126,7 +126,7 @@
       '<div class="feed" id="cFeed"></div>' +
       ui.section('نزل النهاردة', u.ar(pubs.length) + ' لينك') +
       '<div class="card tight">' + (pubs.length ? pubs.map(p =>
-        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#1F7A54"></span>' +
+        '<a class="row" href="' + u.esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener"><span class="dot" style="background:#2E7D5B"></span>' +
         '<span class="tx"><b>' + u.esc(p.title) + '</b><small>' + u.esc(p.platform || '') + '</small></span><span class="go">↗</span></a>').join('')
         : '<div class="empty">مفيش نشر النهاردة — اللينكات بتظهر هنا أول ما تتنشر</div>') + '</div>' +
       '</div>';
@@ -307,18 +307,18 @@
         const readAt = (S.flow && S.flow.updated_at) || null;
         const nToday = (S.flow && S.flow.read_today) || 0;
         if (S.flowErr || !accs.length) {
-          if (note) note.innerHTML = '<b style="color:#E2603F">الحساب مش مقروء</b> — مفيش صف أرصدة متسجّل دلوقتي. القراءة الجديدة بتحصل أوتوماتيك كل ٣ ساعات.';
+          if (note) note.innerHTML = '<b style="color:#A32A1C">الحساب مش مقروء</b> — مفيش صف أرصدة متسجّل دلوقتي. القراءة الجديدة بتحصل أوتوماتيك كل ٣ ساعات.';
         } else if (!nToday) {
-          if (note) note.innerHTML = '<b style="color:#E9B24C">محتاج قراءة جديدة</b> — آخر قراءة مسجّلة ' +
+          if (note) note.innerHTML = '<b style="color:#7E5E10">محتاج قراءة جديدة</b> — آخر قراءة مسجّلة ' +
             (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : 'غير معروفة') +
             '، ومفيش قراءة النهاردة. اللي فوق آخر رصيد معروف، مش رصيد لايف.';
         } else {
-          if (note) note.innerHTML = '<b style="color:#35D0A5">اتقرأ</b> — آخر قراءة مسجّلة ' +
+          if (note) note.innerHTML = '<b style="color:#1F5C46">اتقرأ</b> — آخر قراءة مسجّلة ' +
             (readAt ? u.dhm(readAt) + ' (' + u.age(readAt) + ')' : '—') + ' · ' + u.ar(nToday) + ' من ' + u.ar(accs.length) + ' حساب.';
         }
         await CD.router.render('balances');
       } catch (e) {
-        if (note) note.innerHTML = '<b style="color:#E2603F">مش قادر أقرا</b> — جرّب تاني بعد شوية.';
+        if (note) note.innerHTML = '<b style="color:#A32A1C">مش قادر أقرا</b> — جرّب تاني بعد شوية.';
         b.disabled = false; b.textContent = 'اقرأ آخر قراءة مسجّلة';
       }
     });
@@ -341,12 +341,12 @@
           '<div class="ah" style="display:flex;align-items:center;gap:9px"><span class="cnt">الحلقة ' + u.ar(e.ep) + '</span>' +
           '<div class="t" style="flex:1"><b style="font-size:12.5px">' + u.esc(e.title || e.series || '') + '</b>' +
           '<span style="display:block;font-size:10px;color:var(--ink-2)">' + u.esc(e.series || '') + (e.published_at ? ' · اتنشرت ' + u.hm(e.published_at) : ' · مستنية النشر') + '</span></div></div>' +
-          (v.file ? '<video id="vid-' + u.esc(e.id) + '" controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;background:#111" poster="' + u.esc(dl(cv.thumb || cv.file)) + '"><source src="' + u.esc(dl(v.file)) + '" type="' + u.esc(v.mime || 'video/mp4') + '"></video>' +
+          (v.file ? '<video id="vid-' + u.esc(e.id) + '" controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;background:#F3EBD9" poster="' + u.esc(dl(cv.thumb || cv.file)) + '"><source src="' + u.esc(dl(v.file)) + '" type="' + u.esc(v.mime || 'video/mp4') + '"></video>' +
             '<div class="kv"><span>' + u.esc(info) + '</span><b id="vs-' + u.esc(e.id) + '">بيتحقق…</b></div>' +
             '<a class="btn ghost wide" style="margin-top:8px" href="' + u.esc(dl(v.file)) + '" download="' + u.esc(v.name || 'final.mp4') + '">⤓ تحميل الفيديو</a>' : '') +
           (cv.file ? '<div style="margin-top:10px"><img src="' + u.esc(dl(cv.thumb || cv.file)) + '" alt="غلاف الحلقة ' + u.esc(e.ep) + '" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line)"></div>' : '') +
           (cp.file ? '<div style="margin-top:10px"><div class="sec" style="margin:0 0 6px"><h3>الكابشن</h3><button class="btn sm gold" type="button" data-copy="' + u.esc(e.id) + '" disabled>نسخ</button></div>' +
-            '<div id="cap-' + u.esc(e.id) + '" dir="auto" style="font-size:11.5px;line-height:1.9;white-space:pre-wrap;background:#FBF7EC;border:1px solid var(--line-2);border-radius:12px;padding:10px">بيحمّل الكابشن…</div></div>' : '') +
+            '<div id="cap-' + u.esc(e.id) + '" dir="auto" style="font-size:11.5px;line-height:1.9;white-space:pre-wrap;background:#FBF6EA;border:1px solid var(--line-2);border-radius:12px;padding:10px">بيحمّل الكابشن…</div></div>' : '') +
           (e.links && Object.keys(e.links).length ? '<div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">' + Object.keys(e.links).map(k =>
             '<a class="btn sm ghost" href="' + u.esc(u.safeUrl(e.links[k])) + '" target="_blank" rel="noopener">' + u.esc(k) + ' ↗</a>').join('') + '</div>' : '') +
           '</div>';

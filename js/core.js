@@ -324,20 +324,20 @@
 
   function realState(task) {
     const c = cellOf(task);
-    if (!c && !S.cellsReady) return { k: 'loading', label: 'بيحمّل…', sub: 'بنجيب حالة المهام', color: '#B7C1CE' };
-    if (!c && S.cellsErr) return { k: 'nodata', label: 'غير معروفة', sub: 'حالة المهام مش محمّلة', color: '#B7C1CE' };
+    if (!c && !S.cellsReady) return { k: 'loading', label: 'بيحمّل…', sub: 'بنجيب حالة المهام', color: '#4A3F2C' };
+    if (!c && S.cellsErr) return { k: 'nodata', label: 'غير معروفة', sub: 'حالة المهام مش محمّلة', color: '#4A3F2C' };
     if (!c) {
       const t = String(task.status || '').toLowerCase();
-      if (t === 'done') return { k: 'done', label: 'تم', sub: task.url ? 'اللينك موجود' : 'من غير لينك', color: '#1F7A54' };
-      if (t === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'مجدولة', color: '#B8860B' };
-      return { k: 'pending', label: 'لم يتم', sub: 'مفيش حالة متسجلة — لسه ما اتنشرتش', color: '#8A8579' };
+      if (t === 'done') return { k: 'done', label: 'تم', sub: task.url ? 'اللينك موجود' : 'من غير لينك', color: '#2E7D5B' };
+      if (t === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'مجدولة', color: '#6B4E0C' };
+      return { k: 'pending', label: 'لم يتم', sub: 'مفيش حالة متسجلة — لسه ما اتنشرتش', color: '#4A3F2C' };
     }
     const st = String(c.status || '').toLowerCase();
-    if (st === 'done') return { k: 'done', label: 'تم', sub: (c.done_at ? u.hm(c.done_at) + ' · ' : '') + (c.url ? 'اللينك موجود' : 'من غير لينك'), color: '#1F7A54' };
-    if (st === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'هتنزل ' + (c.scheduled_label || u.hm(c.scheduled_at)), color: '#B8860B' };
-    if (st === 'failed' || st === 'blocked') return { k: 'failed', label: 'واقفة', sub: c.blocker || 'السبب مش مكتوب', color: '#B3261E' };
-    if (c.scheduled_at || c.scheduled_label || c.url || c.blocker) return { k: 'pending', label: 'لسه', sub: c.blocker || (c.scheduled_label ? 'معاد ' + c.scheduled_label : 'لسه ما اتنشرتش'), color: '#8A8579' };
-    return { k: 'pending', label: 'لسه', sub: 'مسجّلة النهاردة — مفيش تفاصيل لسه', color: '#8A8579' };
+    if (st === 'done') return { k: 'done', label: 'تم', sub: (c.done_at ? u.hm(c.done_at) + ' · ' : '') + (c.url ? 'اللينك موجود' : 'من غير لينك'), color: '#2E7D5B' };
+    if (st === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'هتنزل ' + (c.scheduled_label || u.hm(c.scheduled_at)), color: '#6B4E0C' };
+    if (st === 'failed' || st === 'blocked') return { k: 'failed', label: 'واقفة', sub: c.blocker || 'السبب مش مكتوب', color: '#A32A1C' };
+    if (c.scheduled_at || c.scheduled_label || c.url || c.blocker) return { k: 'pending', label: 'لسه', sub: c.blocker || (c.scheduled_label ? 'معاد ' + c.scheduled_label : 'لسه ما اتنشرتش'), color: '#4A3F2C' };
+    return { k: 'pending', label: 'لسه', sub: 'مسجّلة النهاردة — مفيش تفاصيل لسه', color: '#4A3F2C' };
   }
 
   function allTasks() {
@@ -432,14 +432,14 @@
 
   function statusMeta(k) {
     return {
-      done: { label: 'تم', cls: 'done', color: '#1F7A54' },
-      scheduled: { label: 'مجدول', cls: 'scheduled', color: '#B8860B' },
-      blocked: { label: 'واقف', cls: 'blocked', color: '#B3261E' },
-      failed: { label: 'واقف', cls: 'failed', color: '#B3261E' },
-      pending: { label: 'مستني', cls: 'pending', color: '#8A8579' },
-      in_progress: { label: 'قيد الإنتاج', cls: 'scheduled', color: '#B8860B' },
-      canceled: { label: 'ملغي', cls: 'pending', color: '#8A8579' }
-    }[k] || { label: '—', cls: 'pending', color: '#8A8579' };
+      done: { label: 'تم', cls: 'done', color: '#2E7D5B' },
+      scheduled: { label: 'مجدول', cls: 'scheduled', color: '#6B4E0C' },
+      blocked: { label: 'واقف', cls: 'blocked', color: '#A32A1C' },
+      failed: { label: 'واقف', cls: 'failed', color: '#A32A1C' },
+      pending: { label: 'مستني', cls: 'pending', color: '#4A3F2C' },
+      in_progress: { label: 'قيد الإنتاج', cls: 'scheduled', color: '#6B4E0C' },
+      canceled: { label: 'ملغي', cls: 'pending', color: '#4A3F2C' }
+    }[k] || { label: '—', cls: 'pending', color: '#4A3F2C' };
   }
 
   /* ---------- راوتر ---------- */

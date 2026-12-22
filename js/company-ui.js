@@ -22,7 +22,7 @@
   }
 
   /* ---------- أدوات ---------- */
-  const stColor = k => k === 'done' ? '#1F7A54' : k === 'scheduled' ? '#C08A12' : (k === 'failed' || k === 'blocked') ? '#B3261E' : '#8A8579';
+  const stColor = k => k === 'done' ? '#2E7D5B' : k === 'scheduled' ? '#6B4E0C' : (k === 'failed' || k === 'blocked') ? '#A32A1C' : '#4A3F2C';
   const stLabel = k => ({ done: 'تم', scheduled: 'مجدول', failed: 'واقف', blocked: 'واقف', pending: 'مستني', in_progress: 'قيد الإنتاج', canceled: 'ملغي' }[k] || '—');
 
   /* كروت الأقسام بتقرا نفس dayStats بتاع اللوحة (مهام اليوم + تعديل الخلايا)،
@@ -164,7 +164,7 @@
   function openAgent(a) {
     const tasks = a.dept ? HQ.tasksForAccountIds((HQ.DEPTS.find(d => d.id === a.dept) || {}).accounts || []) : [];
     const mine = a.task ? a.task : null;
-    let html = '<div class="row"><span class="dot" style="background:' + (a.shirt || '#888') + '"></span>' +
+    let html = '<div class="row"><span class="dot" style="background:' + (a.shirt || '#4A3F2C') + '"></span>' +
       '<span class="tx"><b>' + u.esc(a.name) + '</b><small>' + u.esc(a.role) + (a.dept ? ' · ' + u.esc((HQ.DEPTS.find(d => d.id === a.dept) || {}).name || '') : '') + '</small></span></div>';
     if (a.flow) {
       html += '<div class="row"><span class="tx"><b>' + (a.flow.balance == null ? '—' : u.ar(a.flow.balance)) + ' كريدت</b><small>آخر قراءة ' + u.age(a.flow.reading_at) + '</small></span></div>';
@@ -204,7 +204,7 @@
       team.map(a => '<div class="row"><span class="dot" style="background:' + a.shirt + '"></span><span class="tx"><b>' + u.esc(a.name) + '</b><small>' + u.esc(a.role) + (a.task ? ' · ' + u.esc(a.task.task.title) : '') + '</small></span></div>').join('');
     if (blockedList.length) {
       html += '<div class="sec"><h3>متعطل (' + u.ar(blockedList.length) + ')</h3></div>' +
-        blockedList.map(x => '<div class="row"><span class="dot" style="background:#B3261E"></span><span class="tx"><b>' + u.esc(x.task.title) + '</b><small>' + u.esc(x.state.sub) + '</small></span></div>').join('');
+        blockedList.map(x => '<div class="row"><span class="dot" style="background:#A32A1C"></span><span class="tx"><b>' + u.esc(x.task.title) + '</b><small>' + u.esc(x.state.sub) + '</small></span></div>').join('');
     }
     html += '<button class="btn ghost wide" style="margin-top:10px" id="askDept">اسأله بنفسك — جهّز البرومبت</button>';
     sheet(d.name, html, body => {
@@ -236,7 +236,7 @@
     const zero = accs.filter(a => Number(a.balance) === 0);
     sheet('مكتب أرصدة Flow',
       '<div class="row"><span class="tx"><b>' + u.ar((S.flow && S.flow.total) || 0) + ' كريدت</b><small>' + u.ar(accs.length) + ' حساب · ' + u.ar(zero.length) + ' رصيدهم صفر · آخر قراءة ' + u.age(S.flow && S.flow.last_read_at) + '</small></span></div>' +
-      accs.map(a => '<div class="row"><span class="dot" style="background:' + (a.stale ? '#B3261E' : '#1F7A54') + '"></span>' +
+      accs.map(a => '<div class="row"><span class="dot" style="background:' + (a.stale ? '#A32A1C' : '#2E7D5B') + '"></span>' +
         '<span class="tx"><b dir="ltr" style="text-align:right">' + u.esc(u.alias(a.email)) + '</b><small>آخر قراءة ' + u.age(a.reading_at) + '</small></span>' +
         '<span class="pill">' + (a.balance == null ? '—' : u.ar(a.balance)) + '</span></div>').join('') || '<div class="row"><span class="tx"><b>مفيش بيانات أرصدة</b></span></div>');
   }
@@ -244,7 +244,7 @@
   function openBlocked() {
     const tasks = HQ.allTasks().filter(x => x.state.k === 'failed' || x.state.k === 'blocked');
     sheet('غرفة المتعطلات',
-      tasks.length ? tasks.map(x => '<div class="row"><span class="dot" style="background:#B3261E"></span>' +
+      tasks.length ? tasks.map(x => '<div class="row"><span class="dot" style="background:#A32A1C"></span>' +
         '<span class="tx"><b>' + u.esc(x.task.title) + '</b><small>' + u.esc(x.account.name) + ' · ' + u.esc(x.state.sub) + '</small></span></div>').join('')
         : '<div class="row"><span class="tx"><b>مفيش حاجة متعطلة</b><small>كل المهام ماشية</small></span></div>');
   }
@@ -264,7 +264,7 @@
     const cands = hires.filter(h => h.status !== 'active');
     let html = '<div class="row"><span class="tx"><b>' + u.ar(hires.filter(h => h.status === 'active').length) + ' متعيّن</b><small>من ' + u.ar(hires.length) + ' نموذج مسجّل في جدول hires</small></span></div>';
     html += '<div class="sec"><h3>نماذج مرشحة</h3></div>';
-    html += cands.slice(0, 8).map(h => '<div class="row"><span class="dot" style="background:#C9A23F"></span>' +
+    html += cands.slice(0, 8).map(h => '<div class="row"><span class="dot" style="background:#7E5E10"></span>' +
       '<span class="tx"><b>' + u.esc(h.name) + '</b><small>' + u.esc(h.vendor || '') + ' · ' + u.esc(h.role || '').slice(0, 70) + '</small></span>' +
       '<button class="btn sm" data-hire="' + h.id + '" type="button">عيّن</button></div>').join('') || '<div class="row"><span class="tx"><b>مفيش مرشحين</b></span></div>';
     html += '<div class="sec"><h3>مهام مفتوحة للتعيين</h3></div>' +
@@ -329,7 +329,7 @@
       const vs = (a.tasks || []).map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
       const views = vs.reduce((s, v) => s + Number(v.views || 0), 0);
       const pct = list.length ? Math.round(done / list.length * 100) : 0;
-      return '<div class="row"><span class="dot" style="background:' + (bad ? '#B3261E' : pct >= 50 ? '#1F7A54' : '#C08A12') + '"></span>' +
+      return '<div class="row"><span class="dot" style="background:' + (bad ? '#A32A1C' : pct >= 50 ? '#2E7D5B' : '#6B4E0C') + '"></span>' +
         '<span class="tx"><b>' + u.esc(a.name) + '</b><small>' + u.ar(list.length) + ' مهمة · ' + u.ar(done) + ' تم · ' + u.ar(bad) + ' متعطل · ' + (vs.length ? u.ar(views) + ' مشاهدة' : 'مشاهدات مش متاحة') + '</small></span>' +
         '<span class="pill">' + pct + '%</span></div>';
     }).join('');
@@ -393,7 +393,7 @@
     sheet('خط الإنتاج',
       '<div class="row"><span class="tx"><b>' + u.ar(all.length) + ' مهمة على الخط</b><small>كل مرحلة وعدد المهام اللي فيها دلوقتي</small></span></div>' +
       stages.map(k => '<div class="row"><span class="tx"><b>' + names[k] + '</b><small>' + u.ar(counts[k]) + ' مهمة</small></span>' +
-        '<span class="pg" style="width:70px;height:6px;border-radius:99px;background:#EFEADF;overflow:hidden"><i style="display:block;height:100%;width:' + Math.round(counts[k] / max * 100) + '%;background:#C9A23F"></i></span></div>').join(''));
+        '<span class="pg" style="width:70px;height:6px;border-radius:99px;background:#FBF6EA;overflow:hidden"><i style="display:block;height:100%;width:' + Math.round(counts[k] / max * 100) + '%;background:#7E5E10"></i></span></div>').join(''));
   }
 
   /* ---------- بانل المدير ---------- */
@@ -457,7 +457,7 @@
         '<span class="tx"><b>' + u.esc(d.name) + '</b><small>' + status + ' · ' + u.ar(st.done) + '/' + u.ar(st.total) + '</small></span>' +
         '<span class="pg"><i style="width:' + st.pct + '%"></i></span></div>';
     }).join('');
-    const units = [['flow', 'مكتب أرصدة Flow', '#20303F'], ['hr', 'التوظيف HR', '#33302A'], ['tiktok', 'مكتب تيك توك', '#2A2A34']].map(([id, name, color]) => {
+    const units = [['flow', 'مكتب أرصدة Flow', '#E6ECF3'], ['hr', 'التوظيف HR', '#C9A23F'], ['tiktok', 'مكتب تيك توك', '#D3C4A4']].map(([id, name, color]) => {
       const s = unitStats(id);
       return '<div class="mrow" data-unit="' + id + '"><span class="dot" style="background:' + color + '"></span>' +
         '<span class="tx"><b>' + u.esc(name) + '</b><small>' + u.esc(s.label) + '</small></span></div>';
