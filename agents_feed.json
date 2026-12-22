@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-22T19:32:51+02:00",
+ "generated_at": "2026-12-22T19:53:16+02:00",
  "day": "2026-12-22",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-22T19:32:51+02:00",
-  "next_due": "2026-12-22T19:52:51+02:00",
-  "fingerprint": "a63460715683dfe0",
-  "changed": false,
-  "note": "مفيش شغل جديد في الدورة دي"
+  "last_at": "2026-12-22T19:53:16+02:00",
+  "next_due": "2026-12-22T20:13:16+02:00",
+  "fingerprint": "b0fbd48da5268684",
+  "changed": true,
+  "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
  "manager": {
   "id": "manager",
@@ -164,6 +164,24 @@
    "points": 50,
    "status": "working",
    "at": "2026-12-22T17:01:28.359Z",
+   "balance_before": 50,
+   "balance_after": null
+  },
+  {
+   "key": "point_request:mohamedfayeznada",
+   "account": "mohamedfayeznada",
+   "points": 50,
+   "status": "working",
+   "at": "2026-12-22T17:50:11.654Z",
+   "balance_before": 50,
+   "balance_after": null
+  },
+  {
+   "key": "point_request:pixelbrain143",
+   "account": "pixelbrain143",
+   "points": 50,
+   "status": "working",
+   "at": "2026-12-22T17:50:16.199Z",
    "balance_before": 50,
    "balance_after": null
   },
@@ -502,7 +520,7 @@
    "agent": "manager",
    "type": "status",
    "ts": "2026-12-18T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mohamedfayeznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
    "reply_to": null,
    "src": [],
    "reactions": []
@@ -818,7 +836,7 @@
    "agent": "manager",
    "type": "status",
    "ts": "2026-12-19T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mohamedfayeznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
    "reply_to": null,
    "src": [],
    "reactions": []
@@ -1089,7 +1107,7 @@
    "agent": "manager",
    "type": "status",
    "ts": "2026-12-20T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mohamedfayeznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
    "reply_to": null,
    "src": [],
    "reactions": []
@@ -1437,7 +1455,7 @@
    "agent": "manager",
    "type": "status",
    "ts": "2026-12-21T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mohamedfayeznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
    "reply_to": null,
    "src": [],
    "reactions": []
@@ -1919,7 +1937,7 @@
    "agent": "manager",
    "type": "status",
    "ts": "2026-12-22T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mohamedfayeznada شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
    "reply_to": null,
    "src": [],
    "reactions": []
