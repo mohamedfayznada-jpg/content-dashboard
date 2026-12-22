@@ -490,6 +490,43 @@
       const onAccs = all.filter(sameAcc);
       if (onAccs.length === 1) return onAccs[0];
     }
+    /* توكن مميز في عنوان البند (TPM، كوتشينج) بيكفي للربط على نفس الحساب */
+    const tokens = ['TPM', 'كوتشينج'].filter(k => title.indexOf(k) >= 0);
+    if (tokens.length) {
+      const hit = all.find(t => sameAcc(t) && tokens.some(k => String(t.title).indexOf(k) >= 0));
+      if (hit) return hit;
+    }
+    /* ٦) سلوت عام: مهمة الحساب اللي عنوانها رقم عام («ريل ٢»، «فيديو عرضي ١»)
+       بتتقابل مع بند من نفس النوع بنفس الترتيب الزمني النهاردة. أما المهمة اللي عنوانها
+       بيسمّي سلسلة معيّنة («حلقة الكوتشينج»، «ريل الأسطورة») فمش بتتقابل بالترتيب —
+       لازم عنوان البند يطابقها، وإلا البند يفضل «خارج المصفوفة» بدل ما نربطه بمهمة غلط. */
+    const genericT = s2 => /^(ريل|فيديو عرضي|بوست|فيديو|شورت|reel)\s*[٠-٩0-9]*\s*$/.test(String(s2 || '').trim());
+    const kindOf = s2 => {
+      const t = String(s2 || '');
+      if (/عرضي/.test(t)) return 'promo';
+      if (/TPM/i.test(t)) return 'tpm';
+      if (/ريل|reel|shorts/i.test(t)) return 'reel';
+      if (/حلق/.test(t)) return 'ep';
+      return '';
+    };
+    const onAcc2 = all.filter(sameAcc);
+    const generic = onAcc2.filter(t2 => genericT(t2.title) && (!kindOf(title) || kindOf(t2.title) === kindOf(title)));
+    if (generic.length && Array.isArray(S.content) && S.content.length) {
+      const minsOf = s2 => {
+        const m = String(s2 || '').match(/(\d{1,2}):(\d{2})/);
+        if (!m) return 1e9;
+        let h = Number(m[1]);
+        if (/م/.test(s2) && h < 12) h += 12;
+        if (/ص/.test(s2) && h === 12) h = 0;
+        return h * 60 + Number(m[2]);
+      };
+      const accTail = String((item.platform || '').split('·').pop() || '').trim();
+      const sibs = S.content
+        .filter(x => accTail && String(x.platform || '').indexOf(accTail) >= 0 && kindOf(x.title) === kindOf(title))
+        .sort((a2, b2) => minsOf(a2.time) - minsOf(b2.time));
+      const idx = sibs.findIndex(x => x === item || (x.title === item.title && x.time === item.time && x.at === item.at));
+      if (idx >= 0 && generic[idx]) return generic[idx];
+    }
     return null;
   }
 

@@ -298,7 +298,8 @@
     const sub = [when, it.platform, tt ? it.reason : ''].filter(Boolean).join(' · ');
     return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
       '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small></div>' +
-      '<div class="Dbtns">' + (opts.quick !== false ? (a.quick ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '<span class="Dno" title="مفيش مهمة مربوطة بالبند ده">مش مربوط</span>') : '') +
+      '<div class="Dbtns">' + (!a.task ? '<span class="Dno" title="شغل جديد مش له صف في المصفوفة">خارج المصفوفة</span>' : '') +
+      (opts.quick !== false ? (a.quick ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '') : '') +
       '<button type="button"' + a.open + '>' + (opts.openLabel || 'فتح') + '</button></div></div>';
   }
 
