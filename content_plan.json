@@ -735,12 +735,13 @@
  {
   "date": "2026-12-22",
   "time": "١:٣٠م",
-  "title": "بوست Datum — TPM",
+  "title": "بوست Datum — «باريتو: عندك ٥٠ عيب في الوردية؟»",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "note": "نزل ١:٣٠م — post 122112178293572024"
  },
  {
   "date": "2026-12-22",
@@ -756,12 +757,13 @@
  {
   "date": "2026-12-22",
   "time": "٩:٣٠م",
-  "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+  "title": "بوست Datum — كوتشينج EP2",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "note": "نزل ٩:٣٠م — post 122112313023572024"
  },
  {
   "date": "2026-12-22",
@@ -813,6 +815,145 @@
  },
  {
   "date": "2026-12-22",
+  "time": null,
+  "title": "فيديو أثر باقي",
+  "platform": "يوتيوب · أثر باقي",
+  "status": "scheduled",
+  "accounts": [
+   "yt-athar"
+  ],
+  "reason": "موقوف على قرار محمد ينشرها ولا لأ"
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٧:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "١٠:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "١٢:٠٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٣:٠٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٨:٣٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "scheduled",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "١:٣٠م",
+  "title": "بوست Datum — TPM",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٢:٣٠م",
+  "title": "TPM EP24 — تيك توك",
+  "platform": "تيك توك · pixelbrain12",
+  "status": "scheduled",
+  "accounts": [
+   "tt-pixelbrain12"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٩:٣٠م",
+  "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "time": null,
+  "title": "قصة رعب ١ — ريل الأسطورة",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "scheduled",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ],
+  "reason": "موقوفة على موافقة محمد على الصوت"
+ },
+ {
+  "date": "2026-12-23",
+  "time": null,
+  "title": "قصة رعب ٢ — ريل القصة الحقيقية",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "scheduled",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ],
+  "reason": "موقوفة على موافقة محمد على الصوت"
+ },
+ {
+  "date": "2026-12-23",
+  "time": null,
+  "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "scheduled",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ],
+  "reason": "موقوفة على موافقة محمد على الصوت"
+ },
+ {
+  "date": "2026-12-23",
+  "time": null,
+  "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "scheduled",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ],
+  "reason": "موقوفة على موافقة محمد على الصوت"
+ },
+ {
+  "date": "2026-12-23",
   "time": null,
   "title": "فيديو أثر باقي",
   "platform": "يوتيوب · أثر باقي",
