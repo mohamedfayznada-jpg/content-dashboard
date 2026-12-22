@@ -334,7 +334,8 @@
 
     ui.sheet({
       title: t.title,
-      body: '<div class="sub" style="font-size:10.5px;color:var(--ink-2);margin-bottom:6px">' + u.esc(t.account ? t.account.name + ' · ' + t.account.platform : '') + '</div>' +
+      body: '<div class="sub" style="font-size:10.5px;color:var(--ink-2);margin-bottom:6px">' + u.esc(t.account ? t.account.name + ' · ' + t.account.platform : '') +
+        (t.auto ? ' · <span style="color:#7E5E10">صف مولّد آليًا من بند محتوى</span>' : '') + '</div>' +
         kv +
         (c.url || t.url ? '<a class="btn ghost wide" style="margin-top:10px" href="' + u.esc(u.safeUrl(c.url || t.url)) + '" target="_blank" rel="noopener">افتح المحتوى ↗</a>' : '') +
         (shot ? '<img src="' + u.esc(shot) + '" alt="صورة من الأكونت" style="width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--line)">' : '') +

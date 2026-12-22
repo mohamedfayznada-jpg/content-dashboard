@@ -47,6 +47,7 @@ def main():
                 "scheduled_at": c.get("scheduled_label") or c.get("scheduled_at") or ot.get("scheduled_at"),
                 "blocker": c.get("blocker"),
                 "link": c.get("url") or ot.get("link"),
+                **({"auto": True} if str(t["id"]).startswith("auto-") else {}),
             })
         if not ts:
             continue

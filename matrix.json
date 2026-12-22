@@ -1,6 +1,10 @@
 {
   "date": "2026-12-22",
+<<<<<<< Updated upstream
   "updated_at": "2026-12-22T12:09:32+00:00",
+=======
+  "updated_at": "2026-12-22T12:12:21+00:00",
+>>>>>>> Stashed changes
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -134,6 +138,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-3034fd7e87",
+          "id": "auto-fb-datum-3034fd7e87",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ]
     },
@@ -191,6 +208,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "نزل برّه الخطة — قرينك | النسخة اللي بتعيش معاك وبتاخد مكان…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-ecc2bb6266",
+          "id": "auto-yt-horror-ecc2bb6266",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -261,6 +291,123 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 26 | الصيانة المخططة (Planned Maint…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-4a0d9cb3c4",
+          "id": "auto-yt-datum-4a0d9cb3c4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — «أعمل إيه يا هندسة؟» — فخ إنك تحلّها بنفسك…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-ce2c31d942",
+          "id": "auto-yt-datum-ce2c31d942",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 23 | الفحص الذاتي (Autonomous Inspe…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-39491b5114",
+          "id": "auto-yt-datum-39491b5114",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 24 | التوحيد القياسي (Standardizati…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-6d454d1827",
+          "id": "auto-yt-datum-6d454d1827",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 25 | الإدارة الذاتية الكاملة (Full…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-9be55ab3bc",
+          "id": "auto-yt-datum-9be55ab3bc",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — «دايماً» و«أبداً»: الجملة اللي بتولّع الجل…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-e09f43cb2c",
+          "id": "auto-yt-datum-e09f43cb2c",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — «أنت مهمل!» — الجملة اللي بتخلص على أشطر ف…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-8c6f14faea",
+          "id": "auto-yt-datum-8c6f14faea",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 8 | الصيانة الذاتية (Jishu Hozen) —…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-98b1943a25",
+          "id": "auto-yt-datum-98b1943a25",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 9 | الصيانة الذاتية (Jishu Hozen) —…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-cb0c622de5",
+          "id": "auto-yt-datum-cb0c622de5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -343,6 +490,71 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-3030ae1b11",
+          "id": "auto-yt-lise-3030ae1b11",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-23c7079511",
+          "id": "auto-yt-lise-23c7079511",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-01dbb34601",
+          "id": "auto-yt-lise-01dbb34601",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-e45e300fcc",
+          "id": "auto-yt-lise-e45e300fcc",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-f55ac9550c",
+          "id": "auto-yt-lise-f55ac9550c",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -365,6 +577,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/87HkjQ5oLj0"
+        },
+        {
+          "title": "فيديو أثر باقي",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-fd597c2087",
+          "id": "auto-yt-athar-fd597c2087",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -381,8 +606,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -393,20 +618,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -425,12 +638,12 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -443,6 +656,18 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -497,12 +722,12 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
+          "title": "فيديو عرضي ٢",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -521,24 +746,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
+          "title": "ريل ٤",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -551,6 +764,18 @@
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
