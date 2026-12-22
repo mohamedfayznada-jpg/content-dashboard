@@ -1053,5 +1053,222 @@
     "date": "2026-12-21",
     "total": 19,
     "done": 14
+  },
+  "production": {
+    "rule": "٣–٥ مخرجات أصلية في اليوم · كل مخرج ينزل على كل منصاته · الترتيب: الأطفال ← الرعب ← Datum ← أثر باقي",
+    "order": [
+      "kids",
+      "horror",
+      "datum",
+      "athar"
+    ],
+    "kind_labels": {
+      "kids": "ريل أطفال",
+      "horror": "فيديو رعب",
+      "datum": "حلقة Datum",
+      "athar": "أثر باقي"
+    },
+    "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
+    "generated_at": "2026-12-22T09:29:32+02:00",
+    "days": [
+      {
+        "date": "2026-12-22",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2026-12-22-1",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2026-12-22-2",
+            "title": "قصة رعب ١ — ريل الأسطورة",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
+            ],
+            "accounts": [
+              "fb-story",
+              "yt-horror"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2026-12-22-3",
+            "title": "بوست Datum — TPM",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-22-4",
+            "title": "فيديو أثر باقي",
+            "kind": "athar",
+            "kind_label": "أثر باقي",
+            "platforms": [
+              "يوتيوب · أثر باقي"
+            ],
+            "accounts": [
+              "yt-athar"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-22-5",
+            "title": "TPM EP23 — تيك توك",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "تيك توك · @pixelbrain12"
+            ],
+            "accounts": [
+              "tt-pixelbrain12"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          }
+        ]
+      },
+      {
+        "date": "2026-12-23",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2026-12-23-1",
+            "title": "ريل ١",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2026-12-23-2",
+            "title": "فيديو عرضي ١ (مانوس)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»"
+            ],
+            "accounts": [
+              "fb-story"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2026-12-23-3",
+            "title": "ريل ٣",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-23-4",
+            "title": "فيديو عرضي ٢ (مانوس)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»"
+            ],
+            "accounts": [
+              "fb-story"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-23-5",
+            "title": "ريل ٤",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          }
+        ]
+      }
+    ]
   }
 }

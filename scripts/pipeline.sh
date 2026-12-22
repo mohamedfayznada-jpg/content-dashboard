@@ -48,6 +48,7 @@ run agents-feed python3 scripts/agents-feed.py
 run hr-github python3 scripts/hr-github.py
 run deliver python3 scripts/deliver.py
 run refresh-matrix python3 scripts/refresh_matrix.py
+run production python3 scripts/production.py
 
 # بصمة الداتا: الصفحات بتقراها وتعرف إن فيه تغيير
 FP=$(python3 - <<'PY'

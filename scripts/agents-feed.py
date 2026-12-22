@@ -228,6 +228,42 @@ def main():
                 % (len(sched), ('%d واقف على قرارك' % len(stopped)) if stopped else 'مفيش حاجة واقفة'),
                 reply=last_id)
 
+    # ---- دورة «مراجعة خطة» — من نص المجلس المسجّل زي ما هو، مفيش رسالة مضافة ----
+    council = None
+    try:
+        cj = json.loads((ROOT / 'council_transcript.json').read_text(encoding='utf-8'))
+    except Exception as e:
+        print('warn: no council transcript', e, file=sys.stderr)
+        cj = None
+    if cj:
+        spk = {
+            'محمد فايز': ('owner', 'محمد فايز', 'صاحب الشغل', '#C9A23F'),
+            'المساعد': ('assistant', 'المساعد', 'منسّق المجلس', '#9FB3BD'),
+            'Gemini': ('gemini', 'Gemini', 'الخطط والبحث', '#6E9BD6'),
+            'ChatGPT': ('chatgpt', 'ChatGPT', 'بحث فيسبوك', '#35D0A5'),
+            'Qwen': ('qwen', 'Qwen', 'بحث يوتيوب وتيك توك', '#8FBF6E'),
+        }
+        idmap = {}
+        cm = []
+        for m in (cj.get('messages') or []):
+            aid, nm, role, col = spk.get(m.get('speaker'), ('assistant', m.get('speaker') or '—', '', '#9FB3BD'))
+            mid = 'c-' + str(m.get('id') or len(cm) + 1)
+            idmap[str(m.get('id'))] = mid
+            cm.append({'id': mid, 'agent': aid, 'speaker': nm, 'role': role, 'color': col,
+                       'type': 'plan_review', 'ts': m.get('at'), 'text': m.get('text') or '',
+                       'reply_to': idmap.get(str(m.get('reply_to'))) if m.get('reply_to') else None,
+                       'src': [], 'reactions': [], 'cycle': 'plan_review'})
+        msgs = msgs + cm
+        council = {
+            'label': 'دورة مراجعة خطة — مش دورة نشر',
+            'session': cj.get('session'), 'date': cj.get('date'), 'timezone': cj.get('timezone'),
+            'note': cj.get('note'),
+            'not_consulted': cj.get('not_consulted') or [],
+            'message_ids': [x['id'] for x in cm],
+            'speakers': sorted({x['speaker'] for x in cm}),
+            'source': 'council_transcript.json',
+        }
+
     # بصمة الشغل الحقيقي: لو مفيش تغيير، الفيد بيفضل زي ما هو وبيقول كده بصراحة
     try:
         prev = json.loads((ROOT / 'agents_feed.json').read_text(encoding='utf-8'))
@@ -235,7 +271,8 @@ def main():
         prev = None
     fp_src = json.dumps({'d': {d: by_day[d] for d in days},
                          'p': [(p.get('date'), p.get('title'), p.get('url')) for p in published],
-                         'bl': bl_loop},
+                         'bl': bl_loop,
+                         'c': [(m.get('id'), m.get('at'), m.get('text')) for m in ((cj or {}).get('messages') or [])]},
                         ensure_ascii=False, sort_keys=True)
     fingerprint = hashlib.sha1(fp_src.encode('utf-8')).hexdigest()[:16]
     changed = not (prev and prev.get('cycle', {}).get('fingerprint') == fingerprint)
@@ -253,8 +290,13 @@ def main():
                   'note': ('فيه شغل جديد اتقرا في الدورة دي' if changed else 'مفيش شغل جديد في الدورة دي')},
         'manager': MANAGER,
         'agents': [{k: a[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')} for a in AGENTS] +
-                  [{k: DELEGATE[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')}],
+                  [{k: DELEGATE[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')}] +
+                  [{'id': 'owner', 'name': 'محمد فايز', 'role': 'صاحب الشغل', 'can': 'بيطلب ويوافق',
+                    'color': '#C9A23F', 'url': ''},
+                   {'id': 'assistant', 'name': 'المساعد', 'role': 'منسّق المجلس', 'can': 'بيوزّع الأسئلة ويجمع الردود',
+                    'color': '#9FB3BD', 'url': ''}],
         'blender': bl_loop,
+        'council': council,
         'messages': msgs,
         'source': 'content:' + today.isoformat() + ' + matrix.json (published)',
     }
