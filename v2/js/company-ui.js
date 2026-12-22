@@ -293,17 +293,17 @@
           const b = ev.currentTarget; b.disabled = true; b.textContent = 'بيكتب…';
           try {
             const now = new Date().toISOString();
-            await CD.sb('hires?id=eq.' + h.id, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-              body: JSON.stringify({ status: 'active', hired_at: now })
+            await CD.sb('rpc/hire_agent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ i: Number(h.id) })
             });
             const map = Object.assign({}, HQ.state.assignments || {});
             map[h.id] = { task_id: target ? target.task.id : null, account: target ? target.account.id : null, at: now, department: h.department || null };
-            await CD.sb('app_settings?on_conflict=key', {
+            await CD.sb('rpc/set_assignments', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-              body: JSON.stringify([{ key: 'assignments', value: map }])
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ v: map })
             });
             HQ.state.assignments = map;
             h.status = 'active';
