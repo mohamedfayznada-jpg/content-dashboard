@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-22T22:36:26+02:00",
+ "generated_at": "2026-12-22T22:43:11+02:00",
  "day": "2026-12-22",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-22T22:36:26+02:00",
-  "next_due": "2026-12-22T22:56:26+02:00",
-  "fingerprint": "49990771296b3cbe",
+  "last_at": "2026-12-22T22:43:11+02:00",
+  "next_due": "2026-12-22T23:03:11+02:00",
+  "fingerprint": "d173cbc328f9b598",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
@@ -183,15 +183,6 @@
    "status": "working",
    "at": "2026-12-22T17:50:16.199Z",
    "balance_before": 50,
-   "balance_after": null
-  },
-  {
-   "key": "point_request:probe-check",
-   "account": "probe-check",
-   "points": 0,
-   "status": "working",
-   "at": "2026-12-22T20:35:17.966465+00:00",
-   "balance_before": null,
    "balance_after": null
   },
   {
