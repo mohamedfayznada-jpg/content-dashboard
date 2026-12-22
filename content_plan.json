@@ -876,17 +876,6 @@
  },
  {
   "date": "2026-12-23",
-  "time": "١:٣٠م",
-  "title": "بوست Datum — (يتحدد من الطابور)",
-  "platform": "فيسبوك · Datum",
-  "status": "pending",
-  "accounts": [
-   "fb-datum"
-  ],
-  "reason": "مش متأكد إن في بوست في ١:٣٠ — محتاج تأكيد من طابور الصفحة"
- },
- {
-  "date": "2026-12-23",
   "time": "٢:٣٠م",
   "title": "TPM EP24 — تيك توك (خطة)",
   "platform": "تيك توك · pixelbrain12",
@@ -899,12 +888,13 @@
  {
   "date": "2026-12-23",
   "time": "٩:٣٠م",
-  "title": "بوست Datum — كوتشينج EP3",
+  "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
   "platform": "فيسبوك · Datum",
   "status": "scheduled",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "note": "من تبويب Scheduled — متأكد"
  },
  {
   "date": "2026-12-23",
