@@ -439,6 +439,7 @@
     { key: 'deliveries', label: 'التسليم', icon: '⤓' },
     { key: 'accounts', label: 'الحسابات', icon: '◎' },
     { key: 'balances', label: 'الأرصدة', icon: '◍' },
+    { key: 'agents', label: 'الوكلاء', icon: '💬' },
     { key: 'company', label: 'الشركة', icon: '▤' }
   ];
 
@@ -461,6 +462,7 @@
       const page = document.getElementById('page');
       if (!page) return;
       if (key === 'company') { location.href = './company.html'; return; }
+      if (key === 'agents') { location.href = './agents.html'; return; }
       page.setAttribute('aria-busy', 'true');
       try {
         if (view) await view(page);

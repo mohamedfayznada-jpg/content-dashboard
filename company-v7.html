@@ -105,9 +105,10 @@
 
 <div class="floors" id="floors">
   <button class="btn on" data-f="-1" type="button">المبنى</button>
-  <button class="btn" data-f="0" type="button">الأرضي</button>
-  <button class="btn" data-f="1" type="button">الأول</button>
-  <button class="btn" data-f="2" type="button">التاني</button>
+  <button class="btn" data-f="0" type="button">المستشارين</button>
+  <button class="btn" data-f="1" type="button">الصفحات</button>
+  <button class="btn" data-f="2" type="button">الخط</button>
+  <button class="btn" data-f="3" type="button">الورشة</button>
 </div>
 
 <div class="kpis" id="kpis">
@@ -122,7 +123,7 @@
   <span><i class="b"></i>واقف</span><span><i class="p"></i>لسه</span>
   <span id="cnt"></span>
 </div>
-<div class="hint">اسحب لتدوير المبنى · دوس على أي مكتب تشوف شغله</div>
+<div class="hint">اسحب لتدوير المبنى · دوس على أي مستشار أو مكتب تشوف شغله</div>
 <div class="warn" id="warn" hidden>مش قادر أقرا داتا الشركة دلوقتي — اللي في المبنى مش محدّث.</div>
 <div class="load" id="load">ببني المبنى…</div>
 
@@ -487,12 +488,14 @@ function boardTexture(title, rows, accent) {
   c.fillStyle = accent; c.font = 'bold 42px "Noto Kufi", sans-serif';
   c.fillText(title, 960, 74);
   if (!rows.length) { c.fillStyle = '#7B8C94'; c.font = '30px "Noto Kufi", sans-serif'; c.fillText('مفيش حاجة هنا', 960, 170); }
-  rows.slice(0, 7).forEach((r, i) => {
-    const y = 136 + i * 50;
-    c.fillStyle = r.c || '#C9A23F'; c.font = 'bold 28px "IBM Plex Mono", monospace';
-    c.fillText(r.t || '', 940, y);
-    c.fillStyle = '#DCE7EC'; c.font = '26px "Noto Kufi", sans-serif';
-    c.fillText(r.n.length > 48 ? r.n.slice(0, 48) + '…' : r.n, 800, y);
+  const step = rows.length > 6 ? 46 : 52;
+  rows.slice(0, 8).forEach((r, i) => {
+    const y = 130 + i * step;
+    c.fillStyle = r.c || '#C9A23F'; c.font = 'bold 24px "IBM Plex Mono", monospace';
+    const tg = r.t || ''; c.fillText(tg, 950, y);
+    const tw = c.measureText(tg).width;
+    c.fillStyle = '#DCE7EC'; c.font = '25px "Noto Kufi", sans-serif';
+    c.fillText(r.n.length > 40 ? r.n.slice(0, 40) + '…' : r.n, Math.min(790, 950 - tw - 20), y);
   });
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   return tex;
@@ -505,6 +508,16 @@ function board(parent, x, y, z, w, h, title, rows, accent) {
   const fr = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), mat.metal);
   fr.position.set(x, y, z - .04); parent.add(fr);
   return p;
+}
+
+function wallBoard(parent, x, y, z, w, h, title, rows, accent, ry) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; parent.add(g);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: boardTexture(title, rows, accent) }));
+  g.add(p);
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), mat.metal);
+  fr.position.z = -.05; g.add(fr);
+  return g;
 }
 
 function meetingRoom(parent, cx, cz, w, d, title, rows, accent) {
@@ -631,6 +644,226 @@ function productionLine(parent, items) {
     stopped.map(i => ({ t: '×', n: String(i.title || '') + ' — ' + String(i.reason || ''), c: '#E2603F' })), '#E2603F');
 }
 
+/* ---------------- المستشارين: قلب الشركة ---------------- */
+const CONSULTANTS = [
+  { id: 'antigravity', name: 'Antigravity', host: 'antigravity.google', url: 'https://antigravity.google',
+    tag: 'خطة Individual', short: 'البناء التقني', c: '#7FB2C9',
+    role: 'البناء التقني — يبني ويراجع كود الأبلكيشن والشركة',
+    scope: { kind: 'all', label: 'كل بنود النهاردة على كل الصفحات' } },
+  { id: 'gemini', name: 'Gemini', host: 'gemini.google.com', url: 'https://gemini.google.com',
+    tag: 'أداة', short: 'الخطط والبحث', c: '#6E9BD6',
+    role: 'الخطط والبحث — يحط خطة يومية لكل صفحة ويبحث قبل التنفيذ',
+    scope: { kind: 'timed', label: 'البنود اللي ليها ميعاد النهاردة' } },
+  { id: 'claude', name: 'Claude', host: 'claude.ai', url: 'https://claude.ai',
+    tag: 'أداة', short: 'المراجعة والكتابة', c: '#D08A5A',
+    role: 'المراجعة والكتابة — يراجع النص ويصلّحه قبل النشر',
+    scope: { kind: 'stopped', label: 'البنود الواقفة اللي محتاجة قرار' } },
+  { id: 'chatgpt', name: 'ChatGPT', host: 'chatgpt.com', url: 'https://chatgpt.com',
+    tag: 'أداة', short: 'البحث', c: '#35D0A5',
+    role: 'البحث — يدوّر على المعلومة والمصادر لصفحات فيسبوك',
+    scope: { kind: 'accs', ids: ['fb-story', 'fb-datum'], label: 'صفحات فيسبوك: الرواية الأخيرة + Datum' } },
+  { id: 'qwen', name: 'Qwen', host: 'chat.qwen.ai', url: 'https://chat.qwen.ai',
+    tag: 'أداة', short: 'البحث', c: '#8FBF6E',
+    role: 'البحث — يدوّر على المعلومة والمصادر لصفحات يوتيوب وتيك توك',
+    scope: { kind: 'accs', ids: ['yt-lise', 'yt-horror', 'yt-datum', 'yt-athar', 'tt-pixelbrain12'], label: 'صفحات يوتيوب وتيك توك' } },
+  { id: 'manus', name: 'Manus', host: 'manus.im', url: 'https://manus.im',
+    tag: 'أداة', short: 'تنفيذ مهمة كاملة', c: '#C9A23F',
+    role: 'تنفيذ مهمة كاملة — ياخد المهمة لآخرها ويطلّع الفيديو',
+    scope: { kind: 'manus', label: 'مهام الفيديو اللي اسمها (مانوس) في المصفوفة' } },
+  { id: 'genspark', name: 'Genspark', host: 'genspark.ai', url: 'https://genspark.ai',
+    tag: 'أداة', short: 'المستندات والسلايدات', c: '#B48FD6',
+    role: 'المستندات والسلايدات — يجهّز ملفات وعروض الحلقات',
+    scope: { kind: 'episodes', label: 'مهام الحلقات (episode) في المصفوفة' } }
+];
+
+/* أدوات الكود — دي اللي فرق الشغل بتنفّذ بيها، مش مستشارين */
+const TOOLS = [
+  { id: 'cue', name: 'Cue', host: 'heyparley.app', url: 'https://heyparley.app/open-source/cue',
+    role: 'بيشغّل Claude Code وCodex وCursor وAntigravity في نافذة واحدة', tag: 'مفتوح المصدر', c: '#C9A23F' },
+  { id: 'openhands', name: 'OpenHands', host: 'github.com', url: 'https://github.com/All-Hands-AI/OpenHands',
+    role: 'وكيل كود مفتوح المصدر بيشتغل لوحده على المهام', tag: 'MIT', c: '#8FBF6E' },
+  { id: 'cline', name: 'Cline', host: 'github.com', url: 'https://github.com/cline/cline',
+    role: 'وكيل كود جوه VS Code — إضافة أو CLI', tag: 'Apache 2.0', c: '#9AB6E0' },
+  { id: 'aider', name: 'Aider', host: 'aider.chat', url: 'https://aider.chat',
+    role: 'مبرمج مساعد في الترمنال على المشروع', tag: 'مفتوح المصدر', c: '#B48FD6' }
+];
+const AGENTS = CONSULTANTS.concat(TOOLS);
+
+/* ---------- سجل المستشار: من داتا الأبلكيشن، مفيش نص مكتوب بالإيد ---------- */
+const pubAll = () => ((CD.S && CD.S.matrix && CD.S.matrix.published) || []);
+const itemAccs = it => (Array.isArray(it.accounts) ? it.accounts.map(String) : []);
+const isStop = it => isStopped(it) && it.status !== 'done';
+function accName(id) { const a = ACC.find(x => String(x.id) === String(id)); return a ? String(a.name || a.id) : String(id); }
+function inScopeAccs(it, ids) {
+  const a = itemAccs(it);
+  if (a.length) return a.some(x => ids.indexOf(x) >= 0);
+  const plat = String(it.platform || '');
+  return ids.some(id => { const n = accName(id).replace(/[«»]/g, '').trim(); return !!n && plat.indexOf(n) >= 0; });
+}
+function scopeTasks(c) {
+  const k = (c.scope || {}).kind;
+  if (k === 'manus') return TASKS.filter(t => /مانوس/.test(String(t.title || '')));
+  if (k === 'episodes') return TASKS.filter(t => String(t.type || '') === 'episode');
+  return [];
+}
+function scopeItems(c) {
+  const k = (c.scope || {}).kind;
+  if (k === 'timed') return ITEMS.filter(i => i.time);
+  if (k === 'stopped') return ITEMS.filter(isStop);
+  if (k === 'accs') return ITEMS.filter(i => inScopeAccs(i, (c.scope || {}).ids || []));
+  if (k === 'manus') return ITEMS.filter(i => /مانوس/.test(String(i.title || '')));
+  return ITEMS.slice();
+}
+function lastRealOut(c) {
+  const k = (c.scope || {}).kind, pubs = pubAll();
+  if (!pubs.length) return null;
+  if (k === 'accs') return pubs.find(p => inScopeAccs({ platform: p.platform, accounts: [] }, (c.scope || {}).ids || [])) || null;
+  if (k === 'manus') return pubs.find(p => /مانوس/.test(String(p.title || ''))) || null;
+  if (k === 'episodes') return pubs.find(p => /حلقة|TPM|الصيانة/.test(String(p.title || ''))) || null;
+  return pubs[0];
+}
+function consultLog(c) {
+  const k = (c.scope || {}).kind;
+  const its = scopeItems(c), tasks = scopeTasks(c);
+  const stopped = its.filter(isStop).length;
+  const openT = tasks.filter(t => !(t.done || t.status === 'done')).length;
+  let need, unit = 'بند';
+  if (k === 'manus' || k === 'episodes') { need = openT; unit = 'مهمة'; }
+  else need = its.filter(i => stateOf(i) !== 'done').length;
+  const st = stopped ? 'bad' : (need ? 'ok' : 'wait');
+  return { need: need, unit: unit, stopped: stopped, openT: openT, items: its, tasks: tasks, st: st,
+    statusTxt: st === 'bad' ? 'فيه مشكلة' : st === 'ok' ? 'شغال' : 'مستني',
+    last: lastRealOut(c) };
+}
+
+function wrapLines(c, text, maxW, maxLines) {
+  const words = String(text || '').split(/\s+/), out = [];
+  let cur = '';
+  for (let i = 0; i < words.length; i++) {
+    const t = cur ? cur + ' ' + words[i] : words[i];
+    if (c.measureText(t).width > maxW && cur) { out.push(cur); cur = words[i]; if (out.length === maxLines) break; }
+    else cur = t;
+  }
+  if (out.length < maxLines && cur) out.push(cur);
+  return out.slice(0, maxLines);
+}
+
+function agentScreen(a) {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 200;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#060f14'; c.fillRect(0, 0, 320, 200);
+  c.strokeStyle = a.c; c.lineWidth = 6; c.strokeRect(3, 3, 314, 194);
+  c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  c.fillStyle = a.c; c.font = 'bold 34px "Noto Kufi", sans-serif';
+  c.fillText(a.name, 300, 40);
+  c.fillStyle = '#E6EEF2'; c.font = 'bold 21px "Noto Kufi", sans-serif';
+  wrapLines(c, a.role, 280, 3).forEach((ln, i) => c.fillText(ln, 300, 86 + i * 30));
+  c.direction = 'ltr'; c.textAlign = 'left';
+  c.fillStyle = '#9FB3BD'; c.font = 'bold 20px "IBM Plex Mono", monospace';
+  c.fillText(a.host, 20, 176);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
+function agentStation(parent, a, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const col = new THREE.Color(a.c);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.88, .94, .1, 24), mat.metal);
+  base.position.y = .05; base.receiveShadow = true; g.add(base);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, .08, .8), mat.dark);
+  top.position.y = .78; top.castShadow = true; top.receiveShadow = true; g.add(top);
+  [[-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]].forEach(([dx, dz]) => {
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.07, .74, .07), mat.metal);
+    l.position.set(dx, .37, dz); g.add(l);
+  });
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.0, .3), mat.metal);
+  tower.position.set(-.56, .5, .12); tower.castShadow = true; g.add(tower);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 10),
+    new THREE.MeshStandardMaterial({ color: a.c, emissive: a.c, emissiveIntensity: 1.4 }));
+  led.position.set(-.56, 1.03, .12); g.add(led);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(.9, .58, .05), mat.dark);
+  frame.position.set(0, 1.2, -.16); frame.castShadow = true; g.add(frame);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.8, .5),
+    new THREE.MeshBasicMaterial({ map: agentScreen(a) }));
+  screen.position.set(0, 1.2, -.13); g.add(screen);
+  const card = cardLabel(a.name, a.role.length > 30 ? a.role.slice(0, 30) + '…' : a.role, a.host, '',
+    a.c, 320, 128, narrow ? 190 : 212);
+  card.position.set(0, 1.92, -.1); g.add(card);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.82, .98, 30),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .17, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .11; g.add(ring);
+  const pl = new THREE.PointLight(col, 5, 4.5, 2.0); pl.position.set(0, 1.4, .1); g.add(pl);
+  g.userData = { agent: a.id };
+  pickable.push(top, frame, screen, tower);
+  parent.add(g);
+  return g;
+}
+
+/* ---------- شاشة المستشار ---------- */
+function consultScreen(c, log) {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 200;
+  const x = cv.getContext('2d');
+  const col = log.st === 'bad' ? '#E2603F' : log.st === 'ok' ? '#35D0A5' : '#C9A23F';
+  x.fillStyle = '#060f14'; x.fillRect(0, 0, 320, 200);
+  x.strokeStyle = col; x.lineWidth = 6; x.strokeRect(3, 3, 314, 194);
+  x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
+  x.fillStyle = '#E6EEF2'; x.font = 'bold 33px "Noto Kufi", sans-serif';
+  x.fillText(c.name, 300, 38);
+  x.fillStyle = col; x.font = 'bold 20px "Noto Kufi", sans-serif';
+  x.fillText(c.short, 300, 74);
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 21px "Noto Kufi", sans-serif';
+  x.fillText('مطلوب: ' + log.need + ' ' + log.unit, 300, 110);
+  const lt = log.last ? String(log.last.title || '') : '';
+  x.fillStyle = lt ? '#9FB3BD' : '#E2603F';
+  x.font = '17px "Noto Kufi", sans-serif';
+  const t2 = lt ? ('آخر نشر: ' + lt) : 'مفيش ناتج متسجّل';
+  wrapLines(x, t2, 280, 2).forEach((ln, i) => x.fillText(ln, 300, 146 + i * 24));
+  x.direction = 'ltr'; x.textAlign = 'left';
+  x.fillStyle = '#9FB3BD'; x.font = 'bold 18px "IBM Plex Mono", monospace';
+  x.fillText(c.host, 18, 184);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
+/* ---------- مكتب مستشار ---------- */
+function consultStation(parent, c, x, z, face) {
+  const log = consultLog(c);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face || 0; parent.add(g);
+  const col = new THREE.Color(log.st === 'bad' ? '#E2603F' : log.st === 'ok' ? '#35D0A5' : '#C9A23F');
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.86, .92, .1, 24), mat.metal);
+  base.position.y = .05; base.receiveShadow = true; g.add(base);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, .08, .8), mat.wood);
+  top.position.y = .78; top.castShadow = true; top.receiveShadow = true; g.add(top);
+  [[-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]].forEach(([dx, dz]) => {
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.07, .74, .07), mat.metal);
+    l.position.set(dx, .37, dz); g.add(l);
+  });
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(.26, .9, .26), mat.metal);
+  tower.position.set(-.58, .45, .14); tower.castShadow = true; g.add(tower);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 10),
+    new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.5 }));
+  led.position.set(-.58, .94, .14); g.add(led);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(.9, .58, .05), mat.dark);
+  frame.position.set(0, 1.2, -.16); frame.castShadow = true; g.add(frame);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.8, .5),
+    new THREE.MeshBasicMaterial({ map: consultScreen(c, log) }));
+  screen.position.set(0, 1.2, -.13); g.add(screen);
+  const stLine = log.statusTxt + (log.stopped ? ' · ' + log.stopped + ' واقف' : '');
+  const card = cardLabel(c.name, c.short + ' · ' + c.tag,
+    'مطلوب: ' + log.need + ' ' + log.unit, stLine,
+    log.st === 'bad' ? '#E2603F' : log.st === 'ok' ? '#35D0A5' : '#C9A23F', 320, 168, narrow ? 188 : 210);
+  card.position.set(0, 1.98, -.1); g.add(card);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.8, .98, 30),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .18, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .11; g.add(ring);
+  const pl = new THREE.PointLight(col, 4.4, 4.2, 2.0); pl.position.set(0, 1.35, .1); g.add(pl);
+  const ch = chair(); ch.position.set(0, 0, .62); g.add(ch);
+  g.userData = { consult: c.id };
+  pickable.push(top, frame, screen, tower);
+  parent.add(g);
+  return g;
+}
+
 /* ---------------- السلم: برج سلالم على يمين المبنى ---------------- */
 const SX0 = FW / 2 + .1, SW = 2.6, LANE = 1.08;
 const SZF = 0.2, SZB = -4.6, NST = 8, RISE = (FH / 2) / NST, RUN = (SZF - SZB) / NST;
@@ -645,7 +878,7 @@ function stairs() {
   const g = new THREE.Group(); scene.add(g);
   const stepMat = new THREE.MeshStandardMaterial({ color: 0x33454f, roughness: .85 });
   const xA = SX0 + LANE / 2, xB = SX0 + SW - LANE / 2;
-  [0, 1].forEach(L => {
+  [0, 1, 2].forEach(L => {
     const base = L * (FH + GAP);
     for (let i = 0; i < NST; i++) {                    // طالعة لورا
       const h = (i + 1) * RISE;
@@ -676,7 +909,7 @@ function stairs() {
       }
     });
   });
-  [0, 1, 2].forEach(L => {                              // بسطة عند كل دور قصاد الباب
+  [0, 1, 2, 3].forEach(L => {                            // بسطة عند كل دور قصاد الباب
     const base = L * (FH + GAP);
     const fl = new THREE.Mesh(new THREE.BoxGeometry(SW, .16, 1.5), stepMat);
     fl.position.set(SX0 + SW / 2, base - .08, 0.95); fl.castShadow = true; fl.receiveShadow = true; g.add(fl);
@@ -685,13 +918,13 @@ function stairs() {
     const sl = new THREE.PointLight(0xffd0a0, 11, 8.5, 2.0);
     sl.position.set(SX0 + SW / 2, base + 2.5, .6); g.add(sl);
   });
-  const lb = spriteLabel(['السلم', '٣ أدوار'], '#9FB3BD', 256, 92, narrow ? 195 : 225);
+  const lb = spriteLabel(['السلم', '٤ أدوار'], '#9FB3BD', 256, 92, narrow ? 195 : 225);
   lb.position.set(SX0 + SW / 2, 2.5, 1.9); g.add(lb);
 
   /* ناس طالعة ونازلة على السلم فعلاً */
   const xA2 = SX0 + LANE / 2, xB2 = SX0 + SW - LANE / 2;
   const pts = [];
-  [0, 1].forEach(L => {
+  [0, 1, 2].forEach(L => {
     const base = L * (FH + GAP);
     if (L) pts.push(new THREE.Vector3(xA2, base, 1.45));
     pts.push(new THREE.Vector3(xA2, base, 0.3));
@@ -700,7 +933,7 @@ function stairs() {
     pts.push(new THREE.Vector3(xB2, base + FH, 0.3));
     pts.push(new THREE.Vector3(xB2, base + FH, 1.45));
   });
-  pts.push(new THREE.Vector3(SX0 - 1.4, 2 * (FH + GAP), 1.0));
+  pts.push(new THREE.Vector3(SX0 - 1.4, 3 * (FH + GAP), 1.0));
   const segs = []; let TL = 0;
   for (let i = 1; i < pts.length; i++) {
     const len = pts[i].distanceTo(pts[i - 1]); segs.push({ a: pts[i - 1], b: pts[i], len: len }); TL += len;
@@ -714,36 +947,121 @@ function stairs() {
   anim.push({ kind: 'walk', crew: crew, segs: segs, T: TL, speed: 1.35 });
 }
 
+/* ---------------- الدور الأرضي: مكتب المستشارين ---------------- */
+function chatScreenTex() {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 184;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#080d10'; c.fillRect(0, 0, 320, 184);
+  c.strokeStyle = '#E9B24C'; c.lineWidth = 5; c.strokeRect(3, 3, 314, 178);
+  c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  c.fillStyle = '#E9B24C'; c.font = 'bold 34px "Noto Kufi", sans-serif';
+  c.fillText('شات الوكلاء', 298, 46);
+  c.fillStyle = '#DCE7EC'; c.font = '20px "Noto Kufi", sans-serif';
+  wrapLines(c, 'محادثة دايرة بين المستشارين — من الشغل الحقيقي', 270, 2).forEach((ln, i) => c.fillText(ln, 298, 92 + i * 26));
+  c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Noto Kufi", sans-serif';
+  c.fillText('دوس تفتح المحادثة', 298, 156);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
+function chatKiosk(parent) {
+  const g = new THREE.Group(); g.position.set(-6.5, 0, 4.4); g.rotation.y = -.42; parent.add(g);
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.05, .1), mat.metal); stand.position.y = .52; g.add(stand);
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(.32, .34, .06, 18), mat.metal); foot.position.y = .03; g.add(foot);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.55, .92, .06), mat.dark); frame.position.y = 1.45; frame.castShadow = true; g.add(frame);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.42, .8),
+    new THREE.MeshBasicMaterial({ map: chatScreenTex() }));
+  screen.position.set(0, 1.45, .035); g.add(screen);
+  const lb = spriteLabel(['شات الوكلاء', 'لينك للمحادثة'], '#E9B24C', 256, 92, narrow ? 195 : 225);
+  lb.position.set(0, 2.15, 0); g.add(lb);
+  const pl = new THREE.PointLight(0xE9B24C, 4, 3.4, 2); pl.position.set(0, 1.5, .3); g.add(pl);
+  g.userData = { chat: 1 };
+  pickable.push(frame, screen);
+  parent.add(g);
+}
+
+function consultingHall(parent) {
+  /* الطاولة الكبيرة في النص */
+  const t = new THREE.Group(); t.position.set(0, 0, -.2); parent.add(t);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .1, 44), mat.wood);
+  top.scale.set(2.5, 1, .92); top.position.y = .75; top.castShadow = true; top.receiveShadow = true; t.add(top);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(.42, .52, .72, 24), mat.metal);
+  leg.scale.set(1.7, 1, 1); leg.position.y = .37; t.add(leg);
+  const ctr = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .04, 20),
+    new THREE.MeshStandardMaterial({ color: 0xE9B24C, emissive: 0xE9B24C, emissiveIntensity: 1.2 }));
+  ctr.position.y = .82; t.add(ctr);
+  const pl = new THREE.PointLight(0xffd0a0, 9, 6.5, 2); pl.position.set(0, 1.7, 0); t.add(pl);
+  [[-1.5, -1.35], [0, -1.35], [1.5, -1.35], [-1.5, 1.15], [0, 1.15], [1.5, 1.15]].forEach(([dx, dz]) => {
+    const ch = chair(); ch.position.set(dx, 0, dz); if (dz > 0) ch.rotation.y = Math.PI; t.add(ch);
+  });
+  /* لوحة المستشارين على الحيطة الورا */
+  wallBoard(parent, 3.9, 2.95, -FD / 2 + .16, 7.0, 1.3, 'مكتب المستشارين · ٧ مستشارين',
+    CONSULTANTS.map(c => {
+      const lg = consultLog(c);
+      return { t: lg.statusTxt + (lg.stopped ? ' · ' + lg.stopped + ' واقف' : ''),
+        n: c.name + ' — ' + c.short,
+        c: lg.st === 'bad' ? '#E2603F' : lg.st === 'ok' ? '#35D0A5' : '#C9A23F' };
+    }), '#E9B24C');
+  /* خطة النهاردة لكل صفحة — على نفس الحيطة */
+  const rows = ACC.map(a => {
+    const mine = itemsFor(a), done = mine.filter(i => stateOf(i) === 'done').length;
+    const st2 = mine.filter(isStop).length;
+    return { t: done + '/' + mine.length, n: String(a.name || a.id) + ' · ' + String(a.platform || ''),
+      c: st2 ? '#E2603F' : (done ? '#35D0A5' : '#C9A23F') };
+  });
+  wallBoard(parent, -4.2, 2.95, -FD / 2 + .16, 5.6, 1.3, 'خطة النهاردة · لكل صفحة', rows, '#6E9BD6');
+  /* مكاتب المستشارين: ٤ ورا + ٣ قدام */
+  const back = [-5.3, -1.8, 1.8, 5.3];
+  CONSULTANTS.slice(0, 4).forEach((c, i) => consultStation(parent, c, back[i], -3.9, Math.PI));
+  const front = [-3.5, 0, 3.5];
+  CONSULTANTS.slice(4).forEach((c, i) => consultStation(parent, c, front[i], 3.5, 0));
+  /* الحقيقة بشكل واضح: مين بيحط الخطة ومين بينفّذ */
+  wallBoard(parent, -FW / 2 + .16, 1.95, .6, 5.0, 1.9, 'إزاي الشركة شغالة',
+    [{ t: 'خطط', n: 'المستشارين بيحطوا الخطة والمراجعة', c: '#E9B24C' },
+     { t: 'تنفيذ', n: 'فرق الشغل على دور خط الشغل', c: '#35D0A5' },
+     { t: '٢٤ ساعة', n: 'مفيش مستشار بيشتغل لوحده ٢٤ ساعة', c: '#E2603F' }], '#9FB3BD', Math.PI / 2);
+}
+
 /* ---------------- build ---------------- */
 let built = false;
 function buildScene() {
   if (built) return;
   built = true;
 
-  // الدور الأرضي: صالة + استقبال + باب خروج
-  const f0 = makeFloor(0, 'الدور الأرضي · الصالة');
-  const spots0 = [[-4.4, -1.3], [-1.5, -1.3], [1.5, -1.3], [4.4, -1.3]];
-  ACC.slice(0, 4).forEach((a, i) => buildDesk(f0, a, itemsFor(a), spots0[i][0], spots0[i][1], 0));
+  // الدور الأرضي: مكتب المستشارين — الغرفة الرئيسية
+  const f0 = makeFloor(0, 'الدور الأرضي · مكتب المستشارين');
+  consultingHall(f0);
   dock(f0, ITEMS);
   reception(f0);
-  plant(f0, -7, -2.4);
+  chatKiosk(f0);
+  plant(f0, 7.0, -2.5);
 
-  // الدور الأول: مكاتب + قاعتين اجتماعات
-  const f1 = makeFloor(1, 'الدور الأول · الاجتماعات');
-  const spots1 = [[-4.6, 2.4], [-1.4, 2.4], [1.9, 2.4]];
-  ACC.slice(4, 7).forEach((a, i) => buildDesk(f1, a, itemsFor(a), spots1[i][0], spots1[i][1], 0));
+  // الدور الأول: مكاتب الصفحات + قاعتين اجتماعات
+  const f1 = makeFloor(1, 'الدور الأول · الصفحات والاجتماعات');
+  const spots1 = [[-6, 2.6], [-4, 2.6], [-2, 2.6], [0, 2.6], [2, 2.6], [4, 2.6], [6, 2.6]];
+  ACC.slice(0, 7).forEach((a, i) => buildDesk(f1, a, itemsFor(a), spots1[i][0], spots1[i][1], 0));
   const timed = ITEMS.filter(i => i.status === 'scheduled' && i.time);
   const untimed = ITEMS.filter(i => i.status === 'scheduled' && !i.time);
   meetingRoom(f1, -3.4, -3.0, 6.6, 3.0, 'القاعة الكبيرة · بمواعيد',
     timed.map(i => ({ t: lat(i.time), n: String(i.title || '') })), '#E9B24C');
   meetingRoom(f1, 4.4, -3.0, 4.4, 3.0, 'القاعة الصغيرة · من غير وقت',
     untimed.map(i => ({ t: '—', n: String(i.title || '') })), '#C9A23F');
-  plant(f1, 6.9, 2.8);
+  plant(f1, 7.0, -1.6);
 
   // الدور التاني: خط الشغل + وقوف
   const f2 = makeFloor(2, 'الدور التاني · خط الشغل');
   productionLine(f2, ITEMS);
   plant(f2, -6.9, 2.8);
+
+  // الدور التالت: ورشة الأدوات (اللي فرق الشغل بتنفّذ بيها)
+  const f3 = makeFloor(3, 'الدور التالت · ورشة الأدوات');
+  const tx = [-5.0, -1.7, 1.7, 5.0];
+  TOOLS.forEach((a, i) => agentStation(f3, a, tx[i], -1.6));
+  wallBoard(f3, 0, 2.5, -FD / 2 + .16, 7.4, 2.0, 'ورشة الأدوات · أدوات الكود',
+    TOOLS.map(a => ({ t: a.tag, n: a.name + ' — ' + a.role, c: a.c })), '#9AB6E0');
+  const wn = spriteLabel(['الأدوات دي فرق الشغل بتنفّذ بيها', 'المستشارين بيحطوا الخطة والمراجعة'], '#9FB3BD', 400, 118, narrow ? 250 : 300);
+  wn.position.set(0, 1.85, 2.6); f3.add(wn);
+  plant(f3, -6.9, 2.6);
   stairs();
 
   const stopped = ITEMS.filter(i => isStopped(i) && i.status !== 'done').length;
@@ -763,11 +1081,12 @@ function buildScene() {
 
 /* ---------------- camera views ---------------- */
 const VIEWS = {
-  '-1': { pos: [narrow ? 18.5 : 23, narrow ? 15.5 : 9.6, narrow ? 32 : 33], tgt: [narrow ? 1.4 : 1.4, narrow ? 7.2 : 6.4, 0], fov: narrow ? 58 : 34 },
-  '0':  { pos: [narrow ? 11.5 : 0, narrow ? 7.5 : 8.6, narrow ? 13 : 15], tgt: [0, narrow ? 1.9 : 1.2, narrow ? -2.6 : -1.0], fov: narrow ? 58 : 34 },
-  '1':  { pos: [narrow ? 13 : 0, FH + GAP + (narrow ? 8.4 : 8.6), narrow ? 15 : 15], tgt: [0, FH + GAP + (narrow ? 2.0 : 1.2), narrow ? -1.6 : -1.0], fov: narrow ? 58 : 34 },
-  's':  { pos: [20.5, 12.5, 15.5], tgt: [8.4, 3.8, -1.2], fov: 36 },
-  '2':  { pos: [narrow ? 13 : 0, (FH + GAP) * 2 + (narrow ? 8.4 : 8.6), narrow ? 15 : 15], tgt: [0, (FH + GAP) * 2 + (narrow ? 2.0 : 1.2), narrow ? -1.6 : -1.0], fov: narrow ? 58 : 34 }
+  '-1': { pos: [narrow ? 22 : 27, narrow ? 19 : 12.5, narrow ? 38 : 38], tgt: [narrow ? 1.4 : 1.4, narrow ? 9 : 8.4, 0], fov: narrow ? 58 : 34 },
+  '0':  { pos: [narrow ? 2.4 : 0, narrow ? 8.4 : 8.6, narrow ? 17.6 : 15], tgt: [0, narrow ? 1.3 : 1.2, narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
+  '1':  { pos: [narrow ? 2.4 : 0, FH + GAP + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, FH + GAP + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
+  's':  { pos: [20.5, 15.5, 16.5], tgt: [8.4, 5.2, -1.2], fov: 38 },
+  '3':  { pos: [narrow ? 2.4 : 0, (FH + GAP) * 3 + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, (FH + GAP) * 3 + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 },
+  '2':  { pos: [narrow ? 2.4 : 0, (FH + GAP) * 2 + (narrow ? 8.4 : 8.6), narrow ? 17.6 : 15], tgt: [0, (FH + GAP) * 2 + (narrow ? 1.3 : 1.2), narrow ? -1.2 : -1.0], fov: narrow ? 72 : 34 }
 };
 let curFloor = '-1';
 function setView(key, animate) {
@@ -782,9 +1101,9 @@ function setView(key, animate) {
   controls.minDistance = key === '-1' ? 22 : 10;
   controls.maxDistance = key === '-1' ? 60 : 30;
   controls.update();
-  $('#flr').textContent = key === '-1' ? 'المبنى · 3 أدوار'
+  $('#flr').textContent = key === '-1' ? 'المبنى · 4 أدوار'
     : key === 's' ? 'السلم · يوصّل ٣ أدوار'
-    : (['الدور الأرضي · الصالة', 'الدور الأول · الاجتماعات', 'الدور التاني · خط الشغل'][Number(key)]);
+    : (['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل', 'الدور التالت · ورشة الأدوات'][Number(key)]);
   document.querySelectorAll('#floors .btn').forEach(b => b.classList.toggle('on', b.dataset.f === key));
 }
 $('#floors').addEventListener('click', e => {
@@ -807,9 +1126,18 @@ canvas.addEventListener('pointerup', e => {
   ray.setFromCamera(pt, camera);
   const hit = ray.intersectObjects(pickable.filter(o => o.visible && o.parent && o.parent.parent && o.parent.parent.visible), false)[0];
   if (!hit) return;
-  let o = hit.object, id = null;
-  while (o && !id) { if (o.userData && o.userData.acc) id = o.userData.acc; o = o.parent; }
+  let o = hit.object, id = null, ag = null, cs = null, ch = null;
+  while (o && !id && !ag && !cs && !ch) {
+    if (o.userData && o.userData.acc) id = o.userData.acc;
+    else if (o.userData && o.userData.agent) ag = o.userData.agent;
+    else if (o.userData && o.userData.consult) cs = o.userData.consult;
+    else if (o.userData && o.userData.chat) ch = o.userData.chat;
+    o = o.parent;
+  }
   if (id) openAcc(id);
+  else if (cs) openConsult(cs);
+  else if (ag) openAgent(ag);
+  else if (ch) openChat();
 });
 canvas.addEventListener('pointermove', e => {
   pt.x = (e.clientX / innerWidth) * 2 - 1;
@@ -817,6 +1145,65 @@ canvas.addEventListener('pointermove', e => {
   ray.setFromCamera(pt, camera);
   canvas.style.cursor = ray.intersectObjects(pickable, false).length ? 'pointer' : 'grab';
 });
+
+function openConsult(id) {
+  const c = CONSULTANTS.find(x => x.id === id);
+  if (!c) return;
+  openId = null;
+  const lg = consultLog(c);
+  const stC = lg.st === 'bad' ? '#E2603F' : lg.st === 'ok' ? '#35D0A5' : '#C9A23F';
+  $('#shT').textContent = c.name;
+  $('#shS').innerHTML = esc(c.short) + ' · <bdi dir="ltr">' + esc(c.host) + '</bdi>';
+  const role = c.role.split('—').map(x => '<div class="row"><span class="t">' + esc(x.trim()) + '</span></div>').join('');
+  const head =
+    '<div class="row"><span class="k" style="background:' + stC + '"></span><span class="t">الحالة: <b>' + esc(lg.statusTxt) + '</b>' +
+      (lg.stopped ? ' — ' + lg.stopped + ' بند واقف في نطاقه' : '') + '</span></div>' +
+    '<div class="row"><span class="k s"></span><span class="t">مطلوب النهارده: ' + lg.need + ' ' + esc(lg.unit) + '</span><span class="v">من الأبلكيشن</span></div>' +
+    '<div class="row"><span class="k p"></span><span class="t">نطاقه في البيانات: ' + esc((c.scope || {}).label || '') + '</span></div>';
+  const last = lg.last;
+  const lastHtml = last
+    ? '<div class="row"><span class="k d"></span><span class="t">آخر شغل حقيقي: ' + esc(String(last.title || '')) + ' — ' + esc(String(last.platform || '')) + '</span><span class="v">' + esc(String(last.date || '')) + '</span></div>' +
+      (last.url ? '<div class="row"><span class="t"><a href="' + esc(last.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح الناتج</a></span></div>' : '')
+    : '<div class="row"><span class="k b"></span><span class="t">مفيش ناتج متسجّل في نطاقه لسه.</span></div>';
+  const its = lg.items.slice(0, 8).map(it => {
+    const st = stateOf(it);
+    return '<div class="row"><span class="k ' + cls(st) + '"></span><span class="t">' + esc(it.title || '') + '</span>' +
+      '<span class="v">' + (it.time ? esc(lat(it.time)) : '—') + ' · ' + label(st) + '</span></div>';
+  }).join('');
+  $('#shB').innerHTML = role + head + lastHtml +
+    (its ? '<div class="row"><span class="t" style="color:#7B8C94">شغله النهاردة:</span></div>' + its : '') +
+    '<div class="row"><span class="t"><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(c.name) + '</a></span></div>' +
+    '<div class="row"><span class="t"><a href="./agents.html" style="color:#E9B24C">شات الوكلاء — المحادثة الدايرة</a></span></div>' +
+    '<div class="foot">المستشار بيحط الخطط والمراجعات وبيقترح — التنفيذ الفعلي من فرق الشغل (الدور التاني · خط الشغل). مش شغال ٢٤ ساعة لوحده، والأرقام فوق من بيانات الأبلكيشن مش مكتوبة بالإيد.</div>';
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden', 'false');
+}
+
+function openChat() {
+  openId = null;
+  $('#shT').textContent = 'شات الوكلاء';
+  $('#shS').textContent = 'محادثة دايرة بين المستشارين';
+  $('#shB').innerHTML =
+    '<div class="row"><span class="t">الشات بيتكتب من الشغل الحقيقي اللي اتعمل — مش حوار متألّف. كل رسالة مربوطة بحدث في الأبلكيشن.</span></div>' +
+    '<div class="row"><span class="t"><a href="./agents.html" style="color:#E9B24C">افتح صفحة الوكلاء</a></span></div>' +
+    '<div class="foot">الصفحة فيها القرارات والاعتراضات والتنفيذ بلينك الناتج، وحالة آخر دورة.</div>';
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden', 'false');
+}
+
+function openAgent(id) {
+  const a = AGENTS.find(x => x.id === id);
+  if (!a) return;
+  openId = null;
+  $('#shT').textContent = a.name;
+  $('#shS').innerHTML = esc(a.tag) + ' · <bdi dir="ltr">' + esc(a.host) + '</bdi>';
+  const role = a.role.split('—').map(x => '<div class="row"><span class="t">' + esc(x.trim()) + '</span></div>').join('');
+  $('#shB').innerHTML = role +
+    '<div class="row"><span class="t"><a href="' + esc(a.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(a.name) + '</a></span></div>' +
+    '<div class="foot">أداة كود من أدوات محمد — فرق الشغل بتنفّذ بيها. مش موظف ومش متوصل بالداشبورد.</div>';
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden', 'false');
+}
 
 function openAcc(id) {
   const a = ACC.find(x => String(x.id) === String(id));
