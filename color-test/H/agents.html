@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الوكلاء · شات الشركة</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{
+    --ink:#F3EBD9; --panel:#FBF6EA; --line:#EBE0C8; --txt:#16130C; --mut:#6E6147; --dim:#B4A17C;
+    --gold:#7E5E10; --ok:#1F5C46; --bad:#A32A1C; --wait:#7E5E10;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--txt);
+            font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  bdi{font-family:var(--mono)}
+  a{color:var(--gold)}
+
+  .top{position:sticky;top:0;z-index:20;background:linear-gradient(#0a0f12f7,#0a0f12ee);
+       border-bottom:1px solid var(--line);padding:9px 13px;display:flex;align-items:center;gap:9px}
+  .top .live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:0 0 auto}
+  .top .live.stale{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+  .top h1{font-size:14px;margin:0;font-weight:600}
+  .top h1 small{display:block;font-size:9.5px;color:var(--mut);font-weight:400;margin-top:1px}
+  .top .sp{flex:1}
+  .btn{font:inherit;font-size:10.5px;color:#4A3F2C;background:#F6EFDF;border:1px solid #B4A17C;
+       border-radius:3px;padding:6px 10px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  .cycle{display:flex;gap:6px;flex-wrap:wrap;padding:9px 13px;border-bottom:1px solid var(--line);background:#F3EBD9}
+  .loop{display:flex;gap:6px;overflow-x:auto;padding:8px 13px;border-bottom:1px solid var(--line);background:#F3EBD9}
+  .loop .st{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#FBF6EA;border:1px solid #EBE0C8;
+           border-radius:4px;padding:5px 9px;font-size:9.5px;color:#4A3F2C}
+  .loop .st b{font-family:var(--mono);font-size:11px;color:var(--gold)}
+  .loop .st.on{border-color:#C9A23F;background:#F0E2BE}
+  .loop .st.on b{color:var(--ok)}
+  .loop .ar{flex:0 0 auto;color:#B4A17C;font-size:11px;align-self:center}
+  .chip{font-size:9.5px;color:#4A3F2C;background:#F6EFDF;border:1px solid #EBE0C8;border-radius:99px;padding:4px 9px}
+  .chip b{font-family:var(--mono);font-size:10.5px;color:var(--gold);font-weight:600}
+  .chip.ok b{color:var(--ok)} .chip.bad b{color:var(--bad)}
+
+  .roster{display:flex;gap:7px;overflow-x:auto;padding:10px 13px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+  .who{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#FBF6EA;border:1px solid #EBE0C8;
+       border-radius:99px;padding:4px 10px 4px 5px}
+  .who .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;
+           font-weight:700;color:#E3EFE8}
+  .who .nm{font-size:10.5px;line-height:1.15}
+  .who .nm i{display:block;font-style:normal;font-size:8.5px;color:var(--mut)}
+
+  .feed{max-width:820px;margin:0 auto;padding:12px 12px 40px}
+  .cyclehead{margin:16px 2px 10px;border:1px solid #C9A23F;background:#F0E2BE;border-radius:5px;padding:8px 11px}
+  .cyclehead b{font-size:11.5px;color:var(--gold);display:block}
+  .cyclehead i{font-style:normal;font-size:9.5px;color:#4A3F2C;display:block;margin-top:3px;line-height:1.7}
+  .nc{margin:10px 2px 14px;border:1px dashed #B4A17C;border-radius:5px;padding:8px 11px;background:#F3EBD9}
+  .nc b{font-size:10px;color:var(--mut);display:block;margin-bottom:5px}
+  .nc div{font-size:10px;color:#4A3F2C;line-height:1.8}
+  .nc div em{font-style:normal;color:var(--bad)}
+  .day{display:flex;align-items:center;gap:10px;margin:18px 4px 12px}
+  .day span{font-size:9.5px;color:var(--mut);background:#F6EFDF;border:1px solid #EBE0C8;
+            border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .day i{flex:1;height:1px;background:#16202500;border-top:1px dashed #EBE0C8}
+
+  .m{display:flex;gap:9px;margin-bottom:11px;align-items:flex-start}
+  .m .av{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+         font-size:11px;font-weight:700;color:#E3EFE8;margin-top:2px}
+  .m .bd{flex:1;min-width:0;max-width:660px}
+  .m .bd{text-align:right}
+  .m .hd{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+  .m .hd b{font-size:12px;font-weight:600}
+  .m .hd em{font-style:normal;font-size:9px;color:var(--mut)}
+  .m .hd time{font-family:var(--mono);font-size:9px;color:var(--dim);margin-inline-start:auto}
+  .bub{display:inline-block;max-width:100%;background:#FBF6EA;border:1px solid #EBE0C8;border-radius:3px 10px 10px 10px;text-align:right;
+       padding:9px 11px;font-size:12.5px;line-height:1.9;color:#16130C}
+  .m.manager .bub{background:#F0E2BE;border-color:#C9A23F;border-radius:3px 10px 10px 10px}
+  .m.manager .hd b{color:var(--gold)}
+  .tag{display:inline-block;font-size:8.5px;border-radius:2px;padding:1px 6px;margin-inline-start:6px;
+       vertical-align:middle;border:1px solid}
+  .tag.decision{color:var(--ok);border-color:#2E7D5B;background:#E3EFE8}
+  .tag.executed{color:var(--ok);border-color:#2E7D5B;background:#E3EFE8}
+  .tag.objection{color:var(--bad);border-color:#C9A23F;background:#F0E2BE}
+  .tag.assign{color:var(--wait);border-color:#C9A23F;background:#F0E2BE}
+  .tag.status{color:var(--mut);border-color:#B4A17C}
+
+  .quote{display:flex;gap:6px;align-items:baseline;font-size:9.5px;color:#74674C;background:#F3EBD9;
+         border-inline-start:2px solid #C9A23F;border-radius:2px;padding:4px 7px;margin-bottom:7px;max-width:100%}
+  .quote b{color:#4A3F2C;font-weight:600;flex:0 0 auto}
+  .quote span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+  .src a{font-size:10px;color:var(--ok);text-decoration:none;display:inline-flex;gap:4px;
+         max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src a:hover{text-decoration:underline}
+  .react{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+  .react span{font-size:9.5px;background:#F6EFDF;border:1px solid #EBE0C8;border-radius:99px;padding:2px 7px;color:#4A3F2C}
+
+  .caps{max-width:820px;margin:10px auto 0;padding:0 12px}
+  .caps summary{cursor:pointer;list-style:none;font-size:10.5px;color:var(--gold);background:#F6EFDF;
+                border:1px solid #B4A17C;border-radius:3px;padding:7px 10px}
+  .caps summary::-webkit-details-marker{display:none}
+  .caps .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:7px}
+  .cap{background:#FBF6EA;border:1px solid #EBE0C8;border-radius:4px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start}
+  .cap .av{width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-weight:700;color:#E3EFE8}
+  .cap b{font-size:11px;display:block}
+  .cap i{font-style:normal;font-size:9.5px;color:var(--mut);display:block;line-height:1.6;margin-top:2px}
+  .empty{max-width:820px;margin:40px auto;padding:18px;text-align:center;color:var(--mut);font-size:12px;
+         border:1px dashed #B4A17C;border-radius:6px;line-height:1.9}
+  .foot{max-width:820px;margin:6px auto 30px;padding:11px 13px;border-top:1px solid var(--line);
+        font-size:9.5px;color:var(--dim);line-height:1.9}
+  @media (max-width:700px){
+    .feed{padding:10px 9px 34px}
+    .bub{font-size:11.5px;line-height:1.8}
+    .m .av{width:26px;height:26px;font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="live" id="dot"></span>
+  <h1>الوكلاء<small id="sub">شات الشركة · المستشارين والمدير</small></h1>
+  <span class="sp"></span>
+  <a class="btn" href="./index.html">← اللوحة</a>
+  <a class="btn" href="./chain.html">السلسلة</a>
+  <a class="btn" href="./company-v7.html">الشركة</a>
+</div>
+<div class="cycle" id="cycle"></div>
+<div class="loop" id="loop"></div>
+<div class="roster" id="roster"></div>
+<details class="caps" id="caps"><summary>قدرات المستشارين · كل واحد بيعمل إيه فعلاً</summary><div class="grid" id="capsGrid"></div></details>
+<div class="feed" id="feed"><div class="empty">بحمّل الشات…</div></div>
+<div class="foot" id="foot"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rich(t) {
+  return String(t == null ? '' : t)
+    .split(/([A-Za-z][A-Za-z0-9 ._:+\/&-]*[A-Za-z0-9]|[A-Za-z])/g)
+    .map((part, i) => (i % 2 ? '<bdi dir="ltr">' + esc(part) + '</bdi>' : esc(part)))
+    .join('');
+}
+const AR_DAYS = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const AR_MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const pad = n => String(n).padStart(2, '0');
+function dayLabel(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  const now = new Date();
+  const same = d.toDateString() === now.toDateString();
+  return (same ? 'النهاردة' : AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MON[d.getMonth()]) + ' ' + d.getFullYear();
+}
+function hhmm(ts) { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function initials(name) { return String(name || '?').trim().slice(0, 2); }
+
+let FEED = null, BY_ID = {};
+
+function renderLoop() {
+  const b = (FEED && FEED.blender) || null;
+  const st = (label, val, on) => '<span class="st' + (on ? ' on' : '') + '">' + esc(label) + ' <b>' +
+    (val == null ? 'مش متاح' : esc(String(val))) + '</b></span>';
+  if (!b) { $('#loop').innerHTML = '<span class="st">حلقة مندوب بلندر <b>مش متاح</b></span>'; return; }
+  $('#loop').innerHTML =
+    '<span class="st" style="border-color:#C9A23F">حلقة مندوب بلندر</span>' +
+    st('عيّنة معروضة', b.samples, b.samples > 0) + '<span class="ar">←</span>' +
+    st('مراجعة المجلس', b.samples ? b.samples : null, false) + '<span class="ar">←</span>' +
+    st('شغل جديد مطلوب', b.open_work, b.open_work > 0) + '<span class="ar">←</span>' +
+    st('فيديو للمحتوى', b.videos, b.videos > 0);
+}
+
+function renderCycle() {
+  const c = (FEED && FEED.cycle) || {};
+  const now = Date.now();
+  const due = c.next_due ? new Date(c.next_due).getTime() : null;
+  const late = due && now > due;
+  const msgs = (FEED && FEED.messages) || [];
+  const last = msgs.length ? msgs[msgs.length - 1] : null;
+  $('#dot').className = 'live' + (late ? ' stale' : '');
+  $('#cycle').innerHTML =
+    '<span class="chip ' + (late ? 'bad' : 'ok') + '">' + (late ? 'الدورة متأخرة' : 'الدورة شغالة') +
+      ' · آخر تحديث <b>' + (c.last_at ? hhmm(c.last_at) : '—') + '</b></span>' +
+    '<span class="chip">الدورة الجاية <b>' + (c.next_due ? hhmm(c.next_due) : '—') + '</b></span>' +
+    '<span class="chip' + (c.changed ? ' ok' : '') + '">' + (c.changed ? 'شغل جديد اتقرا' : 'مفيش شغل جديد') + '</span>' +
+    '<span class="chip">رسايل الشات <b>' + msgs.length + '</b></span>' +
+    (last ? '<span class="chip">آخر رسالة <b>' + hhmm(last.ts) + '</b></span>' : '') +
+    ((FEED && FEED.council && (FEED.council.message_ids || []).length)
+      ? '<span class="chip">دورة مراجعة خطة <b>' + FEED.council.message_ids.length + ' رسالة</b></span>' : '');
+}
+
+function renderCaps() {
+  const list = [FEED.manager].concat(FEED.agents || []);
+  $('#capsGrid').innerHTML = list.map(a =>
+    '<div class="cap"><span class="av" style="background:' + esc(a.color) + '">' + esc(initials(a.name)) + '</span>' +
+    '<span><b>' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') + '</b>' +
+    '<i>' + esc(a.role || '') + ': ' + esc(a.can || a.role || '') + '</i></span></div>').join('');
+}
+
+function renderRoster() {
+  const m = FEED.manager || {};
+  const list = [m].concat(FEED.agents || []);
+  $('#roster').innerHTML = list.map(a =>
+    '<div class="who"><span class="av" style="background:' + esc(a.color) + '">' + esc(initials(a.name)) + '</span>' +
+    '<span class="nm">' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') +
+    '<i>' + esc(a.role || '') + '</i></span></div>').join('');
+}
+
+function msgHtml(m) {
+  const a = (m.agent === 'manager' ? FEED.manager : (FEED.agents || []).find(x => x.id === m.agent)) || { name: m.agent, color: '#6E6147' };
+  const rep = m.reply_to ? BY_ID[m.reply_to] : null;
+  const repA = rep ? (rep.agent === 'manager' ? FEED.manager : (FEED.agents || []).find(x => x.id === rep.agent)) : null;
+  const tag = m.type && m.type !== 'report' ? '<span class="tag ' + esc(m.type) + '">' +
+    ({ assign: 'توزيع', objection: 'اعتراض', answer: 'رد المدير', decision: 'القرار', executed: 'اللي اتنفّذ', status: 'حالة', opening: 'فتح الدورة', return: 'رجّع الناقص', present: 'عرض النتايج', plan_review: 'مراجعة خطة' }[m.type] || m.type) + '</span>' : '';
+  const src = (m.src || []).filter(s => s && s.url).slice(0, 4).map(s =>
+    '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">↗ ' + rich(s.label || s.url) + '</a>').join('');
+  const react = (m.reactions || []).map(r => '<span>' + esc(r.e) + ' ' + r.n + '</span>').join('');
+  return '<div class="m ' + (m.agent === 'manager' ? 'manager' : '') + '">' +
+    '<span class="av" style="background:' + esc(a.color || '#6E6147') + '">' + esc(initials(a.name)) + '</span>' +
+    '<div class="bd"><div class="hd"><b>' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') + '</b>' +
+      '<em>' + esc(a.role || '') + '</em><time>' + hhmm(m.ts) + '</time></div>' +
+    '<div class="bub">' +
+      (rep && rep.type !== 'opening' ? '<div class="quote"><b>' + esc((repA && repA.name) || '') + '</b><span>' + rich(String(rep.text || '').slice(0, 90)) + '</span></div>' : '') +
+      tag + rich(m.text) +
+      (src ? '<div class="src">' + src + '</div>' : '') +
+      (react ? '<div class="react">' + react + '</div>' : '') +
+    '</div></div></div>';
+}
+
+function renderFeed() {
+  const msgs = (FEED && FEED.messages) || [];
+  if (!msgs.length) {
+    $('#feed').innerHTML = '<div class="empty">مفيش شغل مسجّل في الأبلكيشن لحد دلوقتي، فالشات فاضي عن قصد.<br>أول ما يبقى فيه بنود أو حاجة تتنشر، الدورة بتفتح والرسايل بتتكتب لوحدها.</div>';
+    return;
+  }
+  let out = '', day = '', cycleDone = false;
+  const C = (FEED && FEED.council) || null;
+  msgs.forEach(m => {
+    const d = String(m.ts || '').slice(0, 10);
+    if (d !== day) { day = d; out += '<div class="day"><span>' + dayLabel(d) + '</span><i></i></div>'; }
+    if (C && m.cycle === 'plan_review' && !cycleDone) {
+      cycleDone = true;
+      out += '<div class="cyclehead"><b>' + esc(C.label || 'دورة مراجعة خطة') + '</b>' +
+        '<i>' + esc(C.session || '') + ' · ' + esc(String(C.date || '')) +
+        ((C.speakers || []).length ? ' · اتكلموا: ' + esc(C.speakers.join(' · ')) : '') + '</i></div>';
+    }
+    out += msgHtml(m);
+    if (C && m.cycle === 'plan_review' && C.message_ids && m.id === C.message_ids[C.message_ids.length - 1] && (C.not_consulted || []).length) {
+      out += '<div class="nc"><b>مين مكتبش رأيه وليه</b>' +
+        C.not_consulted.map(x => '<div><em>' + esc(x.name || '') + '</em> — ' + esc(x.reason || '') + '</div>').join('') + '</div>';
+    }
+  });
+  $('#feed').innerHTML = out;
+}
+
+function renderFoot() {
+  const c = FEED.cycle || {};
+  $('#foot').innerHTML =
+    'الشات ده بيتكتب من الشغل الحقيقي: بنود الأبلكيشن اللي اتنشرت واللي واقفة، ومن المصفوفة. ' +
+    'كل رسالة مربوطة بحدث ومصدرها بلينك تحت. مفيش رسالة بتتكتب عشان الشات يبان حي: لو مفيش شغل، بتظهر رسالة بتقول كده.<br>' +
+    'فيه دورتين مختلفين: <b>دورة مراجعة خطة</b> (نص المجلس المسجّل زي ما هو، من غير أي رسالة مضافة) و<b>دورة النشر اليومية</b> (المدير بيفتحها ويوزّع ويقفل بالقرار واللي اتنفّذ). المستشارين بيحطوا الخطط والمراجعات، والتنفيذ الفعلي من فرق الشغل.' +
+    '<br>الدورة بتتجدّد كل <bdi dir="ltr">' + (c.interval_minutes || 60) + '</bdi> دقيقة · آخر تحديث <bdi dir="ltr">' +
+    (FEED.generated_at ? new Date(FEED.generated_at).toLocaleString('en-GB', { hour12: false }).replace(',', '') : '—') + '</bdi>';
+}
+
+async function load() {
+  try {
+    const r = await fetch('./agents_feed.json?c=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('feed ' + r.status);
+    FEED = await r.json();
+    BY_ID = {};
+    (FEED.messages || []).forEach(m => { BY_ID[m.id] = m; });
+    renderCycle(); renderLoop(); renderRoster(); renderCaps(); renderFeed(); renderFoot();
+  } catch (e) {
+    $('#dot').className = 'live stale';
+    $('#feed').innerHTML = '<div class="empty">مش قادر أقرا ملف الشات (<bdi dir="ltr">agents_feed.json</bdi>).<br>' + esc(e.message) + '</div>';
+    $('#cycle').innerHTML = '<span class="chip bad">الشات مش محمّل</span>';
+  }
+}
+load();
+setInterval(renderCycle, 30000);
+/* إعادة قراءة الداتا كل دقيقة — الأرقام تفضل حية من غير تحديث من حد */
+setInterval(load, 60000);
+</script>
+
+<!-- palette بعد ستايل v3 اللي بيتحقن من JS -->
+<link rel="stylesheet" href="./palette.css">
+</body>
+</html>
