@@ -505,10 +505,10 @@
       const val = { account: nm, points: pts, at: at, status: 'requested', balance_before: pts,
                     source: 'زر استغل النقاط', requested_by: 'محمد' };
       try {
-        await CD.sb('app_settings?on_conflict=key', {
+        await CD.sb('rpc/request_points', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify([{ key: 'point_request:' + nm, value: val }])
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ a: nm, n: pts })
         });
         S.pointReqs = Object.assign({}, S.pointReqs || {});
         S.pointReqs[nm] = val;
