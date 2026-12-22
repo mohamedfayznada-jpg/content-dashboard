@@ -14,7 +14,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);
-            font-family:'Noto Kufi',system-ui,sans-serif;overflow:hidden}
+            font-family:'Lemonada',system-ui,sans-serif;overflow:hidden}
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
   bdi{font-family:var(--mono)}
 
@@ -207,10 +207,10 @@ function screenTexture(a, colorHex) {
   c.strokeStyle = colorHex; c.lineWidth = 6; c.strokeRect(3, 3, 314, 178);
   const p2 = lastPub(a);
   c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillStyle = colorHex; c.font = 'bold 27px "Noto Kufi", sans-serif';
+  c.fillStyle = colorHex; c.font = 'bold 27px "Lemonada", sans-serif';
   c.fillText('آخر اللي نزل', 302, 36);
   if (p2) {
-    c.fillStyle = '#EAF3F6'; c.font = 'bold 33px "Noto Kufi", sans-serif';
+    c.fillStyle = '#EAF3F6'; c.font = 'bold 33px "Lemonada", sans-serif';
     let t = p2.title, line1 = t, line2 = '';
     if (c.measureText(t).width > 284) {
       let cut = t.length;
@@ -226,7 +226,7 @@ function screenTexture(a, colorHex) {
       c.fillText(p2.date, 20, 164);
     }
   } else {
-    c.fillStyle = '#7B8C94'; c.font = '27px "Noto Kufi", sans-serif';
+    c.fillStyle = '#7B8C94'; c.font = '27px "Lemonada", sans-serif';
     c.fillText('مفيش حاجة نزلت لسه', 302, 100);
   }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
@@ -301,7 +301,7 @@ function spriteLabel(lines, colorHex, w = 256, h = 92, k = 235) {
   c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.fill();
   c.strokeStyle = colorHex; c.lineWidth = 3; c.stroke();
   c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = '#E6EEF2'; c.font = 'bold 30px "Noto Kufi", sans-serif';
+  c.fillStyle = '#E6EEF2'; c.font = 'bold 30px "Lemonada", sans-serif';
   c.fillText(lines[0], w / 2, lines[1] ? 34 : h / 2);
   if (lines[1]) { c.fillStyle = colorHex; c.font = 'bold 26px "IBM Plex Mono", monospace'; c.fillText(lines[1], w / 2, 66); }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
@@ -335,13 +335,13 @@ function cardLabel(l1, l2, l3, l4, colorHex, w = 300, h = 168, k = 215) {
   c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.fill();
   c.strokeStyle = colorHex; c.lineWidth = 3; c.stroke();
   c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = '#E6EEF2'; c.font = 'bold 25px "Noto Kufi", sans-serif';
+  c.fillStyle = '#E6EEF2'; c.font = 'bold 25px "Lemonada", sans-serif';
   c.fillText(l1, w / 2, 30);
-  c.fillStyle = colorHex; c.font = 'bold 21px "Noto Kufi", sans-serif';
+  c.fillStyle = colorHex; c.font = 'bold 21px "Lemonada", sans-serif';
   c.fillText(l2, w / 2, 66);
-  c.fillStyle = '#9FB3BD'; c.font = 'bold 20px "Noto Kufi", sans-serif';
+  c.fillStyle = '#9FB3BD'; c.font = 'bold 20px "Lemonada", sans-serif';
   c.fillText(l3, w / 2, 98);
-  if (l4) { c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Noto Kufi", sans-serif'; c.fillText(l4, w / 2, 134); }
+  if (l4) { c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Lemonada", sans-serif'; c.fillText(l4, w / 2, 134); }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   sp.scale.set(w / k, h / k, 1);
@@ -485,16 +485,16 @@ function boardTexture(title, rows, accent) {
   c.fillStyle = '#0b1317'; c.fillRect(0, 0, 1024, 512);
   c.strokeStyle = accent; c.lineWidth = 6; c.strokeRect(10, 10, 1004, 492);
   c.direction = 'rtl'; c.textAlign = 'right';
-  c.fillStyle = accent; c.font = 'bold 42px "Noto Kufi", sans-serif';
+  c.fillStyle = accent; c.font = 'bold 42px "Lemonada", sans-serif';
   c.fillText(title, 960, 74);
-  if (!rows.length) { c.fillStyle = '#7B8C94'; c.font = '30px "Noto Kufi", sans-serif'; c.fillText('مفيش حاجة هنا', 960, 170); }
+  if (!rows.length) { c.fillStyle = '#7B8C94'; c.font = '30px "Lemonada", sans-serif'; c.fillText('مفيش حاجة هنا', 960, 170); }
   const step = rows.length > 6 ? 46 : 52;
   rows.slice(0, 8).forEach((r, i) => {
     const y = 130 + i * step;
     c.fillStyle = r.c || '#C9A23F'; c.font = 'bold 24px "IBM Plex Mono", monospace';
     const tg = r.t || ''; c.fillText(tg, 950, y);
     const tw = c.measureText(tg).width;
-    c.fillStyle = '#DCE7EC'; c.font = '25px "Noto Kufi", sans-serif';
+    c.fillStyle = '#DCE7EC'; c.font = '25px "Lemonada", sans-serif';
     c.fillText(r.n.length > 40 ? r.n.slice(0, 40) + '…' : r.n, Math.min(790, 950 - tw - 20), y);
   });
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
@@ -774,9 +774,9 @@ function agentScreen(a) {
   c.fillStyle = '#060f14'; c.fillRect(0, 0, 320, 200);
   c.strokeStyle = a.c; c.lineWidth = 6; c.strokeRect(3, 3, 314, 194);
   c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillStyle = a.c; c.font = 'bold 34px "Noto Kufi", sans-serif';
+  c.fillStyle = a.c; c.font = 'bold 34px "Lemonada", sans-serif';
   c.fillText(a.name, 300, 40);
-  c.fillStyle = '#E6EEF2'; c.font = 'bold 21px "Noto Kufi", sans-serif';
+  c.fillStyle = '#E6EEF2'; c.font = 'bold 21px "Lemonada", sans-serif';
   wrapLines(c, a.role, 280, 3).forEach((ln, i) => c.fillText(ln, 300, 86 + i * 30));
   c.direction = 'ltr'; c.textAlign = 'left';
   c.fillStyle = '#9FB3BD'; c.font = 'bold 20px "IBM Plex Mono", monospace';
@@ -827,15 +827,15 @@ function consultScreen(c, log) {
   x.fillStyle = '#060f14'; x.fillRect(0, 0, 320, 200);
   x.strokeStyle = col; x.lineWidth = 6; x.strokeRect(3, 3, 314, 194);
   x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
-  x.fillStyle = '#E6EEF2'; x.font = 'bold 33px "Noto Kufi", sans-serif';
+  x.fillStyle = '#E6EEF2'; x.font = 'bold 33px "Lemonada", sans-serif';
   x.fillText(c.name, 300, 38);
-  x.fillStyle = col; x.font = 'bold 20px "Noto Kufi", sans-serif';
+  x.fillStyle = col; x.font = 'bold 20px "Lemonada", sans-serif';
   x.fillText(c.short, 300, 74);
-  x.fillStyle = '#DCE7EC'; x.font = 'bold 21px "Noto Kufi", sans-serif';
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 21px "Lemonada", sans-serif';
   x.fillText('مطلوب: ' + log.need + ' ' + log.unit, 300, 110);
   const lt = log.last ? String(log.last.title || '') : '';
   x.fillStyle = lt ? '#9FB3BD' : '#E2603F';
-  x.font = '17px "Noto Kufi", sans-serif';
+  x.font = '17px "Lemonada", sans-serif';
   const t2 = lt ? ('آخر نشر: ' + lt) : 'مفيش ناتج متسجّل';
   wrapLines(x, t2, 280, 2).forEach((ln, i) => x.fillText(ln, 300, 146 + i * 24));
   x.direction = 'ltr'; x.textAlign = 'left';
@@ -974,11 +974,11 @@ function chatScreenTex() {
   c.fillStyle = '#080d10'; c.fillRect(0, 0, 320, 184);
   c.strokeStyle = '#E9B24C'; c.lineWidth = 5; c.strokeRect(3, 3, 314, 178);
   c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillStyle = '#E9B24C'; c.font = 'bold 34px "Noto Kufi", sans-serif';
+  c.fillStyle = '#E9B24C'; c.font = 'bold 34px "Lemonada", sans-serif';
   c.fillText('شات الوكلاء', 298, 46);
-  c.fillStyle = '#DCE7EC'; c.font = '20px "Noto Kufi", sans-serif';
+  c.fillStyle = '#DCE7EC'; c.font = '20px "Lemonada", sans-serif';
   wrapLines(c, 'محادثة دايرة بين المستشارين — من الشغل الحقيقي', 270, 2).forEach((ln, i) => c.fillText(ln, 298, 92 + i * 26));
-  c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Noto Kufi", sans-serif';
+  c.fillStyle = '#35D0A5'; c.font = 'bold 19px "Lemonada", sans-serif';
   c.fillText('دوس تفتح المحادثة', 298, 156);
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   return tex;
@@ -1072,20 +1072,20 @@ function hrScreenTex() {
   x.fillStyle = '#060f14'; x.fillRect(0, 0, 360, 220);
   x.strokeStyle = '#7FB2C9'; x.lineWidth = 6; x.strokeRect(3, 3, 354, 214);
   x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
-  x.fillStyle = '#E6EEF2'; x.font = 'bold 31px "Noto Kufi", sans-serif';
+  x.fillStyle = '#E6EEF2'; x.font = 'bold 31px "Lemonada", sans-serif';
   x.fillText('مكتب HR', 340, 34);
   const f = HRF;
   if (!f || !(f.candidates || []).length) {
-    x.fillStyle = '#E2603F'; x.font = 'bold 21px "Noto Kufi", sans-serif';
+    x.fillStyle = '#E2603F'; x.font = 'bold 21px "Lemonada", sans-serif';
     wrapLines(x, 'لسه مفيش مسح لمشاريع GitHub', 320, 2).forEach((ln, i) => x.fillText(ln, 340, 96 + i * 28));
     const t0 = new THREE.CanvasTexture(cv); t0.anisotropy = 4; return t0;
   }
   const c = f.last || f.candidates[0];
-  x.fillStyle = '#7FB2C9'; x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.fillStyle = '#7FB2C9'; x.font = 'bold 18px "Lemonada", sans-serif';
   x.fillText('آخر مشروع اتلقى · مسح ' + num(f.scan_no || 1), 340, 70);
-  x.fillStyle = '#DCE7EC'; x.font = 'bold 20px "Noto Kufi", sans-serif';
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 20px "Lemonada", sans-serif';
   wrapLines(x, String(c.full_name || ''), 318, 2).forEach((ln, i) => x.fillText(ln, 340, 100 + i * 26));
-  x.fillStyle = '#9FB3BD'; x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.fillStyle = '#9FB3BD'; x.font = 'bold 18px "Lemonada", sans-serif';
   x.fillText('★ ' + num(c.stars || 0) + ' · ' + String(c.lang || '—'), 340, 160);
   x.fillStyle = c.added ? '#35D0A5' : '#E9B24C';
   x.fillText(c.added ? 'اتضاف في المحتوى' : 'لسه ما اتضافش', 340, 192);
@@ -1140,14 +1140,14 @@ function blenderScreenTex() {
   x.fillStyle = '#060f14'; x.fillRect(0, 0, 360, 220);
   x.strokeStyle = '#E9B24C'; x.lineWidth = 6; x.strokeRect(3, 3, 354, 214);
   x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
-  x.fillStyle = '#E9B24C'; x.font = 'bold 30px "Noto Kufi", sans-serif';
+  x.fillStyle = '#E9B24C'; x.font = 'bold 30px "Lemonada", sans-serif';
   x.fillText('مندوب بلندر', 340, 34);
-  x.fillStyle = '#DCE7EC'; x.font = 'bold 19px "Noto Kufi", sans-serif';
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 19px "Lemonada", sans-serif';
   x.fillText('عيّنات معروضة: ' + num(L.samples.length), 340, 78);
   x.fillText('شغل جديد مطلوب: ' + num(L.openWork.length), 340, 112);
   x.fillText('فيديوهات بليندر: ' + num(L.videos.length), 340, 146);
   x.fillStyle = L.samples.length ? '#35D0A5' : '#E2603F';
-  x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.font = 'bold 18px "Lemonada", sans-serif';
   x.fillText(L.samples.length ? 'المجلس بيراجع العيّنات' : 'لسه مفيش عيّنة — مستني أول شغل', 340, 188);
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   return tex;
