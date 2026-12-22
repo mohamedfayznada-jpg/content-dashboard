@@ -410,12 +410,8 @@ def write_content(matrix, views, feeds=None):
     # بنود الخطوة ١ اللي الخطة غطّتها بنفس اللينك تتشال (مافيش تكرار)
     items = [i for i in items if not (i.get("_auto") and i.get("url") in used_urls)]
 
-    # 3) تسليمات الحلقة: أي حلقة في مجلد التسليمات بتظهر «تمت» بلينك صفحة التسليمات
-    try:
-        man = _json.load(open("deliveries/index.json", encoding="utf-8"))
-    except Exception:
-        man = {}
-    for e in (man.get("episodes") or []):
+    # 3) صفحة التسليمات اتشالت من اللايف (طلب محمد ٢٢ ديسمبر) — مفيش بنود تسليم على اللوحة
+    for e in ():
         added = e.get("added_at") or ""
         try:
             local = datetime.fromisoformat(added.replace("Z", "+00:00"))
@@ -435,6 +431,10 @@ def write_content(matrix, views, feeds=None):
             "url": DELIVERIES_URL + "#" + str(e.get("id")),
             "at": added,
         })
+
+    # أي بند بيشاور على صفحة اتشالت (تسليمات/إنتاج) يتشال من اللوحة
+    _dead = ("deliveries.html", "production.html")
+    items = [i for i in items if not any(d in str(i.get(k) or "") for k in ("url", "link") for d in _dead)]
 
     for _i in items:
         _i.pop("_auto", None)
