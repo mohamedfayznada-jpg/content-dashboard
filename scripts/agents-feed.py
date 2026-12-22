@@ -353,9 +353,9 @@ def main():
     feed = {
         'generated_at': now.isoformat(),
         'day': today.isoformat(),
-        'cycle': {'state': 'idle', 'interval_minutes': 60,
+        'cycle': {'state': 'idle', 'interval_minutes': 20,
                   'last_at': now.isoformat(),
-                  'next_due': (now + datetime.timedelta(minutes=60)).isoformat(),
+                  'next_due': (now + datetime.timedelta(minutes=20)).isoformat(),
                   'fingerprint': fingerprint, 'changed': changed,
                   'note': ('فيه شغل جديد اتقرا في الدورة دي' if changed else 'مفيش شغل جديد في الدورة دي')},
         'manager': MANAGER,
