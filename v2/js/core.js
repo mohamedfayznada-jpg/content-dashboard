@@ -120,9 +120,22 @@
     return txt ? JSON.parse(txt) : null;
   }
   async function file(rel, fallback) {
-    const res = await fetch(new URL(rel, CFG.base).href + '?x=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('file ' + res.status + ' · ' + rel);
-    return res.json();
+    /* نفس مهلة sb(): لو ملف الداتا علّق، ما نسيبهوش يعلّق السكيليتون للأبد */
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+    try {
+      const res = await fetch(new URL(rel, CFG.base).href + '?x=' + Date.now(),
+        { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      if (!res.ok) throw new Error('file ' + res.status + ' · ' + rel);
+      return await res.json();
+    } catch (e) {
+      if (e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))) {
+        throw new Error('timeout 12000ms · ' + rel);
+      }
+      throw e;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   /* ---------- الحالة ---------- */
@@ -173,8 +186,10 @@
       const next = {};
       (rows || []).forEach(r => { next[r.task_id] = r; });
       S.cells = next; S.cellsErr = false; S.sources.cells = 'ok';
+      /* «جاهزة» معناها الطلب نجح — مش إننا حاولنا. لو فشل، الشيت مايكتبش null
+         على حقول موجودة، والمحاولة الجاية بتعيد من غير ما تتقفل بالـTTL. */
+      S.cellsReady = true; S.cellsAt = Date.now();
     } catch (e) { S.cellsErr = true; S.sources.cells = 'err'; }
-    S.cellsReady = true; S.cellsAt = Date.now();
     /* صور الشاشة (اختياري) */
     try {
       const rs = await sb('app_settings?select=key,value&key=like.shot:*');
@@ -307,6 +322,12 @@
     if (!c && !S.cellsReady) return { k: 'loading', label: 'بيحمّل…', sub: 'بنجيب حالة المهام', color: '#B7C1CE' };
     if (!c && S.cellsErr) return { k: 'nodata', label: 'غير معروفة', sub: 'حالة المهام مش محمّلة', color: '#B7C1CE' };
     if (!c) {
+      /* matrix.json بيوصف يوم معيّن. لو المصفوفة بتاعة يوم تاني، حالتها مش دليل
+         على النهاردة — ما ناخدهاش «تم» من غير خلية. */
+      const mDate = S.matrix && S.matrix.date ? String(S.matrix.date) : null;
+      if (mDate && mDate !== String(S.day)) {
+        return { k: 'pending', label: 'لسه', sub: 'المصفوفة بتاعة ' + mDate + ' — مش النهاردة', color: '#8A8579' };
+      }
       const t = String(task.status || '').toLowerCase();
       if (t === 'done') return { k: 'done', label: 'تم', sub: task.url ? 'اللينك موجود' : 'من غير لينك', color: '#1F7A54' };
       if (t === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'مجدولة', color: '#B8860B' };
@@ -318,6 +339,33 @@
     if (st === 'failed' || st === 'blocked') return { k: 'failed', label: 'واقفة', sub: c.blocker || 'السبب مش مكتوب', color: '#B3261E' };
     if (c.scheduled_at || c.scheduled_label || c.url || c.blocker) return { k: 'pending', label: 'لسه', sub: c.blocker || (c.scheduled_label ? 'معاد ' + c.scheduled_label : 'لسه ما اتنشرتش'), color: '#8A8579' };
     return { k: 'pending', label: 'لسه', sub: 'مسجّلة النهاردة — مفيش تفاصيل لسه', color: '#8A8579' };
+  }
+
+  /* الحساب المسؤول عن بند المحتوى — دالة واحدة لكل الصفحات.
+     بند واحد = كارت واحد: بناخد أول حساب مكتوب على البند نفسه (accounts)،
+     وبعده account_id، وبعده اسم الحساب اللي في نص المنصة («يوتيوب · رعب مصري»).
+     لو البند مالوش حساب خالص بنرجّع null — والصفحة بتعرضه في «بنود من غير حساب»
+     بدل ما تخفيه، عشان مجموع الكروت يفضل مساوي عدد البنود. */
+  function accountOfItem(item, accounts) {
+    const list = accounts || (S.matrix && S.matrix.accounts) || [];
+    if (!item) return null;
+    const ids = Array.isArray(item.accounts) ? item.accounts.map(String) : [];
+    if (item.account_id != null) ids.unshift(String(item.account_id));
+    if (item.accountId != null) ids.unshift(String(item.accountId));
+    for (let i = 0; i < ids.length; i++) {
+      const a = list.find(x => String(x.id) === ids[i]);
+      if (a) return a;
+    }
+    const norm = s2 => String(s2 || '')
+      .replace(/[\u0640\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[«»@]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const segs = String(item.platform || '').split('·').map(norm).filter(Boolean);
+    if (segs.length) {
+      const a = list.find(x => { const n = norm(x.name); return n && segs.indexOf(n) >= 0; });
+      if (a) return a;
+    }
+    return null;
   }
 
   function allTasks() {
@@ -466,5 +514,5 @@
     }
   };
 
-  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadDeliveries, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, statusMeta, ROUTES, router, views: {} };
+  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadDeliveries, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, statusMeta, ROUTES, router, views: {} };
 })(window);

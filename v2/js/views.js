@@ -216,31 +216,16 @@
     /* بنكارت نفس البنود اللي الهيرو بيحسبها (بنود النهاردة) — كل بند بنربطه بمهمته وحسابها،
        فأي بند ليه حساب، ومجموع الكروت لازم يساوي رقم الهيرو بالظبط. */
     const items = (st.items || []).filter(x => x.status !== 'canceled');
-    /* مطابقة البند بحسابه: منصة البند بتيجي «الموقع · اسم الحساب»، فبنقارن الجزئين
-       بعد تنظيف الاسم (حروف عربية موحّدة، «» و@، مسافات) — مش indexOf خام. */
-    const norm = s2 => String(s2 || '')
-      .replace(/[\u0640\u064B-\u0652]/g, '')
-      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[«»@]/g, '')
-      .replace(/\s+/g, ' ').trim().toLowerCase();
-    const score = (it, a) => {
-      const parts = String(it.platform || '').split('·');
-      const site = norm(parts[0]);
-      const handle = norm(parts.slice(1).join(' '));
-      const nm = norm(a.name);
-      let sc = 0;
-      if (handle && nm && (handle.indexOf(nm) >= 0 || nm.indexOf(handle) >= 0)) sc += 2;
-      if (site && norm(a.platform) && site.indexOf(norm(a.platform)) >= 0) sc += 1;
-      return sc;
-    };
+    /* ربط البند بحسابه بدالة واحدة بس: نفس taskForItem اللي بيستخدمها الهيرو وشيت الحالة.
+       قبل كده كان فيه ربط تاني (تشابه أسماء) فالبند كان ممكن يتحسب في حسابين،
+       أو يتعدّل في حساب ويتحسب في حساب تاني — وعدّاد الهيرو يتضخم. */
     const byAcc = new Map();
     const loose = [];
     items.forEach(it => {
-      let best = null, bs = 0;
-      accounts.forEach(a => { const sc = score(it, a); if (sc > bs) { bs = sc; best = a; } });
-      if (!best) { loose.push(it); return; }
-      if (!byAcc.has(best.id)) byAcc.set(best.id, []);
-      byAcc.get(best.id).push(it);
+      const acc = CD.accountOfItem(it, accounts);   /* دالة واحدة للربط في كل الصفحات */
+      if (!acc) { loose.push(it); return; }
+      if (!byAcc.has(acc.id)) byAcc.set(acc.id, []);
+      byAcc.get(acc.id).push(it);
     });
     const card = (name, platform, list, tasks) => {
       const n = list.length;
@@ -440,12 +425,12 @@
           /* ما نكتبش null على حقول الداتا وهي لسه ما اتحمّلتش — بنكتب بس اللي المستخدم
              عبّاه، وبنمسح حقل لما الخلايا تكون متحمّلة وهو سابه فاضي بنفسه.
              و done_at بيتكتب وقت النشر لما الحالة «تمت» وما يتمسحش أبدًا. */
-          const ready = !!S.cellsReady;
+          const ready = !!S.cellsReady && !S.cellsErr;
           const patch = { status: st };
           if (ready || time) patch.scheduled_label = time || null;
           if (ready || url) patch.url = url || null;
           if (ready || block) patch.blocker = block || null;
-          if (st === 'done') patch.done_at = now;
+          if (st === 'done' && !(c && c.done_at)) patch.done_at = now;
           try {
             await CD.saveCell(t.id, patch);
             ui.toast('الحالة اتحفظت');

@@ -525,23 +525,17 @@
     const accounts = (S.matrix && S.matrix.accounts) || [];
     const st = CD.dayStats();
     const items = (st.items || []).filter(x => x.status !== 'canceled');
-    const norm = s2 => String(s2 || '').replace(/[\u0640\u064B-\u0652]/g, '')
-      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[«»@]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const score = (it, a) => {
-      const parts = String(it.platform || '').split('·');
-      const site = norm(parts[0]), handle = norm(parts.slice(1).join(' ')), nm = norm(a.name);
-      let sc = 0;
-      if (handle && nm && (handle.indexOf(nm) >= 0 || nm.indexOf(handle) >= 0)) sc += 2;
-      if (site && norm(a.platform) && site.indexOf(norm(a.platform)) >= 0) sc += 1;
-      return sc;
-    };
+    /* ربط البند بحسابه بدالة واحدة بس — نفس taskForItem اللي بيستخدمها الهيرو وشيت الحالة.
+       قبل كده كان فيه ربط تاني (تشابه أسماء) فالبند كان ممكن يتحسب في حساب غلط،
+       أو يتعدّل في حساب ويتحسب في حساب تاني. والبنود اللي مش مربوطة كانت بتختفي
+       من الصفحة من غير أثر، فمجموع الصفوف ما كانش بيساوي رقم الهيرو. */
     const byAcc = new Map();
+    const loose = [];
     items.forEach(it => {
-      let best = null, bs = 0;
-      accounts.forEach(a => { const sc = score(it, a); if (sc > bs) { bs = sc; best = a; } });
-      if (!best) return;
-      if (!byAcc.has(best.id)) byAcc.set(best.id, []);
-      byAcc.get(best.id).push(it);
+      const acc = CD.accountOfItem(it, accounts);
+      if (!acc) { loose.push(it); return; }
+      if (!byAcc.has(acc.id)) byAcc.set(acc.id, []);
+      byAcc.get(acc.id).push(it);
     });
 
     const rows = accounts.map(a => {
@@ -555,9 +549,14 @@
         '<span class="Daccv">' + (tv ? hind(tv) : '—') + '<i>مشاهدة</i></span></div>';
     }).join('');
 
+    const looseRow = loose.length
+      ? '<div class="Dacc"><span class="Daccp">—</span><div class="Daccn"><b>بنود من غير حساب</b><small>' +
+        hind(loose.length) + ' بند مش مربوط بحساب في المصفوفة</small></div><span class="Daccv">—<i>مشاهدة</i></span></div>'
+      : '';
     page.innerHTML = shell('#/accounts', 'الحسابات',
-      '<section class="Dpanel"><div class="Dph"><h4>الحسابات</h4><small>' + hind(accounts.length) + ' حساب في المصفوفة</small></div>' +
+      '<section class="Dpanel"><div class="Dph"><h4>الحسابات</h4><small>' + hind(accounts.length) + ' حساب · ' + hind(items.length) + ' بند النهاردة</small></div>' +
       (accounts.length ? rows : '<div class="Dempty">مفيش حسابات في المصفوفة.</div>') +
+      looseRow +
       '<p class="Dhint">المشاهدات من آخر قراءة لكل حساب. البنود مربوطة بالحساب من منصّته.</p></section>', 0);
     bindRefresh(page); tickClock(page);
   };
