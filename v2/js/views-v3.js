@@ -61,6 +61,7 @@
     const quick = t ? '<button type="button" class="ghost" data-done-task="' + u.esc(t.id) + '">تم</button>' : '';
     return '<article class="d3">' +
       '<b>' + u.esc(it.title || '') + '</b>' +
+      (t ? '' : '<span class="Dno" title="شغل جديد مش له صف في المصفوفة">خارج المصفوفة</span>') +
       '<span class="why">' + u.esc(why) + '</span>' +
       (meta ? '<span class="meta">' + u.esc(meta) + '</span>' : '') +
       '<span class="acts"><button type="button" class="pri"' + oa + '>افتح</button>' + quick + '</span>' +
