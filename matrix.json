@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T12:43:29+00:00",
+  "updated_at": "2026-12-22T13:04:09+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -794,6 +794,13 @@
   ],
   "published": [
     {
+      "title": "الملعب للأطفال | الحلقة ٣٢ | الكتكوت مع الزحليقة والمرجيحة والكورة والرملة | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/iYG2TlSyTMw",
+      "content_id": null,
+      "date": "2026-12-22"
+    },
+    {
       "title": "الحلقة 9 | الصيانة الذاتية (Jishu Hozen) — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/F0gQCBnwSug",
@@ -1388,7 +1395,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-22T14:43:30+02:00",
+    "generated_at": "2026-12-22T15:04:09+02:00",
     "days": [
       {
         "date": "2026-12-22",
