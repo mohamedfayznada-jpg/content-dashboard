@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-22T17:29:31+02:00",
+ "generated_at": "2026-12-22T17:49:38+02:00",
  "day": "2026-12-22",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-22T17:29:31+02:00",
-  "next_due": "2026-12-22T17:49:31+02:00",
-  "fingerprint": "2d6fd61e79295d99",
+  "last_at": "2026-12-22T17:49:38+02:00",
+  "next_due": "2026-12-22T18:09:38+02:00",
+  "fingerprint": "e2e35f2a404bd6e5",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
@@ -1393,7 +1393,7 @@
    "agent": "manager",
    "type": "opening",
    "ts": "2026-12-22T08:00:00+02:00",
-   "text": "دورة 2026-12-22 بدأت. 34 بند على 7 صفحة · 7 مجدول، 4 واقف، 27 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
+   "text": "دورة 2026-12-22 بدأت. 24 بند على 7 صفحة · 7 مجدول، 4 واقف، 17 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
    "reply_to": null,
    "src": [],
    "reactions": []
@@ -1478,7 +1478,7 @@
    "src": [
     {
      "label": "ريل أطفال — Lise world",
-     "url": "https://youtu.be/q0neZHtuEYU"
+     "url": "https://youtube.com/shorts/q0neZHtuEYU"
     }
    ],
    "reactions": []
@@ -1493,7 +1493,7 @@
    "src": [
     {
      "label": "ريل أطفال — Lise world",
-     "url": "https://youtu.be/q0neZHtuEYU"
+     "url": "https://youtube.com/shorts/q0neZHtuEYU"
     }
    ],
    "reactions": []
@@ -1555,7 +1555,7 @@
    "src": [
     {
      "label": "ريل أطفال — Lise world",
-     "url": "https://youtu.be/q0neZHtuEYU"
+     "url": "https://youtube.com/shorts/q0neZHtuEYU"
     }
    ],
    "reactions": []
@@ -1690,7 +1690,7 @@
     "agent": "manager",
     "type": "opening",
     "ts": "2026-12-22T08:00:00+02:00",
-    "text": "دورة 2026-12-22 بدأت. 34 بند على 7 صفحة · 7 مجدول، 4 واقف، 27 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
+    "text": "دورة 2026-12-22 بدأت. 24 بند على 7 صفحة · 7 مجدول، 4 واقف، 17 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
     "reply_to": null,
     "src": [],
     "reactions": []
