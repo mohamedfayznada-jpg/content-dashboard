@@ -22,6 +22,7 @@ jobs:
           python-version: '3.12'
       - name: الدورة الكاملة (sync → metrics → feed → hr → deliver → matrix → production → chain)
         env:
+          TZ: Africa/Cairo
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: sh scripts/pipeline.sh
