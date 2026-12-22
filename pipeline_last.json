@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-22T12:20:52+02:00",
- "fingerprint": "864e0c42d02267dd",
+ "ran_at": "2026-12-22T12:30:03+02:00",
+ "fingerprint": "c1fdc319eb832ef8",
  "ok": [
   "sync",
   "metrics",
@@ -16,7 +16,7 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 2,
+   "secs": 5,
    "tail": "content: kept 1 agent items content: 15 items · 0 slot matches nochange "
   },
   {
@@ -28,38 +28,38 @@
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 3,
-   "tail": "done 4 عنصر === 2026-12-22T12:20:59+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 102 messages "
+   "secs": 6,
+   "tail": "done 4 عنصر === 2026-12-22T12:30:13+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 102 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 102 messages === 2026-12-22T12:21:02+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 16 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None "
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 102 messages === 2026-12-22T12:30:19+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 17 | q: subtitle generator | f"
   },
   {
    "name": "deliver",
    "code": 0,
    "secs": 0,
-   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 16 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-22T12:21:03+02:00 deliver nothing new "
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 17 | q: subtitle generator | found 10 | new 8 | added 0 | err None === 2026-12-22T12:30:20+02:00 deliver nothing new "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 1,
-   "tail": "nothing new === 2026-12-22T12:21:03+02:00 refresh-matrix accounts 7 tasks 41 "
+   "secs": 2,
+   "tail": "nothing new === 2026-12-22T12:30:20+02:00 refresh-matrix accounts 7 tasks 41 "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "  3) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه   4) فيديو عرضي ٢ (مانوس) [فيديو رعب] فيسبوك · «الرواية الأخيرة» · لسه   5) ريل ٤ [ريل أطفال] يوتيوب"
+   "tail": "  3) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه   4) فيديو عرضي ٢ (مانوس) [فيديو رعب] فيسبوك · «الرواية الأخيرة» · لسه   5) ريل ٤ [ريل أطفال] يوتيوب · Lise world · لسه "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٤ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T12:21:04+02:00 chain chain.json: {'rows': 41, 'with_plan': 21, 'with_result': 5, 'with_views': 40} | council: True "
+   "tail": "  5) ريل ٤ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T12:30:22+02:00 chain chain.json: {'rows': 41, 'with_plan': 21, 'with_result': 5, 'with_views': 40} | council: True "
   }
  ],
  "state": "تمام",
