@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-22T17:21:52+02:00",
+ "generated_at": "2026-12-22T17:29:35+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 60,
+  "rows": 70,
   "with_plan": 28,
   "with_result": 5,
-  "with_views": 59
+  "with_views": 69
  },
  "council": {
   "id": "c-m7",
@@ -539,6 +539,39 @@
    }
   },
   {
+   "id": "ch-auto-yt-horror-084576120d",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-084576120d",
+    "title": "نزل برّه الخطة — فيديو: قرينك | النسخة اللي بتعيش معاك وبتاخ",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-datum-1",
    "decision": {
     "id": "m021",
@@ -991,6 +1024,303 @@
    "task": {
     "id": "auto-yt-datum-cb0c622de5",
     "title": "نزل برّه الخطة — الحلقة 9 | الصيانة الذاتية (Jishu Hozen) —…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-c59696d59a",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-c59696d59a",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 26 | الصيانة المخططة (Planned",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-0602efad0e",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-0602efad0e",
+    "title": "نزل برّه الخطة — فيديو: «أعمل إيه يا هندسة؟» — فخ إنك تحلّها",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-383c69fa99",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-383c69fa99",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 23 | الفحص الذاتي (Autonomous",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-481da0a5f7",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-481da0a5f7",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 24 | التوحيد القياسي (Standar",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-6c2647b14d",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-6c2647b14d",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 25 | الإدارة الذاتية الكاملة ",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-a6998ddd44",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-a6998ddd44",
+    "title": "نزل برّه الخطة — فيديو: «دايماً» و«أبداً»: الجملة اللي بتولّ",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-e7ec131335",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-e7ec131335",
+    "title": "نزل برّه الخطة — فيديو: «أنت مهمل!» — الجملة اللي بتخلص على ",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-30ad076847",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-30ad076847",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 8 | الصيانة الذاتية (Jishu Ho",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-b09f67aa19",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-22",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-b09f67aa19",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 9 | الصيانة الذاتية (Jishu Ho",
     "status": "pending",
     "type": "ep",
     "account": "yt-datum",
@@ -1521,18 +1851,19 @@
    }
   },
   {
-   "id": "ch-tt-horror-1",
+   "id": "ch-tt-kids-1",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m021",
+    "text": "القرار: نمشي على الـ3 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 9.",
+    "at": "2026-12-18T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
-    "id": "plan-2026-12-22-ريلالأسطورة",
-    "day": "2026-12-22",
-    "title": "قصة رعب ١ — ريل الأسطورة",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
+    "id": "plan-2026-12-18-ريل١",
+    "day": "2026-12-18",
+    "title": "ريل تيك توك — ريل ١",
+    "time": "١:٠٠م",
+    "platform": "تيك توك · pixelbrain12"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -1540,8 +1871,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-horror-1",
-    "title": "ريل الأسطورة",
+    "id": "tt-kids-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -1592,19 +1923,18 @@
    }
   },
   {
-   "id": "ch-tt-kids-1",
+   "id": "ch-tt-horror-1",
    "decision": {
-    "id": "m021",
-    "text": "القرار: نمشي على الـ3 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 9.",
-    "at": "2026-12-18T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-18-ريل١",
-    "day": "2026-12-18",
-    "title": "ريل تيك توك — ريل ١",
-    "time": "١:٠٠م",
-    "platform": "تيك توك · pixelbrain12"
+    "id": "plan-2026-12-22-ريلالأسطورة",
+    "day": "2026-12-22",
+    "title": "قصة رعب ١ — ريل الأسطورة",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -1612,8 +1942,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-kids-1",
-    "title": "ريل ١",
+    "id": "tt-horror-1",
+    "title": "ريل الأسطورة",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -1863,29 +2193,27 @@
    }
   },
   {
-   "id": "ch-tt-horror-4",
+   "id": "ch-tt-kids-4",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي٢",
+    "id": "مش متاح",
     "day": "2026-12-22",
-    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
+    "title": "مش متاح"
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-horror-4",
-    "title": "فيديو عرضي ٢",
+    "id": "tt-kids-4",
+    "title": "ريل ٤",
     "status": "pending",
-    "type": "video",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -1931,49 +2259,16 @@
    }
   },
   {
-   "id": "ch-tt-kids-4",
+   "id": "ch-tt-horror-4",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "مش متاح",
+    "id": "plan-2026-12-22-فيديوعرضي٢",
     "day": "2026-12-22",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-kids-4",
-    "title": "ريل ٤",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-kids-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "plan-2026-12-22-فيديوعرضي١",
-    "day": "2026-12-22",
-    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
+    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
     "time": null,
     "platform": "فيسبوك + يوتيوب · الرعب"
    },
@@ -1983,8 +2278,8 @@
     "type": "video"
    },
    "task": {
-    "id": "tt-kids-5",
-    "title": "فيديو عرضي ١",
+    "id": "tt-horror-4",
+    "title": "فيديو عرضي ٢",
     "status": "pending",
     "type": "video",
     "account": "tt-pixelbrain12",
@@ -2020,6 +2315,41 @@
     "title": "حلقة الكوتشينج",
     "status": "pending",
     "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-22-فيديوعرضي١",
+    "day": "2026-12-22",
+    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 1000,
+    "type": "video"
+   },
+   "task": {
+    "id": "tt-kids-5",
+    "title": "فيديو عرضي ١",
+    "status": "pending",
+    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
