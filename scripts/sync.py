@@ -457,6 +457,9 @@ def write_content(matrix, views, feeds=None):
             dup = any((x.get("title") == it.get("title")) or (it.get("url") and x.get("url") == it.get("url")) for x in items)
             if dup:
                 continue
+            # بند بيشاور على صفحة اتشالت من اللايف (تسليمات/إنتاج) ميتنقلش
+            if any(d in str(it.get(k) or "") for k in ("url", "link") for d in ("deliveries.html", "production.html")):
+                continue
             if it.get("key"):
                 items.append(it)
                 kept += 1
