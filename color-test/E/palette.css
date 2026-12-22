@@ -1,0 +1,81 @@
+/* E — جرافيك */
+:root{
+  --bg:#000000;
+  --bg2:#050505;
+  --surface:#0A0A0A;
+  --surface2:#111111;
+  --surface3:#171717;
+  --line:#2B2B2B;
+  --line2:#3E3E3E;
+  --text:#FFFFFF;
+  --text2:#CBC7BA;
+  --text3:#8C887E;
+  --text4:#6A675F;
+  --gold:#F5C542;
+  --gold-dim:#F5C542;
+  --gold-line:#F5C542;
+  --gold-tint:#141005;
+  --ink-on-gold:#000000;
+  --ok:#00E07A;
+  --ok-dim:#00B061;
+  --ok-line:#00E07A;
+  --ok-tint:#031A10;
+  --bad:#FF3B30;
+  --bad-dim:#C42A22;
+  --bad-line:#FF3B30;
+  --bad-tint:#1A0605;
+  --warn:#FFB020;
+  --warn-line:#FFB020;
+  --warn-tint:#1A1204;
+  --info:#4D8DFF;
+  --info-dim:#2F6BD0;
+  --info-line:#4D8DFF;
+  --info-tint:#060E1C;
+  --paper:#FFFFFF;
+  --paper-line:#CFC9B8;
+  --paper-ink:#000000;
+  --paper-ink2:#3A3A3A;
+  --paper-ink3:#8A867C;
+}
+
+/* ===== جرافيك: بوسطر أسود وذهبي، حواف حادة، ظل مزاح، شرايط ===== */
+*{border-radius:0!important}
+body{background:#000!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+.lab-root{background:#000!important;color:#fff!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+.Dbar{background:#F5C542!important;color:#000!important;border:0!important;border-bottom:4px solid #000!important;
+  padding:9px 14px!important;position:sticky;top:0;backdrop-filter:none!important}
+.Dttl{color:#000!important;font-weight:700!important;letter-spacing:0;font-size:13px!important}
+.Dclk{color:#000!important;font-family:'IBM Plex Mono'!important;font-weight:600!important}
+.Dlive{background:#000!important;box-shadow:none!important}
+.Dref{background:#000!important;border:2px solid #000!important;color:#F5C542!important;width:26px;height:26px;font-weight:700}
+.Dchip{background:#000!important;border:2px solid #000!important;color:#F5C542!important;font-weight:700!important;
+  padding:2px 9px!important;animation:none!important}
+.Dchip b{color:#fff!important}
+.Dbin{background:#000!important;border:2px solid #F5C542!important;box-shadow:none!important}
+.Dst.on .Dbin{background:#F5C542!important;border-color:#F5C542!important}
+.Dst.on .Dbin .Dtok i{background:#000!important;border-color:#000!important}
+.Dst.on .Dpost,.Dst.on .Dpost b{color:#000!important}
+.Dst.on .Dpost b{-webkit-text-fill-color:#000!important}
+.Dst.st .Dbin{border-color:#FF3B30!important;background:#000!important}
+.Dst.st .Dpost,.Dst.st .Dpost b{color:#FF3B30!important}
+.Dpost{color:#F5C542!important;letter-spacing:0;font-weight:700!important;font-size:10px!important}
+.Dpost b{font-family:'IBM Plex Mono'!important;font-size:21px!important;color:#fff!important}
+.Dtok i{border:1px solid #F5C542!important}
+.Dph h4{color:#fff!important;font-weight:700!important;font-size:12px!important;letter-spacing:0}
+.Dph:before{content:'';width:10px;height:10px;background:#F5C542;display:inline-block;margin-inline-end:7px}
+.Drow{border-bottom:2px solid #1E1E1E!important;padding:12px 0!important}
+.Dbtns button{border:2px solid #F5C542!important;color:#F5C542!important;font-weight:700!important;background:#000!important}
+.Dbtns button.Dgo{background:#F5C542!important;color:#000!important;border-color:#F5C542!important;
+  box-shadow:3px 3px 0 #FF3B30!important}
+.Dbal{background:#000!important;border:2px solid #F5C542!important;box-shadow:6px 6px 0 #F5C542!important;margin-bottom:16px!important}
+.Dbalv b{color:#F5C542!important;font-size:40px!important;-webkit-text-fill-color:#F5C542!important}
+.Dbaln{color:#fff!important;font-weight:700!important}
+.Dbalh{color:#F5C542!important;letter-spacing:0}
+.Dspend{background:#F5C542!important;color:#000!important;border:2px solid #000!important;
+  box-shadow:3px 3px 0 #FF3B30!important;font-weight:700!important}
+.lab-nav{background:#000!important;border-top:3px solid #F5C542!important}
+.lab-nav a{color:#8C887E!important}
+.lab-nav a[aria-current]{background:#F5C542!important;color:#000!important;font-weight:700!important}
+.Dhint,.Dlegend,.Dempty{color:#8C887E!important}
+.Dlegend{border-top:2px solid #1E1E1E!important}
+

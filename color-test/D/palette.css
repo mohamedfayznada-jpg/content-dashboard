@@ -1,0 +1,93 @@
+/* D — سينما */
+:root{
+  --bg:#0A0705;
+  --bg2:#0D0906;
+  --surface:#100C08;
+  --surface2:#16110B;
+  --surface3:#1E1810;
+  --line:#2A2117;
+  --line2:#3C2F1F;
+  --text:#F4EDDD;
+  --text2:#C7BAA3;
+  --text3:#8F8271;
+  --text4:#6E6353;
+  --gold:#F0C766;
+  --gold-dim:#C9A23F;
+  --gold-line:#6B5320;
+  --gold-tint:#1A1308;
+  --ink-on-gold:#140F04;
+  --ok:#46AE8E;
+  --ok-dim:#2E7A63;
+  --ok-line:#1E4A3E;
+  --ok-tint:#0C1E19;
+  --bad:#D9574A;
+  --bad-dim:#8E2B20;
+  --bad-line:#48201A;
+  --bad-tint:#1C0E0C;
+  --warn:#E3A44E;
+  --warn-line:#4A3520;
+  --warn-tint:#20160B;
+  --info:#83A1C0;
+  --info-dim:#4E6E8C;
+  --info-line:#243345;
+  --info-tint:#0D141C;
+  --paper:#F4EDDD;
+  --paper-line:#D8CBB2;
+  --paper-ink:#151515;
+  --paper-ink2:#555555;
+  --paper-ink3:#B9AE97;
+}
+
+/* ===== سينما صاخبة: أسود وذهبي مولّع، حبيبات فيلم، خطوط ضخمة ===== */
+body{background:#08060A!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+.lab-root{background:transparent!important;color:var(--text)!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(80% 45% at 85% -8%,rgba(245,197,66,.26) 0,transparent 62%),
+             radial-gradient(60% 40% at 0% 100%,rgba(245,197,66,.12) 0,transparent 65%),
+             radial-gradient(130% 120% at 50% 40%,transparent 42%,rgba(0,0,0,.8) 100%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.7'/></svg>")}
+.lab-root{position:relative;z-index:2}
+.Dbar{background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;position:relative;padding:14px 16px 12px!important}
+.Dbar:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,66,.7),transparent)}
+.Dttl{font-size:15px!important;font-weight:700!important;letter-spacing:.08em;
+  background:linear-gradient(180deg,#FFF0C0,#E0B44F);-webkit-background-clip:text;background-clip:text;
+  color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(245,197,66,.35))}
+.Dclk{font-family:'IBM Plex Mono'!important;color:var(--gold)!important;letter-spacing:.1em;font-weight:600}
+.Dlive{background:var(--gold)!important;box-shadow:0 0 14px rgba(245,197,66,1)!important}
+.Dref{background:rgba(245,197,66,.08)!important;border:1px solid rgba(245,197,66,.45)!important;color:var(--gold)!important;border-radius:50%!important}
+.Dchip{background:rgba(203,75,62,.16)!important;border:1px solid rgba(203,75,62,.6)!important;color:#F0907F!important;
+  border-radius:999px!important;padding:4px 11px!important;font-weight:700!important;box-shadow:0 0 22px rgba(203,75,62,.3)}
+.Dbin{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.008))!important;
+  border:1px solid rgba(245,197,66,.18)!important;border-radius:14px!important;
+  box-shadow:inset 0 1px 0 rgba(255,240,192,.14),0 16px 34px rgba(0,0,0,.55)!important;backdrop-filter:blur(6px)}
+.Dst.on .Dbin{border-color:rgba(245,197,66,.75)!important;
+  box-shadow:0 0 34px rgba(245,197,66,.28),inset 0 1px 0 rgba(255,240,192,.3)!important;
+  background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(245,197,66,.02))!important}
+.Dpost{letter-spacing:.06em;color:var(--text3)!important;font-size:11px!important}
+.Dpost b{font-family:'IBM Plex Mono'!important;font-size:26px!important;
+  background:linear-gradient(180deg,#FFF3CB,#D8AE55);-webkit-background-clip:text;background-clip:text;
+  color:transparent!important;-webkit-text-fill-color:transparent}
+.Dst.on .Dpost b,.Dst.on .Dpost{color:var(--gold)!important;-webkit-text-fill-color:currentColor}
+.Dph h4{color:var(--gold-dim)!important;letter-spacing:.2em;font-size:11px!important;font-weight:700!important}
+.Dph:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(245,197,66,.45),transparent)}
+.Drow{border-bottom:1px solid rgba(245,197,66,.10)!important;padding:13px 0!important}
+.Dx b{font-size:13px!important}
+.Dbtns button{border-radius:999px!important;border-color:rgba(245,197,66,.3)!important;color:var(--text2)!important}
+.Dbtns button.Dgo{background:transparent!important;border-color:rgba(245,197,66,.85)!important;color:var(--gold)!important;
+  box-shadow:0 0 22px rgba(245,197,66,.22)!important;letter-spacing:.06em;font-weight:700!important}
+.Dbal{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)!important;
+  border:1px solid rgba(245,197,66,.18)!important;border-radius:16px!important;box-shadow:0 16px 34px rgba(0,0,0,.5)!important}
+.Dbalv b{font-size:52px!important;font-family:'IBM Plex Mono'!important;
+  background:linear-gradient(180deg,#FFF6D2,#D8AE55);-webkit-background-clip:text;background-clip:text;
+  color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(245,197,66,.35))}
+.Dspend{border-radius:999px!important;border-color:rgba(245,197,66,.8)!important;color:var(--gold)!important;
+  box-shadow:0 0 24px rgba(245,197,66,.16)!important;font-weight:700!important}
+.lab-nav{background:rgba(8,6,10,.94)!important;border-top:1px solid rgba(245,197,66,.3)!important;backdrop-filter:blur(14px)}
+.lab-nav a{color:var(--text3)!important}
+.lab-nav a[aria-current]{color:var(--gold)!important;text-shadow:0 0 18px rgba(245,197,66,.7);font-weight:700}
+.Dhint,.Dlegend,.Dempty{color:var(--text3)!important}
+.Dlegend{border-top:1px solid rgba(245,197,66,.12)!important}
+html.v3d body{background:#08060A!important;color:var(--text)!important}
+
