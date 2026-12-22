@@ -25,9 +25,9 @@
      (قراية بس، مفيش أي كتابة) بدل ما الزرار يبقى ميت */
   function openAttr(it) {
     const t = CD.taskForItem(it);
-    if (t) return ' data-task="' + u.esc(t.id) + '"';
-    const idx = (CD.dayStats().items || []).indexOf(it);
-    return ' data-v3item="' + idx + '"';
+    const key = t ? t.id : CD.itemKey(it);
+    if (!t) CD.registerItem(key, it);
+    return ' data-task="' + u.esc(key) + '"';
   }
 
   function itemSheet(it) {
@@ -37,7 +37,7 @@
       title: it.title || '',
       body:
         (it.platform ? row('المنصة', u.esc(it.platform)) : '') +
-        (it.time ? row('الوقت', fmtTime(it.time) || u.esc(it.time)) : '') +
+        (CD.itemTime(it) ? row('الوقت', fmtTime(CD.itemTime(it)) || u.esc(CD.itemTime(it))) : '') +
         row('الحالة', u.esc(st.label)) +
         (it.reason ? row('السبب', u.esc(it.reason)) : '') +
         '<p class="hint" style="margin-top:12px">البند ده لسه مش مربوط بمهمة في المصفوفة، فمفيش شيت مهمة يفتح. أول ما يتربط، «افتح» و«تم» بيشتغلوا عليه.</p>'
@@ -53,7 +53,7 @@
 
   function decCard(it) {
     const why = String(it.reason || it.blocker || '').trim() || 'مستني قرارك';
-    const meta = [it.time, it.platform].filter(Boolean).join(' · ');
+    const meta = [CD.itemTime(it), it.platform].filter(Boolean).join(' · ');
     const t = CD.taskForItem(it);
     const oa = openAttr(it);
     /* «تم» بيفتح نفس الشيت والحالة «تم» مختارة — والكتابة في الداتا لسه محتاجة

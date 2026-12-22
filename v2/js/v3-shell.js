@@ -42,7 +42,9 @@
   }
   function attrs(it, doneBtn) {
     const t = CD.taskForItem(it);
-    const open = t ? ' data-task="' + esc(t.id) + '"' : ' data-v3item="' + (CD.dayStats().items || []).indexOf(it) + '"';
+    const key = t ? t.id : CD.itemKey(it);
+    if (!t) CD.registerItem(key, it);
+    const open = ' data-task="' + esc(key) + '"';
     const quick = doneBtn && t ? ' data-done-task="' + esc(t.id) + '"' : '';
     return { open: open, quick: quick, task: t };
   }
@@ -290,7 +292,8 @@
     opts = opts || {};
     const a = attrs(it, opts.quick !== false);
     const k = stageOf(it);
-    const sub = [it.time ? t12(it.time) : '', it.platform, it.reason].filter(Boolean).join(' · ');
+    const tt = CD.itemTime(it);
+    const sub = [tt ? t12(tt) : '', it.platform, it.reason].filter(Boolean).join(' · ');
     return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
       '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small></div>' +
       '<div class="Dbtns">' + (opts.quick !== false ? (a.quick ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '<span class="Dno" title="مفيش مهمة مربوطة بالبند ده">مش مربوط</span>') : '') +

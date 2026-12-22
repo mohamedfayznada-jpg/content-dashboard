@@ -151,7 +151,7 @@
     day: u.dayStr(),
     matrix: null, matrixErr: false,
     content: [], contentMeta: null, contentErr: false,
-    cells: {}, cellsErr: false, cellsReady: false, cellsAt: 0,
+    cells: {}, cellsErr: false, cellsReady: false, cellsAt: 0, itemsById: {},
     shots: {},
     prevContent: null,
     flow: null, flowErr: false, flowNote: '', renewals: {},
@@ -379,6 +379,41 @@
     return null;
   }
 
+  /* ---------- بند من غير مهمة: بند المحتوى نفسه يبقى وحدة شغل ----------
+     بعض بنود النهاردة مش مربوطة بمهمة في المصفوفة. بدل ما الزرار يبقى ميت
+     أو البند يختفي، بنعمل للبند مفتاح ثابت من بياناته (الحساب + الوقت + العنوان)
+     وبنستخدمه في task_cells زي أي مهمة — فالفتح والتعديل والحفظ بيشتغلوا عليه. */
+  function itemKey(it) {
+    const a = (Array.isArray(it.accounts) && it.accounts[0]) || it.platform || '';
+    const s = String(a) + '|' + String(it.at || it.time || '') + '|' + String(it.title || '');
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return 'item-' + (h >>> 0).toString(36);
+  }
+  function registerItem(id, it) {
+    S.itemsById = S.itemsById || {};
+    S.itemsById[id] = {
+      id: id, title: it.title || '', url: it.url || '', status: it.status || 'pending',
+      item: it, synthetic: true,
+      account: { id: (Array.isArray(it.accounts) && it.accounts[0]) || null, name: it.platform || '', platform: it.platform || '' }
+    };
+    return S.itemsById[id];
+  }
+  function itemOfId(id) { return (S.itemsById || {})[id] || null; }
+
+  /* وقت البند: النص اللي في الداتا، وإلا من التوقيت الحقيقي (at) */
+  function itemTime(it) {
+    if (it && it.time) return it.time;
+    const iso = it && it.at;
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const h = d.getHours() % 12 || 12;
+      return h + ':' + String(d.getMinutes()).padStart(2, '0') + (d.getHours() < 12 ? 'ص' : 'م');
+    } catch (e) { return ''; }
+  }
+
   function allTasks() {
     return (S.matrix && S.matrix.accounts ? S.matrix.accounts : []).flatMap(a => (a.tasks || []).map(t => Object.assign({ account: a }, t)));
   }
@@ -401,7 +436,7 @@
        من اللوحة، الحقيقة بقت في task_cells — فبنقراها من هناك عشان الحفظ يبان في كل الصفحات. */
     const items = raw.map(x => {
       const t = taskForItem(x);
-      const c = t ? cellOf(t) : null;
+      const c = (t ? cellOf(t) : null) || (S.cells || {})[itemKey(x)] || null;
       /* خلية 'pending' معناها «محدش لمس المهمة» — مش معناها إن البند رجع لسه.
          بنسيب حالة البند زي ما هي لحد ما حد يغيّر الخلية فعلاً (تم/مجدول/واقف). */
       return c && c.status && c.status !== 'pending' ? Object.assign({}, x, { status: c.status }) : x;
@@ -525,5 +560,5 @@
     }
   };
 
-  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, statusMeta, ROUTES, router, views: {} };
+  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, itemKey, registerItem, itemOfId, itemTime, statusMeta, ROUTES, router, views: {} };
 })(window);

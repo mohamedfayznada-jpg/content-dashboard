@@ -287,11 +287,9 @@
     });
   };
 
-  /* ======================= التسليمات ======================= */
-  /* ======================= الإنتاج (صفحة مستقلة بنفس الوحدة الأصلية) ======================= */
   /* ======================= شيت المهمة ======================= */
   function taskSheet(id, preset) {
-    const t = CD.allTasks().find(x => x.id === id);
+    const t = CD.allTasks().find(x => x.id === id) || CD.itemOfId(id);
     if (!t) return;
     const c = CD.cellOf(t) || {};
     const r = CD.realState(t);

@@ -14,7 +14,7 @@
     app.dataset.built = '1';
     app.innerHTML =
       '<header class="hdr" id="hdr">' +
-      '<span class="ava"><img src="../portrait.jpg" alt="محمد فايز"></span>' +
+      '<span class="ava"><img src="./portrait.jpg" alt="محمد فايز"></span>' +
       '<div class="who"><b>محمد فايز</b><span id="hdrSub">مدير إنتاج وصانع محتوى</span></div>' +
       '<button class="ibtn" id="btnRefresh" type="button" aria-label="تحديث البيانات" title="تحديث">⟳</button>' +
       '<button class="ibtn" id="btnMenu" type="button" aria-label="القائمة" title="القائمة">☰</button>' +
