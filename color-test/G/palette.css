@@ -39,8 +39,8 @@
 }
 
 /* ===== ذهب سائل: معدن مصقول على أسود، حواف مذهّبة، خطوط ضخمة ===== */
-body{background:#050505!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
-.lab-root{background:transparent!important;color:var(--text)!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#050505!important;}
+.lab-root{background:transparent!important;color:var(--text)!important;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(70% 40% at 50% -10%,rgba(245,197,66,.18),transparent 65%),
              radial-gradient(100% 60% at 50% 115%,rgba(245,197,66,.10),transparent 60%)}

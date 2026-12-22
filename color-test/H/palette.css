@@ -39,11 +39,11 @@
 }
 
 /* ===== ورق: مجلة مطبوعة، كريمي وحبر، فواصل سميكة وأرقام ضخمة ===== */
-body{background:#F3EBD9!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#F3EBD9!important;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.30;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='150' height='150' filter='url(%23p)' opacity='.4'/></svg>")}
 .lab-root{background:transparent!important;color:var(--text)!important;position:relative;z-index:1;
-  font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+  }
 .Dbar{background:transparent!important;border:0!important;border-bottom:3px solid #16130C!important;
   backdrop-filter:none!important;padding:14px 16px 10px!important;position:relative}
 .Dbar:before{content:'';position:absolute;left:16px;right:16px;top:6px;height:6px;

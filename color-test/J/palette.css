@@ -39,9 +39,9 @@
 }
 
 /* ===== معرض: أبيض ساطع، مساحات فاضية، بنفسجي صارخ واحد بس ===== */
-body{background:#FAF9F6!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#FAF9F6!important;}
 .lab-root{background:#FAF9F6!important;color:#0E0E0E!important;
-  font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+  }
 .Dbar{background:#FFFFFF!important;border:0!important;border-bottom:1px solid #E4E1D8!important;
   padding:18px 18px 16px!important;backdrop-filter:none!important}
 .Dttl{color:#0E0E0E!important;font-weight:400!important;font-size:17px!important;letter-spacing:.16em}

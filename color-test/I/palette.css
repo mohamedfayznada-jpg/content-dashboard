@@ -40,9 +40,9 @@
 
 /* ===== بوستر: بلوكات ألوان، حدود سودة ٣px، ظل مزاح، حواف حادة ===== */
 *{border-radius:0!important}
-body{background:#F2EDE4!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#F2EDE4!important;}
 .lab-root{background:#F2EDE4!important;color:#12100B!important;
-  font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+  }
 .Dbar{background:#14110C!important;color:#F2EDE4!important;border:0!important;border-bottom:5px solid #C63A28!important;
   padding:11px 14px!important;backdrop-filter:none!important;position:sticky;top:0}
 .Dttl{color:#F2EDE4!important;font-weight:700!important;font-size:16px!important;letter-spacing:.02em}

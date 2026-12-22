@@ -40,8 +40,8 @@
 
 /* ===== جرافيك: بوسطر أسود وذهبي، حواف حادة، ظل مزاح، شرايط ===== */
 *{border-radius:0!important}
-body{background:#000!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
-.lab-root{background:#000!important;color:#fff!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#000!important;}
+.lab-root{background:#000!important;color:#fff!important;}
 .Dbar{background:#F5C542!important;color:#000!important;border:0!important;border-bottom:4px solid #000!important;
   padding:9px 14px!important;position:sticky;top:0;backdrop-filter:none!important}
 .Dttl{color:#000!important;font-weight:700!important;letter-spacing:0;font-size:13px!important}

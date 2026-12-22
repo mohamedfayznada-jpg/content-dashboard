@@ -39,8 +39,8 @@
 }
 
 /* ===== سينما صاخبة: أسود وذهبي مولّع، حبيبات فيلم، خطوط ضخمة ===== */
-body{background:#08060A!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
-.lab-root{background:transparent!important;color:var(--text)!important;font-family:'Reem Kufi','Noto Kufi',system-ui,sans-serif!important}
+body{background:#08060A!important;}
+.lab-root{background:transparent!important;color:var(--text)!important;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(80% 45% at 85% -8%,rgba(245,197,66,.26) 0,transparent 62%),
              radial-gradient(60% 40% at 0% 100%,rgba(245,197,66,.12) 0,transparent 65%),
