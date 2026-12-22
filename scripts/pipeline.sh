@@ -81,6 +81,7 @@ print(json.dumps({
 }, ensure_ascii=False, indent=1))
 PY
 
+sh scripts/guard-data.sh || { echo "STOP: guard-data رفض الدورة"; exit 1; }
 git add -A matrix.json metrics.json views.json agents_feed.json hr_feed.json content_plan.json content_today.json deliveries pipeline_last.json 2>/dev/null
 if git diff --cached --quiet; then
   echo "no-changes"
