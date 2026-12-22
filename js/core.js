@@ -309,19 +309,22 @@
   /* ---------- الكتابة ---------- */
   async function saveCell(taskId, patch) {
     ensureDay();
-    const now = new Date().toISOString();
-    const row = Object.assign({
-      id: taskId + '@' + S.day,
-      task_id: taskId,
-      day: S.day,
-      updated_at: now
-    }, patch);
-    await sb('task_cells?on_conflict=id', {
+    const c = S.cells[taskId] || {};
+    const row = {
+      status: patch.status || c.status || 'pending',
+      scheduled_label: ('scheduled_label' in patch) ? patch.scheduled_label : (c.scheduled_label || null),
+      url: ('url' in patch) ? patch.url : (c.url || null),
+      blocker: ('blocker' in patch) ? patch.blocker : (c.blocker || null),
+      done_at: patch.done_at || c.done_at || null
+    };
+    /* الكتابة بقت من دالة واحدة ضيقة (rpc/stc) — الجدول نفسه مقفول للكتابة من المتصفح */
+    await sb('rpc/stc', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
-      body: JSON.stringify([row])
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p: taskId + '@' + S.day, q: taskId, d: S.day, s: row.status,
+                             l: row.scheduled_label, u: row.url, b: row.blocker, t: row.done_at })
     });
-    S.cells[taskId] = Object.assign({}, S.cells[taskId], row);
+    S.cells[taskId] = Object.assign({}, c, row, { updated_at: new Date().toISOString() });
     return row;
   }
 
