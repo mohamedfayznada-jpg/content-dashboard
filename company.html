@@ -349,6 +349,7 @@ function cardLabel(l1, l2, l3, l4, colorHex, w = 300, h = 168, k = 215) {
 }
 
 const anim = [];
+const deskPeople = [];
 
 function person(colorHex) {
   const g = new THREE.Group();
@@ -467,6 +468,7 @@ function buildDesk(parent, acc, items, x, z, face) {
   const ch = chair(); ch.position.set(0, 0, .62); g.add(ch);
   const done = items.filter(i => stateOf(i) === 'done').length;
   const pr = person(COL[mood]); pr.position.set(0, .1, .62); g.add(pr);
+  deskPeople.push(pr);
   const pool = new THREE.Mesh(new THREE.CircleGeometry(.95, 24),
     new THREE.MeshBasicMaterial({ color: sc, transparent: true, opacity: .07 }));
   pool.rotation.x = -Math.PI / 2; pool.position.y = .02; g.add(pool);
@@ -886,7 +888,7 @@ function consultStation(parent, c, x, z, face) {
 
 /* ---------------- السلم: برج سلالم على يمين المبنى ---------------- */
 const SX0 = FW / 2 + .1, SW = 2.6, LANE = 1.08;
-const SZF = 0.2, SZB = -4.6, NST = 8, RISE = (FH / 2) / NST, RUN = (SZF - SZB) / NST;
+const SZF = 0.2, SZB = -4.6, NST = 8, RISE = ((FH + GAP) / 2) / NST, RUN = (SZF - SZB) / NST;
 function railSeg(parent, a, b) {
   const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
   const m = new THREE.Mesh(new THREE.BoxGeometry(.055, .055, len), mat.metal);
@@ -907,23 +909,23 @@ function stairs() {
       b.castShadow = true; b.receiveShadow = true; g.add(b);
     }
     for (let i = 0; i < NST; i++) {                    // راجعة لقدام لدور فوق
-      const h = FH / 2 + (i + 1) * RISE;
+      const h = (FH + GAP) / 2 + (i + 1) * RISE;
       const b = new THREE.Mesh(new THREE.BoxGeometry(LANE, h, RUN + .01), stepMat);
       b.position.set(xB, base + h / 2, SZB + (i + .5) * RUN);
       b.castShadow = true; b.receiveShadow = true; g.add(b);
     }
     const mid = new THREE.Mesh(new THREE.BoxGeometry(SW, .16, 1.0), stepMat);   // بسطة النص
-    mid.position.set(SX0 + SW / 2, base + FH / 2 - .08, SZB - .5);
+    mid.position.set(SX0 + SW / 2, base + (FH + GAP) / 2 - .08, SZB - .5);
     mid.castShadow = true; mid.receiveShadow = true; g.add(mid);
     // درابزين
     const ox = SX0 + SW - .06;
     [0, 1].forEach(f => {
-      const z0 = f ? SZB : SZF, z1 = f ? SZF : SZB, y0 = f ? FH / 2 : 0;
+      const z0 = f ? SZB : SZF, z1 = f ? SZF : SZB, y0 = f ? (FH + GAP) / 2 : 0;
       const pa = new THREE.Vector3(ox, base + y0 + 1.0, z0);
-      const pb = new THREE.Vector3(ox, base + y0 + FH / 2 + 1.0, z1);
+      const pb = new THREE.Vector3(ox, base + y0 + (FH + GAP) / 2 + 1.0, z1);
       railSeg(g, pa, pb);
       for (let i = 0; i <= 4; i++) {
-        const t2 = i / 4, zz = z0 + (z1 - z0) * t2, yy = base + y0 + (FH / 2) * t2;
+        const t2 = i / 4, zz = z0 + (z1 - z0) * t2, yy = base + y0 + ((FH + GAP) / 2) * t2;
         const post = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.0, .05), mat.metal);
         post.position.set(ox, yy + .5, zz); g.add(post);
       }
@@ -948,10 +950,10 @@ function stairs() {
     const base = L * (FH + GAP);
     if (L) pts.push(new THREE.Vector3(xA2, base, 1.45));
     pts.push(new THREE.Vector3(xA2, base, 0.3));
-    pts.push(new THREE.Vector3(xA2, base + FH / 2, SZB + 0.15));
-    pts.push(new THREE.Vector3(xB2, base + FH / 2, SZB + 0.15));
-    pts.push(new THREE.Vector3(xB2, base + FH, 0.3));
-    pts.push(new THREE.Vector3(xB2, base + FH, 1.45));
+    pts.push(new THREE.Vector3(xA2, base + (FH + GAP) / 2, SZB + 0.15));
+    pts.push(new THREE.Vector3(xB2, base + (FH + GAP) / 2, SZB + 0.15));
+    pts.push(new THREE.Vector3(xB2, base + FH + GAP, 0.3));
+    pts.push(new THREE.Vector3(xB2, base + FH + GAP, 1.45));
   });
   pts.push(new THREE.Vector3(SX0 - 1.4, 3 * (FH + GAP), 1.0));
   const segs = []; let TL = 0;
@@ -965,6 +967,75 @@ function stairs() {
     crew.push({ p: pr, off: off, down: i === 2 });
   });
   anim.push({ kind: 'walk', crew: crew, segs: segs, T: TL, speed: 1.35 });
+}
+
+
+/* ---------------- حركة بغرض: مكتب → مجلس → رجوع، مكتب → إنتاج/نشر وهو شايل قطعة ---------------- */
+function stairPath(fromL, toL) {
+  const base = L => L * (FH + GAP);
+  const xA2 = SX0 + LANE / 2, xB2 = SX0 + SW - LANE / 2;
+  const mid = (FH + GAP) / 2, top = FH + GAP;
+  const out = [];
+  if (toL > fromL) {
+    for (let L = fromL; L < toL; L++) {
+      const b = base(L);
+      out.push(new THREE.Vector3(xA2, b, 1.45), new THREE.Vector3(xA2, b, 0.3),
+        new THREE.Vector3(xA2, b + mid, SZB + 0.15), new THREE.Vector3(xB2, b + mid, SZB + 0.15),
+        new THREE.Vector3(xB2, b + top, 0.3), new THREE.Vector3(xB2, b + top, 1.45));
+    }
+  } else {
+    for (let L = fromL; L > toL; L--) {
+      const b = base(L - 1);
+      out.push(new THREE.Vector3(xB2, b + top, 1.45), new THREE.Vector3(xB2, b + top, 0.3),
+        new THREE.Vector3(xB2, b + mid, SZB + 0.15), new THREE.Vector3(xA2, b + mid, SZB + 0.15),
+        new THREE.Vector3(xA2, b, 0.3), new THREE.Vector3(xA2, b, 1.45));
+    }
+  }
+  return out;
+}
+/* مسار كامل: من المكتب، عبر باب الدور، السلم، وبعدين جوه الدور التاني لحد الهدف */
+function routeTo(home, homeL, target, targetL, corridorZ) {
+  const base = L => L * (FH + GAP);
+  const pts = [home.clone()];
+  pts.push(new THREE.Vector3(home.x, base(homeL), 4.6));
+  pts.push(new THREE.Vector3(6.6, base(homeL), 4.6));
+  pts.push(new THREE.Vector3(6.6, base(homeL), 0.95));
+  pts.push(new THREE.Vector3(SX0 + SW / 2, base(homeL), 0.95));
+  pts.push(...stairPath(homeL, targetL));
+  pts.push(new THREE.Vector3(SX0 + SW / 2, base(targetL), 0.95));
+  pts.push(new THREE.Vector3(6.6, base(targetL), 0.95));
+  pts.push(new THREE.Vector3(6.6, base(targetL), corridorZ));
+  pts.push(new THREE.Vector3(target.x, base(targetL), corridorZ));
+  pts.push(new THREE.Vector3(target.x, base(targetL), target.z));
+  return pts;
+}
+const TRIP_KINDS = [
+  { tag: 'المجلس', L: 0, x: 3.4, z: -0.2, corridor: 0.95, pause: 5.0, carry: false },
+  { tag: 'الإنتاج', L: 2, x: -3.6, z: 2.45, corridor: 2.45, pause: 4.6, carry: true },
+  { tag: 'النشر', L: 2, x: 4.2, z: 2.45, corridor: 2.45, pause: 4.6, carry: true }
+];
+function startTrips() {
+  let tn = 0;
+  deskPeople.forEach((pr, i) => {
+    if (i % 2) return;                       // نص المكاتب قاعدين شغالين، والباقي بيتحركوا
+    const kind = TRIP_KINDS[tn++ % TRIP_KINDS.length];
+    const home = new THREE.Vector3(); pr.getWorldPosition(home);
+    pr.parent.remove(pr); scene.add(pr); pr.position.copy(home);
+    const pts = routeTo(home, 1, { x: kind.x, z: kind.z }, kind.L, kind.corridor);
+    const segs = []; let TL = 0;
+    for (let k = 1; k < pts.length; k++) {
+      const len = pts[k].distanceTo(pts[k - 1]);
+      segs.push({ a: pts[k - 1], b: pts[k], len: len }); TL += len;
+    }
+    let load = null;
+    if (kind.carry) {
+      load = new THREE.Mesh(new THREE.BoxGeometry(.34, .05, .24),
+        new THREE.MeshStandardMaterial({ color: 0xEAF2F5, emissive: 0xE9B24C, emissiveIntensity: .5, roughness: .9 }));
+      load.position.set(.26, .95, .14); load.visible = false; pr.add(load);
+    }
+    anim.push({ kind: 'trip', p: pr, segs: segs, TL: TL, speed: 1.6, pause: kind.pause,
+      rest: 12 + i * 2.2, off: i * 4.4, load: load, homeRot: pr.rotation.y, tag: kind.tag });
+  });
 }
 
 /* ---------------- الدور الأرضي: مكتب المستشارين ---------------- */
@@ -1242,6 +1313,7 @@ function buildScene() {
   blenderStudio(f3);
   plant(f3, -6.9, 2.6);
   stairs();
+  startTrips();
 
   const stopped = ITEMS.filter(i => isStopped(i) && i.status !== 'done').length;
   const waiting = ITEMS.filter(i => i.status === 'scheduled' || i.status === 'pending').length;
@@ -1508,6 +1580,39 @@ function tick(t) {
         if (dirv && dirv.lengthSq() > 1e-6) c2.p.rotation.y = Math.atan2(dirv.x, dirv.z) + Math.PI;
         c2.p.visible = d > .35 && d < o.T - .5;
       }
+    } else if (o.kind === 'trip') {
+      const walkT = o.TL / o.speed;
+      const cyc = 2 * walkT + o.pause + o.rest;
+      const tt = ((t / 1000) + o.off) % cyc;
+      let d = 0, moving = false, atTarget = false;
+      if (tt < walkT) { d = tt * o.speed; moving = true; }
+      else if (tt < walkT + o.pause) { d = o.TL; atTarget = true; }
+      else if (tt < 2 * walkT + o.pause) { d = o.TL - (tt - walkT - o.pause) * o.speed; moving = true; }
+      else { d = 0; }
+      let acc2 = 0, pos = o.segs[0].a.clone(), dirv = null;
+      if (d > 0) {
+        for (let k = 0; k < o.segs.length; k++) {
+          const sg = o.segs[k];
+          if (d <= acc2 + sg.len || k === o.segs.length - 1) {
+            const f = sg.len ? Math.min(1, (d - acc2) / sg.len) : 0;
+            pos = new THREE.Vector3().lerpVectors(sg.a, sg.b, f);
+            dirv = sg.b.clone().sub(sg.a); break;
+          }
+          acc2 += sg.len;
+        }
+      }
+      o.p.position.copy(pos);
+      if (moving) o.p.position.y += Math.abs(Math.sin(t / 160)) * .05;
+      if (moving && dirv && dirv.lengthSq() > 1e-6) {
+        const want = Math.atan2(dirv.x, dirv.z) + Math.PI;
+        let diff = ((want - o.p.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        o.p.rotation.y += diff * .22;
+      } else if (!atTarget) {
+        o.p.rotation.y = o.homeRot;
+      }
+      if (o.load) o.load.visible = tt < walkT + o.pause * .55;
+      const lv = String(Math.round(pos.y / (FH + GAP)));
+      o.p.visible = (curFloor === '-1' || curFloor === 's') || curFloor === lv;
     } else if (o.kind === 'belt') {
       const k = ((t / 9000) + o.off) % 1;
       o.m.position.x = -4.7 + k * 9.4;
