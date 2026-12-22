@@ -1,68 +1,67 @@
 {
- "ran_at": "2026-12-22T14:13:01+02:00",
- "fingerprint": "680bacf0b79707a0",
+ "ran_at": "2026-12-22T14:15:16+02:00",
+ "fingerprint": "4441dba3519db165",
  "ok": [
+  "sync",
+  "metrics",
+  "agents-feed",
   "hr-github",
   "ensure-tasks",
+  "refresh-matrix",
+  "production",
   "chain"
  ],
- "failed": [
-  "sync:1",
-  "metrics:1",
-  "agents-feed:1",
-  "refresh-matrix:1",
-  "production:1"
- ],
+ "failed": [],
  "steps": [
   {
    "name": "sync",
-   "code": 1,
-   "secs": 0,
-   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
+   "code": 0,
+   "secs": 3,
+   "tail": "db: ok 58 cells, 4 view rows content: 23 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
-   "code": 1,
-   "secs": 0,
-   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
+   "code": 0,
+   "secs": 6,
+   "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
-   "code": 1,
-   "secs": 0,
-   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
+   "code": 0,
+   "secs": 4,
+   "tail": "done 4 عنصر === 2026-12-22T14:15:25+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 107 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
-   "secs": 1,
-   "tail": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) === 2026-12-22T14:13:01+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 34 | q: ffmpe"
+   "secs": 0,
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 107 messages === 2026-12-22T14:15:29+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 35 | q: subtitle generator | f"
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 1,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 34 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-22T14:13:02+02:00 ensure-tasks بنود مربوطة 23 · صفوف جديدة 0 "
+   "secs": 2,
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 35 | q: subtitle generator | found 10 | new 8 | added 0 | err None === 2026-12-22T14:15:29+02:00 ensure-tasks بنود مربوطة 23 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
-   "code": 1,
-   "secs": 0,
-   "tail": "بنود مربوطة 23 · صفوف جديدة 0 === 2026-12-22T14:13:03+02:00 refresh-matrix refresh fail Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
+   "code": 0,
+   "secs": 2,
+   "tail": "بنود مربوطة 23 · صفوف جديدة 0 === 2026-12-22T14:15:31+02:00 refresh-matrix accounts 7 tasks 58 "
   },
   {
    "name": "production",
-   "code": 1,
+   "code": 0,
    "secs": 0,
-   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
+   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) === 2026-12-22T14:13:03+02:00 chain chain.json: {'rows': 0, 'with_plan': 0, 'with_result': 0, 'with_views': 0} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T14:15:33+02:00 chain chain.json: {'rows': 58, 'with_plan': 28, 'with_result': 5, 'with_views': 57} | council: True "
   }
  ],
- "state": "فيه خطوة فشلت",
+ "state": "تمام",
  "source": "scripts/pipeline.sh"
 }

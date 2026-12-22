@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-22T14:13:01+02:00",
- "scan_no": 34,
- "scans_total": 34,
+ "generated_at": "2026-12-22T14:15:29+02:00",
+ "scan_no": 35,
+ "scans_total": 35,
  "query": {
-  "q": "ffmpeg tool",
-  "why": "أدوات معالجة فيديو",
+  "q": "subtitle generator",
+  "why": "ترجمة وتوقيت الحوار",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 20,
+ "found_now": 10,
  "found_new": 8,
  "error": null,
  "candidates": [
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 10 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
