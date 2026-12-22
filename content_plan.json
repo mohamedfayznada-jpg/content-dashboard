@@ -877,27 +877,29 @@
  {
   "date": "2026-12-23",
   "time": "١:٣٠م",
-  "title": "بوست Datum — TPM",
+  "title": "بوست Datum — (يتحدد من الطابور)",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "pending",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "reason": "مش متأكد إن في بوست في ١:٣٠ — محتاج تأكيد من طابور الصفحة"
  },
  {
   "date": "2026-12-23",
   "time": "٢:٣٠م",
-  "title": "TPM EP24 — تيك توك",
+  "title": "TPM EP24 — تيك توك (خطة)",
   "platform": "تيك توك · pixelbrain12",
-  "status": "scheduled",
+  "status": "pending",
   "accounts": [
    "tt-pixelbrain12"
-  ]
+  ],
+  "reason": "خطة — مفيش جدولة متأكدة على تيك توك، والجلسة اتقفلت"
  },
  {
   "date": "2026-12-23",
   "time": "٩:٣٠م",
-  "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+  "title": "بوست Datum — كوتشينج EP3",
   "platform": "فيسبوك · Datum",
   "status": "scheduled",
   "accounts": [
