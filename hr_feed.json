@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-22T09:42:34+02:00",
- "scan_no": 4,
- "scans_total": 4,
+ "generated_at": "2026-12-22T09:43:19+02:00",
+ "scan_no": 5,
+ "scans_total": 5,
  "query": {
-  "q": "ffmpeg tool",
-  "why": "أدوات معالجة فيديو",
+  "q": "subtitle generator",
+  "why": "ترجمة وتوقيت الحوار",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 20,
- "found_new": 20,
+ "found_now": 10,
+ "found_new": 10,
  "error": null,
  "candidates": [
   {
@@ -139,6 +139,19 @@
    "pushed": "2026-12-17",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
+   "added": false,
+   "added_where": null
+  },
+  {
+   "full_name": "meizhong986/WhisperJAV",
+   "url": "https://github.com/meizhong986/WhisperJAV",
+   "stars": 2595,
+   "lang": "Python",
+   "license": "MIT",
+   "desc": "ASR/STT subtitle generator. Uses Qwen3-ASR, local LLM, Whisper, TEN-VAD. Noise-robust for JAV",
+   "pushed": "2026-12-22",
+   "found_at": "2026-12-22T09:43:19+02:00",
+   "found_by": "subtitle generator",
    "added": false,
    "added_where": null
   },
@@ -442,6 +455,19 @@
    "added_where": null
   },
   {
+   "full_name": "corvo007/MioSub",
+   "url": "https://github.com/corvo007/MioSub",
+   "stars": 853,
+   "lang": "TypeScript",
+   "license": "AGPL-3.0",
+   "desc": "一站式全自动字幕生成软件，下载、转录、翻译、压制全流程覆盖，无需人工介入 / One-stop automated subtitle generator. Handles downloading, transcription, translation, and hardcoding—zero human intervention required.",
+   "pushed": "2026-12-09",
+   "found_at": "2026-12-22T09:43:19+02:00",
+   "found_by": "subtitle generator",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "cartesiancs/cartcut",
    "url": "https://github.com/cartesiancs/cartcut",
    "stars": 845,
@@ -505,32 +531,6 @@
    "found_by": "blender addon",
    "added": false,
    "added_where": null
-  },
-  {
-   "full_name": "wang-bin/avbuild",
-   "url": "https://github.com/wang-bin/avbuild",
-   "stars": 673,
-   "lang": "Shell",
-   "license": "LGPL-3.0",
-   "desc": "ffmpeg花式编译. build tool for all platforms: iOS, android, ohos, raspberry pi, win32, uwp, linux, macOS etc.",
-   "pushed": "2026-12-12",
-   "found_at": "2026-12-22T09:42:34+02:00",
-   "found_by": "ffmpeg tool",
-   "added": false,
-   "added_where": null
-  },
-  {
-   "full_name": "SAOS-3624/dsh-video-storyboard",
-   "url": "https://github.com/SAOS-3624/dsh-video-storyboard",
-   "stars": 665,
-   "lang": "JavaScript",
-   "license": "Apache-2.0",
-   "desc": "Scene-aware storyboard for DeepSeek Harness: 9-16 numbered cells with timestamps + transcript + an audio envelope, packed into ONE image (384 tokens). Two tools: video_storyboard and video_zoom.",
-   "pushed": "2026-12-16",
-   "found_at": "2026-12-22T09:42:34+02:00",
-   "found_by": "ffmpeg tool",
-   "added": false,
-   "added_where": null
   }
  ],
  "last": {
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (20 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 10 مشروع (10 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
