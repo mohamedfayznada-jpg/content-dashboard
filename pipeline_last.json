@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-22T23:37:23+02:00",
- "fingerprint": "8662af4c1de3bae4",
+ "ran_at": "2026-12-22T23:57:48+02:00",
+ "fingerprint": "a3ee62c5884ef830",
  "ok": [
   "sync",
   "metrics",
@@ -16,7 +16,7 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 6,
+   "secs": 7,
    "tail": "db: ok 72 cells, 4 view rows content: 24 items · 0 slot matches nochange "
   },
   {
@@ -29,25 +29,25 @@
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-22T23:37:36+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages "
+   "tail": "done 4 عنصر === 2026-12-22T23:58:03+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
-   "secs": 1,
-   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages === 2026-12-22T23:37:41+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 75 | q: arabic text to speech | found 2 | new 2 | added 0 | err None "
+   "secs": 2,
+   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages === 2026-12-22T23:58:08+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 76 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 75 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-22T23:37:42+02:00 ensure-tasks بنود مربوطة 24 · صفوف جديدة 0 "
+   "secs": 2,
+   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 76 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-22T23:58:10+02:00 ensure-tasks بنود مربوطة 24 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 1,
-   "tail": "بنود مربوطة 24 · صفوف جديدة 0 === 2026-12-22T23:37:45+02:00 refresh-matrix accounts 7 tasks 72 "
+   "secs": 2,
+   "tail": "بنود مربوطة 24 · صفوف جديدة 0 === 2026-12-22T23:58:12+02:00 refresh-matrix accounts 7 tasks 72 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) TPM EP24 — تيك توك (خطة) [ريل أطفال] تيك توك · @pixelbrain12 · لسه === 2026-12-22T23:37:46+02:00 chain chain.json: {'rows': 72, 'with_plan': 30, 'with_result': 5, 'with_views': 71} | council: True "
+   "tail": "  5) TPM EP24 — تيك توك (خطة) [ريل أطفال] تيك توك · @pixelbrain12 · لسه === 2026-12-22T23:58:14+02:00 chain chain.json: {'rows': 72, 'with_plan': 30, 'with_result': 5, 'with_views': 71} | council: True "
   }
  ],
  "state": "تمام",
