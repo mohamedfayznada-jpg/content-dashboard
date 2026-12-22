@@ -319,7 +319,8 @@
     }
     page.innerHTML = shell('#/home', 'خط الإنتاج', '<section class="Dline">' + line(buckets, sel, 4) + '</section>' +
       '<section class="Dpanel">' + panel() +
-      '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على توكن يفتح شيت المهمة · دوس على اسم المحطة تشوف اللي فيها</p>' +
+      '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على توكن يفتح شيت المهمة · دوس على اسم المحطة تشوف اللي فيها' +
+      (function () { const o = items.filter(x => !CD.taskForItem(x)).length; return o ? ' · <b>' + hind(o) + ' بند خارج المصفوفة</b>' : ''; })() + '</p>' +
       '<div class="Dlegend"><span><i></i>في الإنتاج</span><span><i class="q"></i>مستني ميعاده</span>' +
       '<span><i class="s"></i>واقف</span><span><i class="o"></i>اتنشر واتأكد</span>' +
       '<span class="Dsrc">الداتا: بنود المحتوى النهاردة + حالات المهام. المحطة بتتحدد من الحالة والسبب المسجّل — مفيش مرحلة مخترعة.</span></div></section>',
