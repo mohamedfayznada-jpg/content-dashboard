@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:07:09+00:00",
+  "updated_at": "2026-12-22T12:09:19+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 534,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1307,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 58,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -59,8 +59,8 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 415,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "views_total": 422,
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,15 +68,15 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
       "views_total": 2064,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 6,
-      "views_total": 2678,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "views_total": 2679,
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,7 +84,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 1294,
-      "fetched_at": "2026-12-22T12:07:09+00:00",
+      "fetched_at": "2026-12-22T12:09:19+00:00",
       "source": "youtube-rss"
     }
   },
