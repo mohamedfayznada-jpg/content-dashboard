@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T14:27:00+00:00",
+  "updated_at": "2026-12-22T14:47:27+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -551,6 +551,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — يوم الكتكوت | الحلقة ١ | من الصبح لحد النو…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-1aea72bf8f",
+          "id": "auto-yt-lise-1aea72bf8f",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -793,6 +806,13 @@
     }
   ],
   "published": [
+    {
+      "title": "يوم الكتكوت | الحلقة ١ | من الصبح لحد النوم | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/FuH2E0dKZRs",
+      "content_id": null,
+      "date": "2026-12-22"
+    },
     {
       "title": "الملعب للأطفال | الحلقة ٣٢ | الكتكوت مع الزحليقة والمرجيحة والكورة والرملة | Lise World",
       "platform": "يوتيوب · Lise world",
@@ -1395,7 +1415,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-22T16:27:00+02:00",
+    "generated_at": "2026-12-22T16:47:27+02:00",
     "days": [
       {
         "date": "2026-12-22",
