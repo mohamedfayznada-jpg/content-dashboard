@@ -1,17 +1,30 @@
 {
- "generated_at": "2026-12-22T11:46:22+02:00",
- "scan_no": 11,
- "scans_total": 11,
+ "generated_at": "2026-12-22T12:05:30+02:00",
+ "scan_no": 12,
+ "scans_total": 12,
  "query": {
-  "q": "subtitle generator",
-  "why": "ترجمة وتوقيت الحوار",
+  "q": "content generation",
+  "why": "توليد محتوى",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 10,
- "found_new": 8,
+ "found_now": 19,
+ "found_new": 18,
  "error": null,
  "candidates": [
+  {
+   "full_name": "Anil-matcha/Open-Generative-AI",
+   "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+   "stars": 39751,
+   "lang": "JavaScript",
+   "license": "MIT",
+   "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
+   "pushed": "2026-12-22",
+   "found_at": "2026-12-22T12:05:30+02:00",
+   "found_by": "content generation",
+   "added": false,
+   "added_where": null
+  },
   {
    "full_name": "kajisho5/ffmpeg-skill",
    "url": "https://github.com/kajisho5/ffmpeg-skill",
@@ -41,7 +54,7 @@
   {
    "full_name": "YILS-LIN/short-video-factory",
    "url": "https://github.com/YILS-LIN/short-video-factory",
-   "stars": 6524,
+   "stars": 6526,
    "lang": "TypeScript",
    "license": "AGPL-3.0",
    "desc": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool",
@@ -364,6 +377,19 @@
    "added_where": null
   },
   {
+   "full_name": "ALwrity/ALwrity",
+   "url": "https://github.com/ALwrity/ALwrity",
+   "stars": 1249,
+   "lang": "Python",
+   "license": "—",
+   "desc": "ALwrity - AI-first Digital Marketing Platform. AI Content Strategy and Planning, Multimodal content generation, Publishing, Analytics, AI SEO, Connect & Manage Social Accounts. Marketing OS - WIP",
+   "pushed": "2026-11-30",
+   "found_at": "2026-12-22T12:05:30+02:00",
+   "found_by": "content generation",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "jackwener/bilibili-cli",
    "url": "https://github.com/jackwener/bilibili-cli",
    "stars": 1213,
@@ -455,6 +481,19 @@
    "added_where": null
   },
   {
+   "full_name": "himovo/movo",
+   "url": "https://github.com/himovo/movo",
+   "stars": 880,
+   "lang": "Python",
+   "license": "NOASSERTION",
+   "desc": "Turn DeepSeek Harness into a self-hosted enterprise Agent platform with knowledge, deep research, content generation, vibe coding, browser automation, governance, and admin controls.",
+   "pushed": "2026-12-22",
+   "found_at": "2026-12-22T12:05:30+02:00",
+   "found_by": "content generation",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "corvo007/MioSub",
    "url": "https://github.com/corvo007/MioSub",
    "stars": 852,
@@ -492,61 +531,22 @@
    "found_by": "blender addon",
    "added": false,
    "added_where": null
-  },
-  {
-   "full_name": "eat-pray-ai/yutu",
-   "url": "https://github.com/eat-pray-ai/yutu",
-   "stars": 764,
-   "lang": "Go",
-   "license": "Apache-2.0",
-   "desc": "CLI, MCP server, and AI agent to automate YouTube workflows",
-   "pushed": "2026-12-21",
-   "found_at": "2026-12-22T09:24:17+02:00",
-   "found_by": "video automation",
-   "added": false,
-   "added_where": null
-  },
-  {
-   "full_name": "alexjhetherington/anvil-level-design",
-   "url": "https://github.com/alexjhetherington/anvil-level-design",
-   "stars": 727,
-   "lang": "Python",
-   "license": "GPL-3.0",
-   "desc": "Blender addon of Trenchbroom inspired level design tools including automated material application and UV management, camera and grid tools, and improved GLB export.",
-   "pushed": "2026-11-26",
-   "found_at": "2026-12-22T09:19:01+02:00",
-   "found_by": "blender addon",
-   "added": false,
-   "added_where": null
-  },
-  {
-   "full_name": "MMD-Blender/blender_mmd_tools_append",
-   "url": "https://github.com/MMD-Blender/blender_mmd_tools_append",
-   "stars": 701,
-   "lang": "Python",
-   "license": "GPL-3.0",
-   "desc": "MMD Tools Append is a Blender addon for adjusting scenes, models and materials in concert with MMD Tools.",
-   "pushed": "2026-11-13",
-   "found_at": "2026-12-22T09:19:01+02:00",
-   "found_by": "blender addon",
-   "added": false,
-   "added_where": null
   }
  ],
  "last": {
-  "full_name": "kajisho5/ffmpeg-skill",
-  "url": "https://github.com/kajisho5/ffmpeg-skill",
-  "stars": 18472,
-  "lang": "Python",
+  "full_name": "Anil-matcha/Open-Generative-AI",
+  "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+  "stars": 39751,
+  "lang": "JavaScript",
   "license": "MIT",
-  "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+  "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
   "pushed": "2026-12-22",
-  "found_at": "2026-12-22T09:42:34+02:00",
-  "found_by": "ffmpeg tool",
+  "found_at": "2026-12-22T12:05:30+02:00",
+  "found_by": "content generation",
   "added": false,
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 10 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 19 مشروع (18 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
