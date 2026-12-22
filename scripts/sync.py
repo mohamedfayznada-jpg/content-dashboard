@@ -56,6 +56,55 @@ SECRETS = "/tmp/.secrets/sb_keys.json"
 SB_URL = "https://vfxuclytapxjgxgbnprp.supabase.co"
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
+# ---- شورت ولا فيديو عادي؟ -------------------------------------------------
+# يوتيوب بيرجّع 303 من /shorts/<id> للفيديوهات الطويلة، و200 للشورتس.
+# النتيجة بتتخزن في youtube_kinds.json عشان مانسألش كل فيديو كل دورة.
+KINDS_PATH = "youtube_kinds.json"
+
+
+def _load_kinds():
+    try:
+        return _json.load(open(KINDS_PATH, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _is_short(vid, kinds):
+    if not vid:
+        return True
+    if vid in kinds:
+        return bool(kinds[vid])
+    short = True
+    try:
+        class _NoRedir(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k):
+                return None
+        op = urllib.request.build_opener(_NoRedir)
+        req = urllib.request.Request("https://www.youtube.com/shorts/" + vid,
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with op.open(req, timeout=10) as r:
+                short = (r.status == 200)
+        except urllib.error.HTTPError as he:
+            short = he.code == 200
+    except Exception:
+        short = True
+    kinds[vid] = short
+    return short
+
+
+def _yt_url(vid, kinds):
+    return ("https://youtube.com/shorts/" if _is_short(vid, kinds) else "https://youtu.be/") + vid
+
+_KINDS = _load_kinds()
+
+
+def _save_kinds():
+    try:
+        _json.dump(_KINDS, open(KINDS_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
 
 def tmin(t):
     """«٣:٢٢م» أو «3:22PM» → دقايق من أول اليوم، عشان الترتيب يبقى زمني مش نصي."""
@@ -197,8 +246,8 @@ def main():
             cairo = datetime.timezone(datetime.timedelta(hours=2))
             if p.astimezone(cairo).date() != now.astimezone(cairo).date():
                 continue
-            url = "https://youtube.com/shorts/%s" % e["id"]
-            if url in known:
+            url = _yt_url(e["id"], _KINDS)
+            if url in known or ("https://youtube.com/shorts/" + e["id"]) in known or ("https://youtu.be/" + e["id"]) in known:
                 continue
             pub_list.insert(0, {
                 "title": e["title"] or e["id"],
@@ -334,7 +383,7 @@ def write_content(matrix, views, feeds=None):
             _loc = _pdt.astimezone(cairo) if cairo else _pdt
             if _loc.date().isoformat() != today:
                 continue
-            pub_today.append({"url": "https://youtube.com/shorts/" + _e["id"], "title": _e.get("title") or "",
+            pub_today.append({"url": _yt_url(_e["id"], _KINDS), "title": _e.get("title") or "",
                               "account": _aid, "platform": _acc_obj.get("name") or "",
                               "minutes": _loc.hour * 60 + _loc.minute, "at": _e["published"],
                               "time": _loc.strftime("%-I:%M%p").replace("AM", "ص").replace("PM", "م").translate(AR_DIGITS)})
@@ -401,8 +450,11 @@ def write_content(matrix, views, feeds=None):
         _room = max(10, 60 - len(_pfx))
         if len(_t) > _room:
             _t = _t[:_room - 1].rstrip() + "…"
+        _plat = "يوتيوب · " + pv["platform"]
+        if not _is_short(_vid(pv["url"]), _KINDS):
+            _plat += " · فيديو طويل"
         items.append({"time": pv["time"], "title": _pfx + _t,
-                      "platform": "يوتيوب · " + pv["platform"], "status": "done",
+                      "platform": _plat, "status": "done",
                       "url": pv["url"], "at": pv["at"],
                       "accounts": [pv["account"]] if pv.get("account") else []})
         _urls_in_items.add(pv["url"])
@@ -489,6 +541,7 @@ def write_content(matrix, views, feeds=None):
                      "Prefer": "resolution=merge-duplicates,return=minimal"})
         urllib.request.urlopen(req)
     print("content:", len(items), "items ·", len(rows), "slot matches")
+    _save_kinds()
 
 
 if __name__ == "__main__":
