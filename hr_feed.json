@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-22T22:24:51+02:00",
- "scan_no": 67,
- "scans_total": 67,
+ "generated_at": "2026-12-22T22:27:41+02:00",
+ "scan_no": 68,
+ "scans_total": 68,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-07",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-07%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 11,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -71,7 +71,7 @@
    "lang": "TypeScript",
    "license": "NOASSERTION",
    "desc": "Scrypted is a high performance video integration and automation platform",
-   "pushed": "2026-12-19",
+   "pushed": "2026-12-22",
    "found_at": "2026-12-22T09:24:17+02:00",
    "found_by": "video automation",
    "added": false,
@@ -80,7 +80,7 @@
   {
    "full_name": "darkzOGx/youtube-automation-agent",
    "url": "https://github.com/darkzOGx/youtube-automation-agent",
-   "stars": 5776,
+   "stars": 5777,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
@@ -483,7 +483,7 @@
   {
    "full_name": "blotato/contentskills",
    "url": "https://github.com/blotato/contentskills",
-   "stars": 1011,
+   "stars": 1013,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
