@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # دورة الأبلكيشن الكاملة — سكربت واحد بيتشغّل بجدولة كل ٢٠ دقيقة.
-# الترتيب: sync → metrics → agents-feed → hr-github → deliver → refresh_matrix
+# الترتيب: sync → metrics → agents-feed → hr-github → refresh_matrix
 # كل خطوة بتسجّل نتيجتها؛ اللي بيفشل ما بيوقّفش اللي بعده.
 # المفاتيح بتتقرا من البيئة (SUPABASE_SERVICE_KEY / GH_TOKEN) وبتتكتب في /tmp/.secrets
 # (بره الريبو) عشان السكربتات القديمة تشتغل زي ما هي.
@@ -46,7 +46,6 @@ run sync python3 scripts/sync.py
 run metrics python3 scripts/metrics.py
 run agents-feed python3 scripts/agents-feed.py
 run hr-github python3 scripts/hr-github.py
-run deliver python3 scripts/deliver.py
 run refresh-matrix python3 scripts/refresh_matrix.py
 run production python3 scripts/production.py
 run chain python3 scripts/chain.py
@@ -84,7 +83,7 @@ print(json.dumps({
 PY
 
 sh scripts/guard-data.sh || { echo "STOP: guard-data رفض الدورة"; exit 1; }
-git add -A matrix.json metrics.json views.json agents_feed.json hr_feed.json chain.json content_plan.json content_today.json deliveries pipeline_last.json 2>/dev/null
+git add -A matrix.json metrics.json views.json agents_feed.json hr_feed.json chain.json content_plan.json content_today.json pipeline_last.json 2>/dev/null
 if git diff --cached --quiet; then
   echo "no-changes"
   STATUS="مفيش تغيير في الداتا"

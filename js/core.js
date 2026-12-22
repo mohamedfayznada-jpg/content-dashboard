@@ -156,7 +156,7 @@
     prevContent: null,
     flow: null, flowErr: false, flowNote: '', renewals: {},
     views: {}, viewsErr: false, viewsAt: 0,
-    metrics: {}, comments: [], deliveries: null, deliveriesErr: false,
+    metrics: {}, comments: [],
     sources: {},          /* اسم المصدر → 'ok' | 'err' | 'wait' */
     bootAt: Date.now()
   };
@@ -172,7 +172,7 @@
     return true;
   }
 
-  const SOURCES = ['matrix', 'content', 'cells', 'flow', 'views', 'deliveries'];
+  const SOURCES = ['matrix', 'content', 'cells', 'flow', 'views'];
 
   /* ---------- التحميل ---------- */
   async function loadMatrix() {
@@ -283,14 +283,6 @@
     } catch (e) { S.viewsErr = true; S.sources.views = 'err'; }
   }
 
-  async function loadDeliveries() {
-    S.sources.deliveries = 'wait';
-    try {
-      const man = await file('deliveries/index.json');
-      S.deliveries = (man && man.episodes) || [];
-      S.sources.deliveries = 'ok';
-    } catch (e) { S.deliveries = null; S.deliveriesErr = true; S.sources.deliveries = 'err'; }
-  }
 
   async function loadAll(opts) {
     opts = opts || {};
@@ -308,7 +300,6 @@
     await Promise.all([
       loadFlow().catch(() => { }),
       loadViews(opts.force).catch(() => { }),
-      loadDeliveries().catch(() => { })
     ]);
     try { S.metrics = await file('metrics.json'); } catch (e) { }
     try { const c = await file('comments.json'); S.comments = (c && c.items) || []; } catch (e) { }
@@ -495,8 +486,6 @@
     { key: 'home', label: 'الرئيسية', icon: '▦' },
     { key: 'content', label: 'المحتوى', icon: '▶' },
     { key: 'tasks', label: 'المهام', icon: '✓' },
-    { key: 'production', label: 'الإنتاج', icon: '◈' },
-    { key: 'deliveries', label: 'التسليم', icon: '⤓' },
     { key: 'accounts', label: 'الحسابات', icon: '◎' },
     { key: 'balances', label: 'الأرصدة', icon: '◍' },
     { key: 'agents', label: 'الوكلاء', icon: '💬' },
@@ -536,5 +525,5 @@
     }
   };
 
-  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadDeliveries, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, statusMeta, ROUTES, router, views: {} };
+  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, statusMeta, ROUTES, router, views: {} };
 })(window);

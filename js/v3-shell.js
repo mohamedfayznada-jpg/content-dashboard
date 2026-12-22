@@ -1,7 +1,7 @@
 /* ==========================================================================
    v3-shell.js — لغة «خط الإنتاج» على كل صفحات v2 (بس مع ?v3d)
    نفس المصادر ونفس الشيتات: مفيش رقم جديد ومفيش كتابة في الداتا.
-   الصفحات: الرئيسية · المهام · المحتوى · الأرصدة · التسليم · الحسابات · الإنتاج
+   الصفحات: الرئيسية · المهام · المحتوى · الأرصدة · الحسابات · الوكلاء · الشركة
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -193,8 +193,6 @@
     ['#/home', 'اليوم', '▦'],
     ['#/tasks', 'المهام', '✓'],
     ['#/content', 'المحتوى', '▶'],
-    ['#/production', 'الإنتاج', '◈'],
-    ['#/deliveries', 'التسليم', '⤓'],
     ['#/accounts', 'الحسابات', '◎'],
     ['#/balances', 'الأرصدة', '◍'],
     ['#/agents', 'الوكلاء', '💬'],
@@ -530,83 +528,7 @@
     });
   };
 
-  /* ======================= التسليم ======================= */
-  V3D.deliveries = function (page) {
-    const eps = (S.deliveries || []).slice().sort((a, b) => String(b.added_at || '').localeCompare(String(a.added_at || '')));
-    const base = new URL('./', location.href).href;
-    const dl = f => base + String(f || '').replace(/^\.?\//, '');
-    const size = b => !b ? '' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو';
-    const dur = s => { if (!s) return ''; const m = Math.floor(s / 60), ss = Math.round(s % 60); return (m ? m + ' د ' : '') + ss + ' ث'; };
-
-    page.innerHTML = shell('#/deliveries', 'التسليم',
-      '<section class="Dpanel"><div class="Dph"><h4>وحدات منتج تامة</h4><small>' + (eps.length ? hind(eps.length) + ' حلقة · آخر إضافة ' + u.age(eps[0].added_at) : 'مفيش ملف لسه') + '</small></div>' +
-      (eps.length ? eps.map(e => {
-        const v = e.video || {}, cv = e.cover || {}, cp = e.caption || {};
-        const info = [dur(v.duration), (v.w && v.h) ? v.w + '×' + v.h : '', size(v.size)].filter(Boolean).join(' · ');
-        return '<article class="Dunit">' +
-          '<header><span class="Dep">حلقة <bdi dir="ltr">' + esc(e.ep) + '</bdi></span>' +
-          '<span class="Dut">' + esc(e.title || e.series || '') + '</span></header>' +
-          (cv.file ? '<img class="Dcov" src="' + esc(dl(cv.thumb || cv.file)) + '" alt="غلاف الحلقة ' + esc(e.ep) + '" loading="lazy">' : '') +
-          '<div class="Dmeta">' + esc(e.series || '') + (e.published_at ? ' · اتنشرت ' + t12(u.hm(e.published_at)) : ' · مستنية النشر') + (info ? ' · ' + esc(info) : '') + '</div>' +
-          (cp.file ? '<div class="Dcap"><div class="Dcaph"><span>الكابشن</span><button type="button" class="Dcopy" data-copy="' + esc(e.id) + '" disabled>نسخ</button></div>' +
-            '<div id="cap-' + esc(e.id) + '" dir="auto" class="Dcaptxt">بيحمّل الكابشن…</div></div>' : '') +
-          (v.file ? '<video id="vid-' + esc(e.id) + '" controls playsinline preload="metadata" poster="' + esc(dl(cv.thumb || cv.file)) + '"><source src="' + esc(dl(v.file)) + '" type="' + esc(v.mime || 'video/mp4') + '"></video>' +
-            '<div class="Dacts"><span id="vs-' + esc(e.id) + '" class="Dvs">بيتحقق…</span>' +
-            '<a class="Ddl" href="' + esc(dl(v.file)) + '" download="' + esc(v.name || 'final.mp4') + '">⤓ تحميل الفيديو</a></div>' : '') +
-          (e.links && Object.keys(e.links).length ? '<div class="Dlinks">' + Object.keys(e.links).map(k =>
-            '<a href="' + esc(u.safeUrl(e.links[k])) + '" target="_blank" rel="noopener">' + esc(k) + ' ↗</a>').join('') + '</div>' : '') +
-          '</article>';
-      }).join('') : '<div class="Dempty">مفيش تسليمات منشورة لسه.</div>') +
-      '</section>', 0);
-    bindRefresh(page); tickClock(page);
-
-    /* نفس منطق الصفحة الأصلية: تحقق الفيديو + تحميل الكابشن + النسخ */
-    const caps = page._caps = {};
-    const cssEsc = s2 => (window.CSS && CSS.escape) ? CSS.escape(String(s2)) : String(s2).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
-    eps.forEach(e => {
-      const vid = page.querySelector('#vid-' + cssEsc(e.id));
-      if (vid) {
-        const stt = page.querySelector('#vs-' + cssEsc(e.id));
-        let settled = false;
-        const ok = () => { if (!settled && stt) { stt.textContent = 'الفيديو اتقرأ ✓'; stt.className = 'Dvs ok'; settled = true; } };
-        const bad = () => { if (!settled && stt) { stt.textContent = 'مش قادر أقرا الفيديو'; stt.className = 'Dvs bad'; settled = true; } };
-        if (vid.readyState >= 2) ok(); else {
-          vid.addEventListener('loadeddata', ok, { once: true });
-          vid.addEventListener('error', bad, { once: true });
-          setTimeout(() => { if (!settled && stt) { stt.textContent = 'المتصفح مش قادر يتأكد — جرّب تشغّل الفيديو'; settled = true; } }, 6000);
-        }
-      }
-      if (cp(e)) {
-        fetch(dl(e.caption.file) + '?x=' + Date.now(), { cache: 'no-store' })
-          .then(r => r.ok ? r.text() : '').then(t => {
-            const box = page.querySelector('#cap-' + cssEsc(e.id));
-            const btn = page.querySelector('[data-copy="' + cssEsc(e.id) + '"]');
-            if (!t || !t.trim()) { if (box) box.textContent = 'مش متاح'; return; }
-            const tcl = String(t).replace(/<\/?bdi[^>]*>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/?[a-z][^>]*>/gi, '');
-            caps[e.id] = tcl;
-            if (box) box.textContent = tcl;
-            if (btn) btn.disabled = false;
-          }).catch(() => { const box = page.querySelector('#cap-' + cssEsc(e.id)); if (box) box.textContent = 'مش متاح'; });
-      }
-    });
-    function cp(e) { return e.caption && e.caption.file; }
-
-    if (!page._copyBound) {
-      page._copyBound = true;
-      page.addEventListener('click', async ev => {
-        const b = ev.target.closest('[data-copy]');
-        if (!b) return;
-        const t = (page._caps || {})[b.getAttribute('data-copy')] || '';
-        if (!t) return;
-        const ok = await u.copy(t);
-        const old = b.textContent;
-        b.textContent = ok ? 'اتنسخ ✓' : 'مش قادر';
-        setTimeout(() => { b.textContent = old; }, 1600);
-      });
-    }
-  };
-
-  /* ======================= الحسابات ======================= */
+    /* ======================= الحسابات ======================= */
   V3D.accounts = function (page) {
     const accounts = (S.matrix && S.matrix.accounts) || [];
     const st = CD.dayStats();
@@ -647,18 +569,7 @@
     bindRefresh(page); tickClock(page);
   };
 
-  /* ======================= الإنتاج ======================= */
-  V3D.production = function (page) {
-    const url = './production.html' + (location.search || '');
-    page.innerHTML = shell('#/production', 'الإنتاج',
-      '<section class="Dpanel"><div class="Dph"><h4>خطوات الإنتاج</h4><small>الوحدة الأصلية زي ما هي</small></div>' +
-      '<div class="Dempty">بنفتح صفحة الإنتاج…</div>' +
-      '<a class="Ddl" href="' + esc(url) + '" style="margin-top:10px">افتح صفحة الإنتاج</a></section>', 0);
-    bindRefresh(page);
-    setTimeout(() => { try { location.replace(url); } catch (e) { } }, 400);
-  };
-
-  /* ---------- تركيب ---------- */
+    /* ---------- تركيب ---------- */
   /* v3d بقى الافتراضي — أي باراميتر تاني (v1/v3/v3a/v3b/v3c/old) بيقفل السكين للمقارنة. */
   const q = location.search || '';
   const other = /[?&](v1|v3|v3a|v3b|v3c|old)\b/.test(q);
@@ -668,7 +579,7 @@
     stl.id = 'v3d-css';
     stl.textContent = CSS;
     document.head.appendChild(stl);
-    ['home', 'tasks', 'content', 'balances', 'deliveries', 'accounts', 'production'].forEach(k => { CD.views[k] = V3D[k]; });
+    ['home', 'tasks', 'content', 'balances', 'accounts'].forEach(k => { CD.views[k] = V3D[k]; });
     window.V3D = V3D;
   }
 })(window);
