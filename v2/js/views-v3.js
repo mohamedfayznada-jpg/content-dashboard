@@ -37,7 +37,7 @@
       title: it.title || '',
       body:
         (it.platform ? row('المنصة', u.esc(it.platform)) : '') +
-        (CD.itemTime(it) ? row('الوقت', fmtTime(CD.itemTime(it)) || u.esc(CD.itemTime(it))) : '') +
+        row('الوقت', fmtTime(CD.itemTime(it)) || u.esc(CD.timeOrState(it) || '—')) +
         row('الحالة', u.esc(st.label)) +
         (it.reason ? row('السبب', u.esc(it.reason)) : '') +
         '<p class="hint" style="margin-top:12px">البند ده لسه مش مربوط بمهمة في المصفوفة، فمفيش شيت مهمة يفتح. أول ما يتربط، «افتح» و«تم» بيشتغلوا عليه.</p>'
@@ -53,7 +53,7 @@
 
   function decCard(it) {
     const why = String(it.reason || it.blocker || '').trim() || 'مستني قرارك';
-    const meta = [CD.itemTime(it), it.platform].filter(Boolean).join(' · ');
+    const meta = [CD.timeOrState(it), it.platform].filter(Boolean).join(' · ');
     const t = CD.taskForItem(it);
     const oa = openAttr(it);
     /* «تم» بيفتح نفس الشيت والحالة «تم» مختارة — والكتابة في الداتا لسه محتاجة
@@ -71,7 +71,7 @@
     const m = mins(it.time);
     const when = m == null ? (it.time || '—') : (m < nowMin() ? 'فات ميعاده ' + it.time : it.time);
     return '<button class="r3" type="button"' + openAttr(it) + '>' +
-      '<span class="tm">' + (fmtTime(it.time) || '—') + '</span>' +
+      '<span class="tm">' + (fmtTime(CD.itemTime(it)) || u.esc(CD.timeOrState(it) || '—')) + '</span>' +
       '<span class="tx"><b>' + u.esc(it.title || '') + '</b><small>' + u.esc(it.platform || '') +
       (m != null && m < nowMin() ? ' · لسه ما اتسجلش تنفيذ' : '') + '</small></span>' +
       '</button>';
@@ -79,7 +79,7 @@
 
   function doneRow(it) {
     return '<button class="r3 done" type="button"' + openAttr(it) + '>' +
-      '<span class="tm">' + (fmtTime(it.time) || '—') + '</span>' +
+      '<span class="tm">' + (fmtTime(CD.itemTime(it)) || u.esc(CD.timeOrState(it) || '—')) + '</span>' +
       '<span class="tx"><b>' + u.esc(it.title || '') + '</b><small>' + u.esc(it.platform || '') + '</small></span>' +
       '<span class="tick">✓</span></button>';
   }

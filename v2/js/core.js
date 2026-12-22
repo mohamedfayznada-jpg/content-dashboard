@@ -394,6 +394,16 @@
     } catch (e) { return ''; }
   }
 
+  /* خانة الوقت: الوقت لو موجود، وإلا حالة البند الحقيقية (سبب الوقفة أو الحالة) */
+  function timeOrState(it) {
+    const tt = itemTime(it);
+    if (tt) return tt;
+    const why = String((it && (it.reason || it.blocker)) || '').trim();
+    if (why) return why;
+    const m = statusMeta(it && it.status);
+    return m ? m.label : '';
+  }
+
   function allTasks() {
     return (S.matrix && S.matrix.accounts ? S.matrix.accounts : []).flatMap(a => (a.tasks || []).map(t => Object.assign({ account: a }, t)));
   }
@@ -538,5 +548,5 @@
     }
   };
 
-  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, itemKey, registerItem, itemOfId, itemTime, statusMeta, ROUTES, router, views: {} };
+  global.CD = { CFG, u, sb, file, S, SOURCES, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll, saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats, publishedToday, taskForItem, accountOfItem, itemKey, registerItem, itemOfId, itemTime, timeOrState, statusMeta, ROUTES, router, views: {} };
 })(window);
