@@ -1,60 +1,68 @@
 {
- "ran_at": "2026-12-22T14:09:14+02:00",
- "fingerprint": "e514df0afc7b90e9",
+ "ran_at": "2026-12-22T14:13:01+02:00",
+ "fingerprint": "680bacf0b79707a0",
  "ok": [
-  "sync",
-  "metrics",
-  "agents-feed",
   "hr-github",
-  "refresh-matrix",
-  "production",
+  "ensure-tasks",
   "chain"
  ],
- "failed": [],
+ "failed": [
+  "sync:1",
+  "metrics:1",
+  "agents-feed:1",
+  "refresh-matrix:1",
+  "production:1"
+ ],
  "steps": [
   {
    "name": "sync",
-   "code": 0,
-   "secs": 5,
-   "tail": "db: ok 41 cells, 4 view rows content: 23 items · 0 slot matches nochange "
+   "code": 1,
+   "secs": 0,
+   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
   },
   {
    "name": "metrics",
-   "code": 0,
-   "secs": 5,
-   "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
+   "code": 1,
+   "secs": 0,
+   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
   },
   {
    "name": "agents-feed",
-   "code": 0,
-   "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-22T14:09:24+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 107 messages "
+   "code": 1,
+   "secs": 0,
+   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 107 messages === 2026-12-22T14:09:29+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 33 | q: arabic text to speech "
+   "tail": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) === 2026-12-22T14:13:01+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 34 | q: ffmpe"
+  },
+  {
+   "name": "ensure-tasks",
+   "code": 0,
+   "secs": 1,
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 34 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-22T14:13:02+02:00 ensure-tasks بنود مربوطة 23 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
-   "code": 0,
-   "secs": 2,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 33 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-22T14:09:30+02:00 refresh-matrix accounts 7 tasks 41 "
+   "code": 1,
+   "secs": 0,
+   "tail": "بنود مربوطة 23 · صفوف جديدة 0 === 2026-12-22T14:13:03+02:00 refresh-matrix refresh fail Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
   },
   {
    "name": "production",
-   "code": 0,
+   "code": 1,
    "secs": 0,
-   "tail": "  3) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه   4) فيديو عرضي ٢ (مانوس) [فيديو رعب] فيسبوك · «الرواية الأخيرة» · لسه   5) ريل ٤ [ريل أطفال] يوتيوب · Lise world · لسه "
+   "tail": "    obj, end = self.scan_once(s, idx)                ^^^^^^^^^^^^^^^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٤ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-22T14:09:32+02:00 chain chain.json: {'rows': 41, 'with_plan': 21, 'with_result': 5, 'with_views': 40} | council: True "
+   "tail": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 26) === 2026-12-22T14:13:03+02:00 chain chain.json: {'rows': 0, 'with_plan': 0, 'with_result': 0, 'with_views': 0} | council: True "
   }
  ],
- "state": "تمام",
+ "state": "فيه خطوة فشلت",
  "source": "scripts/pipeline.sh"
 }
