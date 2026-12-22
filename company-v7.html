@@ -107,8 +107,8 @@
   <button class="btn on" data-f="-1" type="button">المبنى</button>
   <button class="btn" data-f="0" type="button">المستشارين</button>
   <button class="btn" data-f="1" type="button">الصفحات</button>
-  <button class="btn" data-f="2" type="button">الخط</button>
-  <button class="btn" data-f="3" type="button">الورشة</button>
+  <button class="btn" data-f="2" type="button">الخط · HR</button>
+  <button class="btn" data-f="3" type="button">الورشة · بلندر</button>
 </div>
 
 <div class="kpis" id="kpis">
@@ -687,7 +687,27 @@ const TOOLS = [
   { id: 'aider', name: 'Aider', host: 'aider.chat', url: 'https://aider.chat',
     role: 'مبرمج مساعد في الترمنال على المشروع', tag: 'مفتوح المصدر', c: '#B48FD6' }
 ];
-const AGENTS = CONSULTANTS.concat(TOOLS);
+/* استوديو بلندر — وكلاء بيجهّزوا المشاهد والسكريبتات. التشغيل الفعلي على جهاز، مفيش رندر في السحابة */
+const BLENDER = [
+  { id: 'bl-scene', name: 'Blender · مشاهد', host: 'blender.org', url: 'https://www.blender.org',
+    tag: 'استوديو', short: 'المشاهد والكاميرا', c: '#E9B24C',
+    role: 'يجهّز المشاهد والكاميرا والإضاءة، ويجرّبها على جهاز' },
+  { id: 'bl-script', name: 'Blender · سكريبتات', host: 'blender.org', url: 'https://www.blender.org',
+    tag: 'استوديو', short: 'سكريبتات وأدوات', c: '#B48FD6',
+    role: 'يكتب سكريبتات بلندر والأدوات المساعدة للمحتوى' }
+];
+/* مندوب بلندر — عضو دايم في مجلس المستشارين بيمثّل شغل بلندر */
+const DELEGATE = {
+  id: 'delegate', name: 'مندوب بلندر', host: 'blender.org', url: 'https://www.blender.org',
+  tag: 'عضو مجلس', short: 'مندوب بلندر', c: '#E9B24C',
+  role: 'بيعرض عينات بلندر على المجلس، وياخد الشغل اللي المجلس يوافق عليه، ويطلّع فيديوهات للمحتوى'
+};
+const HR_OFFICE = {
+  id: 'hr', name: 'مكتب HR', host: 'github.com', url: 'https://github.com/search',
+  tag: 'مسح GitHub', short: 'بيلف على GitHub', c: '#7FB2C9',
+  role: 'بيلف على GitHub ويدوّر على مشاريع مفتوحة تخدم المحتوى وتطوّره'
+};
+const AGENTS = CONSULTANTS.concat(TOOLS, BLENDER);
 
 /* ---------- سجل المستشار: من داتا الأبلكيشن، مفيش نص مكتوب بالإيد ---------- */
 const pubAll = () => ((CD.S && CD.S.matrix && CD.S.matrix.published) || []);
@@ -995,13 +1015,13 @@ function consultingHall(parent) {
     const ch = chair(); ch.position.set(dx, 0, dz); if (dz > 0) ch.rotation.y = Math.PI; t.add(ch);
   });
   /* لوحة المستشارين على الحيطة الورا */
-  wallBoard(parent, 3.9, 2.95, -FD / 2 + .16, 7.0, 1.3, 'مكتب المستشارين · ٧ مستشارين',
+  wallBoard(parent, 3.9, 2.95, -FD / 2 + .16, 7.0, 1.3, 'مكتب المستشارين · ٧ مستشارين + مندوب بلندر',
     CONSULTANTS.map(c => {
       const lg = consultLog(c);
       return { t: lg.statusTxt + (lg.stopped ? ' · ' + lg.stopped + ' واقف' : ''),
         n: c.name + ' — ' + c.short,
         c: lg.st === 'bad' ? '#E2603F' : lg.st === 'ok' ? '#35D0A5' : '#C9A23F' };
-    }), '#E9B24C');
+    }).concat([{ t: 'مندوب بلندر', n: 'بيعرض عيّنات بلندر على المجلس', c: '#E9B24C' }]), '#E9B24C');
   /* خطة النهاردة لكل صفحة — على نفس الحيطة */
   const rows = ACC.map(a => {
     const mine = itemsFor(a), done = mine.filter(i => stateOf(i) === 'done').length;
@@ -1022,6 +1042,162 @@ function consultingHall(parent) {
      { t: '٢٤ ساعة', n: 'مفيش مستشار بيشتغل لوحده ٢٤ ساعة', c: '#E2603F' }], '#9FB3BD', Math.PI / 2);
 }
 
+/* ---------------- مكتب HR · استوديو بلندر · مندوب بلندر ---------------- */
+let HRF = null;
+let hrTried = false, hrReady = false;
+function cut2(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+function glassRoom(parent, cx, cz, w, d, colorHex) {
+  const g = new THREE.Group(); g.position.set(cx, 0, cz); parent.add(g);
+  const gm = new THREE.MeshStandardMaterial({ color: 0x1a3d4a, transparent: true, opacity: .3,
+    emissive: 0x123544, emissiveIntensity: .5, roughness: .25, metalness: .3 });
+  const front = new THREE.Mesh(new THREE.BoxGeometry(w, 1.35, .06), gm);
+  front.position.set(0, .68, d / 2); g.add(front);
+  [-w / 2, w / 2].forEach(dx => {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(.06, 1.35, d), gm);
+    s.position.set(dx, .68, 0); g.add(s);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.35, .1), mat.metal);
+    post.position.set(dx, .68, d / 2); g.add(post);
+  });
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(w - .3, .03, .07),
+    new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 1.1 }));
+  strip.position.set(0, .03, d / 2 - .12); g.add(strip);
+  return g;
+}
+
+/* شاشة مكتب HR: آخر مشروع اتلقى على GitHub + اتضاف ولا لأ — من hr_feed.json */
+function hrScreenTex() {
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 220;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#060f14'; x.fillRect(0, 0, 360, 220);
+  x.strokeStyle = '#7FB2C9'; x.lineWidth = 6; x.strokeRect(3, 3, 354, 214);
+  x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
+  x.fillStyle = '#E6EEF2'; x.font = 'bold 31px "Noto Kufi", sans-serif';
+  x.fillText('مكتب HR', 340, 34);
+  const f = HRF;
+  if (!f || !(f.candidates || []).length) {
+    x.fillStyle = '#E2603F'; x.font = 'bold 21px "Noto Kufi", sans-serif';
+    wrapLines(x, 'لسه مفيش مسح لمشاريع GitHub', 320, 2).forEach((ln, i) => x.fillText(ln, 340, 96 + i * 28));
+    const t0 = new THREE.CanvasTexture(cv); t0.anisotropy = 4; return t0;
+  }
+  const c = f.last || f.candidates[0];
+  x.fillStyle = '#7FB2C9'; x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.fillText('آخر مشروع اتلقى · مسح ' + num(f.scan_no || 1), 340, 70);
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 20px "Noto Kufi", sans-serif';
+  wrapLines(x, String(c.full_name || ''), 318, 2).forEach((ln, i) => x.fillText(ln, 340, 100 + i * 26));
+  x.fillStyle = '#9FB3BD'; x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.fillText('★ ' + num(c.stars || 0) + ' · ' + String(c.lang || '—'), 340, 160);
+  x.fillStyle = c.added ? '#35D0A5' : '#E9B24C';
+  x.fillText(c.added ? 'اتضاف في المحتوى' : 'لسه ما اتضافش', 340, 192);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
+function hrOffice(parent) {
+  const g = glassRoom(parent, -4.3, -3.0, 3.8, 2.6, '#7FB2C9');
+  const desk = new THREE.Mesh(new THREE.BoxGeometry(2.2, .1, .9), mat.wood);
+  desk.position.set(0, .8, .3); desk.castShadow = true; desk.receiveShadow = true; g.add(desk);
+  const front = new THREE.Mesh(new THREE.BoxGeometry(2.2, .8, .08), mat.dark);
+  front.position.set(0, .4, .74); g.add(front);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.1, .7, .05), mat.dark);
+  frame.position.set(0, 1.24, -.1); frame.castShadow = true; g.add(frame);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .61), new THREE.MeshBasicMaterial({ map: hrScreenTex() }));
+  scr.position.set(0, 1.24, -.06); g.add(scr);
+  const pl = new THREE.PointLight(0x7FB2C9, 3.4, 3.4, 2); pl.position.set(0, 1.35, .25); g.add(pl);
+  const pr = person('#7FB2C9'); pr.position.set(1.5, 0, .6); pr.rotation.y = -Math.PI * .7; g.add(pr);
+  const ch = chair(); ch.position.set(-.9, 0, .75); ch.rotation.y = Math.PI; g.add(ch);
+  const f = HRF, c = f && f.last ? f.last : null;
+  const card = cardLabel('مكتب HR', 'بيلف على GitHub',
+    c ? ('آخر مشروع: ' + cut2(String(c.full_name || ''), 24)) : 'لسه مفيش مسح',
+    c ? (c.added ? 'اتضاف في المحتوى' : 'لسه ما اتضافش · ★ ' + num(c.stars || 0)) : '',
+    '#7FB2C9', 340, 168, narrow ? 200 : 218);
+  card.position.set(0, 2.2, .1); g.add(card);
+  const rows = c ? [
+    { t: '★ ' + num(c.stars || 0), n: cut2(String(c.full_name || ''), 34), c: '#7FB2C9' },
+    { t: c.added ? 'اتضاف' : 'لسه', n: c.added ? 'المشروع مذكور في داتا المحتوى' : 'محتاج قرار: نضيفه للمحتوى ولا لأ', c: c.added ? '#35D0A5' : '#E9B24C' },
+    { t: num(f.found_now || 0) + ' مشروع', n: 'آخر مسح: ' + cut2(String((f.query || {}).why || ''), 30), c: '#9FB3BD' }
+  ] : [{ t: '—', n: 'لسه مفيش مسح لمشاريع GitHub', c: '#E2603F' }];
+  wallBoard(parent, -4.3, 2.5, -FD / 2 + .16, 3.6, 1.5, 'مكتب HR · مسح GitHub', rows, '#7FB2C9');
+  g.userData = { hr: 1 };
+  pickable.push(desk, frame, scr);
+  return g;
+}
+
+/* حلقة مندوب بلندر: عيّنة → مراجعة المجلس → شغل جديد → فيديو */
+function blenderLoop() {
+  const bl = s => /بلندر|blender/i.test(String(s || ''));
+  const samples = pubAll().filter(p => bl(p.title));
+  const work = TASKS.filter(t => bl(t.title));
+  const openWork = work.filter(t => !(t.done || t.status === 'done'));
+  const videos = samples.filter(p => p.url);
+  return { samples: samples, work: work, openWork: openWork, videos: videos };
+}
+
+function blenderScreenTex() {
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 220;
+  const x = cv.getContext('2d');
+  const L = blenderLoop();
+  x.fillStyle = '#060f14'; x.fillRect(0, 0, 360, 220);
+  x.strokeStyle = '#E9B24C'; x.lineWidth = 6; x.strokeRect(3, 3, 354, 214);
+  x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
+  x.fillStyle = '#E9B24C'; x.font = 'bold 30px "Noto Kufi", sans-serif';
+  x.fillText('مندوب بلندر', 340, 34);
+  x.fillStyle = '#DCE7EC'; x.font = 'bold 19px "Noto Kufi", sans-serif';
+  x.fillText('عيّنات معروضة: ' + num(L.samples.length), 340, 78);
+  x.fillText('شغل جديد مطلوب: ' + num(L.openWork.length), 340, 112);
+  x.fillText('فيديوهات بليندر: ' + num(L.videos.length), 340, 146);
+  x.fillStyle = L.samples.length ? '#35D0A5' : '#E2603F';
+  x.font = 'bold 18px "Noto Kufi", sans-serif';
+  x.fillText(L.samples.length ? 'المجلس بيراجع العيّنات' : 'لسه مفيش عيّنة — مستني أول شغل', 340, 188);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  return tex;
+}
+
+function blenderStudio(parent) {
+  const g = glassRoom(parent, 4.3, 3.3, 4.4, 2.5, '#E9B24C');
+  BLENDER.forEach((a, i) => agentStation(g, a, i ? 1.15 : -1.15, .05));
+  const L = blenderLoop();
+  const head = spriteLabel(['استوديو بلندر · التشغيل على جهاز', 'الوكيل بيجهّز ويجرّب · مفيش رندر في السحابة'],
+    '#E9B24C', 420, 118, narrow ? 235 : 285);
+  head.position.set(0, 3.1, 0); g.add(head);
+  const lb = spriteLabel(['عيّنات بلندر', L.samples.length ? num(L.samples.length) + ' معروضة للمجلس' : 'لسه مفيش عيّنة'],
+    L.samples.length ? '#35D0A5' : '#E2603F', 256, 92, narrow ? 175 : 195);
+  lb.position.set(0, 1.42, 1.62); g.add(lb);
+  return g;
+}
+
+function delegateStation(parent, x, z, face) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face || 0; parent.add(g);
+  const col = new THREE.Color(DELEGATE.c);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.86, .92, .1, 24), mat.metal);
+  base.position.y = .05; base.receiveShadow = true; g.add(base);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, .08, .8), mat.wood);
+  top.position.y = .78; top.castShadow = true; top.receiveShadow = true; g.add(top);
+  [[-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]].forEach(([dx, dz]) => {
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.07, .74, .07), mat.metal);
+    l.position.set(dx, .37, dz); g.add(l);
+  });
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(.9, .58, .05), mat.dark);
+  frame.position.set(0, 1.2, -.16); frame.castShadow = true; g.add(frame);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.8, .5),
+    new THREE.MeshBasicMaterial({ map: blenderScreenTex() }));
+  screen.position.set(0, 1.2, -.13); g.add(screen);
+  const L = blenderLoop();
+  const card = cardLabel('مندوب بلندر', 'عضو مجلس المستشارين',
+    'عيّنات: ' + num(L.samples.length) + ' · شغل: ' + num(L.openWork.length),
+    L.samples.length ? 'المجلس بيراجع' : 'مستني أول عيّنة',
+    DELEGATE.c, 330, 168, narrow ? 195 : 212);
+  card.position.set(0, 2.0, -.1); g.add(card);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.8, .98, 30),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .18, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .11; g.add(ring);
+  const pl = new THREE.PointLight(col, 4.4, 4.2, 2.0); pl.position.set(0, 1.35, .1); g.add(pl);
+  const ch = chair(); ch.position.set(0, 0, .62); g.add(ch);
+  g.userData = { delegate: 1 };
+  pickable.push(top, frame, screen);
+  return g;
+}
+
 /* ---------------- build ---------------- */
 let built = false;
 function buildScene() {
@@ -1034,6 +1210,7 @@ function buildScene() {
   dock(f0, ITEMS);
   reception(f0);
   chatKiosk(f0);
+  delegateStation(f0, 4.0, -0.6, -Math.PI / 2);
   plant(f0, 7.0, -2.5);
 
   // الدور الأول: مكاتب الصفحات + قاعتين اجتماعات
@@ -1048,19 +1225,21 @@ function buildScene() {
     untimed.map(i => ({ t: '—', n: String(i.title || '') })), '#C9A23F');
   plant(f1, 7.0, -1.6);
 
-  // الدور التاني: خط الشغل + وقوف
-  const f2 = makeFloor(2, 'الدور التاني · خط الشغل');
+  // الدور التاني: خط الشغل + وقوف + مكتب HR
+  const f2 = makeFloor(2, 'الدور التاني · خط الشغل ومكتب HR');
   productionLine(f2, ITEMS);
+  hrOffice(f2);
   plant(f2, -6.9, 2.8);
 
-  // الدور التالت: ورشة الأدوات (اللي فرق الشغل بتنفّذ بيها)
-  const f3 = makeFloor(3, 'الدور التالت · ورشة الأدوات');
+  // الدور التالت: ورشة الأدوات + استوديو بلندر
+  const f3 = makeFloor(3, 'الدور التالت · ورشة الأدوات واستوديو بلندر');
   const tx = [-5.0, -1.7, 1.7, 5.0];
   TOOLS.forEach((a, i) => agentStation(f3, a, tx[i], -1.6));
   wallBoard(f3, 0, 2.5, -FD / 2 + .16, 7.4, 2.0, 'ورشة الأدوات · أدوات الكود',
     TOOLS.map(a => ({ t: a.tag, n: a.name + ' — ' + a.role, c: a.c })), '#9AB6E0');
   const wn = spriteLabel(['الأدوات دي فرق الشغل بتنفّذ بيها', 'المستشارين بيحطوا الخطة والمراجعة'], '#9FB3BD', 400, 118, narrow ? 250 : 300);
-  wn.position.set(0, 1.85, 2.6); f3.add(wn);
+  wn.position.set(-3.0, 1.85, 2.6); f3.add(wn);
+  blenderStudio(f3);
   plant(f3, -6.9, 2.6);
   stairs();
 
@@ -1080,7 +1259,7 @@ function buildScene() {
 }
 
 /* ---------------- camera views ---------------- */
-const FLOORLBL = ['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل', 'الدور التالت · ورشة الأدوات'];
+const FLOORLBL = ['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل ومكتب HR', 'الدور التالت · ورشة الأدوات واستوديو بلندر'];
 /* كاميرا الموبايل: قريبة وعلى الدور نفسه عشان الغرفة تملأ الشاشة من غير سواد ميت */
 const MB = { pos: [1.6, 7.6, 9.6], tgt: [-0.9, -0.9, -3.6], fov: 62 };
 function floorView(level) {
@@ -1108,7 +1287,7 @@ function setView(key, animate) {
   controls.update();
   $('#flr').textContent = key === '-1' ? 'المبنى · 4 أدوار'
     : key === 's' ? 'السلم · يوصّل ٣ أدوار'
-    : (['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل', 'الدور التالت · ورشة الأدوات'][Number(key)]);
+    : (['الدور الأرضي · مكتب المستشارين', 'الدور الأول · الصفحات والاجتماعات', 'الدور التاني · خط الشغل ومكتب HR', 'الدور التالت · ورشة الأدوات واستوديو بلندر'][Number(key)]);
   document.querySelectorAll('#floors .btn').forEach(b => b.classList.toggle('on', b.dataset.f === key));
 }
 $('#floors').addEventListener('click', e => {
@@ -1131,16 +1310,20 @@ canvas.addEventListener('pointerup', e => {
   ray.setFromCamera(pt, camera);
   const hit = ray.intersectObjects(pickable.filter(o => o.visible && o.parent && o.parent.parent && o.parent.parent.visible), false)[0];
   if (!hit) return;
-  let o = hit.object, id = null, ag = null, cs = null, ch = null;
-  while (o && !id && !ag && !cs && !ch) {
+  let o = hit.object, id = null, ag = null, cs = null, ch = null, dl = null, hr = null;
+  while (o && !id && !ag && !cs && !ch && !dl && !hr) {
     if (o.userData && o.userData.acc) id = o.userData.acc;
     else if (o.userData && o.userData.agent) ag = o.userData.agent;
     else if (o.userData && o.userData.consult) cs = o.userData.consult;
     else if (o.userData && o.userData.chat) ch = o.userData.chat;
+    else if (o.userData && o.userData.delegate) dl = o.userData.delegate;
+    else if (o.userData && o.userData.hr) hr = o.userData.hr;
     o = o.parent;
   }
   if (id) openAcc(id);
   else if (cs) openConsult(cs);
+  else if (dl) openDelegate();
+  else if (hr) openHr();
   else if (ag) openAgent(ag);
   else if (ch) openChat();
 });
@@ -1184,6 +1367,52 @@ function openConsult(id) {
   $('#sheet').setAttribute('aria-hidden', 'false');
 }
 
+function openDelegate() {
+  openId = null;
+  const L = blenderLoop();
+  const st = L.samples.length ? '#35D0A5' : '#E2603F';
+  $('#shT').textContent = 'مندوب بلندر';
+  $('#shS').textContent = 'عضو دايم في مجلس المستشارين · بيمثّل شغل بلندر';
+  const rows = [
+    '<div class="row"><span class="k" style="background:' + st + '"></span><span class="t">عيّنات معروضة: <b>' + num(L.samples.length) + '</b> · فيديوهات بلينك: <b>' + num(L.videos.length) + '</b></span><span class="v">من الداتا</span></div>',
+    '<div class="row"><span class="k s"></span><span class="t">شغل بلندر مطلوب: <b>' + num(L.openWork.length) + '</b> لسه ما اتنفّذش</span></div>'
+  ].join('');
+  const sampleHtml = L.samples.length ? L.samples.slice(0, 6).map(p =>
+    '<div class="row"><span class="k d"></span><span class="t">' + esc(String(p.title || '')) + '</span><span class="v">' + esc(String(p.date || '')) + '</span></div>' +
+    (p.url ? '<div class="row"><span class="t"><a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح العيّنة</a></span></div>' : '')).join('')
+    : '<div class="row"><span class="k b"></span><span class="t">لسه مفيش عيّنة بلندر واحدة في الأبلكيشن — مفيش فيديو بلينك بلينك يتعرض.</span></div>';
+  const loop = '<div class="row"><span class="t" style="color:#E9B24C">الحلقة: بيعرض عيّنة → المجلس يراجع → شغل جديد → فيديو → عرض تاني</span></div>';
+  $('#shB').innerHTML = rows + loop +
+    '<div class="row"><span class="t" style="color:#7B8C94">العيّنات اللي عرضها:</span></div>' + sampleHtml +
+    '<div class="foot">المندوب بيمثّل شغل بلندر جوه المجلس. المدير والمجلس بيسألوه عمل إيه، ويراجعوا العيّنات، ولو تمام يدّوه شغل جديد يطلّع منه فيديو للمحتوى. العيّنات اللي بتظهر هنا لازم تكون حقيقية بلينك — مفيش وصف مكانها.</div>' +
+    '<div class="row"><span class="t"><a href="./agents.html" style="color:#E9B24C">شات الوكلاء — حلقة المندوب</a></span></div>';
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden', 'false');
+}
+
+function openHr() {
+  openId = null;
+  const f = HRF;
+  $('#shT').textContent = 'مكتب HR';
+  $('#shS').textContent = 'بيلف على GitHub ويدوّر على مشاريع مفتوحة تخدم المحتوى';
+  let html = '';
+  if (!f || !(f.candidates || []).length) {
+    html = '<div class="row"><span class="k b"></span><span class="t">لسه مفيش مسح لمشاريع GitHub. المسح بيلف لوحده كل دورة.' +
+      (f && f.error ? ' آخر محاولة فشلت: ' + esc(String(f.error)) : '') + '</span></div>';
+  } else {
+    html += '<div class="row"><span class="k s"></span><span class="t">مسح رقم <b>' + num(f.scan_no) + '</b> · ' + esc(String((f.query || {}).why || '')) +
+      ' · لقى <b>' + num(f.found_now) + '</b> مشروع، <b>' + num(f.found_new) + '</b> منهم جديد</span></div>';
+    html += (f.candidates || []).slice(0, 8).map(c =>
+      '<div class="row"><span class="k ' + (c.added ? 'd' : 'p') + '"></span><span class="t">' + esc(String(c.full_name || '')) +
+      ' — ★ ' + num(c.stars || 0) + ' · ' + esc(String(c.lang || '—')) + (c.added ? ' · اتضاف' : ' · لسه ما اتضافش') + '</span>' +
+      (c.url ? '<span class="v"><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">↗</a></span>' : '') + '</div>').join('');
+  }
+  $('#shB').innerHTML = html +
+    '<div class="foot">المكتب ده بيسأل GitHub بنفسه (GitHub search API) — مفيش مشروع مكتوب بالإيد. «اتضاف» بتتحسب لما اسم المشروع يكون فعلًا موجود في داتا المحتوى؛ غير كده بيفضل «لسه ما اتضافش» لحد ما حد يقرر.</div>';
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden', 'false');
+}
+
 function openChat() {
   openId = null;
   $('#shT').textContent = 'شات الوكلاء';
@@ -1205,7 +1434,9 @@ function openAgent(id) {
   const role = a.role.split('—').map(x => '<div class="row"><span class="t">' + esc(x.trim()) + '</span></div>').join('');
   $('#shB').innerHTML = role +
     '<div class="row"><span class="t"><a href="' + esc(a.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(a.name) + '</a></span></div>' +
-    '<div class="foot">أداة كود من أدوات محمد — فرق الشغل بتنفّذ بيها. مش موظف ومش متوصل بالداشبورد.</div>';
+    (/^bl-/.test(id)
+      ? '<div class="foot">بلندر برنامج محتاج جهاز يشغّله. الوكيل بيجهّز المشاهد والسكريبتات ويجرّب، والتشغيل الفعلي على جهاز — مفيش رندر بيحصل في السحابة.</div>'
+      : '<div class="foot">أداة كود من أدوات محمد — فرق الشغل بتنفّذ بيها. مش موظف ومش متوصل بالداشبورد.</div>');
   $('#sheet').classList.add('open');
   $('#sheet').setAttribute('aria-hidden', 'false');
 }
@@ -1291,7 +1522,34 @@ function tick(t) {
 $('#clk').innerHTML = clockTxt();
 setInterval(() => { $('#clk').innerHTML = clockTxt(); }, 20000);
 
+/* الداتا بتتقرا كل دقيقة: لو دورة الأبلكيشن كتبت داتا جديدة، المشهد بيتبني تاني */
+let FP0 = null;
+async function watchData() {
+  try {
+    const r = await fetch('./pipeline_last.json?c=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (!FP0) { FP0 = j.fingerprint || 'x'; return; }
+    if (j.fingerprint && j.fingerprint !== FP0) {
+      FP0 = j.fingerprint;
+      const f = (new URLSearchParams(location.search)).get('f');
+      location.href = location.pathname + (f ? '?f=' + encodeURIComponent(f) : '');
+    }
+  } catch (e) {}
+}
+setInterval(watchData, 60000);
+
 function boot() {
+  if (!hrReady) {
+    if (!hrTried) {
+      hrTried = true;
+      const done = () => { if (!hrReady) { hrReady = true; boot(); } };
+      fetch('./hr_feed.json?c=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null).then(j => { HRF = j; }).catch(() => { HRF = null; }).then(done);
+      setTimeout(done, 4000);
+    }
+    return;
+  }
   const m = (CD.S && CD.S.matrix) || {};
   ACC = m.accounts || [];
   TASKS = (CD.allTasks && CD.allTasks()) || [];

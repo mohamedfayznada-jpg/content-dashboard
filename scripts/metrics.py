@@ -81,6 +81,13 @@ def sb_push(rows):
 
 
 
+def watch_views(vid):
+    """قراءة عدد المشاهدات من صفحة الفيديو نفسها (بديل الخلاصة لما ترجع 503)."""
+    html = fetch("https://www.youtube.com/watch?v=%s&hl=en&gl=US" % vid, timeout=25)
+    m = re.search(r'"viewCount":"(\d+)"', html)
+    return int(m.group(1)) if m else None
+
+
 def _stale_prev(ts, hours=3):
     """آخر قراءة قديمة أكتر من ساعات → القراءة متوقفة فعلًا، مش غلطة شبكة."""
     if not ts:
@@ -127,6 +134,15 @@ def main():
             key = t.get("content_id") or t["id"]
             rec = items.get(key) or {}
             views = d.get("views")
+            src = "youtube-rss"
+            if views is None:
+                # الخلاصة بترجع ٥٠٣ من شبكات كتير — بنقرا صفحة الفيديو بدالها
+                try:
+                    views = watch_views(vid)
+                    if views is not None:
+                        src = "youtube-watch"
+                except Exception as e:
+                    print("watch fail", vid, e, file=sys.stderr)
             # المشاهدات مبتنقصش: أي قراءة أقل = قراءة فاشلة
             if views is not None and rec.get("views") is not None and views < rec["views"]:
                 views = rec["views"]
@@ -138,7 +154,7 @@ def main():
                 "comments": cm if cm is not None else rec.get("comments"),
                 "comments_at": now if cm is not None else rec.get("comments_at"),
                 "fetched_at": now if views is not None else rec.get("fetched_at"),
-                "source": "youtube-rss",
+                "source": src,
                 # القراءة وقفت: مفيش قراءة جديدة + آخر قراءة بقالها أكتر من ٣ ساعات
                 "frozen": (views is None and _stale_prev(rec.get("fetched_at"))),
             })
@@ -153,7 +169,7 @@ def main():
     rows = [{"task_id": k, "platform": v.get("source") or "youtube", "views": v.get("views"),
              "url": v.get("url"), "fetched_at": v.get("fetched_at")}
             for k, v in items.items() if v.get("views") is not None and k in fresh]
-    print("supabase:", sb_push(rows))
+    print("supabase:", "nothing-fresh" if not rows else sb_push(rows))
     print("done", len(items), "عنصر")
 
 

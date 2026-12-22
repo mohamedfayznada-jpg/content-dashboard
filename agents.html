@@ -30,6 +30,13 @@
   .btn:hover{border-color:var(--gold);color:var(--gold)}
 
   .cycle{display:flex;gap:6px;flex-wrap:wrap;padding:9px 13px;border-bottom:1px solid var(--line);background:#0b1114}
+  .loop{display:flex;gap:6px;overflow-x:auto;padding:8px 13px;border-bottom:1px solid var(--line);background:#0a1013}
+  .loop .st{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#0f171b;border:1px solid #1C262C;
+           border-radius:4px;padding:5px 9px;font-size:9.5px;color:#A9BAC2}
+  .loop .st b{font-family:var(--mono);font-size:11px;color:var(--gold)}
+  .loop .st.on{border-color:#4A3B1A;background:#171208}
+  .loop .st.on b{color:var(--ok)}
+  .loop .ar{flex:0 0 auto;color:#3d4a51;font-size:11px;align-self:center}
   .chip{font-size:9.5px;color:#A9BAC2;background:#111a1e;border:1px solid #1E2A31;border-radius:99px;padding:4px 9px}
   .chip b{font-family:var(--mono);font-size:10.5px;color:var(--gold);font-weight:600}
   .chip.ok b{color:var(--ok)} .chip.bad b{color:var(--bad)}
@@ -109,6 +116,7 @@
   <a class="btn" href="./company-v7.html">الشركة</a>
 </div>
 <div class="cycle" id="cycle"></div>
+<div class="loop" id="loop"></div>
 <div class="roster" id="roster"></div>
 <details class="caps" id="caps"><summary>قدرات المستشارين · كل واحد بيعمل إيه فعلاً</summary><div class="grid" id="capsGrid"></div></details>
 <div class="feed" id="feed"><div class="empty">بحمّل الشات…</div></div>
@@ -136,6 +144,19 @@ function hhmm(ts) { const d = new Date(ts); return pad(d.getHours()) + ':' + pad
 function initials(name) { return String(name || '?').trim().slice(0, 2); }
 
 let FEED = null, BY_ID = {};
+
+function renderLoop() {
+  const b = (FEED && FEED.blender) || null;
+  const st = (label, val, on) => '<span class="st' + (on ? ' on' : '') + '">' + esc(label) + ' <b>' +
+    (val == null ? 'مش متاح' : esc(String(val))) + '</b></span>';
+  if (!b) { $('#loop').innerHTML = '<span class="st">حلقة مندوب بلندر <b>مش متاح</b></span>'; return; }
+  $('#loop').innerHTML =
+    '<span class="st" style="border-color:#4A3B1A">حلقة مندوب بلندر</span>' +
+    st('عيّنة معروضة', b.samples, b.samples > 0) + '<span class="ar">←</span>' +
+    st('مراجعة المجلس', b.samples ? b.samples : null, false) + '<span class="ar">←</span>' +
+    st('شغل جديد مطلوب', b.open_work, b.open_work > 0) + '<span class="ar">←</span>' +
+    st('فيديو للمحتوى', b.videos, b.videos > 0);
+}
 
 function renderCycle() {
   const c = (FEED && FEED.cycle) || {};
@@ -176,7 +197,7 @@ function msgHtml(m) {
   const rep = m.reply_to ? BY_ID[m.reply_to] : null;
   const repA = rep ? (rep.agent === 'manager' ? FEED.manager : (FEED.agents || []).find(x => x.id === rep.agent)) : null;
   const tag = m.type && m.type !== 'report' ? '<span class="tag ' + esc(m.type) + '">' +
-    ({ assign: 'توزيع', objection: 'اعتراض', answer: 'رد المدير', decision: 'القرار', executed: 'اللي اتنفّذ', status: 'حالة', opening: 'فتح الدورة' }[m.type] || m.type) + '</span>' : '';
+    ({ assign: 'توزيع', objection: 'اعتراض', answer: 'رد المدير', decision: 'القرار', executed: 'اللي اتنفّذ', status: 'حالة', opening: 'فتح الدورة', return: 'رجّع الناقص', present: 'عرض النتايج' }[m.type] || m.type) + '</span>' : '';
   const src = (m.src || []).filter(s => s && s.url).slice(0, 4).map(s =>
     '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">↗ ' + rich(s.label || s.url) + '</a>').join('');
   const react = (m.reactions || []).map(r => '<span>' + esc(r.e) + ' ' + r.n + '</span>').join('');
@@ -224,7 +245,7 @@ async function load() {
     FEED = await r.json();
     BY_ID = {};
     (FEED.messages || []).forEach(m => { BY_ID[m.id] = m; });
-    renderCycle(); renderRoster(); renderCaps(); renderFeed(); renderFoot();
+    renderCycle(); renderLoop(); renderRoster(); renderCaps(); renderFeed(); renderFoot();
   } catch (e) {
     $('#dot').className = 'live stale';
     $('#feed').innerHTML = '<div class="empty">مش قادر أقرا ملف الشات (<bdi dir="ltr">agents_feed.json</bdi>).<br>' + esc(e.message) + '</div>';
@@ -233,6 +254,8 @@ async function load() {
 }
 load();
 setInterval(renderCycle, 30000);
+/* إعادة قراءة الداتا كل دقيقة — الأرقام تفضل حية من غير تحديث من حد */
+setInterval(load, 60000);
 </script>
 </body>
 </html>

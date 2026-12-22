@@ -38,6 +38,11 @@ AGENTS = [
 MANAGER = dict(id='manager', name='المدير', sub='بقلاوة', color='#E9B24C',
                role='مدير الشركة · بيفتح الدورة ويوزّع ويقفل')
 
+# مندوب بلندر — عضو دايم في المجلس بيمثّل شغل بلندر
+DELEGATE = dict(id='delegate', name='مندوب بلندر', color='#E9B24C', url='https://www.blender.org',
+                role='مندوب بلندر', can='بيعرض عيّنات بلندر على المجلس وياخد الشغل اللي يتوافق عليه',
+                scope='blender', scope_label='شغل بلندر')
+
 def cut(t, n=46):
     t = str(t or '')
     return t if len(t) <= n else t[:n].rstrip() + '…'
@@ -104,6 +109,15 @@ def main():
         if a['scope'] == 'episodes': return [t for t in tasks if str(t.get('type') or '') == 'episode']
         return []
 
+    # ---- حلقة مندوب بلندر: عيّنة → مراجعة المجلس → شغل جديد → فيديو ----
+    bl = lambda s: bool(re.search(r'بلندر|blender', str(s or ''), re.I))
+    bl_samples = [p for p in published if bl(p.get('title')) and p.get('url')]
+    bl_tasks = [t for t in tasks if bl(t.get('title'))]
+    bl_open = [t for t in bl_tasks if not (t.get('done') or t.get('status') == 'done')]
+    bl_loop = {'samples': len(bl_samples), 'videos': len(bl_samples),
+               'open_work': len(bl_open), 'work_total': len(bl_tasks),
+               'stage': ('مراجعة المجلس' if bl_samples else 'مستني أول عيّنة')}
+
     for d in days:
         items = by_day[d]
         if not items:
@@ -165,9 +179,30 @@ def main():
                     'عندي %d %s، لسه من غير ناتج متسجّل.' % (need, unit),
                     reply=a_id['id'])
 
+        # ---- مندوب بلندر: المدير بيسأله عمل إيه، والمندوب بيرد بالحقيقة من الداتا ----
+        ask = add(d, 'manager', 'assign', '08:22',
+                  'المندوب، عملت إيه في بلندر؟ اعرض العيّنات اللي عندك على المجلس عشان نراجعها.',
+                  reply=op['id'])
+        if bl_samples:
+            s0 = bl_samples[0]
+            add(d, 'delegate', 'report', '08:23',
+                'عندي %d عيّنة بلندر معروضة. أحدثها: %s.' % (len(bl_samples), cut(s0.get('title'))),
+                reply=ask['id'],
+                src=[{'label': str(p.get('title') or ''), 'url': p.get('url')} for p in bl_samples[:6]],
+                reactions=[{'e': '👀', 'n': len(bl_samples)}])
+            add(d, 'manager', 'status', '08:24',
+                'المجلس راجع العيّنات. شغل بلندر المطلوب حاليًا: %d مهمة.' % len(bl_open),
+                reply=ask['id'])
+        else:
+            add(d, 'delegate', 'report', '08:23',
+                'لسه مفيش عيّنة بلندر واحدة في الأبلكيشن — مش هعرض حاجة مش موجودة. محتاج أول مشهد/فيديو يتعمل على جهاز، وأجيب لينكه هنا.',
+                reply=ask['id'])
+            add(d, 'manager', 'status', '08:24',
+                'تمام. أول عيّنة بلندر تتعمل على جهاز تتحط هنا بلينكها، والمجلس يراجعها ويحدد الشغل اللي بعدها.',
+                reply=ask['id'])
+
         if stopped:
-            add(d, 'manager', 'answer', '08:30',
-                'الوقوف ده مش شغل ناقص — %d %s مستني قرار محمد نفسه: %s. مش هعدّي حاجة من غير قراره.'
+            add(d, 'manager', 'answer', '08:30',                'الوقوف ده مش شغل ناقص — %d %s مستني قرار محمد نفسه: %s. مش هعدّي حاجة من غير قراره.'
                 % (len(stopped), pl(len(stopped), 'بند', 'بنود'), str(stopped[0].get('reason') or '')),
                 reply=assigned[0]['id'] if assigned else op['id'],
                 src=[{'label': str(i.get('title') or ''), 'url': i.get('url') or ''} for i in stopped[:6]])
@@ -199,7 +234,8 @@ def main():
     except Exception:
         prev = None
     fp_src = json.dumps({'d': {d: by_day[d] for d in days},
-                         'p': [(p.get('date'), p.get('title'), p.get('url')) for p in published]},
+                         'p': [(p.get('date'), p.get('title'), p.get('url')) for p in published],
+                         'bl': bl_loop},
                         ensure_ascii=False, sort_keys=True)
     fingerprint = hashlib.sha1(fp_src.encode('utf-8')).hexdigest()[:16]
     changed = not (prev and prev.get('cycle', {}).get('fingerprint') == fingerprint)
@@ -216,7 +252,9 @@ def main():
                   'fingerprint': fingerprint, 'changed': changed,
                   'note': ('فيه شغل جديد اتقرا في الدورة دي' if changed else 'مفيش شغل جديد في الدورة دي')},
         'manager': MANAGER,
-        'agents': [{k: a[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')} for a in AGENTS],
+        'agents': [{k: a[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')} for a in AGENTS] +
+                  [{k: DELEGATE[k] for k in ('id', 'name', 'role', 'can', 'color', 'url')}],
+        'blender': bl_loop,
         'messages': msgs,
         'source': 'content:' + today.isoformat() + ' + matrix.json (published)',
     }

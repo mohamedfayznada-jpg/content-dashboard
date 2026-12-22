@@ -1,0 +1,44 @@
+name: دورة الأبلكيشن
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: مشاهدات يوتيوب
+        run: python3 scripts/views.py || true
+      - name: أرقام المحتوى
+        run: python3 scripts/metrics.py || true
+      - name: شات الوكلاء
+        run: python3 scripts/agents-feed.py || true
+      - name: مسح GitHub (مكتب HR)
+        run: python3 scripts/hr-github.py || true
+
+      - name: حفظ ودفع (مع إعادة محاولة على التعارض)
+        run: |
+          set +e
+          git config user.name "pipeline-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add views.json metrics.json agents_feed.json hr_feed.json 2>/dev/null
+          if git diff --staged --quiet; then echo "مفيش تغيير في الدورة دي"; exit 0; fi
+          git commit -q -m "دورة أوتوماتيك $(date -u +%H:%M) UTC"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash -q origin main
+            if git push -q origin HEAD:main; then echo "pushed:$(git log --oneline -1)"; exit 0; fi
+            echo "push failed, retry $i"; sleep 6
+          done
+          echo "STOP: الدفع فشل بعد ٤ محاولات"; exit 1
