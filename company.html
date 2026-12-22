@@ -1029,9 +1029,14 @@ function startTrips() {
     }
     let load = null;
     if (kind.carry) {
-      load = new THREE.Mesh(new THREE.BoxGeometry(.34, .05, .24),
-        new THREE.MeshStandardMaterial({ color: 0xEAF2F5, emissive: 0xE9B24C, emissiveIntensity: .5, roughness: .9 }));
-      load.position.set(.26, .95, .14); load.visible = false; pr.add(load);
+      load = new THREE.Group();
+      const sheet = new THREE.Mesh(new THREE.BoxGeometry(.42, .30, .06),
+        new THREE.MeshStandardMaterial({ color: 0xEAF2F5, emissive: 0xE9B24C, emissiveIntensity: .75, roughness: .8 }));
+      load.add(sheet);
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(.44, .04, .07),
+        new THREE.MeshStandardMaterial({ color: 0xE9B24C, emissive: 0xE9B24C, emissiveIntensity: 1.4 }));
+      edge.position.y = -.13; load.add(edge);
+      load.position.set(0, .78, .34); load.visible = false; pr.add(load);
     }
     anim.push({ kind: 'trip', p: pr, segs: segs, TL: TL, speed: 1.6, pause: kind.pause,
       rest: 12 + i * 2.2, off: i * 4.4, load: load, homeRot: pr.rotation.y, tag: kind.tag });
@@ -1610,7 +1615,7 @@ function tick(t) {
       } else if (!atTarget) {
         o.p.rotation.y = o.homeRot;
       }
-      if (o.load) o.load.visible = tt < walkT + o.pause * .55;
+      if (o.load) o.load.visible = tt < walkT + o.pause;
       const lv = String(Math.round(pos.y / (FH + GAP)));
       o.p.visible = (curFloor === '-1' || curFloor === 's') || curFloor === lv;
     } else if (o.kind === 'belt') {
