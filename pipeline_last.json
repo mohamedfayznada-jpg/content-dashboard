@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-22T23:00:02+02:00",
- "fingerprint": "53ffe5192177d387",
+ "ran_at": "2026-12-22T23:17:03+02:00",
+ "fingerprint": "ed7520bd82814f71",
  "ok": [
   "sync",
   "metrics",
@@ -28,38 +28,38 @@
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 4,
-   "tail": "done 4 عنصر === 2026-12-22T23:00:15+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages "
+   "secs": 5,
+   "tail": "done 4 عنصر === 2026-12-22T23:17:17+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages === 2026-12-22T23:00:19+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 73 | q: blender addon | found "
+   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages === 2026-12-22T23:17:22+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 74 | q: video automation | found 20 | new 7 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 2,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 73 | q: blender addon | found 20 | new 11 | added 0 | err None === 2026-12-22T23:00:20+02:00 ensure-tasks بنود مربوطة 24 · صفوف جديدة 0 "
+   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 74 | q: video automation | found 20 | new 7 | added 0 | err None === 2026-12-22T23:17:23+02:00 ensure-tasks بنود مربوطة 24 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 24 · صفوف جديدة 0 === 2026-12-22T23:00:22+02:00 refresh-matrix accounts 7 tasks 72 "
+   "tail": "بنود مربوطة 24 · صفوف جديدة 0 === 2026-12-22T23:17:25+02:00 refresh-matrix accounts 7 tasks 72 "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "  3) بوست Datum — كوتشينج EP3 «التشخيص المتسرّع» [حلقة Datum] فيسبوك · المنتج الهندسي Datum · مجدول   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · مجدول   5) TPM EP24 — تيك توك (خطة) [ريل أطفال] تيك توك · @pixelbrain12 · لسه "
+   "tail": "  3) بوست Datum — كوتشينج EP3 «التشخيص المتسرّع» [حلقة Datum] فيسبوك · المنتج الهندسي Datum · مجدول   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باق�"
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) TPM EP24 — تيك توك (خطة) [ريل أطفال] تيك توك · @pixelbrain12 · لسه === 2026-12-22T23:00:24+02:00 chain chain.json: {'rows': 72, 'with_plan': 30, 'with_result': 5, 'with_views': 71} | council: True "
+   "tail": "  5) TPM EP24 — تيك توك (خطة) [ريل أطفال] تيك توك · @pixelbrain12 · لسه === 2026-12-22T23:17:27+02:00 chain chain.json: {'rows': 72, 'with_plan': 30, 'with_result': 5, 'with_views': 71} | council: True "
   }
  ],
  "state": "تمام",
