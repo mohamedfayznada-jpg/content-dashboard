@@ -326,10 +326,16 @@
       return '<div class="Dph"><h4>' + (sel === 'stop' ? 'واقف على اللاين' : nm) + '</h4><small>' + hind(arr.length) + ' بند</small></div>' +
         (arr.length ? arr.map(x => row(x)).join('') : '<div class="Dempty">مفيش بند في المحطة دي.</div>');
     }
+    const bf = st.backfill || [];
+    const planStat = '<div class="Dph"><h4>خطة اليوم ' + hind(st.done) + ' من ' + hind(st.activeN) + '</h4>' +
+      (bf.length ? '<small>+' + hind(bf.length) + ' باكفيل</small>' : '') + '</div>';
     page.innerHTML = shell('#/home', 'خط الإنتاج', '<section class="Dline">' + line(buckets, sel, 4) + '</section>' +
+      '<section class="Dstat">' + planStat + '</section>' +
       '<section class="Dpanel">' + panel() +
       '<p class="Dhint">اللاين ماشي من اليمين للشمال · دوس على توكن يفتح شيت المهمة · دوس على اسم المحطة تشوف اللي فيها' +
       (function () { const o = items.filter(x => !CD.taskForItem(x)).length; return o ? ' · <b>' + hind(o) + ' بند خارج المصفوفة</b>' : ''; })() + '</p>' +
+      (bf.length ? '<section class="Dpanel"><div class="Dph"><h4>باكفيل</h4><small>' + hind(bf.length) + ' بند نزل زيادة — مش داخل في رقم خطة اليوم</small></div>' +
+        bf.map(x => row(x)).join('') + '</section>' : '') +
       '<div class="Dlegend"><span><i></i>في الإنتاج</span><span><i class="q"></i>مستني ميعاده</span>' +
       '<span><i class="s"></i>واقف</span><span><i class="o"></i>اتنشر واتأكد</span>' +
       '<span class="Dsrc">الداتا: بنود المحتوى النهاردة + حالات المهام. المحطة بتتحدد من الحالة والسبب المسجّل — مفيش مرحلة مخترعة.</span></div></section>',
