@@ -47,7 +47,7 @@ rm -f /tmp/.pipeline_steps
 git fetch -q origin main 2>/dev/null || true
 LAST_CT=$(git log -1 --format=%ct origin/main 2>/dev/null || echo 0)
 LAST_MSG=$(git log -1 --format=%s origin/main 2>/dev/null || echo "")
-if [ "${LAST_CT:-0}" != "0" ] && [ $(( $(date +%s) - LAST_CT )) -lt 300 ] && printf '%s' "$LAST_MSG" | grep -q "دورة الأبلكيشن"; then
+if [ "${PIPELINE_FORCE:-0}" != "1" ] && [ "${LAST_CT:-0}" != "0" ] && [ $(( $(date +%s) - LAST_CT )) -lt 300 ] && printf '%s' "$LAST_MSG" | grep -q "دورة الأبلكيشن"; then
   echo "skip: فيه دورة حديثة على origin ($LAST_MSG)"
   exit 0
 fi
