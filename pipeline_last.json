@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-23T12:33:17+02:00",
- "fingerprint": "1e96e0196fdd8413",
+ "ran_at": "2026-12-23T12:36:22+02:00",
+ "fingerprint": "e5f0ee9c0f5dcedb",
  "ok": [
   "sync",
   "metrics",
@@ -17,49 +17,49 @@
    "name": "sync",
    "code": 0,
    "secs": 5,
-   "tail": "feed yt-athar 6 content: 17 items · 0 slot matches nochange "
+   "tail": "db: 3 خانة جديدة من 81 content: 14 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 10,
+   "secs": 6,
    "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 6,
-   "tail": "done 4 عنصر === 2026-12-23T12:33:33+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages "
+   "secs": 2,
+   "tail": "done 4 عنصر === 2026-12-23T12:36:33+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 115 messages === 2026-12-23T12:33:39+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 124 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None "
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages === 2026-12-23T12:36:35+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 125 | q: subtitle generator | "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 124 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-23T12:33:40+02:00 ensure-tasks بنود مربوطة 16 · صفوف جديدة 3 "
+   "secs": 1,
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 125 | q: subtitle generator | found 10 | new 8 | added 0 | err None === 2026-12-23T12:36:36+02:00 ensure-tasks بنود مربوطة 13 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 2,
-   "tail": "بنود مربوطة 16 · صفوف جديدة 3 === 2026-12-23T12:33:43+02:00 refresh-matrix accounts 7 tasks 81 "
+   "secs": 1,
+   "tail": "بنود مربوطة 13 · صفوف جديدة 0 === 2026-12-23T12:36:37+02:00 refresh-matrix accounts 7 tasks 81 "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) "
+   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-23T12:33:45+02:00 chain chain.json: {'rows': 81, 'with_plan': 34, 'with_result': 5, 'with_views': 80} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-23T12:36:38+02:00 chain chain.json: {'rows': 81, 'with_plan': 34, 'with_result': 5, 'with_views': 80} | council: True "
   }
  ],
  "state": "تمام",
