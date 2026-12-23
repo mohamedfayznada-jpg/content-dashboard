@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T11:35:26+00:00",
+  "updated_at": "2026-12-23T11:55:55+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -885,6 +885,32 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 1: التثبّت قبل الـ Share…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-c138733292",
+          "id": "auto-yt-athar-c138733292",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "فيديو أثر باقي",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-5e1392c4fc",
+          "id": "auto-yt-athar-5e1392c4fc",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -896,18 +922,6 @@
       "section": "تيك توك",
       "url": null,
       "tasks": [
-        {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
         {
           "title": "ريل ١",
           "type": "reel",
@@ -939,6 +953,18 @@
           "url": null,
           "content_id": "tt-athar-1",
           "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1092,6 +1118,20 @@
     }
   ],
   "published": [
+    {
+      "title": "أثر باقي — الحلقة 1: التثبّت قبل الـ Share (أمانة الكلمة)",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/IUqzK8kCga0",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
+    {
+      "title": "أثر باقي — الحلقة 2: الستر في زمن الكاميرات والتريند",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/n7y0anulJOs",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
     {
       "title": "عيد ميلادي للأطفال | الحلقة ٣٦ | الكتكوت بيطفي الشمع ويفتح الهدية | Lise World",
       "platform": "يوتيوب · Lise world",
@@ -1743,7 +1783,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T13:35:26+02:00",
+    "generated_at": "2026-12-23T13:55:55+02:00",
     "days": [
       {
         "date": "2026-12-23",
