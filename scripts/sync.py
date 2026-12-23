@@ -477,7 +477,7 @@ def write_content(matrix, views, feeds=None):
             _t = _t[:_room - 1].rstrip() + "…"
         if not _is_short(_vid(pv["url"]), _KINDS):
             _pfx = "نزل برّه الخطة — فيديو: "
-        items.append({"time": pv["time"], "title": _pfx + _t,
+        items.append({"time": pv["time"], "title": _pfx + _t, "group": "backfill",
                       "platform": "يوتيوب · " + pv["platform"], "status": "done",
                       "url": pv["url"], "at": pv["at"],
                       "accounts": [pv["account"]] if pv.get("account") else []})
@@ -515,6 +515,8 @@ def write_content(matrix, views, feeds=None):
             # بند بيشاور على صفحة اتشالت من اللايف (تسليمات/إنتاج) ميتنقلش
             if any(d in str(it.get(k) or "") for k in ("url", "link") for d in ("deliveries.html", "production.html")):
                 continue
+            if str(it.get("title") or "").startswith("نزل برّه الخطة") and it.get("group") != "backfill":
+                it = dict(it, group="backfill")
             if it.get("key"):
                 items.append(it)
                 kept += 1

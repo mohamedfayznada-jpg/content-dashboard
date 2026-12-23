@@ -86,7 +86,8 @@
         pct: st.pct, done: st.done, total: st.activeN, unit: st.items.length ? 'مهمة' : 'خانة',
         prev: S.prevContent || (S.matrix && S.matrix.prev) || null,
         counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
-        foot: st.src === 'content' && S.contentMeta && S.contentMeta.updated_at ? 'آخر قراءة للمحتوى ' + u.hm(S.contentMeta.updated_at) : ''
+        foot: ((st.bfN ? '+' + u.ar(st.bfN) + ' باكفيل · ' : '') +
+               (st.src === 'content' && S.contentMeta && S.contentMeta.updated_at ? 'آخر قراءة للمحتوى ' + u.hm(S.contentMeta.updated_at) : '')).replace(/ · $/, '')
       }) +
       srcWarn() +
       ui.section('أعلى مشاهدات', items.length + ' عنصر', { href: '#/content', text: 'كل المحتوى' }) +
@@ -202,10 +203,17 @@
         label: items.length ? 'شغل النهاردة' : 'خانات المهام',
         pct: st.pct, done: st.done, total: st.activeN, unit: items.length ? 'مهمة' : 'خانة',
         counts: { done: st.done, scheduled: st.sch, bad: st.bad, pending: st.pending },
-        foot: st.canceled ? u.ar(st.canceled) + ' بند ملغي مش داخل في النسبة' : ''
+        foot: (st.canceled ? u.ar(st.canceled) + ' بند ملغي مش داخل في النسبة' : '')
       }) +
       srcWarn() +
       body +
+      (st.backfill && st.backfill.length ? ui.section('باكفيل', u.ar(st.backfill.length) + ' بند نزل زيادة — مش داخل في رقم خطة اليوم') +
+        '<div class="card tight">' + st.backfill.map(x => ui.row({
+          title: (x.title || '').replace(/^نزل برّه الخطة — /, ''),
+          sub: (x.time || '') + ' · ' + (x.platform || '') + (x.url ? ' · تم' : ''),
+          status: 'done', color: '#2E7D5B',
+          attrs: ' data-content="' + u.esc(x.url || '') + '"'
+        })).join('') + '</div>' : '') +
       '<p class="hint">دوس على أي بند عشان تشوف تفاصيله وتعدّل حالته. أي حاجة ملهاش دليل مش بتتحسب «تم».</p></div>';
   };
 

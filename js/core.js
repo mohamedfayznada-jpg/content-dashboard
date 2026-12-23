@@ -456,20 +456,23 @@
     const raw = S.content || [];
     /* بنود المحتوى بتيجي من app_settings بحالتها وقت الكتابة. لو المستخدم عدّل الحالة
        من اللوحة، الحقيقة بقت في task_cells — فبنقراها من هناك عشان الحفظ يبان في كل الصفحات. */
-    const items = raw.map(x => {
+    const mapped = raw.map(x => {
       const t = taskForItem(x);
       const c = (t ? cellOf(t) : null) || (S.cells || {})[itemKey(x)] || null;
       /* خلية 'pending' معناها «محدش لمس المهمة» — مش معناها إن البند رجع لسه.
          بنسيب حالة البند زي ما هي لحد ما حد يغيّر الخلية فعلاً (تم/مجدول/واقف). */
       return c && c.status && c.status !== 'pending' ? Object.assign({}, x, { status: c.status }) : x;
     });
-    if (items.length) {
+    /* مجموعتين: خطة اليوم (اللي بتتحسب) والباكفيل (اللي نزل زيادة — بيتعرض بس مش بيتحسب) */
+    const backfill = mapped.filter(x => x.group === 'backfill');
+    const items = mapped.filter(x => x.group !== 'backfill');
+    if (items.length || backfill.length) {
       const canceled = items.filter(x => x.status === 'canceled').length;
       const activeN = Math.max(0, items.length - canceled);
       const done = items.filter(x => x.status === 'done').length;
       const sch = items.filter(x => x.status === 'scheduled').length;
       const bad = items.filter(x => x.status === 'failed' || x.status === 'blocked').length;
-      return { items, done, activeN, canceled, sch, bad, pending: Math.max(0, activeN - done - sch - bad), pct: activeN ? Math.round(done / activeN * 100) : 0, src: 'content' };
+      return { items, backfill, bfN: backfill.length, done, activeN, canceled, sch, bad, pending: Math.max(0, activeN - done - sch - bad), pct: activeN ? Math.round(done / activeN * 100) : 0, src: 'content' };
     }
     if (S.contentErr) return { items: [], done: 0, activeN: 0, canceled: 0, sch: 0, bad: 0, pending: 0, pct: null, src: 'unknown' };
     const k = matrixCounts();
