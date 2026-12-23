@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-23T10:22:14+02:00",
- "fingerprint": "ac00178f347863d9",
+ "ran_at": "2026-12-23T10:23:18+02:00",
+ "fingerprint": "a4740f90fbf35208",
  "ok": [
   "sync",
   "metrics",
@@ -16,38 +16,38 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 3,
-   "tail": "db: ok 76 cells, 4 view rows content: 16 items · 0 slot matches nochange "
+   "secs": 6,
+   "tail": "db: ok 78 cells, 4 view rows content: 14 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 8,
+   "secs": 7,
    "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 3,
-   "tail": "done 4 عنصر === 2026-12-23T10:22:26+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages "
+   "tail": "done 4 عنصر === 2026-12-23T10:23:31+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages === 2026-12-23T10:22:29+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 111 | q: arabic text to speech"
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 115 messages === 2026-12-23T10:23:34+02:00 hr-github wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 112 | q: ffmpeg tool | found 2"
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 2,
-   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 111 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-23T10:22:30+02:00 ensure-tasks بنود مربوطة 15 · صفوف جديدة 0 "
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 112 | q: ffmpeg tool | found 20 | new 8 | added 0 | err None === 2026-12-23T10:23:35+02:00 ensure-tasks بنود مربوطة 13 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 1,
-   "tail": "بنود مربوطة 15 · صفوف جديدة 0 === 2026-12-23T10:22:32+02:00 refresh-matrix accounts 7 tasks 78 "
+   "tail": "بنود مربوطة 13 · صفوف جديدة 0 === 2026-12-23T10:23:37+02:00 refresh-matrix accounts 7 tasks 78 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-23T10:22:33+02:00 chain chain.json: {'rows': 78, 'with_plan': 34, 'with_result': 5, 'with_views': 77} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-23T10:23:38+02:00 chain chain.json: {'rows': 78, 'with_plan': 34, 'with_result': 5, 'with_views': 77} | council: True "
   }
  ],
  "state": "تمام",
