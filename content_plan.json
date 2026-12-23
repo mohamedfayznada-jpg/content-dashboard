@@ -902,24 +902,26 @@
   "time": null,
   "title": "قصة رعب ١ — ريل الأسطورة",
   "platform": "فيسبوك + يوتيوب · الرعب",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-story",
    "yt-horror"
   ],
-  "reason": "موقوفة على موافقة محمد على الصوت"
+  "url": "https://youtube.com/shorts/6AtMO-RNnJY",
+  "note": "نزل ٩:٥١ص — أم الشعور (موافقة محمد على الصوت)"
  },
  {
   "date": "2026-12-23",
   "time": null,
   "title": "قصة رعب ٢ — ريل القصة الحقيقية",
   "platform": "فيسبوك + يوتيوب · الرعب",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-story",
    "yt-horror"
   ],
-  "reason": "موقوفة على موافقة محمد على الصوت"
+  "url": "https://youtube.com/shorts/8Sh88-5s4eQ",
+  "note": "نزل ٩:٥١ص — أقنعة الرصاص (موافقة محمد على الصوت)"
  },
  {
   "date": "2026-12-23",
