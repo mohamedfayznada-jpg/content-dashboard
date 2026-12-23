@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-24T00:49:25+02:00",
- "scan_no": 174,
- "scans_total": 174,
+ "generated_at": "2026-12-24T01:09:51+02:00",
+ "scan_no": 175,
+ "scans_total": 175,
  "query": {
-  "q": "content generation",
-  "why": "توليد محتوى",
+  "q": "blender addon",
+  "why": "إضافات بلندر — تحسين شكل المحتوى",
   "since": "2026-11-09",
-  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 15,
+ "found_new": 11,
  "error": null,
  "candidates": [
   {
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
