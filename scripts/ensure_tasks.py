@@ -53,6 +53,57 @@ def item_key(acc, item):
     return "auto-" + str(acc) + "-" + hashlib.md5(raw.encode("utf-8")).hexdigest()[:10]
 
 
+def patch(path, body):
+    k = key()
+    req = urllib.request.Request(SB + "/rest/v1/" + path, method="PATCH",
+                                 data=json.dumps(body).encode(),
+                                 headers={"apikey": k, "Authorization": "Bearer " + k,
+                                          "Content-Type": "application/json",
+                                          "Prefer": "return=minimal"})
+    urllib.request.urlopen(req, timeout=25)
+
+
+def retire_duplicate_auto_rows():
+    """صف auto- بيقول نفس كلام صف حقيقي على نفس الحساب = مكرر.
+
+    بنعمله active=false (مش بنمسحه، زي المتفق عليه)، والبند بعدها بيتحوّل للصف
+    الحقيقي عن طريق real_match — قبل كده كان البند بيتولد له صف auto مكرر ويتكتب
+    عليه task_id، فالبند يبقى مربوط بصف تاني غير مهمته الحقيقية."""
+    rows = get("tasks?select=id,account_id,title,active&limit=1000")
+    real = [r for r in rows if not str(r["id"]).startswith("auto-") and r.get("active") is not False]
+    dups = []
+    for r in rows:
+        if not str(r["id"]).startswith("auto-") or r.get("active") is False:
+            continue
+        t = str(r.get("title") or "").strip()
+        if len(t) < 6:
+            continue
+        for x in real:
+            if x["account_id"] != r["account_id"]:
+                continue
+            xt = str(x.get("title") or "").strip()
+            if len(xt) >= 6 and (t.find(xt) >= 0 or xt.find(t) >= 0):
+                dups.append(r["id"])
+                break
+    if dups:
+        patch("tasks?id=in.(%s)" % ",".join(urllib.parse.quote(d) for d in dups), {"active": False})
+        print("retired %d صف auto مكرر" % len(dups))
+
+
+def real_match(tasks, acc, title):
+    """مهمة حقيقية على نفس الحساب عنوانها جوه عنوان البند (أو العكس)."""
+    t = str(title or "").strip()
+    if len(t) < 6:
+        return None
+    for x in tasks:
+        if x.get("account_id") != acc or str(x.get("id")).startswith("auto-"):
+            continue
+        xt = str(x.get("title") or "").strip()
+        if len(xt) >= 6 and (t.find(xt) >= 0 or xt.find(t) >= 0):
+            return x["id"]
+    return None
+
+
 def main():
     today = datetime.now().astimezone().date().isoformat()
     # اليوم بتوقيت القاهرة زي باقي المشغّل
@@ -63,7 +114,9 @@ def main():
         pass
 
     accs = {a["id"]: a for a in get("accounts?select=id,name,platform&limit=200")}
-    tasks = get("tasks?select=id,account_id,title,type,position&limit=1000")
+    retire_duplicate_auto_rows()
+    # المهام النشطة بس: صف متعطّل (active=false) مش صف نربط عليه
+    tasks = get("tasks?select=id,account_id,title,type,position,active&active=eq.true&limit=1000")
     ids = {t["id"] for t in tasks}
     maxpos = max([int(t.get("position") or 0) for t in tasks] or [0])
 
@@ -85,6 +138,11 @@ def main():
             continue
         tid = it.get("task_id")
         if tid and tid in ids:
+            linked += 1
+            continue
+        rm = real_match(tasks, acc, it.get("title"))
+        if rm and rm in ids:
+            it["task_id"] = rm
             linked += 1
             continue
         nid = item_key(acc, it)

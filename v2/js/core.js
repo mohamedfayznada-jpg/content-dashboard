@@ -52,7 +52,13 @@
     },
     dayStr(d) {
       const x = d || new Date();
-      return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+      /* تاريخ اليوم بتوقيت القاهرة، مش ساعة الجهاز: جهاز على توقيت تاني كان بيفتح
+         يوم غلط، والحفظ يروح على صف يوم تاني. */
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(x);
+      } catch (e) {
+        return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+      }
     },
     safeUrl(x) {
       try { const p = new URL(String(x || ''), location.href); return /^https?:$/.test(p.protocol) ? p.href : '#'; } catch (e) { return '#'; }
@@ -468,7 +474,9 @@
     };
     /* ١) لو البند شايل id المهمة، المطابقة بيه وبس */
     const id = item.task_id || item.taskId || item.task || null;
-    if (id) { const byId = all.find(t => String(t.id) === String(id)); if (byId) return byId; }
+    /* id صريح مش موجود في المصفوفة؟ يبقى البند مش مربوط — مش نكمّل تخمين لحد ما نلاقي
+       أي مهمة (ده اللي كان بيربط صفوف auto- بحاجة تانية). */
+    if (id) { return all.find(t => String(t.id) === String(id)) || null; }
     if (!title) return null;
     /* ٢) الحسابات بتيجي مع البند نفسه (accounts: ['fb-story','yt-horror'])
        وده أدق من اسم الحساب في نص المنصة، لأن نص المنصة بيسمّي القسم
@@ -485,6 +493,14 @@
       const n = String(a.name || '').trim();
       return !!n && segs.indexOf(n) >= 0;
     };
+    const kindOf = s2 => {
+      const t = String(s2 || '');
+      if (/عرضي/.test(t)) return 'promo';
+      if (/TPM/i.test(t)) return 'tpm';
+      if (/ريل|reel|shorts/i.test(t)) return 'reel';
+      if (/حلق/.test(t)) return 'ep';
+      return '';
+    };
     /* ٣) عنوان مطابق بالظبط على نفس الحساب */
     const exact = all.filter(t => String(t.title).trim() === title);
     const onAcc = exact.filter(sameAcc);
@@ -499,12 +515,18 @@
         return tt.length >= 6 && (title.indexOf(tt) >= 0 || tt.indexOf(title) >= 0);
       });
       if (near.length) return near[0];
-      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس — يبقى هي، مفيش لبس.
-         بس لو الاتنين شايلين رقم والرقم مختلف، مفيش تطابق: البند يفضل برّه المصفوفة. */
+      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس. مش ربط أعمى: لازم دليل —
+         نفس الرقم، أو نفس النوع (TPM/ريل/عرضي/حلقة)، أو مفيش دليل مضاد خالص.
+         لو فيه دليل بيقول إنهم مختلفين، البند يفضل «خارج المصفوفة». */
       const onAccs = all.filter(sameAcc);
       if (onAccs.length === 1) {
-        const nItem = numOf(title), nTask = numOf(String(onAccs[0].title || ''));
-        if (nItem === null || nTask === null || nItem === nTask) return onAccs[0];
+        const tt = String(onAccs[0].title || '');
+        const nItem = numOf(title), nTask = numOf(tt);
+        const kItem = kindOf(title), kTask = kindOf(tt);
+        const numOk = (nItem === null || nTask === null) ? null : (nItem === nTask);
+        const kindOk = (kItem && kTask) ? (kItem === kTask) : null;
+        if (numOk === true || kindOk === true) return onAccs[0];
+        if (numOk === null && kindOk === null) return onAccs[0];
       }
     }
     /* توكن مميز في عنوان البند (TPM، كوتشينج) بيربط على نفس الحساب — بشرط تطابق الرقم.
@@ -525,14 +547,6 @@
        بيسمّي سلسلة معيّنة («حلقة الكوتشينج»، «ريل الأسطورة») فمش بتتقابل بالترتيب —
        لازم عنوان البند يطابقها، وإلا البند يفضل «خارج المصفوفة» بدل ما نربطه بمهمة غلط. */
     const genericT = s2 => /^(ريل|فيديو عرضي|بوست|فيديو|شورت|reel)\s*[٠-٩0-9]*\s*$/.test(String(s2 || '').trim());
-    const kindOf = s2 => {
-      const t = String(s2 || '');
-      if (/عرضي/.test(t)) return 'promo';
-      if (/TPM/i.test(t)) return 'tpm';
-      if (/ريل|reel|shorts/i.test(t)) return 'reel';
-      if (/حلق/.test(t)) return 'ep';
-      return '';
-    };
     const onAcc2 = all.filter(sameAcc);
     const generic = onAcc2.filter(t2 => genericT(t2.title) && (!kindOf(title) || kindOf(t2.title) === kindOf(title)));
     if (generic.length && Array.isArray(S.content) && S.content.length) {

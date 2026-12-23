@@ -147,7 +147,8 @@ def push_db(matrix, views):
         with urllib.request.urlopen(req, timeout=25) as r:
             return r.status, r.read().decode("utf-8", "ignore")
 
-    day = matrix.get("date") or datetime.date.today().isoformat()
+    # اليوم بتوقيت القاهرة، مش تاريخ matrix.json: لو الملف قديم كنا بنكتب خلايا يوم قديم.
+    day = datetime.datetime.now(cairo_tz()).date().isoformat()
     try:
         # 1) خانات النهاردة
         cells = []
@@ -176,7 +177,18 @@ def push_db(matrix, views):
                     row["url"] = t.get("link") or t.get("url")
                 cells.append(row)
         if cells:
-            call("/rest/v1/task_cells?on_conflict=id", "POST", cells, prefer="resolution=merge-duplicates,return=minimal")
+            # صفوف جديدة بس. أي صف موجود حالتُه ملك الداتا (وضغطة محمد) — الدورة ما بتمسحهاش
+            # ولا بتحدّث updated_at بتاعه كل 20 دقيقة.
+            try:
+                have = json.loads(call("/rest/v1/task_cells?select=id&day=eq." + day)[1] or "[]")
+                have_ids = {r.get("id") for r in (have or [])}
+            except Exception:
+                have_ids = set()
+            new_cells = [c for c in cells if c.get("id") not in have_ids]
+            if new_cells:
+                call("/rest/v1/task_cells?on_conflict=id", "POST", new_cells,
+                     prefer="resolution=ignore-duplicates,return=minimal")
+            print("db: %d خانة جديدة من %d" % (len(new_cells), len(cells)))
         # 2) المشاهدات
         vrows = []
         for k, rec in (views.get("items") or {}).items():
@@ -534,16 +546,33 @@ def write_content(matrix, views, feeds=None):
     slots = {t.get("url"): t["id"] for a in matrix.get("accounts", []) for t in a.get("tasks", []) if t.get("url")}
     rows = []
     now = datetime.now(cairo).isoformat() if cairo else datetime.now().isoformat()
+    try:
+        _have = json.loads((urllib.request.urlopen(urllib.request.Request(
+            SB_URL + "/rest/v1/task_cells?select=id&day=eq." + today,
+            headers={"apikey": key, "Authorization": "Bearer " + key}), timeout=20)).read().decode() or "[]")
+        have_ids = {r.get("id") for r in (_have or [])}
+    except Exception:
+        have_ids = set()
     for it in items:
         tid = slots.get(it.get("url"))
         if not tid:
             continue
-        rows.append({"id": "%s@%s" % (tid, today), "task_id": tid, "day": today,
-                     "status": it["status"], "url": it.get("url"),
-                     "done_at": it.get("at") if it["status"] == "done" else None,
-                     "scheduled_label": it.get("time") if it["status"] == "scheduled" else None,
-                     "blocker": it.get("reason") if it["status"] in ("failed", "blocked") else None,
-                     "updated_at": now})
+        cid = "%s@%s" % (tid, today)
+        row = {"id": cid, "task_id": tid, "day": today, "url": it.get("url"), "updated_at": now}
+        if it["status"] == "done":
+            # الفيديو اتنشر فعلًا: دي الحالة الوحيدة اللي الدورة بتحقها على صف موجود
+            row["status"] = "done"
+            if it.get("at"):
+                row["done_at"] = it["at"]
+        elif cid not in have_ids:
+            # صف جديد: بنكتب حالته من الخطة
+            row["status"] = it["status"]
+            if it["status"] == "scheduled":
+                row["scheduled_label"] = it.get("time")
+        else:
+            # صف موجود ومش منشور: مانلمسش حالته — محمد ممكن يكون حفظها بنفسه
+            continue
+        rows.append(row)
     if rows:
         req = urllib.request.Request(
             SB_URL + "/rest/v1/task_cells?on_conflict=id", method="POST",
