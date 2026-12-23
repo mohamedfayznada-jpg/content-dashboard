@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T10:36:37+00:00",
+  "updated_at": "2026-12-23T10:43:18+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -45,11 +45,11 @@
         {
           "title": "فيديو عرضي ١ (مانوس)",
           "type": "video",
-          "done": false,
+          "done": true,
           "url": null,
           "content_id": "fb-story-3",
           "id": "fb-story-3",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
           "link": null
@@ -1743,7 +1743,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T12:36:38+02:00",
+    "generated_at": "2026-12-23T12:43:18+02:00",
     "days": [
       {
         "date": "2026-12-23",
@@ -1872,7 +1872,7 @@
           {
             "n": 2,
             "id": "prod-2026-12-24-2",
-            "title": "فيديو عرضي ١ (مانوس)",
+            "title": "فيديو عرضي ٢ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
