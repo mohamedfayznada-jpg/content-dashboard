@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-23T13:59:54+02:00",
+ "generated_at": "2026-12-23T14:16:32+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 83,
-  "with_plan": 35,
+  "rows": 86,
+  "with_plan": 36,
   "with_result": 5,
-  "with_views": 82
+  "with_views": 85
  },
  "council": {
   "id": "c-m7",
@@ -2293,32 +2293,98 @@
    }
   },
   {
-   "id": "ch-tt-datum-1",
+   "id": "ch-auto-yt-athar-d7323d1667",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-18-ريل١",
-    "day": "2026-12-18",
-    "title": "ريل تيك توك — ريل ١",
-    "time": "١:٠٠م",
-    "platform": "تيك توك · pixelbrain12"
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
    },
    "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
    },
    "task": {
-    "id": "tt-datum-1",
-    "title": "ريل ١",
+    "id": "auto-yt-athar-d7323d1667",
+    "title": "نزل برّه الخطة — أثر باقي — الحلقة 2: الستر في زمن الكاميرا…",
     "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
+    "type": "ep",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-athar-52c0947269",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-athar-52c0947269",
+    "title": "نزل برّه الخطة — أثر باقي — الحلقة 3: الإتقان لما محدش شايفك",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-athar-0020b9aa60",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-23-فيديوأثرباقي",
+    "day": "2026-12-23",
+    "title": "فيديو أثر باقي",
+    "time": null,
+    "platform": "يوتيوب · أثر باقي"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-athar-0020b9aa60",
+    "title": "فيديو أثر باقي",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
     "url": null
    },
    "result": {
@@ -2431,16 +2497,18 @@
    }
   },
   {
-   "id": "ch-tt-datum-2",
+   "id": "ch-tt-datum-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-23",
-    "title": "مش متاح"
+    "id": "plan-2026-12-18-ريل١",
+    "day": "2026-12-18",
+    "title": "ريل تيك توك — ريل ١",
+    "time": "١:٠٠م",
+    "platform": "تيك توك · pixelbrain12"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -2448,8 +2516,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-datum-2",
-    "title": "ريل ٢",
+    "id": "tt-datum-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -2532,6 +2600,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-datum-2",
+    "title": "ريل ٢",
+    "status": "pending",
+    "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-kids-3",
    "decision": {
     "id": "مش متاح",
@@ -2553,6 +2654,39 @@
     "title": "ريل ٣",
     "status": "pending",
     "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-datum-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
+    "status": "pending",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -2600,39 +2734,6 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-23",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
-    "status": "pending",
-    "type": "episode",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-datum-4",
    "decision": {
     "id": "مش متاح",
@@ -2654,6 +2755,39 @@
     "title": "TPM حلقة ٢",
     "status": "pending",
     "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-kids-4",
+    "title": "ريل ٤",
+    "status": "pending",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -2701,7 +2835,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-4",
+   "id": "ch-tt-datum-5",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -2714,14 +2848,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 2000,
+    "type": "episode"
    },
    "task": {
-    "id": "tt-kids-4",
-    "title": "ريل ٤",
+    "id": "tt-datum-5",
+    "title": "حلقة الكوتشينج",
     "status": "pending",
-    "type": "reel",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -2757,39 +2891,6 @@
     "title": "فيديو عرضي ١",
     "status": "pending",
     "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-23",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-5",
-    "title": "حلقة الكوتشينج",
-    "status": "pending",
-    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
