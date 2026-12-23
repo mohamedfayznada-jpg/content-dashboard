@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-23T10:54:11+02:00",
- "scan_no": 115,
- "scans_total": 115,
+ "generated_at": "2026-12-23T11:11:54+02:00",
+ "scan_no": 116,
+ "scans_total": 116,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-08",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-08%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-08%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 11,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -41,7 +41,7 @@
   {
    "full_name": "kangarooking/cangjie-skill",
    "url": "https://github.com/kangarooking/cangjie-skill",
-   "stars": 13913,
+   "stars": 13914,
    "lang": "Python",
    "license": "MIT",
    "desc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
@@ -314,7 +314,7 @@
   {
    "full_name": "gitcoffee-os/postbot",
    "url": "https://github.com/gitcoffee-os/postbot",
-   "stars": 1843,
+   "stars": 1845,
    "lang": "TypeScript",
    "license": "Apache-2.0",
    "desc": "PostBot 内容同步助手 一款开源的多平台内容同步分发生产力工具。 支持将文章、笔记、动态、图片、视频、音频等内容，一键同步发布至主流媒体平台。覆盖微信/微博/今日头条/小红书/知乎/百家号/企鹅号/视频号/抖音/快手/哔哩哔哩（B站）等国内主流媒体平台，可轻松扩展兼容 X（Twitter）、Facebook、Instagram、TikTok、YouTube、LinkedIn 等国际媒体平台。",
@@ -470,7 +470,7 @@
   {
    "full_name": "blotato/contentskills",
    "url": "https://github.com/blotato/contentskills",
-   "stars": 1025,
+   "stars": 1026,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
