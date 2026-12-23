@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-23T09:50:08+02:00",
+ "generated_at": "2026-12-23T10:10:41+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 76,
+  "rows": 78,
   "with_plan": 34,
   "with_result": 5,
-  "with_views": 75
+  "with_views": 77
  },
  "council": {
   "id": "c-m7",
@@ -734,6 +734,72 @@
    "task": {
     "id": "auto-yt-horror-084576120d",
     "title": "نزل برّه الخطة — فيديو: قرينك | النسخة اللي بتعيش معاك وبتاخ",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-25dd87a273",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-25dd87a273",
+    "title": "نزل برّه الخطة — أم الشعور | ست بشعر طويل بتطلع من النيل |…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-33721d78f2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-33721d78f2",
+    "title": "نزل برّه الخطة — أقنعة الرصاص | قضية ١٩٦٦ اللي اتقفلت من غي…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
@@ -2299,39 +2365,6 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-23",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
-    "status": "pending",
-    "type": "episode",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-horror-3",
    "decision": {
     "id": "مش متاح",
@@ -2400,7 +2433,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-4",
+   "id": "ch-tt-datum-3",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -2413,14 +2446,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 2000,
+    "type": "episode"
    },
    "task": {
-    "id": "tt-kids-4",
-    "title": "ريل ٤",
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
     "status": "pending",
-    "type": "reel",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -2454,6 +2487,39 @@
     "title": "TPM حلقة ٢",
     "status": "pending",
     "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-kids-4",
+    "title": "ريل ٤",
+    "status": "pending",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",

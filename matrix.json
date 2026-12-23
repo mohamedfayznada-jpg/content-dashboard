@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T07:50:08+00:00",
+  "updated_at": "2026-12-23T08:10:41+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -290,6 +290,32 @@
           "url": null,
           "content_id": "auto-yt-horror-084576120d",
           "id": "auto-yt-horror-084576120d",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أم الشعور | ست بشعر طويل بتطلع من النيل |…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-25dd87a273",
+          "id": "auto-yt-horror-25dd87a273",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أقنعة الرصاص | قضية ١٩٦٦ اللي اتقفلت من غي…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-33721d78f2",
+          "id": "auto-yt-horror-33721d78f2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -916,18 +942,6 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
@@ -952,12 +966,12 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
+          "title": "TPM حلقة ١",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -970,6 +984,18 @@
           "url": null,
           "content_id": "tt-datum-4",
           "id": "tt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1027,6 +1053,27 @@
     }
   ],
   "published": [
+    {
+      "title": "وقت النوم للأطفال | الحلقة ٣٤ | الكتكوت بيروح ينام بالدبدوب | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/FtCHdzBZ7dU",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
+    {
+      "title": "أم الشعور | ست بشعر طويل بتطلع من النيل | حكايات رعب صعيدية",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/6AtMO-RNnJY",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
+    {
+      "title": "أقنعة الرصاص | قضية ١٩٦٦ اللي اتقفلت من غير جواب | حكايات رعب صعيدية",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/8Sh88-5s4eQ",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
     {
       "title": "حواسي للأطفال | الحلقة ٣٣ | الكتكوت بيشوف ويسمع ويشم ويلمس | Lise World",
       "platform": "يوتيوب · Lise world",
@@ -1643,7 +1690,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T09:50:08+02:00",
+    "generated_at": "2026-12-23T10:10:41+02:00",
     "days": [
       {
         "date": "2026-12-23",
