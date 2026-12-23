@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-23T14:41:07+02:00",
+ "generated_at": "2026-12-23T14:57:31+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 87,
+  "rows": 88,
   "with_plan": 36,
   "with_result": 5,
-  "with_views": 86
+  "with_views": 87
  },
  "council": {
   "id": "c-m7",
@@ -2413,6 +2413,39 @@
    "task": {
     "id": "auto-yt-athar-6d143047be",
     "title": "نزل برّه الخطة — أثر باقي — الحلقة 4: كلمة الرجل والوفاء با…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-athar-ed001b95b1",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-23",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-athar-ed001b95b1",
+    "title": "نزل برّه الخطة — أثر باقي — الحلقة 5: حق الطريق والذوق العام",
     "status": "pending",
     "type": "ep",
     "account": "yt-athar",
