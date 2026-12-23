@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-23T18:21:40+02:00",
+ "generated_at": "2026-12-23T18:42:05+02:00",
  "day": "2026-12-23",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-23T18:21:40+02:00",
-  "next_due": "2026-12-23T18:41:40+02:00",
-  "fingerprint": "7a98549fd15bb5c0",
-  "changed": false,
-  "note": "مفيش شغل جديد في الدورة دي"
+  "last_at": "2026-12-23T18:42:05+02:00",
+  "next_due": "2026-12-23T19:02:05+02:00",
+  "fingerprint": "41374e98ddbd14c7",
+  "changed": true,
+  "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
  "manager": {
   "id": "manager",
@@ -153,10 +153,10 @@
    "key": "point_request:mybrain1233",
    "account": "mybrain1233",
    "points": 50,
-   "status": "working",
+   "status": "done",
    "at": "2026-12-22T17:01:21.141Z",
    "balance_before": 50,
-   "balance_after": null
+   "balance_after": 0
   },
   {
    "key": "point_request:mybrain504",
@@ -450,12 +450,17 @@
   {
    "id": "m017",
    "agent": "manager",
-   "type": "status",
+   "type": "executed",
    "ts": "2026-12-19T09:30:00+02:00",
-   "text": "صرف 50 نقطة من mybrain1233 شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mybrain1233 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
-   "reactions": []
+   "reactions": [
+    {
+     "e": "✅",
+     "n": 1
+    }
+   ]
   },
   {
    "id": "m018",
@@ -721,12 +726,17 @@
   {
    "id": "m037",
    "agent": "manager",
-   "type": "status",
+   "type": "executed",
    "ts": "2026-12-20T09:30:00+02:00",
-   "text": "صرف 50 نقطة من mybrain1233 شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mybrain1233 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
-   "reactions": []
+   "reactions": [
+    {
+     "e": "✅",
+     "n": 1
+    }
+   ]
   },
   {
    "id": "m038",
@@ -1069,12 +1079,17 @@
   {
    "id": "m058",
    "agent": "manager",
-   "type": "status",
+   "type": "executed",
    "ts": "2026-12-21T09:30:00+02:00",
-   "text": "صرف 50 نقطة من mybrain1233 شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mybrain1233 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
-   "reactions": []
+   "reactions": [
+    {
+     "e": "✅",
+     "n": 1
+    }
+   ]
   },
   {
    "id": "m059",
@@ -1507,12 +1522,17 @@
   {
    "id": "m080",
    "agent": "manager",
-   "type": "status",
+   "type": "executed",
    "ts": "2026-12-22T09:30:00+02:00",
-   "text": "صرف 50 نقطة من mybrain1233 شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mybrain1233 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
-   "reactions": []
+   "reactions": [
+    {
+     "e": "✅",
+     "n": 1
+    }
+   ]
   },
   {
    "id": "m081",
@@ -1883,12 +1903,17 @@
   {
    "id": "m104",
    "agent": "manager",
-   "type": "status",
+   "type": "executed",
    "ts": "2026-12-23T09:30:00+02:00",
-   "text": "صرف 50 نقطة من mybrain1233 شغال عليه في المكتب — لسه من غير نتيجة مسجّلة.",
+   "text": "صرف 50 نقطة من mybrain1233 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
-   "reactions": []
+   "reactions": [
+    {
+     "e": "✅",
+     "n": 1
+    }
+   ]
   },
   {
    "id": "m105",
