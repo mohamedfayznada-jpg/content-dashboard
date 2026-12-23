@@ -444,7 +444,7 @@ def write_content(matrix, views, feeds=None):
         if u and u in seen:
             used_urls.add(u)
             continue
-        item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason", "accounts") if p.get(k) is not None}
+        item = {k: p.get(k) for k in ("time", "title", "platform", "status", "url", "at", "reason", "accounts", "note", "group") if p.get(k) is not None}
         # الواقع بيغلب الخطة: لو الفيديو نزل فعلًا النهاردة يبقى «تمت» بوقت نشره
         if u and u in published:
             item["status"] = "done"

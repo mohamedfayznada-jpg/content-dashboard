@@ -891,11 +891,12 @@
   "time": "٩:٣٠م",
   "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
-  "note": "من تبويب Scheduled — متأكد"
+  "note": "من تبويب Scheduled — متأكد",
+  "url": "https://www.facebook.com/reel/1744608903865679/"
  },
  {
   "date": "2026-12-23",
@@ -966,21 +967,35 @@
   "time": "١١:٠٠ص",
   "title": "بوست Datum — TPM 12",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
-  "note": "من تبويب Scheduled — متأكد (وكيل Datum)"
+  "note": "من تبويب Scheduled — متأكد (وكيل Datum)",
+  "url": "https://www.facebook.com/reel/1174937155397763/"
  },
  {
   "date": "2026-12-23",
   "time": "٣:٠٠م",
   "title": "بوست Datum — TPM 13",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
-  "note": "من تبويب Scheduled — متأكد (وكيل Datum)"
+  "note": "من تبويب Scheduled — متأكد (وكيل Datum)",
+  "url": "https://www.facebook.com/reel/1913603969878941/"
+ },
+ {
+  "date": "2026-12-23",
+  "time": "٢:٠٣م",
+  "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
+  "platform": "فيسبوك · Datum",
+  "status": "done",
+  "group": "backfill",
+  "accounts": [
+   "fb-datum"
+  ],
+  "note": "نشر غير مقصود — مسجل باكفيل"
  }
 ]
