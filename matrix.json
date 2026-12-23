@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-23T22:14:57+00:00",
+  "updated_at": "2026-12-23T22:15:38+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1896,17 +1896,17 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T23:07:29+02:00",
+    "generated_at": "2026-12-24T00:15:38+02:00",
     "days": [
       {
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "count": 5,
         "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
-            "id": "prod-2026-12-23-1",
+            "id": "prod-2026-12-24-1",
             "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -1916,15 +1916,15 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/FtCHdzBZ7dU",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
             "n": 2,
-            "id": "prod-2026-12-23-2",
+            "id": "prod-2026-12-24-2",
             "title": "قصة رعب ١ — ريل الأسطورة",
             "kind": "horror",
             "kind_label": "فيديو رعب",
@@ -1936,33 +1936,15 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/6AtMO-RNnJY",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
             "n": 3,
-            "id": "prod-2026-12-23-3",
-            "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/1744608903865679/",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 4,
-            "id": "prod-2026-12-23-4",
+            "id": "prod-2026-12-24-3",
             "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -1972,16 +1954,16 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/n7y0anulJOs",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
-            "n": 5,
-            "id": "prod-2026-12-23-5",
-            "title": "TPM EP24 — تيك توك (خطة)",
+            "n": 4,
+            "id": "prod-2026-12-24-4",
+            "title": "TPM — تيك توك (خطة)",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -1995,18 +1977,38 @@
             "url": null,
             "source": "plan",
             "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-24-5",
+            "title": "قصة رعب ٢ — ريل القصة الحقيقية",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
+            ],
+            "accounts": [
+              "fb-story",
+              "yt-horror"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
           }
         ]
       },
       {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "count": 5,
         "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
-            "id": "prod-2026-12-24-1",
+            "id": "prod-2026-12-25-1",
             "title": "ريل ١",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -2024,7 +2026,7 @@
           },
           {
             "n": 2,
-            "id": "prod-2026-12-24-2",
+            "id": "prod-2026-12-25-2",
             "title": "فيديو عرضي ١ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
@@ -2042,7 +2044,7 @@
           },
           {
             "n": 3,
-            "id": "prod-2026-12-24-3",
+            "id": "prod-2026-12-25-3",
             "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
@@ -2060,7 +2062,7 @@
           },
           {
             "n": 4,
-            "id": "prod-2026-12-24-4",
+            "id": "prod-2026-12-25-4",
             "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -2078,7 +2080,7 @@
           },
           {
             "n": 5,
-            "id": "prod-2026-12-24-5",
+            "id": "prod-2026-12-25-5",
             "title": "ريل ٣",
             "kind": "kids",
             "kind_label": "ريل أطفال",
