@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T12:29:14+00:00",
+  "updated_at": "2026-12-23T12:29:58+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -911,6 +911,45 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 2: الستر في زمن الكاميرا…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-d7323d1667",
+          "id": "auto-yt-athar-d7323d1667",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 3: الإتقان لما محدش شايفك",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-52c0947269",
+          "id": "auto-yt-athar-52c0947269",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "فيديو أثر باقي",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-0020b9aa60",
+          "id": "auto-yt-athar-0020b9aa60",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -922,18 +961,6 @@
       "section": "تيك توك",
       "url": null,
       "tasks": [
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
         {
           "title": "ريل ١",
           "type": "reel",
@@ -971,12 +998,12 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
+          "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1007,24 +1034,24 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
+          "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
+          "title": "ريل ٣",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-3",
-          "id": "tt-horror-3",
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1043,24 +1070,24 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
+          "title": "فيديو عرضي ١",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
+          "title": "TPM حلقة ٢",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1079,12 +1106,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
+          "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1097,6 +1124,18 @@
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1797,7 +1836,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T13:59:11+02:00",
+    "generated_at": "2026-12-23T14:29:58+02:00",
     "days": [
       {
         "date": "2026-12-23",
