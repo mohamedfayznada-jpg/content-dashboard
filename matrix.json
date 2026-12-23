@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T06:08:01+00:00",
+  "updated_at": "2026-12-23T06:21:20+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1643,7 +1643,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T08:08:02+02:00",
+    "generated_at": "2026-12-23T08:21:20+02:00",
     "days": [
       {
         "date": "2026-12-23",
@@ -1663,9 +1663,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/FtCHdzBZ7dU",
             "source": "plan",
             "note": null
           },
