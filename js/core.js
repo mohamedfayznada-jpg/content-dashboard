@@ -461,7 +461,10 @@
       const c = (t ? cellOf(t) : null) || (S.cells || {})[itemKey(x)] || null;
       /* خلية 'pending' معناها «محدش لمس المهمة» — مش معناها إن البند رجع لسه.
          بنسيب حالة البند زي ما هي لحد ما حد يغيّر الخلية فعلاً (تم/مجدول/واقف). */
-      return c && c.status && c.status !== 'pending' ? Object.assign({}, x, { status: c.status }) : x;
+      let st2 = (c && c.status && c.status !== 'pending') ? c.status : x.status;
+      /* «تم» بلا دليل (لينك أو وقت نشر أو ملاحظة نشر) مش «تم» — الخلية ممكن تكون دوسة تجربة */
+      if (st2 === 'done' && !x.url && !x.at && !x.note && !(c && c.url)) st2 = x.reason ? 'blocked' : 'scheduled';
+      return st2 === x.status ? x : Object.assign({}, x, { status: st2 });
     });
     /* مجموعتين: خطة اليوم (اللي بتتحسب) والباكفيل (اللي نزل زيادة — بيتعرض بس مش بيتحسب) */
     const backfill = mapped.filter(x => x.group === 'backfill');
