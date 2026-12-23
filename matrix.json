@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-23T22:15:45+00:00",
+  "updated_at": "2026-12-23T22:16:23+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -220,6 +220,58 @@
           "url": null,
           "content_id": "auto-fb-datum-b3a801d386",
           "id": "auto-fb-datum-b3a801d386",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum — TPM 11",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-d63f255f48",
+          "id": "auto-fb-datum-d63f255f48",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-baea590d00",
+          "id": "auto-fb-datum-baea590d00",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum — TPM 12",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-fb49467aeb",
+          "id": "auto-fb-datum-fb49467aeb",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum — كوتشينج EP5",
+          "type": "post",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-fc8b82d1c0",
+          "id": "auto-fb-datum-fc8b82d1c0",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -664,6 +716,32 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "TPM 11 — يوتيوب",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-ca60c3be3a",
+          "id": "auto-yt-datum-ca60c3be3a",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "TPM 12 — يوتيوب",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-9ab845714f",
+          "id": "auto-yt-datum-9ab845714f",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1013,12 +1091,12 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ١",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1037,12 +1115,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1065,8 +1143,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1077,20 +1155,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1121,6 +1187,18 @@
           "link": null
         },
         {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -1133,24 +1211,24 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-horror-4",
           "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1896,7 +1974,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T00:15:38+02:00",
+    "generated_at": "2026-12-24T00:16:23+02:00",
     "days": [
       {
         "date": "2026-12-24",
@@ -1945,6 +2023,24 @@
           {
             "n": 3,
             "id": "prod-2026-12-24-3",
+            "title": "بوست Datum — TPM 11",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-24-4",
             "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -1961,8 +2057,8 @@
             "note": null
           },
           {
-            "n": 4,
-            "id": "prod-2026-12-24-4",
+            "n": 5,
+            "id": "prod-2026-12-24-5",
             "title": "TPM — تيك توك (خطة)",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -1974,26 +2070,6 @@
             ],
             "status": "pending",
             "status_label": "لسه",
-            "url": null,
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2026-12-24-5",
-            "title": "قصة رعب ٢ — ريل القصة الحقيقية",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
-            "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
-            ],
-            "accounts": [
-              "fb-story",
-              "yt-horror"
-            ],
-            "status": "scheduled",
-            "status_label": "مجدول",
             "url": null,
             "source": "plan",
             "note": null
