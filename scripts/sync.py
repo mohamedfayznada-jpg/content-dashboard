@@ -520,6 +520,9 @@ def write_content(matrix, views, feeds=None):
                 kept += 1
                 continue
             if failed_feeds and str(it.get("url") or "").startswith("https://youtube.com/"):
+                # فيديو مستثنى (hold) ميتنقلش حتى لو الفيد واقع
+                if _vid(it.get("url")) in holds:
+                    continue
                 items.append(it)
                 kept_yt += 1
         if kept:
