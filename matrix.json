@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T20:23:33+00:00",
+  "updated_at": "2026-12-23T20:24:46+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -207,6 +207,19 @@
           "url": null,
           "content_id": "auto-fb-datum-a923a47f95",
           "id": "auto-fb-datum-a923a47f95",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-b3a801d386",
+          "id": "auto-fb-datum-b3a801d386",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1883,7 +1896,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T22:16:52+02:00",
+    "generated_at": "2026-12-23T22:24:46+02:00",
     "days": [
       {
         "date": "2026-12-23",
@@ -1941,9 +1954,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/1744608903865679/",
             "source": "plan",
             "note": null
           },

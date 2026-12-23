@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-23T22:16:52+02:00",
+ "generated_at": "2026-12-23T22:24:46+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 88,
-  "with_plan": 36,
+  "rows": 89,
+  "with_plan": 37,
   "with_result": 5,
-  "with_views": 87
+  "with_views": 88
  },
  "council": {
   "id": "c-m7",
@@ -529,6 +529,41 @@
     "title": "بوست Datum — TPM 13",
     "status": "pending",
     "type": "tpm",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-b3a801d386",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-23-ريل«بنتبيتها",
+    "day": "2026-12-23",
+    "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
+    "time": "٢:٠٣م",
+    "platform": "فيسبوك · Datum"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-fb-datum-b3a801d386",
+    "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
+    "status": "pending",
+    "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
