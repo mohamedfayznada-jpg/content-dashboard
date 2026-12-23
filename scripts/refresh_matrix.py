@@ -16,11 +16,34 @@ def get(path):
     return json.load(urllib.request.urlopen(r, timeout=25))
 
 
+def patch(path, body):
+    k = json.load(open(SECRETS, encoding="utf-8"))["service_role"]
+    req = urllib.request.Request(SB + "/rest/v1/" + path, method="PATCH",
+                                 data=json.dumps(body).encode(),
+                                 headers={"apikey": k, "Authorization": "Bearer " + k,
+                                          "Content-Type": "application/json",
+                                          "Prefer": "return=minimal"})
+    urllib.request.urlopen(req, timeout=25)
+
+
+def clear_done_at(day):
+    """done_at ليها معنى بس والحالة «تم».
+
+    دالة stc في قاعدة البيانات بتعمل done_at = coalesce(t, done_at)، يعني لما الواجهة
+    تبعت null بتحتفظ بالقيمة القديمة — فالضغطة اللي بترجّع الحالة «لسه» مش قادرة تمسحها.
+    بنمسحها هنا كل دورة لحد ما الدالة نفسها تتعدّل."""
+    try:
+        patch("task_cells?day=eq.%s&status=neq.done&done_at=not.is.null" % day, {"done_at": None})
+    except Exception as e:
+        print("clear done_at skipped:", type(e).__name__, e)
+
+
 def main():
     m = json.load(open(MATRIX, encoding="utf-8"))
     today = m.get("date") or datetime.date.today().isoformat()
     accs = get("accounts?select=id,name,platform,section,url,position&order=position.asc")
     tasks = get("tasks?select=id,account_id,title,type,active,position&order=position.asc")
+    clear_done_at(today)
     cells = get("task_cells?select=task_id,status,blocker,scheduled_label,scheduled_at,url&day=eq." + today)
     cby = {c["task_id"]: c for c in cells}
 

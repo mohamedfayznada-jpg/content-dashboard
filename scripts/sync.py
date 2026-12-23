@@ -154,20 +154,27 @@ def push_db(matrix, views):
         for acc in matrix.get("accounts", []):
             for t in acc.get("tasks", []):
                 tid = t.get("id") or t.get("content_id")
-                st = t.get("status") or ("done" if t.get("done") else "pending")
                 sa = t.get("scheduled_at")
                 iso = bool(sa and re.match(r"^\d{4}-\d{2}-\d{2}", str(sa)))
-                cells.append({
+                # الحالة ملك task_cells مش matrix.json: الدورة ما بترفعش status خالص،
+                # وكانت بترجّع حالة قديمة فوق ضغطة محمد (وكان الصف بيفضل شايل pending
+                # وdone_at مع بعض). بنرفع بس الحقول اللي عندها قيمة فعلاً، عشان ما نمسحش
+                # لينك أو ملاحظة موجودة في الصف.
+                row = {
                     "id": "%s@%s" % (tid, day),
                     "task_id": tid,
                     "day": day,
-                    "status": st,
-                    "scheduled_at": sa if iso else None,
-                    "scheduled_label": None if (not sa or iso) else sa,
-                    "blocker": t.get("blocker"),
-                    "url": t.get("link") or t.get("url"),
                     "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                })
+                }
+                if iso:
+                    row["scheduled_at"] = sa
+                elif sa:
+                    row["scheduled_label"] = sa
+                if t.get("blocker"):
+                    row["blocker"] = t.get("blocker")
+                if t.get("link") or t.get("url"):
+                    row["url"] = t.get("link") or t.get("url")
+                cells.append(row)
         if cells:
             call("/rest/v1/task_cells?on_conflict=id", "POST", cells, prefer="resolution=merge-duplicates,return=minimal")
         # 2) المشاهدات
