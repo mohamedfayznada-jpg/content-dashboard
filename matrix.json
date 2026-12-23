@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T13:23:32+00:00",
+  "updated_at": "2026-12-23T13:24:12+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -51,7 +51,7 @@
           "id": "fb-story-3",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "موقوفة على موافقة محمد على صوت مانوس",
           "link": null
         },
         {
@@ -963,6 +963,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 5: حق الطريق والذوق العام",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-ed001b95b1",
+          "id": "auto-yt-athar-ed001b95b1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -1863,7 +1876,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T14:38:02+02:00",
+    "generated_at": "2026-12-23T15:24:12+02:00",
     "days": [
       {
         "date": "2026-12-23",
@@ -1992,7 +2005,7 @@
           {
             "n": 2,
             "id": "prod-2026-12-24-2",
-            "title": "فيديو عرضي ٢ (مانوس)",
+            "title": "فيديو عرضي ١ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
