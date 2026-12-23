@@ -298,8 +298,12 @@
     const k = stageOf(it);
     const tt = CD.itemTime(it);
     /* مفيش وقت؟ بنعرض حالة البند الحقيقية في نفس الخانة — مش خانة فاضية */
-    const when = tt ? t12(tt) : CD.timeOrState(it);
-    const sub = [when, it.platform, tt ? it.reason : ''].filter(Boolean).join(' · ');
+    /* الوقت/الحالة بترجع نص عادي: esc(sub) بيهرّب أي وسم، فكان <bdi> بيظهر على الشاشة
+       كنص. بنشيل الوسوم وبنسيب الأرقام معزولة بـ LRI/PDI (بايتات مش ظاهرة). */
+    const plain = s2 => String(s2 || '').replace(/<[^>]*>/g, '').trim();
+    const when = tt ? plain(t12(tt)) : plain(CD.timeOrState(it));
+    const whenIso = when ? '\u2066' + when + '\u2069' : '';
+    const sub = [whenIso, it.platform, tt ? it.reason : ''].filter(Boolean).join(' · ');
     return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
       '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small></div>' +
       '<div class="Dbtns">' + (!a.task ? '<span class="Dno" title="شغل جديد مش له صف في المصفوفة">خارج المصفوفة</span>' : '') +
