@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T05:27:00+00:00",
+  "updated_at": "2026-12-23T05:47:23+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -60,7 +60,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-23T05:27:00+00:00",
+      "fetched_at": "2026-12-23T05:47:23+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,7 +68,7 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-23T05:27:00+00:00",
+      "fetched_at": "2026-12-23T05:47:23+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,20 +76,18 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-23T05:27:00+00:00",
+      "fetched_at": "2026-12-23T05:47:23+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 15,
-      "views_total": 1343,
-      "fetched_at": "2026-12-23T05:27:00+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-23T05:47:23+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [
-    "yt-horror-2"
-  ],
+  "fresh": [],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }
