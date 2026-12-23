@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T10:03:55+00:00",
+  "updated_at": "2026-12-23T10:13:09+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1054,6 +1054,13 @@
   ],
   "published": [
     {
+      "title": "عيد ميلادي للأطفال | الحلقة ٣٦ | الكتكوت بيطفي الشمع ويفتح الهدية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/nPhEC4FZ5-4",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
+    {
       "title": "تنضيف سناني للأطفال | الحلقة ٣٥ | الكتكوت بيفرش سنانه | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/mirxpiP3JC8",
@@ -1697,7 +1704,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-23T12:03:55+02:00",
+    "generated_at": "2026-12-23T12:13:09+02:00",
     "days": [
       {
         "date": "2026-12-23",
