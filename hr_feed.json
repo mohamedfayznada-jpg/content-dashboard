@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-23T20:39:45+02:00",
- "scan_no": 159,
- "scans_total": 159,
+ "generated_at": "2026-12-23T21:04:59+02:00",
+ "scan_no": 160,
+ "scans_total": 160,
  "query": {
-  "q": "arabic text to speech",
-  "why": "صوت عربي للمحتوى",
+  "q": "ffmpeg tool",
+  "why": "أدوات معالجة فيديو",
   "since": "2026-11-08",
-  "url": "https://api.github.com/search/repositories?q=arabic%20text%20to%20speech%20pushed%3A%3E2026-11-08%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-08%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 2,
- "found_new": 2,
+ "found_now": 20,
+ "found_new": 8,
  "error": null,
  "candidates": [
   {
@@ -28,7 +28,7 @@
   {
    "full_name": "kajisho5/ffmpeg-skill",
    "url": "https://github.com/kajisho5/ffmpeg-skill",
-   "stars": 18592,
+   "stars": 18604,
    "lang": "Python",
    "license": "MIT",
    "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
@@ -301,7 +301,7 @@
   {
    "full_name": "pixop/video-compare",
    "url": "https://github.com/pixop/video-compare",
-   "stars": 1859,
+   "stars": 1860,
    "lang": "C++",
    "license": "GPL-2.0",
    "desc": "Split-screen video comparison tool using FFmpeg and SDL2",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 2 مشروع (2 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
