@@ -7,6 +7,16 @@ UA = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
+def cairo_tz():
+    """توقيت القاهرة من المنطقة نفسها، مش فرق ثابت.
+    فرق ثابت (ساعتين) بيبقى غلط بعد أي تغيير في التوقيت الصيفي، وبيخرّج فيديو
+    من بنود اليوم أو بيدخّله غلط."""
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo("Africa/Cairo")
+    except Exception:
+        return datetime.timezone(datetime.timedelta(hours=2))
+
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -243,7 +253,7 @@ def main():
                 p = datetime.datetime.fromisoformat(e["published"].replace("Z", "+00:00"))
             except Exception:
                 continue
-            cairo = datetime.timezone(datetime.timedelta(hours=2))
+            cairo = cairo_tz()
             if p.astimezone(cairo).date() != now.astimezone(cairo).date():
                 continue
             url = _yt_url(e["id"], _KINDS)
@@ -312,12 +322,8 @@ def write_content(matrix, views, feeds=None):
     ويكتب task_cells بس لما اللينك يطابق خانة موجودة بالحرف."""
     import json as _json
     from datetime import datetime
-    from zoneinfo import ZoneInfo
-    try:
-        cairo = ZoneInfo("Africa/Cairo")
-    except Exception:
-        cairo = None
-    today = datetime.now(cairo).date().isoformat() if cairo else datetime.now().date().isoformat()
+    cairo = cairo_tz()
+    today = datetime.now(cairo).date().isoformat()
     items = []
 
     # 1) المنشور فعلًا على يوتيوب (من views.json اللي لسه اتكتب)

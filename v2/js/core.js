@@ -290,12 +290,15 @@
   async function saveCell(taskId, patch) {
     ensureDay();
     const c = S.cells[taskId] || {};
+    const status = patch.status || c.status || 'pending';
     const row = {
-      status: patch.status || c.status || 'pending',
+      status: status,
       scheduled_label: ('scheduled_label' in patch) ? patch.scheduled_label : (c.scheduled_label || null),
       url: ('url' in patch) ? patch.url : (c.url || null),
       blocker: ('blocker' in patch) ? patch.blocker : (c.blocker || null),
-      done_at: patch.done_at || c.done_at || null
+      /* done_at معناها «امتى اتعمل». لما الحالة تخرج من done (رجعت لسه أو مجدولة
+         أو واقفة) مالهاش معنى، وكان الصف بيفضل شايل pending وdone_at مع بعض. */
+      done_at: status === 'done' ? (patch.done_at || c.done_at || new Date().toISOString()) : null
     };
     /* الكتابة عبر دالة واحدة ضيقة (rpc/stc) — الجدول مقفول للكتابة من المتصفح */
     await sb('rpc/stc', {
@@ -456,6 +459,13 @@
   function taskForItem(item) {
     const all = allTasks();
     const title = String(item.title || '').trim();
+    /* رقم الحلقة/البند: «TPM EP24» و«TPM حلقة ٢٤» نفس الرقم. من غير المطابقة دي
+       كنا بنربط بند رقمه ٢٤ بأول مهمة TPM على الحساب (حلقة ١) ونكتب على مهمة تانية. */
+    const numOf = s2 => {
+      const m = String(s2 || '').match(/[0-9\u0660-\u0669]+/);
+      if (!m) return null;
+      return Number(m[0].replace(/[\u0660-\u0669]/g, ch => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(ch))));
+    };
     /* ١) لو البند شايل id المهمة، المطابقة بيه وبس */
     const id = item.task_id || item.taskId || item.task || null;
     if (id) { const byId = all.find(t => String(t.id) === String(id)); if (byId) return byId; }
@@ -489,15 +499,26 @@
         return tt.length >= 6 && (title.indexOf(tt) >= 0 || tt.indexOf(title) >= 0);
       });
       if (near.length) return near[0];
-      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس — يبقى هي، مفيش لبس */
+      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس — يبقى هي، مفيش لبس.
+         بس لو الاتنين شايلين رقم والرقم مختلف، مفيش تطابق: البند يفضل برّه المصفوفة. */
       const onAccs = all.filter(sameAcc);
-      if (onAccs.length === 1) return onAccs[0];
+      if (onAccs.length === 1) {
+        const nItem = numOf(title), nTask = numOf(String(onAccs[0].title || ''));
+        if (nItem === null || nTask === null || nItem === nTask) return onAccs[0];
+      }
     }
-    /* توكن مميز في عنوان البند (TPM، كوتشينج) بيكفي للربط على نفس الحساب */
+    /* توكن مميز في عنوان البند (TPM، كوتشينج) بيربط على نفس الحساب — بشرط تطابق الرقم.
+       «TPM EP24» مش «TPM حلقة ١»: الربط بالتوكن لوحده كان بيكتب على مهمة تانية. */
     const tokens = ['TPM', 'كوتشينج'].filter(k => title.indexOf(k) >= 0);
     if (tokens.length) {
-      const hit = all.find(t => sameAcc(t) && tokens.some(k => String(t.title).indexOf(k) >= 0));
+      const cand = all.filter(t => sameAcc(t) && tokens.some(k => String(t.title).indexOf(k) >= 0));
+      const n = numOf(title);
+      /* من غير رقم في البند: مفيش لبس بس لو فيه مهمة واحدة بالتوكن */
+      if (n === null) return cand.length === 1 ? cand[0] : null;
+      const hit = cand.find(t => numOf(String(t.title)) === n);
       if (hit) return hit;
+      /* البند فيه رقم ومافيش مهمة بالرقم ده — مانربطش مهمة غلط */
+      return null;
     }
     /* ٦) سلوت عام: مهمة الحساب اللي عنوانها رقم عام («ريل ٢»، «فيديو عرضي ١»)
        بتتقابل مع بند من نفس النوع بنفس الترتيب الزمني النهاردة. أما المهمة اللي عنوانها
