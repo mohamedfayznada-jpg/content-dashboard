@@ -1117,5 +1117,75 @@
    "yt-athar"
   ],
   "reason": "موقوف على قرار محمد"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "١١:٠٠ص",
+  "title": "بوست Datum — TPM 11",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "time": "١:٣٠م",
+  "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "time": "٣:٠٠م",
+  "title": "بوست Datum — TPM 12",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "time": "٩:٣٠م",
+  "title": "بوست Datum — كوتشينج EP5",
+  "platform": "فيسبوك · Datum",
+  "status": "scheduled",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "time": "١١:٠٠ص",
+  "title": "TPM 11 — يوتيوب",
+  "platform": "يوتيوب · Datum الهندسية",
+  "status": "scheduled",
+  "accounts": [
+   "yt-datum"
+  ],
+  "url": "https://youtube.com/shorts/KSoDUqAjpBA"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "٣:٠٠م",
+  "title": "TPM 12 — يوتيوب",
+  "platform": "يوتيوب · Datum الهندسية",
+  "status": "scheduled",
+  "accounts": [
+   "yt-datum"
+  ],
+  "url": "https://youtube.com/shorts/MZGtD3MmYkQ"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "٨:٠٠م",
+  "title": "حصاد القصب",
+  "platform": "حصاد القصب",
+  "status": "scheduled",
+  "accounts": []
  }
 ]
