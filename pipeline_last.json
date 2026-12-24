@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-24T23:16:51+02:00",
- "fingerprint": "b9fa703ce00a10aa",
+ "ran_at": "2026-12-24T23:37:16+02:00",
+ "fingerprint": "d7f3108c4cb0934d",
  "ok": [
   "sync",
   "metrics",
@@ -22,32 +22,32 @@
   {
    "name": "metrics",
    "code": 0,
-   "secs": 7,
+   "secs": 10,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-24T23:17:06+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 115 messages "
+   "tail": "done 4 عنصر === 2026-12-24T23:37:34+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 115 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 115 messages === 2026-12-24T23:17:11+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 255 | q: arabic text to speech | found 2 | new 2 | added 0 | err None "
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 115 messages === 2026-12-24T23:37:39+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 256 | q: ffmpeg tool | found 20 | new 9 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 255 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-24T23:17:12+02:00 ensure-tasks بنود مربوطة 17 · صفوف جديدة 0 "
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 256 | q: ffmpeg tool | found 20 | new 9 | added 0 | err None === 2026-12-24T23:37:40+02:00 ensure-tasks بنود مربوطة 17 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 3,
-   "tail": "بنود مربوطة 17 · صفوف جديدة 0 === 2026-12-24T23:17:15+02:00 refresh-matrix accounts 7 tasks 109 "
+   "tail": "بنود مربوطة 17 · صفوف جديدة 0 === 2026-12-24T23:37:43+02:00 refresh-matrix accounts 7 tasks 109 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-24T23:17:18+02:00 chain chain.json: {'rows': 109, 'with_plan': 45, 'with_result': 5, 'with_views': 108} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-24T23:37:46+02:00 chain chain.json: {'rows': 109, 'with_plan': 45, 'with_result': 5, 'with_views': 108} | council: True "
   }
  ],
  "state": "تمام",
