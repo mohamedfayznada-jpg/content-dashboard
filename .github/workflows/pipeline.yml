@@ -27,6 +27,7 @@ jobs:
       - name: الدورة الكاملة (sync → metrics → feed → hr → deliver → matrix → production → chain)
         env:
           TZ: Africa/Cairo
+          PIPELINE_ROLE: action
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: sh scripts/pipeline.sh

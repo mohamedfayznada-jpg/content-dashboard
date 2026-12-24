@@ -62,6 +62,18 @@ rm -f /tmp/.pipeline_steps
 # اللحظة بيتعارضوا في الملفات المولّدة (views.json و matrix.json) والدورة تقف. لو فيه دورة
 # عدّت على origin خلال آخر 5 دقايق، الدورة المحلية دي مش محتاجة تشتغل.
 git fetch -q origin main 2>/dev/null || true
+
+# السباق بين الدورة المحلية والـAction كان بيكسر الـpush كل شوية. الحل: كاتب واحد في الوقت
+# الواحد. الدور المحلي هو الكاتب الأساسي، والـAction بيبقى watchdog: بيدخل يكتب بس لو مفيش
+# دورة محلية عدّت على origin خلال 45 دقيقة (يعني الوكيل واقف).
+if [ "${PIPELINE_ROLE:-local}" = "action" ]; then
+  A_CT=$(git log -1 --format=%ct origin/main 2>/dev/null || echo 0)
+  if [ "${A_CT:-0}" != "0" ] && [ $(( $(date +%s) - A_CT )) -lt 2700 ]; then
+    echo "action-watchdog: فيه دورة حديثة على origin — مفيش كتابة من الـAction"
+    exit 0
+  fi
+fi
+
 LAST_CT=$(git log -1 --format=%ct origin/main 2>/dev/null || echo 0)
 LAST_MSG=$(git log -1 --format=%s origin/main 2>/dev/null || echo "")
 if [ "${PIPELINE_FORCE:-0}" != "1" ] && [ "${LAST_CT:-0}" != "0" ] && [ $(( $(date +%s) - LAST_CT )) -lt 300 ] && printf '%s' "$LAST_MSG" | grep -q "دورة الأبلكيشن"; then
