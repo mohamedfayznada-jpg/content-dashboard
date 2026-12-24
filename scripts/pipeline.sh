@@ -39,6 +39,23 @@ print(json.dumps({"name": sys.argv[1], "code": int(sys.argv[2]), "secs": int(sys
 PY
 }
 
+GEN_FILES="matrix.json views.json metrics.json agents_feed.json hr_feed.json chain.json pipeline_last.json content_plan.json content_today.json"
+
+# تعارض في ملف مولّد = مش مشكلة محتوى: بناخد نسخة origin ونكمل. الدورة الجاية بتعيد
+# توليدها. قبل كده كان التعارض بيسيب rebase مفتوح وبيوقف الدورة (حصل مرتين).
+rebase_or_take_origin() {
+  git fetch -q origin main 2>/dev/null || return 0
+  if git rebase -q origin/main 2>/dev/null; then return 0; fi
+  git rebase --abort 2>/dev/null || true
+  for f in $GEN_FILES; do git checkout -q origin/main -- "$f" 2>/dev/null || true; done
+  git reset -q HEAD -- $GEN_FILES 2>/dev/null || true
+  git add $GEN_FILES 2>/dev/null || true
+  echo "rebase: تعارض في ملفات مولّدة — أخدت نسخة origin"
+  return 0
+}
+
+rebase_or_take_origin
+
 rm -f /tmp/.pipeline_steps
 
 # الـAction بيشغّل نفس الدورة على كل push وكمان كل 20 دقيقة، فلو الاتنين اشتغلوا في نفس
@@ -51,7 +68,7 @@ if [ "${PIPELINE_FORCE:-0}" != "1" ] && [ "${LAST_CT:-0}" != "0" ] && [ $(( $(da
   echo "skip: فيه دورة حديثة على origin ($LAST_MSG)"
   exit 0
 fi
-git rebase -q origin/main 2>/dev/null || { git rebase --abort 2>/dev/null || true; }
+
 
 run sync python3 scripts/sync.py
 run metrics python3 scripts/metrics.py
@@ -104,7 +121,7 @@ else
       commit -q -m "دورة الأبلكيشن $(date +%H:%M) — ${steps_ok:-لا شيء}${steps_fail:+ | فشل:$steps_fail}" 2>/dev/null
   STATUS=""
   for i in 1 2 3; do
-    git fetch -q origin main 2>/dev/null && git rebase -q origin/main 2>/dev/null || true
+    rebase_or_take_origin
     if [ -n "${GH_TOKEN:-}" ]; then
       git push -q "$REPO" main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
     else
