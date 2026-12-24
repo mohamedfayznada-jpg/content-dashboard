@@ -470,8 +470,11 @@ def write_content(matrix, views, feeds=None):
 
     # 2ج) أي فيديو نزل النهاردة ومش مغطّى بسلوت → سطر «نزل برّه الخطة»
     _urls_in_items = {i.get("url") for i in items if i.get("url")}
+    _vids_in_items = {_vid(u) for u in _urls_in_items if u}
+    _vids_used = {_vid(u) for u in used_urls if u}
     for pv in pub_today:
-        if pv["url"] in used_urls or pv["url"] in _urls_in_items:
+        _pv_id = _vid(pv["url"])
+        if pv["url"] in used_urls or pv["url"] in _urls_in_items or _pv_id in _vids_used or _pv_id in _vids_in_items:
             continue
         if _vid(pv["url"]) in holds:
             continue
@@ -487,6 +490,7 @@ def write_content(matrix, views, feeds=None):
                       "url": pv["url"], "at": pv["at"],
                       "accounts": [pv["account"]] if pv.get("account") else []})
         _urls_in_items.add(pv["url"])
+        _vids_in_items.add(_pv_id)
     # بنود الخطوة ١ اللي الخطة غطّتها بنفس اللينك تتشال (مافيش تكرار)
     items = [i for i in items if not (i.get("_auto") and i.get("url") in used_urls)]
 
