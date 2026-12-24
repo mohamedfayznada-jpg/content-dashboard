@@ -200,10 +200,15 @@ def push_db(matrix, views):
             call("/rest/v1/views", "POST", vrows, prefer="return=minimal")
         # 3) ملخص اليوم
         counts = {"done": 0, "scheduled": 0, "blocked": 0, "pending": 0}
-        for c in cells:
-            counts[c["status"]] = counts.get(c["status"], 0) + 1
+        try:
+            st_rows = json.loads(call("/rest/v1/task_cells?select=status&day=eq." + day)[1] or "[]")
+        except Exception:
+            st_rows = []
+        for c in st_rows:
+            k2 = c.get("status") or "pending"
+            counts[k2] = counts.get(k2, 0) + 1
         call("/rest/v1/daily_reports?on_conflict=day", "POST", [{
-            "day": day, "total": len(cells), "done": counts["done"], "scheduled": counts["scheduled"],
+            "day": day, "total": len(st_rows), "done": counts["done"], "scheduled": counts["scheduled"],
             "blocked": counts["blocked"], "pending": counts["pending"],
             "payload": {"targets": matrix.get("targets"), "published": len(matrix.get("published") or [])},
         }], prefer="resolution=merge-duplicates,return=minimal")
