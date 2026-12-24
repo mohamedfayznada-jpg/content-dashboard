@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-24T07:59:28+02:00",
+ "generated_at": "2026-12-24T08:04:29+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 96,
-  "with_plan": 43,
+  "rows": 97,
+  "with_plan": 44,
   "with_result": 5,
-  "with_views": 95
+  "with_views": 96
  },
  "council": {
   "id": "c-m7",
@@ -149,6 +149,41 @@
     "title": "فيديو عرضي ٢ (مانوس)",
     "status": "pending",
     "type": "video",
+    "account": "fb-story",
+    "account_name": "«الرواية الأخيرة»",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-story-6f37a39dff",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-24-عروسالنيل—في",
+    "day": "2026-12-24",
+    "title": "عروس النيل — فيسبوك (برّه الخطة)",
+    "time": null,
+    "platform": "فيسبوك · الرعب"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-story-6f37a39dff",
+    "title": "عروس النيل — فيسبوك (برّه الخطة)",
+    "status": "pending",
+    "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T06:03:54+00:00",
+  "updated_at": "2026-12-24T06:04:29+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -65,6 +65,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "عروس النيل — فيسبوك (برّه الخطة)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-6f37a39dff",
+          "id": "auto-fb-story-6f37a39dff",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ]
     },
@@ -2001,7 +2014,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T07:59:28+02:00",
+    "generated_at": "2026-12-24T08:04:29+02:00",
     "days": [
       {
         "date": "2026-12-24",
