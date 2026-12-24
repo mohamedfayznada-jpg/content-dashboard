@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T08:21:32+00:00",
+  "updated_at": "2026-12-24T08:41:59+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1353,6 +1353,13 @@
   ],
   "published": [
     {
+      "title": "عند الدكتور للأطفال | الحلقة ٤٠ | الكتكوت بيروح يكشف | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/lMqXCiH-Oyk",
+      "content_id": null,
+      "date": "2026-12-24"
+    },
+    {
       "title": "أم شلاشل | الست اللي لسه بتدور على فستانها | حكايات رعب مصرية",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/wfe7843iQkI",
@@ -2094,7 +2101,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T10:21:32+02:00",
+    "generated_at": "2026-12-24T10:41:59+02:00",
     "days": [
       {
         "date": "2026-12-24",
