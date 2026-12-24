@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T20:30:01+00:00",
+  "updated_at": "2026-12-24T20:36:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2247,7 +2247,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T22:16:08+02:00",
+    "generated_at": "2026-12-24T22:36:31+02:00",
     "days": [
       {
         "date": "2026-12-24",
@@ -2258,7 +2258,7 @@
           {
             "n": 1,
             "id": "prod-2026-12-24-1",
-            "title": "ريل أطفال — Lise world",
+            "title": "ح٣٩ — الكتكوت بيعد التفاح",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -2287,9 +2287,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/wfe7843iQkI",
             "source": "plan",
             "note": null
           },
@@ -2305,45 +2305,47 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/2277719166175409",
             "source": "plan",
             "note": null
           },
           {
             "n": 4,
             "id": "prod-2026-12-24-4",
-            "title": "فيديو أثر باقي",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
+            "title": "ح٤٠ — الكتكوت عند الدكتور",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
             "platforms": [
-              "يوتيوب · أثر باقي"
+              "يوتيوب · Lise world"
             ],
             "accounts": [
-              "yt-athar"
+              "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/lMqXCiH-Oyk",
             "source": "plan",
             "note": null
           },
           {
             "n": 5,
             "id": "prod-2026-12-24-5",
-            "title": "TPM — تيك توك (خطة)",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
+            "title": "قصة رعب ٢ — ريل القصة الحقيقية",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
             "platforms": [
-              "تيك توك · @pixelbrain12"
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
             ],
             "accounts": [
-              "tt-pixelbrain12"
+              "fb-story",
+              "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/_ZOmn-cCWUY",
             "source": "plan",
             "note": null
           }
