@@ -305,8 +305,16 @@
     const when = tt ? plain(t12(tt)) : plain(CD.timeOrState(it));
     const whenIso = when ? '\u2066' + when + '\u2069' : '';
     const sub = [whenIso, it.platform, tt ? it.reason : ''].filter(Boolean).join(' · ');
+    /* لينكات النشر: البورد يعرض اللينكين مع بعض (يوتيوب + فيسبوك) لو الاتنين موجودين */
+    const lnks = [];
+    if (it.url) lnks.push([it.url, 'لينك ↗']);
+    if (it.fb_url) lnks.push([it.fb_url, 'فيسبوك ↗']);
+    const lnkHtml = lnks.length ? '<div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap">' +
+      lnks.map(x => '<a href="' + esc(u.safeUrl(x[0])) + '" target="_blank" rel="noopener" ' +
+        'style="font-size:11px;color:#7E5E10;text-decoration:none;border-bottom:1px solid #C9A23F;padding-bottom:1px">' +
+        esc(x[1]) + '</a>').join('') + '</div>' : '';
     return '<div class="Drow"><span class="Dk' + (k === 'stop' ? ' st' : k === 'confirm' ? ' ok' : '') + '"></span>' +
-      '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small></div>' +
+      '<div class="Dx"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small>' + lnkHtml + '</div>' +
       '<div class="Dbtns">' + (!a.task ? '<span class="Dno" title="شغل جديد مش له صف في المصفوفة">خارج المصفوفة</span>' : '') +
       (opts.quick !== false ? (a.quick ? '<button type="button" class="Dgo"' + a.quick + '>تم</button>' : '') : '') +
       '<button type="button"' + a.open + '>' + (opts.openLabel || 'فتح') + '</button></div></div>';

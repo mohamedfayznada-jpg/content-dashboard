@@ -1135,7 +1135,9 @@
   "status": "scheduled",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "fb_post": "122112848043572024",
+  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
  },
  {
   "date": "2026-12-24",
@@ -1145,7 +1147,9 @@
   "status": "scheduled",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "fb_post": "122112888747572024",
+  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
  },
  {
   "date": "2026-12-24",
@@ -1155,7 +1159,9 @@
   "status": "scheduled",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "fb_post": "122112909081572024",
+  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
  },
  {
   "date": "2026-12-24",
@@ -1165,29 +1171,33 @@
   "status": "scheduled",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "fb_post": "122113023003572024",
+  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
  },
  {
   "date": "2026-12-24",
   "time": "١١:٠٠ص",
   "title": "TPM 11 — يوتيوب",
   "platform": "يوتيوب · Datum الهندسية",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "yt-datum"
   ],
-  "url": "https://youtube.com/shorts/KSoDUqAjpBA"
+  "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
+  "note": "نزل يوتيوب — اللينك مثبّت من وكيل Datum"
  },
  {
   "date": "2026-12-24",
   "time": "٣:٠٠م",
   "title": "TPM 12 — يوتيوب",
   "platform": "يوتيوب · Datum الهندسية",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "yt-datum"
   ],
-  "url": "https://youtube.com/shorts/MZGtD3MmYkQ"
+  "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
+  "note": "نزل يوتيوب — اللينك مثبّت من وكيل Datum"
  },
  {
   "date": "2026-12-24",
