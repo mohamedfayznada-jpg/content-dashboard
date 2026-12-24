@@ -502,9 +502,9 @@
         '<small id="bReadMsg" style="font-size:11px;color:#55545A;text-align:left"></small>' +
       '</div>' +
       /* الإجمالي وعدد المقروء بيتحسبوا من صفوف الحسابات نفسها — مش من نص محفوظ */
-      '<div class="Dsum"><b>' + hind(accs.reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت إجمالي</span>' +
+      '<div class="Dsum"><b>' + hind(accs.reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت — آخر رصيد معروف لكل حساب</span>' +
       '<i>' + hind(accs.filter(a => !a.stale && a.reading_at).length) + ' من ' + hind(accs.length) + ' حساب مقروء النهاردة</i></div>' +
-      (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة من Flow المفروض تحصل كل ساعة، حساب واحد كل ~٨ دقايق.' +
+      (f.stale || S.flowErr || staleN ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة من Flow المفروض تحصل كل ساعة، حساب واحد كل ~٨ دقايق.' +
         (staleN ? ' <b>' + hind(staleN) + ' حساب قراءته أقدم من ساعتين.</b>' : '') + '</div>' : '') +
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
