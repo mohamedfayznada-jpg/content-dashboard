@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-24T14:46:48+02:00",
- "scan_no": 230,
- "scans_total": 230,
+ "generated_at": "2026-12-24T15:07:13+02:00",
+ "scan_no": 231,
+ "scans_total": 231,
  "query": {
-  "q": "video automation",
-  "why": "أتمتة المونتاج والفيديو",
+  "q": "arabic text to speech",
+  "why": "صوت عربي للمحتوى",
   "since": "2026-11-09",
-  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=arabic%20text%20to%20speech%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 20,
- "found_new": 7,
+ "found_now": 2,
+ "found_new": 2,
  "error": null,
  "candidates": [
   {
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 2 مشروع (2 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }

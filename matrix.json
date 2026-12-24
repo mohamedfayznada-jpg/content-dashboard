@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T12:46:54+00:00",
+  "updated_at": "2026-12-24T13:07:18+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1444,6 +1444,20 @@
   ],
   "published": [
     {
+      "title": "الشاطئ للأطفال | الحلقة ٤٢ | الكتكوت بيبني قلعة رمل | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/cTEajxZiTyQ",
+      "content_id": null,
+      "date": "2026-12-24"
+    },
+    {
+      "title": "الحلقة 12 | الصيانة الذاتية (Jishu Hozen) — سلسلة TPM",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/MZGtD3MmYkQ",
+      "content_id": null,
+      "date": "2026-12-24"
+    },
+    {
       "title": "أول يوم مدرسة للأطفال | الحلقة ٤١ | الكتكوت بيروح المدرسة | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/1I44RGmf7Po",
@@ -2206,7 +2220,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T14:46:54+02:00",
+    "generated_at": "2026-12-24T15:07:18+02:00",
     "days": [
       {
         "date": "2026-12-24",
