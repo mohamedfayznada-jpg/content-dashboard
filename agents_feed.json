@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-24T11:02:48+02:00",
+ "generated_at": "2026-12-24T11:05:38+02:00",
  "day": "2026-12-24",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-24T11:02:48+02:00",
-  "next_due": "2026-12-24T11:22:48+02:00",
+  "last_at": "2026-12-24T11:05:38+02:00",
+  "next_due": "2026-12-24T11:25:38+02:00",
   "fingerprint": "690a4376e08c2061",
-  "changed": true,
-  "note": "فيه شغل جديد اتقرا في الدورة دي"
+  "changed": false,
+  "note": "مفيش شغل جديد في الدورة دي"
  },
  "manager": {
   "id": "manager",
