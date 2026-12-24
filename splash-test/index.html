@@ -1,79 +1,38 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<meta name="robots" content="noindex">
-<title>معاينة شاشة البداية — محمد فايز</title>
-
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505"><meta name="robots" content="noindex">
+<title>شاشة البداية — نسخة ١</title>
 <link rel="stylesheet" href="../fonts.css">
 <style>
   html,body{margin:0;height:100%;background:#050505}
-  #splash{position:fixed;inset:0;z-index:9999;background:#050505;color:#F5C542;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 28px);
-    transition:opacity .3s ease, visibility .3s ease}
-  #splash.gone{opacity:0;visibility:hidden;pointer-events:none}
-  #splash .sp-logo{width:auto;height:auto;max-width:min(52vw,196px);max-height:29vh;display:block;
-    filter:drop-shadow(0 0 24px rgba(245,197,66,.18));animation:spIn .7s cubic-bezier(.22,.8,.28,1) both}
-  #splash .sp-rule{width:min(38vw,132px);height:1px;margin:20px 0 16px;
-    background:linear-gradient(90deg,rgba(245,197,66,0),#F5C542,rgba(245,197,66,0));
-    animation:spIn .7s .08s cubic-bezier(.22,.8,.28,1) both}
-  #splash .sp-name{font-family:'Lemonada',system-ui,sans-serif;font-weight:700;
-    font-size:clamp(19px,5.4vw,24px);line-height:1.5;color:#F5C542;
-    animation:spIn .7s .14s cubic-bezier(.22,.8,.28,1) both}
-  #splash .sp-sub{font-family:'Lemonada',system-ui,sans-serif;font-weight:700;
-    font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.9;color:#8A7C5F;margin-top:8px;
-    animation:spIn .7s .2s cubic-bezier(.22,.8,.28,1) both}
-  #splash .sp-bar{position:absolute;left:50%;transform:translateX(-50%);
+  .sp{position:fixed;inset:0;background:#050505;color:#F5C542;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:0;
+    padding:calc(env(safe-area-inset-top) + 26px) 24px calc(env(safe-area-inset-bottom) + 30px)}
+  .sp-rule{width:min(38vw,132px);height:1px;margin:20px 0 14px;
+    background:linear-gradient(90deg,rgba(245,197,66,0),#F5C542,rgba(245,197,66,0))}
+  .sp-sub{font-family:'Lemonada',system-ui,sans-serif;font-weight:700;
+    font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.9;color:#8A7C5F;margin-top:2px}
+  .sp-bar{position:absolute;left:50%;transform:translateX(-50%);
     bottom:calc(env(safe-area-inset-bottom) + 34px);width:min(42vw,140px);height:2px;border-radius:2px;
     background:rgba(245,197,66,.16);overflow:hidden}
-  #splash .sp-bar i{position:absolute;inset:0;width:40%;border-radius:2px;background:#F5C542;
+  .sp-bar i{position:absolute;inset:0;width:40%;border-radius:2px;background:#F5C542;
     animation:spRun 1.15s ease-in-out infinite}
   @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @keyframes spRun{0%{left:-40%}100%{left:100%}}
-  @media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+  @media(prefers-reduced-motion:reduce){.sp *{animation:none!important}}
+  .switch{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);
+    font-family:'Lemonada',system-ui,sans-serif;font-weight:700;font-size:11px;color:#8A7C5F;
+    text-decoration:none;border:1px solid #2a2620;border-radius:999px;padding:7px 14px;background:#0b0b0b}
 
-  .after{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;padding:32px 22px calc(env(safe-area-inset-bottom) + 32px);text-align:center;
-    font-family:'Lemonada',system-ui,sans-serif;font-weight:700;color:#F5C542}
-  .after h1{font-size:19px;margin:0;line-height:1.7}
-  .after p{font-size:12.5px;line-height:2;color:#8A7C5F;margin:0;max-width:30ch}
-  .after a,.after button{font:inherit;font-size:13.5px;padding:13px 26px;border-radius:12px;
-    border:1px solid #F5C542;background:#F5C542;color:#050505;text-decoration:none;cursor:pointer}
-  .after .ghost{background:transparent;color:#F5C542}
-</style>
-</head>
-<body>
-
-<div id="splash" role="status" aria-label="بيفتح">
-  <img class="sp-logo" src="./logo.png" alt="محمد فايز" width="1500" height="1340" decoding="async">
+  .sp-logo{width:auto;height:auto;max-width:min(62vw,236px);max-height:34vh;display:block;
+    filter:drop-shadow(0 0 26px rgba(245,197,66,.16));animation:spIn .7s cubic-bezier(.22,.8,.28,1) both}
+</style></head><body>
+<a class="switch" href="./v2.html">شوف النسخة التانية ←</a>
+<div class="sp">
+  <img class="sp-logo" src="./logo-gold.png" alt="محمد فايز" width="1377" height="1293" decoding="async">
   <div class="sp-rule"></div>
-  <div class="sp-name">محمد فايز</div>
   <div class="sp-sub">المحتوى · المهام · الشركة</div>
   <div class="sp-bar"><i></i></div>
 </div>
-
-<div class="after" id="after" style="display:none">
-  <h1>دي شاشة البداية الجديدة</h1>
-  <p>بتظهر ثانيتين وبتتشال لوحدها. اللوحة نفسها لسه زي ما هي — دي معاينة للشكل بس.</p>
-  <button type="button" id="again">شوفها تاني</button>
-  <a class="ghost" href="../index.html">افتح اللوحة</a>
-</div>
-
-<script>
-(function(){
-  var sp = document.getElementById('splash'), after = document.getElementById('after');
-  function play(){
-    after.style.display = 'none';
-    sp.classList.remove('gone'); sp.style.display = 'flex';
-    void sp.offsetWidth;
-    setTimeout(function(){ sp.classList.add('gone'); after.style.display = 'flex'; }, 2200);
-  }
-  document.getElementById('again').addEventListener('click', play);
-  play();
-})();
-</script>
-</body>
-</html>
+</body></html>

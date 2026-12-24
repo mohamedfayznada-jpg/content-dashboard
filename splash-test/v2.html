@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505"><meta name="robots" content="noindex">
+<title>شاشة البداية — نسخة ٢</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  html,body{margin:0;height:100%;background:#050505}
+  .sp{position:fixed;inset:0;background:#050505;color:#F5C542;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:0;
+    padding:calc(env(safe-area-inset-top) + 26px) 24px calc(env(safe-area-inset-bottom) + 30px)}
+  .sp-rule{width:min(38vw,132px);height:1px;margin:20px 0 14px;
+    background:linear-gradient(90deg,rgba(245,197,66,0),#F5C542,rgba(245,197,66,0))}
+  .sp-sub{font-family:'Lemonada',system-ui,sans-serif;font-weight:700;
+    font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.9;color:#8A7C5F;margin-top:2px}
+  .sp-bar{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom) + 34px);width:min(42vw,140px);height:2px;border-radius:2px;
+    background:rgba(245,197,66,.16);overflow:hidden}
+  .sp-bar i{position:absolute;inset:0;width:40%;border-radius:2px;background:#F5C542;
+    animation:spRun 1.15s ease-in-out infinite}
+  @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes spRun{0%{left:-40%}100%{left:100%}}
+  @media(prefers-reduced-motion:reduce){.sp *{animation:none!important}}
+  .switch{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);
+    font-family:'Lemonada',system-ui,sans-serif;font-weight:700;font-size:11px;color:#8A7C5F;
+    text-decoration:none;border:1px solid #2a2620;border-radius:999px;padding:7px 14px;background:#0b0b0b}
+
+  .sp-face{width:min(34vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+    border:1px solid rgba(245,197,66,.55);box-shadow:0 0 0 6px rgba(245,197,66,.05),0 10px 34px rgba(0,0,0,.6);
+    animation:spIn .7s cubic-bezier(.22,.8,.28,1) both}
+  .sp-face img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+  .sp-logo{width:auto;height:auto;max-width:min(44vw,168px);max-height:22vh;display:block;margin-top:22px;
+    filter:drop-shadow(0 0 22px rgba(245,197,66,.14));animation:spIn .7s .1s cubic-bezier(.22,.8,.28,1) both}
+</style></head><body>
+<a class="switch" href="./index.html">شوف النسخة الأولى ←</a>
+<div class="sp">
+  <div class="sp-face"><img src="./portrait.png" alt="محمد فايز" width="900" height="900" decoding="async"></div>
+  <img class="sp-logo" src="./logo-gold.png" alt="" width="1377" height="1293" decoding="async">
+  <div class="sp-rule"></div>
+  <div class="sp-sub">صانع محتوى · إنتاج</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+</body></html>
