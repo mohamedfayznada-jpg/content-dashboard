@@ -443,6 +443,10 @@
   /* ======================= الأرصدة ======================= */
   V3D.balances = function (page) {
     const f = S.flow || { accounts: [] };
+    /* «آخر قراءة» بالساعة نفسها مش «من كذا» بس، وأي حساب عدّى ساعتين بيتلوّن تحذيري */
+    const minsAgo = a => (a.reading_at ? u.mins(a.reading_at) : null);
+    const readWhen = a => (a.reading_at ? 'آخر قراءة الساعة ' + u.hm(a.reading_at) : 'مفيش قراءة مسجلة');
+    const staleAcc = a => { const m = minsAgo(a); return m == null || m > 120; };
     const rn = S.renewals || {};
     /* الترتيب بيتحسب وقت العرض: اللي له رصيد وتجديده أقرب يطلع الأول،
        واللي مش مقروء أو رصيده صفر ينزل تحت. مفيش ترتيب ثابت في الكود. */
@@ -462,6 +466,7 @@
     });
     const readCount = accs.filter(a => a.reading_at).length;
     const unreadCount = accs.length - readCount;
+    const staleN = accs.filter(staleAcc).length;
 
     function renewLine(name) {
       const r = rn[name];
@@ -491,19 +496,33 @@
 
     page.innerHTML = shell('#/balances', 'الأرصدة',
       '<section class="Dpanel">' +
-      '<div class="Dph"><h4>أرصدة Flow</h4><small>' + (f.updated_at ? 'آخر قراءة ' + u.age(f.updated_at) : 'مفيش قراءة مسجلة') + '</small></div>' +
+      '<div class="Dph"><h4>أرصدة Flow</h4><small>' + (f.updated_at ? 'آخر قراءة الساعة ' + u.hm(f.updated_at) + ' · ' + u.age(f.updated_at) : 'مفيش قراءة مسجلة') + '</small></div>' +
+      '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px">' +
+        '<button type="button" id="bReadNow" style="font:inherit;font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid #C9A23F;background:#C9A23F;color:#151518;cursor:pointer">حدّث دلوقتي</button>' +
+        '<small id="bReadMsg" style="font-size:11px;color:#55545A;text-align:left"></small>' +
+      '</div>' +
       /* الإجمالي وعدد المقروء بيتحسبوا من صفوف الحسابات نفسها — مش من نص محفوظ */
       '<div class="Dsum"><b>' + hind(accs.reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت إجمالي</span>' +
       '<i>' + hind(accs.filter(a => !a.stale && a.reading_at).length) + ' من ' + hind(accs.length) + ' حساب مقروء النهاردة</i></div>' +
-      (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة الجديدة من Flow بتحصل أوتوماتيك كل ٣ ساعات؛ ⟳ بيقرا آخر قراءة مسجّلة بس.</div>' : '') +
+      (f.stale || S.flowErr ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة من Flow المفروض تحصل كل ساعة، حساب واحد كل ~٨ دقايق.' +
+        (staleN ? ' <b>' + hind(staleN) + ' حساب قراءته أقدم من ساعتين.</b>' : '') + '</div>' : '') +
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
-        return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' +
-          ((!a.reading_at) ? '<span class="Dstale">مش مقروء</span>'
-            : a.stale ? '<span class="Dstale">مقروء قبل كده · مش النهاردة</span>'
-            : '<span class="Dfresh">مقروء النهاردة</span>') + '</div>' +
-          '<div class="Dbalv"><b>' + (a.balance == null || !a.reading_at ? '—' : hind(a.balance)) + '</b><span>كريدت</span></div>' +
-          '<div class="Dbalf">' + renewLine(nm) + '<span class="Drd">قراءة ' + (a.reading_at ? u.age(a.reading_at) : '—') + '</span></div>' +
+        /* الحالة: «مش متاح» مع السبب لما القراءة فاضية/مفيش قراءة، وتحذير لما تعدي ساعتين */
+        const st = !a.reading_at
+          ? '<span style="color:#A32A1C;font-weight:600">مش متاح — مفيش قراءة مسجلة</span>'
+          : a.balance == null
+            ? '<span style="color:#A32A1C;font-weight:600">مش متاح — آخر قراءة رجعت فاضية</span>'
+            : staleAcc(a)
+              ? '<span style="color:#7E5E10;font-weight:600">قراءة قديمة — ' + u.age(a.reading_at) + '</span>'
+              : '<span style="color:#1F5C46;font-weight:600">مقروء</span>';
+        const val = (!a.reading_at || a.balance == null)
+          ? '<b style="font-size:15px;color:#A32A1C">مش متاح</b>'
+          : '<b' + (staleAcc(a) ? ' style="color:#7E5E10"' : '') + '>' + hind(a.balance) + '</b><span>كريدت</span>';
+        return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' + st + '</div>' +
+          '<div class="Dbalv">' + val + '</div>' +
+          '<div class="Dbalf">' + renewLine(nm) +
+          '<span class="Drd" dir="auto">' + esc(readWhen(a)) + (a.reading_at ? ' · ' + u.age(a.reading_at) : '') + '</span></div>' +
           spendRow(nm, a) + '</div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
       '<p class="Dhint" id="bNote">' +
@@ -511,9 +530,27 @@
           ? 'آخر قراءة فعلية <bdi dir="ltr">' + u.dhm(f.updated_at) + '</bdi> (' + u.age(f.updated_at) + ') · اتقرأ ' +
             hind(readCount) + ' من ' + hind(accs.length) + ' حساب' + (unreadCount ? ' · ' + hind(unreadCount) + ' حساب مش مقروء' : '')
           : 'مفيش قراءة مسجّلة لسه · ' + hind(accs.length) + ' حساب كلهم مش مقروءين') +
-        ' — الزرار ⟳ بيعيد قراءة آخر قراءة مسجّلة من الداتا، ومش بيشغّل قراءة من Flow نفسه.' + '</p>' +
+        ' — «حدّث دلوقتي» بيسجّل طلب قراءة فوري للمكتب، والقراءة نفسها بتحصل من المتصفح على حسابات Flow.' + '</p>' +
       '</section>', 0);
     bindRefresh(page); tickClock(page);
+    /* «حدّث دلوقتي»: بيسجّل طلب قراءة فوري للمكتب بدل ما الزرار يوعد بحاجة مش بيعملها */
+    const rnBtn = page.querySelector('#bReadNow');
+    if (rnBtn) rnBtn.addEventListener('click', async () => {
+      const msg = page.querySelector('#bReadMsg');
+      rnBtn.disabled = true; if (msg) msg.textContent = 'بيسجّل الطلب…';
+      const at = new Date().toISOString();
+      try {
+        await CD.sb('app_settings?on_conflict=key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ key: 'flow_read_request', value: { at: at, by: 'محمد', source: 'زر حدّث دلوقتي' } }])
+        });
+        if (msg) msg.innerHTML = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + ' — المكتب بيقرا حساب واحد كل ~٨ دقايق.';
+      } catch (e) {
+        if (msg) msg.innerHTML = 'مش قادر أسجّل طلب القراءة دلوقتي — القراءة نفسها بتحصل من المكتب.';
+      }
+      rnBtn.disabled = false;
+    });
     page.querySelectorAll('[data-spend]').forEach(btn => btn.addEventListener('click', async () => {
       const nm = btn.getAttribute('data-spend');
       const pts = Number(btn.getAttribute('data-pts') || 0);
