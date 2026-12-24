@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T05:17:20+00:00",
+  "updated_at": "2026-12-24T05:37:45+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -60,36 +60,34 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1661,
-      "fetched_at": "2026-12-24T05:17:20+00:00",
+      "fetched_at": "2026-12-24T05:37:45+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 15,
-      "views_total": 3737,
-      "fetched_at": "2026-12-24T05:17:20+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-24T05:37:45+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 11,
-      "views_total": 5357,
-      "fetched_at": "2026-12-24T05:17:20+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-24T05:37:45+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 15,
-      "views_total": 776,
-      "fetched_at": "2026-12-24T05:17:20+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-24T05:37:45+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [
-    "yt-athar-1"
-  ],
+  "fresh": [],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }
