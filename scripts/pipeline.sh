@@ -128,7 +128,13 @@ else
       git push -q origin main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
     fi
     STATUS="push-failed"
-    sleep 3
+    sleep 5
   done
+  # الـAction بيشغّل دورة على كل push، فممكن يسبقنا ويكون دفع قبلنا. لو الـpush فشل،
+  # ما نسيبش الريبو متأخر عن origin ولا rebase مفتوح — بنرجع على origin وخلاص.
+  if [ "$STATUS" = "push-failed" ]; then
+    git fetch -q origin main 2>/dev/null && git reset --hard -q origin/main 2>/dev/null || true
+    echo "push-failed: رجعت الريبو على origin"
+  fi
 fi
 echo "$STATUS"
