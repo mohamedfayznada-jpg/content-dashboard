@@ -188,9 +188,9 @@ else
     wait_before_push
     rebase_or_take_origin
     if [ -n "${GH_TOKEN:-}" ]; then
-      git push -q "$REPO" main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
+      git push -q "$REPO" HEAD:main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
     else
-      git push -q origin main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
+      git push -q origin HEAD:main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
     fi
     STATUS="push-failed"
     sleep 5
