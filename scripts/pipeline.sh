@@ -133,7 +133,16 @@ else
   # الـAction بيشغّل دورة على كل push، فممكن يسبقنا ويكون دفع قبلنا. لو الـpush فشل،
   # ما نسيبش الريبو متأخر عن origin ولا rebase مفتوح — بنرجع على origin وخلاص.
   if [ "$STATUS" = "push-failed" ]; then
+    # ما نضيّعش شغل مش متكومت: بنخزنه في stash قبل الرجوع على origin.
+    # (مرة كان فيه شغل سبلاش في الشغل واتمسح بـreset --hard.)
+    DIRTY=$(git status --porcelain | wc -l)
+    if [ "$DIRTY" != "0" ]; then
+      git stash push -q -u -m "pipeline-recovery-$(date +%s)" 2>/dev/null || true
+    fi
     git fetch -q origin main 2>/dev/null && git reset --hard -q origin/main 2>/dev/null || true
+    if [ "$DIRTY" != "0" ]; then
+      git stash pop -q 2>/dev/null || echo "push-failed: فيه شغل محفوظ في git stash — راجعه"
+    fi
     echo "push-failed: رجعت الريبو على origin"
   fi
 fi
