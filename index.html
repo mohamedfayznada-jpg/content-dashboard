@@ -44,8 +44,55 @@
 .empty3{background:#FBF6EA;border:1px dashed #D3C4A4;border-radius:12px;padding:12px;font-size:11.5px;color:#4A3F2C}
 .v3f{font-size:10.5px;color:var(--muted);margin-top:16px;text-align:center}
 </style>
+
+<style>
+/* ---- شاشة البداية (نسخة محمد المختارة): أسود #050505، دهبي #F5C542 ---- */
+#splash{position:fixed;inset:0;z-index:9999;background:#050505;color:#F5C542;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 26px) 24px calc(env(safe-area-inset-bottom) + 30px);
+  transition:opacity .28s ease, visibility .28s ease}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+#splash .sp-face{width:min(34vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  border:1px solid rgba(245,197,66,.55);box-shadow:0 0 0 6px rgba(245,197,66,.05),0 10px 34px rgba(0,0,0,.6);
+  animation:spIn .7s cubic-bezier(.22,.8,.28,1) both}
+#splash .sp-face img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+#splash .sp-logo{width:auto;height:auto;max-width:min(44vw,168px);max-height:22vh;display:block;margin-top:22px;
+  filter:drop-shadow(0 0 22px rgba(245,197,66,.14));animation:spIn .7s .1s cubic-bezier(.22,.8,.28,1) both}
+#splash .sp-rule{width:min(38vw,132px);height:1px;margin:18px 0 12px;
+  background:linear-gradient(90deg,rgba(245,197,66,0),#F5C542,rgba(245,197,66,0));
+  animation:spIn .7s .16s cubic-bezier(.22,.8,.28,1) both}
+#splash .sp-sub{font-family:'Lemonada',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.9;color:#8A7C5F;
+  animation:spIn .7s .2s cubic-bezier(.22,.8,.28,1) both}
+#splash .sp-bar{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(env(safe-area-inset-bottom) + 34px);width:min(42vw,140px);height:2px;border-radius:2px;
+  background:rgba(245,197,66,.16);overflow:hidden}
+#splash .sp-bar i{position:absolute;inset:0;width:40%;border-radius:2px;background:#F5C542;
+  animation:spRun 1.15s ease-in-out infinite}
+@keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes spRun{0%{left:-40%}100%{left:100%}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+</style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="بيفتح">
+  <div class="sp-face"><img src="./splash-face.png" alt="محمد فايز" width="900" height="900" decoding="async"></div>
+  <img class="sp-logo" src="./logo-mf@4x.png" alt="" width="1377" height="1293" decoding="async">
+  <div class="sp-rule"></div>
+  <div class="sp-sub">صانع محتوى · إنتاج</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('splash'); if (!el) return;
+  function drop(){ if(!el || el.classList.contains('gone')) return;
+    el.classList.add('gone'); setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, 400); }
+  window.__splashDrop = drop;
+  if (/[?&]splash=1/.test(location.search)) { return; }   /* للمعاينة والتصوير بس */
+  setTimeout(drop, 4000);
+  window.addEventListener('load', function(){ setTimeout(drop, 600); });
+})();
+</script>
 <div id="app">
   <header class="hdr" id="hdr"></header>
   <nav class="nav" aria-label="أقسام اللوحة"><div class="inner" id="navInner"></div></nav>
