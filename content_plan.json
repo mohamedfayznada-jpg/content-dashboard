@@ -1187,5 +1187,18 @@
   "platform": "حصاد القصب",
   "status": "scheduled",
   "accounts": []
+ },
+ {
+  "date": "2026-12-24",
+  "time": null,
+  "title": "عروس النيل — فيسبوك (برّه الخطة)",
+  "platform": "فيسبوك · الرعب",
+  "status": "done",
+  "group": "backfill",
+  "accounts": [
+   "fb-story"
+  ],
+  "url": "https://www.facebook.com/reel/2223498758252804",
+  "note": "نزلت برّه الخطة — نسخة فيسبوك من نفس الفيديو"
  }
 ]
