@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-24T07:37:55+02:00",
+ "generated_at": "2026-12-24T07:58:05+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 95,
+  "rows": 96,
   "with_plan": 43,
   "with_result": 5,
-  "with_views": 94
+  "with_views": 95
  },
  "council": {
   "id": "c-m7",
@@ -1044,6 +1044,39 @@
    "task": {
     "id": "auto-yt-horror-ffb8152c2b",
     "title": "نزل برّه الخطة — فيديو: أقنعة الرصاص | قضية ١٩٦٦ اللي اتقفلت",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-2225d247e2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-24",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-2225d247e2",
+    "title": "نزل برّه الخطة — عروس النيل | الحكاية اللي ملهاش دليل | حكا…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T05:57:16+00:00",
+  "updated_at": "2026-12-24T05:58:05+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -407,6 +407,19 @@
           "url": null,
           "content_id": "auto-yt-horror-ffb8152c2b",
           "id": "auto-yt-horror-ffb8152c2b",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — عروس النيل | الحكاية اللي ملهاش دليل | حكا…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-2225d247e2",
+          "id": "auto-yt-horror-2225d247e2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1988,7 +2001,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T06:36:37+02:00",
+    "generated_at": "2026-12-24T07:58:05+02:00",
     "days": [
       {
         "date": "2026-12-24",
