@@ -490,28 +490,30 @@
   /* مطابقة بند محتوى مع مهمة في المصفوفة — عشان نسمح بالتعديل */
   function taskForItem(item) {
     const all = allTasks();
-    const title = String(item.title || '').trim();
-    /* رقم الحلقة/البند: «TPM EP24» و«TPM حلقة ٢٤» نفس الرقم. من غير المطابقة دي
-       كنا بنربط بند رقمه ٢٤ بأول مهمة TPM على الحساب (حلقة ١) ونكتب على مهمة تانية. */
-    const numOf = s2 => {
-      const m = String(s2 || '').match(/[0-9\u0660-\u0669]+/);
-      if (!m) return null;
-      return Number(m[0].replace(/[\u0660-\u0669]/g, ch => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(ch))));
-    };
-    /* ١) لو البند شايل id المهمة، المطابقة بيه وبس */
+    /* الربط صريح وبس — مفيش تخمين بالعنوان أو النوع أو الترتيب.
+       أي بند مش متأكد منه يفضل «خارج المصفوفة» بدل ما نكتب على مهمة تانية. */
+    const vid = u2 => { const m = String(u2 || '').match(/([A-Za-z0-9_-]{11})(?:[?#].*)?$/); return m ? m[1] : ''; };
+    /* ١) id المهمة على البند نفسه */
     const id = item.task_id || item.taskId || item.task || null;
-    /* id صريح مش موجود في المصفوفة؟ يبقى البند مش مربوط — مش نكمّل تخمين لحد ما نلاقي
-       أي مهمة (ده اللي كان بيربط صفوف auto- بحاجة تانية). */
-    if (id) { return all.find(t => String(t.id) === String(id)) || null; }
+    if (id) return all.find(t => String(t.id) === String(id)) || null;
+    /* ٢) نفس اللينك بالحرف أو بنفس معرّف الفيديو (shorts مقابل youtu.be) */
+    const iv = vid(item.url);
+    if (iv) {
+      const byUrl = all.filter(t => t.url && vid(t.url) === iv);
+      if (byUrl.length === 1) return byUrl[0];
+      if (byUrl.length > 1) {
+        const accIds0 = Array.isArray(item.accounts) ? item.accounts.map(String) : [];
+        const one = byUrl.filter(t => accIds0.indexOf(String((t.account || {}).id)) >= 0);
+        if (one.length === 1) return one[0];
+      }
+    }
+    const title = String(item.title || '').trim();
     if (!title) return null;
-    /* ٢) الحسابات بتيجي مع البند نفسه (accounts: ['fb-story','yt-horror'])
-       وده أدق من اسم الحساب في نص المنصة، لأن نص المنصة بيسمّي القسم
-       («الرعب») مش الحساب («رعب مصري») */
+    /* ٣) عنوان مطابق بالحرف على نفس حساب البند */
     const accIds = Array.isArray(item.accounts) ? item.accounts.map(String) : [];
     const accId = item.account_id || item.accountId || null;
     if (accId && accIds.indexOf(String(accId)) < 0) accIds.push(String(accId));
-    const plat = String(item.platform || '');
-    const segs = plat.split('·').map(x => x.trim()).filter(Boolean);
+    const segs = String(item.platform || '').split('·').map(x => x.trim()).filter(Boolean);
     const sameAcc = t => {
       const a = t.account || {};
       if (accIds.length && accIds.indexOf(String(a.id)) >= 0) return true;
@@ -519,78 +521,18 @@
       const n = String(a.name || '').trim();
       return !!n && segs.indexOf(n) >= 0;
     };
-    const kindOf = s2 => {
-      const t = String(s2 || '');
-      if (/عرضي/.test(t)) return 'promo';
-      if (/TPM/i.test(t)) return 'tpm';
-      if (/ريل|reel|shorts/i.test(t)) return 'reel';
-      if (/حلق/.test(t)) return 'ep';
-      return '';
-    };
-    /* ٣) عنوان مطابق بالظبط على نفس الحساب */
-    const exact = all.filter(t => String(t.title).trim() === title);
-    const onAcc = exact.filter(sameAcc);
-    if (onAcc.length) return onAcc[0];
+    const exact = all.filter(t => String(t.title).trim() === title && sameAcc(t));
     if (exact.length === 1) return exact[0];
-    /* ٤) عنوان المهمة جوه عنوان البند («قصة رعب ١ — ريل الأسطورة» ← «ريل الأسطورة»)
-       على حسابات البند بس، وأول مرشّح بترتيب حسابات البند — مفيش لبس */
+    /* ٤) عنوان المهمة جوه عنوان البند على نفس الحساب — بشرط مرشّح واحد بس */
     if (title.length >= 6) {
       const near = all.filter(t => {
         if (!sameAcc(t)) return false;
         const tt = String(t.title || '').trim();
         return tt.length >= 6 && (title.indexOf(tt) >= 0 || tt.indexOf(title) >= 0);
       });
-      if (near.length) return near[0];
-      /* ٥) آخر باب: حسابات البند عليها مهمة واحدة بس. مش ربط أعمى: لازم دليل —
-         نفس الرقم، أو نفس النوع (TPM/ريل/عرضي/حلقة)، أو مفيش دليل مضاد خالص.
-         لو فيه دليل بيقول إنهم مختلفين، البند يفضل «خارج المصفوفة». */
-      const onAccs = all.filter(sameAcc);
-      if (onAccs.length === 1) {
-        const tt = String(onAccs[0].title || '');
-        const nItem = numOf(title), nTask = numOf(tt);
-        const kItem = kindOf(title), kTask = kindOf(tt);
-        const numOk = (nItem === null || nTask === null) ? null : (nItem === nTask);
-        const kindOk = (kItem && kTask) ? (kItem === kTask) : null;
-        if (numOk === true || kindOk === true) return onAccs[0];
-        if (numOk === null && kindOk === null) return onAccs[0];
-      }
+      if (near.length === 1) return near[0];
     }
-    /* توكن مميز في عنوان البند (TPM، كوتشينج) بيربط على نفس الحساب — بشرط تطابق الرقم.
-       «TPM EP24» مش «TPM حلقة ١»: الربط بالتوكن لوحده كان بيكتب على مهمة تانية. */
-    const tokens = ['TPM', 'كوتشينج'].filter(k => title.indexOf(k) >= 0);
-    if (tokens.length) {
-      const cand = all.filter(t => sameAcc(t) && tokens.some(k => String(t.title).indexOf(k) >= 0));
-      const n = numOf(title);
-      /* من غير رقم في البند: مفيش لبس بس لو فيه مهمة واحدة بالتوكن */
-      if (n === null) return cand.length === 1 ? cand[0] : null;
-      const hit = cand.find(t => numOf(String(t.title)) === n);
-      if (hit) return hit;
-      /* البند فيه رقم ومافيش مهمة بالرقم ده — مانربطش مهمة غلط */
-      return null;
-    }
-    /* ٦) سلوت عام: مهمة الحساب اللي عنوانها رقم عام («ريل ٢»، «فيديو عرضي ١»)
-       بتتقابل مع بند من نفس النوع بنفس الترتيب الزمني النهاردة. أما المهمة اللي عنوانها
-       بيسمّي سلسلة معيّنة («حلقة الكوتشينج»، «ريل الأسطورة») فمش بتتقابل بالترتيب —
-       لازم عنوان البند يطابقها، وإلا البند يفضل «خارج المصفوفة» بدل ما نربطه بمهمة غلط. */
-    const genericT = s2 => /^(ريل|فيديو عرضي|بوست|فيديو|شورت|reel)\s*[٠-٩0-9]*\s*$/.test(String(s2 || '').trim());
-    const onAcc2 = all.filter(sameAcc);
-    const generic = onAcc2.filter(t2 => genericT(t2.title) && (!kindOf(title) || kindOf(t2.title) === kindOf(title)));
-    if (generic.length && Array.isArray(S.content) && S.content.length) {
-      const minsOf = s2 => {
-        const m = String(s2 || '').match(/(\d{1,2}):(\d{2})/);
-        if (!m) return 1e9;
-        let h = Number(m[1]);
-        if (/م/.test(s2) && h < 12) h += 12;
-        if (/ص/.test(s2) && h === 12) h = 0;
-        return h * 60 + Number(m[2]);
-      };
-      const accTail = String((item.platform || '').split('·').pop() || '').trim();
-      const sibs = S.content
-        .filter(x => accTail && String(x.platform || '').indexOf(accTail) >= 0 && kindOf(x.title) === kindOf(title))
-        .sort((a2, b2) => minsOf(a2.time) - minsOf(b2.time));
-      const idx = sibs.findIndex(x => x === item || (x.title === item.title && x.time === item.time && x.at === item.at));
-      if (idx >= 0 && generic[idx]) return generic[idx];
-    }
+    /* مفيش دليل قاطع → مفيش ربط */
     return null;
   }
 

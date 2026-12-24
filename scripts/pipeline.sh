@@ -7,6 +7,22 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 ROOT="$(pwd)"
+
+# الدورة بتشتغل في worktree منفصل عشان محدش يعمل reset --hard على النسخة الحيّة.
+# النسخة الحيّة (ROOT) بتفضل للقراءة بس؛ الدورة بتحسب في WT وبتدفع من هناك.
+if [ -z "${CD_CYCLE_WT:-}" ]; then
+  WT="${CD_CYCLE_WT_PATH:-/tmp/cd-cycle-wt}"
+  if [ ! -d "$WT/.git" ] && [ ! -f "$WT/.git" ]; then
+    rm -rf "$WT" 2>/dev/null
+    git -C "$ROOT" worktree add --detach "$WT" origin/main >/dev/null 2>&1 || {
+      echo "worktree: تعذّر إنشاء $WT — الدورة هتشتغل في النسخة الحيّة" >&2; WT=""; }
+  fi
+  if [ -n "$WT" ]; then
+    git -C "$WT" fetch -q origin main >/dev/null 2>&1
+    git -C "$WT" reset --hard -q origin/main >/dev/null 2>&1
+    CD_CYCLE_WT=1 CD_CYCLE_WT_PATH="$WT" CD_LIVE_ROOT="$ROOT" exec bash "$WT/scripts/pipeline.sh" "$@"
+  fi
+fi
 STAMP="$(date -Iseconds)"
 LOG="/tmp/pipeline-$(date +%Y%m%d).log"
 REPO="https://x-access-token:${GH_TOKEN:-}@github.com/mohamedfayznada-jpg/content-dashboard.git"
@@ -205,5 +221,11 @@ else
     fi
     echo "push-failed: رجعت الريبو على origin"
   fi
+fi
+# النسخة الحيّة تتحدّث بالـfast-forward بس — مفيش reset --hard عليها
+if [ -n "${CD_LIVE_ROOT:-}" ] && [ -d "${CD_LIVE_ROOT:-}/.git" ]; then
+  git -C "$CD_LIVE_ROOT" fetch -q origin main 2>/dev/null && \
+    git -C "$CD_LIVE_ROOT" merge --ff-only -q origin/main 2>/dev/null || \
+    echo "live: النسخة الحيّة مش fast-forward — محتاجة مراجعة يدوية"
 fi
 echo "$STATUS"
