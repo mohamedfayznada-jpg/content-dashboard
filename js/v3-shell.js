@@ -466,9 +466,9 @@
       const ra = rank(a), rb = rank(b);
       return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
     });
-    const readCount = accs.filter(a => a.reading_at).length;
+    const readCount = accs.filter(a => a.reading_at && !noteOf(a)).length;
     const unreadCount = accs.length - readCount;
-    const staleN = accs.filter(staleAcc).length;
+    const staleN = accs.filter(a => !noteOf(a) && staleAcc(a)).length;
 
     function renewLine(name) {
       const r = rn[name];
@@ -527,7 +527,7 @@
         return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' + st + '</div>' +
           '<div class="Dbalv">' + val + '</div>' +
           '<div class="Dbalf">' + renewLine(nm) +
-          '<span class="Drd" dir="auto">' + esc(readWhen(a)) + (a.reading_at ? ' · ' + u.age(a.reading_at) : '') + '</span></div>' +
+          '<span class="Drd" dir="auto">' + (why ? 'مفيش قراءة جديدة — السبب مكتوب فوق' : esc(readWhen(a)) + (a.reading_at ? ' · ' + u.age(a.reading_at) : '')) + '</span></div>' +
           spendRow(nm, a) + '</div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
       '<p class="Dhint" id="bNote">' +
