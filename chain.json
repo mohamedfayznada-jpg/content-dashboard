@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-24T20:54:28+02:00",
+ "generated_at": "2026-12-24T21:14:55+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 108,
-  "with_plan": 44,
+  "rows": 109,
+  "with_plan": 45,
   "with_result": 5,
-  "with_views": 107
+  "with_views": 108
  },
  "council": {
   "id": "c-m7",
@@ -1409,6 +1409,41 @@
    "task": {
     "id": "auto-yt-horror-be98107a58",
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الحكاية اللي اتصنعت ",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-8817022be9",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-24-نزلبرّهالخطة",
+    "day": "2026-12-24",
+    "title": "حصاد القصب",
+    "time": "٨:٠٠م",
+    "platform": "حصاد القصب"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-8817022be9",
+    "title": "نزل برّه الخطة — حصاد القصب | حكايات رعب صعيدية",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
