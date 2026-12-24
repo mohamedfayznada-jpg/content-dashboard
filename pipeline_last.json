@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-24T10:41:36+02:00",
- "fingerprint": "05f66eb8fa47a3c0",
+ "ran_at": "2026-12-24T10:56:00+02:00",
+ "fingerprint": "80367818bd0d495e",
  "ok": [
   "sync",
   "metrics",
@@ -16,50 +16,50 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 6,
-   "tail": "db: ok 101 cells, 4 view rows content: 24 items · 0 slot matches changed "
+   "secs": 8,
+   "tail": "db: ok 101 cells, 4 view rows content: 24 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 7,
+   "secs": 6,
    "tail": "  yt-athar-1 1307 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-24T10:41:49+02:00 agents-feed wrote /home/sandbox/content-dashboard/agents_feed.json 117 messages "
+   "tail": "done 4 عنصر === 2026-12-24T10:56:15+02:00 agents-feed wrote /home/runner/work/content-dashboard/content-dashboard/agents_feed.json 117 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "wrote /home/sandbox/content-dashboard/agents_feed.json 117 messages === 2026-12-24T10:41:54+02:00 hr-github wrote /home/sandbox/content-dashboard/hr_feed.json | scan 211 | q: blender addon | found 20 | new 11 | added 0 | err None "
+   "tail": "=== 2026-12-24T10:56:20+02:00 hr-github warn: github search failed: HTTP Error 403: rate limit exceeded wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 212 | q: video automation | found 0 | new 0 | added 0 | "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "wrote /home/sandbox/content-dashboard/hr_feed.json | scan 211 | q: blender addon | found 20 | new 11 | added 0 | err None === 2026-12-24T10:41:54+02:00 ensure-tasks بنود مربوطة 22 · صفوف جديدة 0 "
+   "tail": "wrote /home/runner/work/content-dashboard/content-dashboard/hr_feed.json | scan 212 | q: video automation | found 0 | new 0 | added 0 | err HTTP Error 403: rate limit exceeded === 2026-12-24T10:56:20+02:00 ensure-tasks بنود مربوطة 22 · صفوف"
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 22 · صفوف جديدة 0 === 2026-12-24T10:41:57+02:00 refresh-matrix accounts 7 tasks 101 "
+   "tail": "بنود مربوطة 22 · صفوف جديدة 0 === 2026-12-24T10:56:23+02:00 refresh-matrix accounts 7 tasks 101 "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) "
+   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-24T10:41:59+02:00 chain chain.json: {'rows': 101, 'with_plan': 44, 'with_result': 5, 'with_views': 100} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-24T10:56:25+02:00 chain chain.json: {'rows': 101, 'with_plan': 44, 'with_result': 5, 'with_views': 100} | council: True "
   }
  ],
  "state": "تمام",
