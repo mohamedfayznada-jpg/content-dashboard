@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-24T18:31:32+02:00",
- "scan_no": 241,
- "scans_total": 241,
+ "generated_at": "2026-12-24T18:51:53+02:00",
+ "scan_no": 242,
+ "scans_total": 242,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-09",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 11,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -41,7 +41,7 @@
   {
    "full_name": "kangarooking/cangjie-skill",
    "url": "https://github.com/kangarooking/cangjie-skill",
-   "stars": 13935,
+   "stars": 13938,
    "lang": "Python",
    "license": "MIT",
    "desc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
@@ -67,7 +67,7 @@
   {
    "full_name": "koush/scrypted",
    "url": "https://github.com/koush/scrypted",
-   "stars": 6367,
+   "stars": 6368,
    "lang": "TypeScript",
    "license": "NOASSERTION",
    "desc": "Scrypted is a high performance video integration and automation platform",
@@ -80,7 +80,7 @@
   {
    "full_name": "darkzOGx/youtube-automation-agent",
    "url": "https://github.com/darkzOGx/youtube-automation-agent",
-   "stars": 5807,
+   "stars": 5808,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
@@ -93,7 +93,7 @@
   {
    "full_name": "HaveAGitGat/Tdarr",
    "url": "https://github.com/HaveAGitGat/Tdarr",
-   "stars": 4448,
+   "stars": 4449,
    "lang": "Makefile",
    "license": "NOASSERTION",
    "desc": "Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking (Windows, macOS, Linux & Docker)",
@@ -455,6 +455,19 @@
    "added_where": null
   },
   {
+   "full_name": "blotato/contentskills",
+   "url": "https://github.com/blotato/contentskills",
+   "stars": 1074,
+   "lang": "JavaScript",
+   "license": "MIT",
+   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
+   "pushed": "2026-12-22",
+   "found_at": "2026-12-22T09:24:17+02:00",
+   "found_by": "video automation",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "0xsline/StoryGen-Atelier",
    "url": "https://github.com/0xsline/StoryGen-Atelier",
    "stars": 1072,
@@ -464,19 +477,6 @@
    "pushed": "2026-12-16",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
-   "added": false,
-   "added_where": null
-  },
-  {
-   "full_name": "blotato/contentskills",
-   "url": "https://github.com/blotato/contentskills",
-   "stars": 1068,
-   "lang": "JavaScript",
-   "license": "MIT",
-   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
-   "pushed": "2026-12-22",
-   "found_at": "2026-12-22T09:24:17+02:00",
-   "found_by": "video automation",
    "added": false,
    "added_where": null
   },
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
