@@ -1,6 +1,6 @@
 #!/bin/sh
 # يمنع أي دفع يشيل أو ينقل ملفات داتا/حالة من جذر الريبو.
-DATA="content_plan.json content_today.json config.json comments.json matrix.json metrics.json views.json status_seed.json"
+DATA="content_plan.json content_today.json config.json comments.json matrix.json metrics.json views.json status_seed.json agents_feed.json hr_feed.json chain.json pipeline_last.json"
 BASE="${1:-origin/main}"
 bad=0
 for f in $DATA; do

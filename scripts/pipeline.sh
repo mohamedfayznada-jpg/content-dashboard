@@ -67,6 +67,40 @@ if [ "${PIPELINE_ROLE:-local}" = "action" ]; then
   fi
 fi
 
+# Pages بيعمل بناء لكل دفعة، ولو دُفعت كوميتات ورا بعض في ثواني البناء القديم بيتلغي
+# والموقع بيفضل على النسخة القديمة لحد ما يخلص اللي بعده. فبنباعد الدفعات: مسافة دقيقة
+# على الأقل، وبنستنى أي بناء شغّال يخلص قبل ما ندفع.
+API_REPO="https://api.github.com/repos/mohamedfayznada-jpg/content-dashboard"
+PUSH_STAMP=/tmp/.pipeline_last_push
+
+pages_idle() {
+  [ -n "${GH_TOKEN:-}" ] || return 0
+  curl -s -m 10 -H "Authorization: Bearer $GH_TOKEN" \
+    "$API_REPO/actions/runs?per_page=6" 2>/dev/null | python3 -c '
+import json,sys
+try: d=json.load(sys.stdin)
+except Exception: print("idle"); raise SystemExit
+busy=[r for r in d.get("workflow_runs",[]) if "pages" in (r.get("name") or "") and r.get("status") in ("queued","in_progress","waiting")]
+print("busy" if busy else "idle")' 2>/dev/null || echo idle
+}
+
+wait_before_push() {
+  # مسافة ٦٠ ثانية على الأقل بين دفعتين
+  if [ -f "$PUSH_STAMP" ]; then
+    last=$(cat "$PUSH_STAMP" 2>/dev/null || echo 0)
+    [ -n "$last" ] || last=0
+    gap=$(( $(date +%s) - last ))
+    if [ "$gap" -lt 60 ]; then sleep $((60 - gap)); fi
+  fi
+  # نستنى بناء Pages الشغّال يخلص (بحد أقصى ٩٦ ثانية) عشان ما نلغيهوش
+  i=0
+  while [ $i -lt 12 ]; do
+    [ "$(pages_idle)" = "idle" ] && break
+    sleep 8; i=$((i+1))
+  done
+  date +%s > "$PUSH_STAMP"
+}
+
 rebase_or_take_origin
 
 rm -f /tmp/.pipeline_steps
@@ -135,6 +169,7 @@ else
       commit -q -m "دورة الأبلكيشن $(date +%H:%M) — ${steps_ok:-لا شيء}${steps_fail:+ | فشل:$steps_fail}" 2>/dev/null
   STATUS=""
   for i in 1 2 3; do
+    wait_before_push
     rebase_or_take_origin
     if [ -n "${GH_TOKEN:-}" ]; then
       git push -q "$REPO" main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
@@ -152,6 +187,17 @@ else
     DIRTY=$(git status --porcelain | wc -l)
     if [ "$DIRTY" != "0" ]; then
       git stash push -q -u -m "pipeline-recovery-$(date +%s)" 2>/dev/null || true
+    fi
+    # ما نضيّعش أي كوميت محلي مش مدفوع: بنحفظه في فرع إنقاذ قبل الرجوع على origin
+    # (الـstash بيحمي غير المتكومت بس، والكوميتات المحلية كانت بتتمسح بالـreset).
+    if git rev-parse -q --verify HEAD >/dev/null 2>&1 && ! git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
+      RESCUE="rescue/$(date +%Y%m%d-%H%M%S)"
+      if git branch -f "$RESCUE" HEAD 2>/dev/null; then
+        echo "push-failed: الكوميتات المحلية محفوظة في فرع $RESCUE"
+        ls -1d .git/refs/heads/rescue/* 2>/dev/null | head -n -5 | while read -r b; do
+          git branch -D "$(basename "$b")" >/dev/null 2>&1 || true
+        done
+      fi
     fi
     git fetch -q origin main 2>/dev/null && git reset --hard -q origin/main 2>/dev/null || true
     if [ "$DIRTY" != "0" ]; then
