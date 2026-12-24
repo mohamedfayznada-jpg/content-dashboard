@@ -517,6 +517,10 @@ def write_content(matrix, views, feeds=None):
             dup = any((x.get("title") == it.get("title")) or (it.get("url") and x.get("url") == it.get("url")) for x in items)
             if dup:
                 continue
+            # نفس الفيديو بلينك مختلف (shorts مقابل youtu.be) = مكرر، مش بندين
+            _vid_it = _vid(it.get("url"))
+            if _vid_it and any(_vid(x.get("url")) == _vid_it for x in items):
+                continue
             # بند بيشاور على صفحة اتشالت من اللايف (تسليمات/إنتاج) ميتنقلش
             if any(d in str(it.get(k) or "") for k in ("url", "link") for d in ("deliveries.html", "production.html")):
                 continue
