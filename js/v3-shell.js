@@ -447,6 +447,8 @@
     const minsAgo = a => (a.reading_at ? u.mins(a.reading_at) : null);
     const readWhen = a => (a.reading_at ? 'آخر قراءة الساعة ' + u.hm(a.reading_at) : 'مفيش قراءة مسجلة');
     const staleAcc = a => { const m = minsAgo(a); return m == null || m > 120; };
+    const FN = S.flowNotes || {};
+    const noteOf = a => { const n = FN[u.alias(a.email)]; return n && n.reason ? n.reason : null; };
     const rn = S.renewals || {};
     /* الترتيب بيتحسب وقت العرض: اللي له رصيد وتجديده أقرب يطلع الأول،
        واللي مش مقروء أو رصيده صفر ينزل تحت. مفيش ترتيب ثابت في الكود. */
@@ -509,14 +511,17 @@
       (accs.length ? accs.map(a => {
         const nm = u.alias(a.email);
         /* الحالة: «مش متاح» مع السبب لما القراءة فاضية/مفيش قراءة، وتحذير لما تعدي ساعتين */
-        const st = !a.reading_at
+        const why = noteOf(a);
+        const st = why
+          ? '<span style="color:#A32A1C;font-weight:600">' + esc(why) + '</span>'
+          : !a.reading_at
           ? '<span style="color:#A32A1C;font-weight:600">مش متاح — مفيش قراءة مسجلة</span>'
           : a.balance == null
             ? '<span style="color:#A32A1C;font-weight:600">مش متاح — آخر قراءة رجعت فاضية</span>'
             : staleAcc(a)
               ? '<span style="color:#7E5E10;font-weight:600">قراءة قديمة — ' + u.age(a.reading_at) + '</span>'
               : '<span style="color:#1F5C46;font-weight:600">مقروء</span>';
-        const val = (!a.reading_at || a.balance == null)
+        const val = (why || !a.reading_at || a.balance == null)
           ? '<b style="font-size:15px;color:#A32A1C">مش متاح</b>'
           : '<b' + (staleAcc(a) ? ' style="color:#7E5E10"' : '') + '>' + hind(a.balance) + '</b><span>كريدت</span>';
         return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' + st + '</div>' +

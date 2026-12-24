@@ -234,11 +234,13 @@
   async function loadFlow() {
     S.sources.flow = 'wait';
     try {
-      const rn = await sb('app_settings?select=key,value&key=in.(flow_note,flow_renewals)');
+      const rn = await sb('app_settings?select=key,value&key=in.(flow_note,flow_renewals,flow_notes)');
       (rn || []).forEach(x => {
         const v = x.value || {};
         if (x.key === 'flow_note') S.flowNote = v.text || '';
         if (x.key === 'flow_renewals') S.renewals = v.items || {};
+        /* سبب تعذّر القراءة لحساب معيّن — بيمنع عرض رقم قديم كأنه حالي */
+        if (x.key === 'flow_notes') S.flowNotes = v.items || {};
       });
     } catch (e) { }
     /* طلبات صرف النقاط المسجّلة (بتتكتب من زرار «استغل النقاط») */
