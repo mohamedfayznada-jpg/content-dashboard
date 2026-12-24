@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T19:18:53+00:00",
+  "updated_at": "2026-12-24T19:35:16+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -550,6 +550,19 @@
           "url": null,
           "content_id": "auto-yt-horror-be98107a58",
           "id": "auto-yt-horror-be98107a58",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — حصاد القصب | حكايات رعب صعيدية",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-8817022be9",
+          "id": "auto-yt-horror-8817022be9",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2234,7 +2247,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T20:13:41+02:00",
+    "generated_at": "2026-12-24T21:35:16+02:00",
     "days": [
       {
         "date": "2026-12-24",
