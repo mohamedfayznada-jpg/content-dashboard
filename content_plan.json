@@ -1072,7 +1072,8 @@
   ],
   "url": "https://youtube.com/shorts/wfe7843iQkI",
   "note": "أم شلاشل — نزل ١:٤٠م · يوتيوب + فيسبوك",
-  "fb_url": "https://www.facebook.com/reel/1515099544059566"
+  "fb_url": "https://www.facebook.com/reel/1515099544059566",
+  "task_id": "yt-horror-1"
  },
  {
   "date": "2026-12-24",
@@ -1086,7 +1087,8 @@
   ],
   "url": "https://youtube.com/shorts/_ZOmn-cCWUY",
   "note": "حرائق الجن — نزل ٣:٤٠م · يوتيوب + فيسبوك",
-  "fb_url": "https://www.facebook.com/reel/1148979941473466"
+  "fb_url": "https://www.facebook.com/reel/1148979941473466",
+  "task_id": "yt-horror-2"
  },
  {
   "date": "2026-12-24",
@@ -1100,7 +1102,8 @@
   ],
   "url": "https://youtube.com/shorts/vKZfPUIG7sU",
   "note": "ماري سيلست — نزل ٥:٤٠م · يوتيوب + فيسبوك",
-  "fb_url": "https://www.facebook.com/reel/1648250929944520"
+  "fb_url": "https://www.facebook.com/reel/1648250929944520",
+  "task_id": "yt-horror-3"
  },
  {
   "date": "2026-12-24",
@@ -1114,7 +1117,8 @@
   ],
   "url": "https://youtube.com/shorts/WE4W1_1H4dg",
   "note": "لعنة الفراعنة — نزل ٧:٤٠م · يوتيوب + فيسبوك",
-  "fb_url": "https://www.facebook.com/reel/2266910627578600"
+  "fb_url": "https://www.facebook.com/reel/2266910627578600",
+  "task_id": "yt-horror-4"
  },
  {
   "date": "2026-12-24",
@@ -1132,48 +1136,52 @@
   "time": "١١:٠٠ص",
   "title": "بوست Datum — TPM 11",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
   "fb_post": "122112848043572024",
-  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
+  "note": "TPM 11 — نزل فيسبوك (بوست 122112848043572024)",
+  "url": "https://www.facebook.com/reel/2277719166175409"
  },
  {
   "date": "2026-12-24",
   "time": "١:٣٠م",
   "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
   "fb_post": "122112888747572024",
-  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
+  "note": "ريل بنك المحتوى — نزل فيسبوك (بوست 122112888747572024)",
+  "url": "https://www.facebook.com/reel/1975385583834248"
  },
  {
   "date": "2026-12-24",
   "time": "٣:٠٠م",
   "title": "بوست Datum — TPM 12",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
   "fb_post": "122112909081572024",
-  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
+  "note": "TPM 12 — نزل فيسبوك (بوست 122112909081572024)",
+  "url": "https://www.facebook.com/reel/1166498519322149"
  },
  {
   "date": "2026-12-24",
   "time": "٩:٣٠م",
   "title": "بوست Datum — كوتشينج EP5",
   "platform": "فيسبوك · Datum",
-  "status": "scheduled",
+  "status": "done",
   "accounts": [
    "fb-datum"
   ],
   "fb_post": "122113023003572024",
-  "note": "البوست متسجل — مستني تأكيد وكيل Datum: البوست بيقول «الحلقة 15/16» مش ح11/ح12، فمش بحسبه «تم» قبل التأكيد"
+  "note": "كوتشينج EP5 — نزل فيسبوك (بوست 122113023003572024)",
+  "url": "https://www.facebook.com/reel/1543398050996738"
  },
  {
   "date": "2026-12-24",
