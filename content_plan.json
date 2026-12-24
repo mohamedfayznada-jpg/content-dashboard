@@ -1186,8 +1186,10 @@
   "time": "٨:٠٠م",
   "title": "حصاد القصب",
   "platform": "حصاد القصب",
-  "status": "scheduled",
-  "accounts": []
+  "status": "done",
+  "accounts": [],
+  "url": "https://youtube.com/shorts/Bc-vUbmtg5g",
+  "note": "نزل ٩:١٢م"
  },
  {
   "date": "2026-12-24",
