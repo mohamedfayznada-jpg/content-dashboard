@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T08:01:21+00:00",
+  "updated_at": "2026-12-24T08:02:20+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -433,6 +433,58 @@
           "url": null,
           "content_id": "auto-yt-horror-2225d247e2",
           "id": "auto-yt-horror-2225d247e2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أم شلاشل | الست اللي لسه بتدور على فستانها…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-108b4e71fa",
+          "id": "auto-yt-horror-108b4e71fa",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — حرائق الجن | البيوت اللي بتولّع لوحدها في…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-26ce4221d3",
+          "id": "auto-yt-horror-26ce4221d3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — ماري سيلست | سفينة لقوها فاضية و١٠ أشخاص ا…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-efb9c480d6",
+          "id": "auto-yt-horror-efb9c480d6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — لعنة الفراعنة | الحكاية اللي اتصنعت | حكاي…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-a49b4dfa09",
+          "id": "auto-yt-horror-a49b4dfa09",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1105,6 +1157,18 @@
       "url": null,
       "tasks": [
         {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -1141,12 +1205,12 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ٢",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1159,18 +1223,6 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1237,24 +1289,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٤",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2042,7 +2094,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T09:21:21+02:00",
+    "generated_at": "2026-12-24T10:02:20+02:00",
     "days": [
       {
         "date": "2026-12-24",
