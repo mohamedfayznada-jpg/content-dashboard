@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T04:36:28+00:00",
+  "updated_at": "2026-12-24T04:56:49+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -38,7 +38,7 @@
       "comments_at": null,
       "fetched_at": "2026-12-24T01:53:02+00:00",
       "source": "youtube-rss",
-      "frozen": false
+      "frozen": true
     },
     "yt-horror-2": {
       "account": "yt-horror",
@@ -60,15 +60,15 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-24T04:36:28+00:00",
+      "fetched_at": "2026-12-24T04:56:49+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-24T04:36:28+00:00",
+      "videos": 15,
+      "views_total": 3737,
+      "fetched_at": "2026-12-24T04:56:49+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,7 +76,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-24T04:36:28+00:00",
+      "fetched_at": "2026-12-24T04:56:49+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,7 +84,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-24T04:36:28+00:00",
+      "fetched_at": "2026-12-24T04:56:49+00:00",
       "source": "youtube-rss"
     }
   },
