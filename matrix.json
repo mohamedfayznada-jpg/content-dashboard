@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T10:03:39+00:00",
+  "updated_at": "2026-12-24T10:03:50+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -490,71 +490,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: عروس النيل | الحكاية اللي ملهاش دليل",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-9c2a8ae2e7",
-          "id": "auto-yt-horror-9c2a8ae2e7",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: أم شلاشل | الست اللي لسه بتدور على ف",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-dee372e209",
-          "id": "auto-yt-horror-dee372e209",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: حرائق الجن | البيوت اللي بتولّع لوحد",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-2da2b01791",
-          "id": "auto-yt-horror-2da2b01791",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: ماري سيلست | سفينة لقوها فاضية و١٠ أ",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-2f2996ee38",
-          "id": "auto-yt-horror-2f2996ee38",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الحكاية اللي اتصنعت ",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-be98107a58",
-          "id": "auto-yt-horror-be98107a58",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -885,19 +820,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: الحلقة 11 | الصيانة الذاتية (Jishu H",
-          "type": "ep",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-df11fc7f37",
-          "id": "auto-yt-datum-df11fc7f37",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1084,19 +1006,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: الأرقام من ٦ لـ ١٠ للأطفال | الحلقة ",
-          "type": "ep",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-lise-4ed622fb35",
-          "id": "auto-yt-lise-4ed622fb35",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1264,6 +1173,18 @@
           "type": "reel",
           "done": false,
           "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
           "content_id": "tt-datum-1",
           "id": "tt-datum-1",
           "status": "pending",
@@ -1284,12 +1205,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
+          "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1302,18 +1223,6 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1380,24 +1289,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٤",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2206,7 +2115,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-24T12:03:39+02:00",
+    "generated_at": "2026-12-24T11:22:49+02:00",
     "days": [
       {
         "date": "2026-12-24",
