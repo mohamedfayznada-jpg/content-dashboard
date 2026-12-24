@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-24T01:50:40+02:00",
- "scan_no": 177,
- "scans_total": 177,
+ "generated_at": "2026-12-24T02:11:12+02:00",
+ "scan_no": 178,
+ "scans_total": 178,
  "query": {
-  "q": "arabic text to speech",
-  "why": "صوت عربي للمحتوى",
+  "q": "ffmpeg tool",
+  "why": "أدوات معالجة فيديو",
   "since": "2026-11-09",
-  "url": "https://api.github.com/search/repositories?q=arabic%20text%20to%20speech%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-09%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 2,
- "found_new": 2,
+ "found_now": 20,
+ "found_new": 9,
  "error": null,
  "candidates": [
   {
@@ -119,7 +119,7 @@
   {
    "full_name": "paulpacifico/shutter-encoder",
    "url": "https://github.com/paulpacifico/shutter-encoder",
-   "stars": 3013,
+   "stars": 3014,
    "lang": "Java",
    "license": "GPL-3.0",
    "desc": "A professional video compression tool accessible to all, mostly based on FFmpeg.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 2 مشروع (2 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (9 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
