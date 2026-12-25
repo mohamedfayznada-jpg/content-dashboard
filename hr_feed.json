@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T12:12:54+02:00",
- "scan_no": 293,
- "scans_total": 293,
+ "generated_at": "2026-12-25T12:33:20+02:00",
+ "scan_no": 294,
+ "scans_total": 294,
  "query": {
-  "q": "subtitle generator",
-  "why": "ترجمة وتوقيت الحوار",
+  "q": "content generation",
+  "why": "توليد محتوى",
   "since": "2026-11-10",
-  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 10,
- "found_new": 8,
- "error": null,
+ "found_now": 0,
+ "found_new": 0,
+ "error": "HTTP Error 403: rate limit exceeded",
  "candidates": [
   {
    "full_name": "Anil-matcha/Open-Generative-AI",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 10 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "المسح فشل: HTTP Error 403: rate limit exceeded",
  "source": "GitHub search API"
 }
