@@ -1496,5 +1496,69 @@
   "title": "TPM — تيك توك (خطة)",
   "platform": "تيك توك · pixelbrain12",
   "status": "pending"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "١٠:٠٠ص",
+  "title": "بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…»",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — مستني لينك النشر"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "١١:٠٠ص",
+  "title": "بوست Datum — ح١٩ «الماكينة عمرها ما بتعطل فجأة…»",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — مستني لينك النشر"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "١:٣٠م",
+  "title": "بوست Datum — «بدل ما تشتري حساسات بآلاف الدولارات»",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — مستني لينك النشر"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "٣:٠٠م",
+  "title": "بوست Datum — «المبدع بيضيّع نفسه»",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — مستني لينك النشر"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "٩:٣٠م",
+  "title": "بوست Datum — «مش ذنبي يا هندسة»",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — مستني لينك النشر"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "—",
+  "title": "واقف — Datum ح٢٦ (الملف مش عند الوكيل ومحتاج من محمد)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "واقف — محتاج الملف من محمد"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "—",
+  "title": "واقف — Datum ح٣١ (محتاجة إنتاج)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "واقف — محتاجة إنتاج"
+ },
+ {
+  "date": "2026-12-26",
+  "time": "—",
+  "title": "واقف — Datum ح٣٢ (دورها بعد ٢٧–٣٠ و٣١)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "دورها بعد ٢٧–٣٠ و٣١"
  }
 ]
