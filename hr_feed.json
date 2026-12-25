@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-25T14:35:51+02:00",
- "scan_no": 300,
- "scans_total": 300,
+ "generated_at": "2026-12-25T14:56:18+02:00",
+ "scan_no": 301,
+ "scans_total": 301,
  "query": {
-  "q": "content generation",
-  "why": "توليد محتوى",
+  "q": "blender addon",
+  "why": "إضافات بلندر — تحسين شكل المحتوى",
   "since": "2026-11-10",
-  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 0,
- "found_new": 0,
- "error": "HTTP Error 403: rate limit exceeded",
+ "found_now": 20,
+ "found_new": 11,
+ "error": null,
  "candidates": [
   {
    "full_name": "Anil-matcha/Open-Generative-AI",
@@ -145,7 +145,7 @@
   {
    "full_name": "xavier150/Blender-For-UnrealEngine-Addons",
    "url": "https://github.com/xavier150/Blender-For-UnrealEngine-Addons",
-   "stars": 2757,
+   "stars": 2758,
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "I have created this addons for export asset from Blender to Unreal Engine",
@@ -214,7 +214,7 @@
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "Ucupaint is Blender addon to manage texture layers for Eevee and Cycles renderer.",
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-25",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -340,7 +340,7 @@
   {
    "full_name": "saturday06/VRM-Addon-for-Blender",
    "url": "https://github.com/saturday06/VRM-Addon-for-Blender",
-   "stars": 1791,
+   "stars": 1792,
    "lang": "Python",
    "license": "MIT",
    "desc": "VRM Importer, Exporter and Utilities for Blender 2.93 to 5.3",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "المسح فشل: HTTP Error 403: rate limit exceeded",
+ "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
