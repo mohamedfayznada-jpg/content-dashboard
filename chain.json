@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-25T18:00:17+02:00",
+ "generated_at": "2026-12-25T18:20:38+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 110,
+  "rows": 111,
   "with_plan": 46,
   "with_result": 5,
-  "with_views": 109
+  "with_views": 110
  },
  "council": {
   "id": "c-m7",
@@ -2877,6 +2877,39 @@
     "title": "نزل برّه الخطة — فيديو: الأرقام من ٦ لـ ١٠ للأطفال | الحلقة ",
     "status": "pending",
     "type": "ep",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-cd3ca9d0f6",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-25",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-cd3ca9d0f6",
+    "title": "نزل برّه الخطة — الأشكال مع الكتكوت | Shapes for kids",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",

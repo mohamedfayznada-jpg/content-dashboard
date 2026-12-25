@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T16:00:16+00:00",
+  "updated_at": "2026-12-25T16:20:38+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1123,6 +1123,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الأشكال مع الكتكوت | Shapes for kids",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-cd3ca9d0f6",
+          "id": "auto-yt-lise-cd3ca9d0f6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1469,6 +1482,13 @@
     }
   ],
   "published": [
+    {
+      "title": "الأشكال مع الكتكوت | Shapes for kids",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/RybcKbW1bio",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
     {
       "title": "عالي وواطي للأطفال | الحلقة ٤٧ | Up and Down for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
@@ -2302,7 +2322,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-25T18:00:17+02:00",
+    "generated_at": "2026-12-25T18:20:38+02:00",
     "days": [
       {
         "date": "2026-12-25",
