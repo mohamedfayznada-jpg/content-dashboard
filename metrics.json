@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T04:25:44+00:00",
+  "updated_at": "2026-12-25T04:33:28+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T04:05:15+00:00",
+      "fetched_at": "2026-12-25T03:32:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T04:05:15+00:00",
+      "fetched_at": "2026-12-25T03:32:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T04:05:15+00:00",
+      "fetched_at": "2026-12-25T03:32:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -60,7 +60,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T04:25:44+00:00",
+      "fetched_at": "2026-12-25T04:33:28+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,7 +68,7 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T04:25:44+00:00",
+      "fetched_at": "2026-12-25T04:33:28+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,7 +76,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T04:25:44+00:00",
+      "fetched_at": "2026-12-25T04:33:28+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,7 +84,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T04:25:44+00:00",
+      "fetched_at": "2026-12-25T04:33:28+00:00",
       "source": "youtube-rss"
     }
   },
