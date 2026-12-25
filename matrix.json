@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T09:52:40+00:00",
+  "updated_at": "2026-12-25T10:13:00+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -563,6 +563,19 @@
           "url": null,
           "content_id": "auto-yt-horror-8817022be9",
           "id": "auto-yt-horror-8817022be9",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — رحلة ١٩ | خمس طيارات دخلت المية البيضا ومح…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-4fc1b753d2",
+          "id": "auto-yt-horror-4fc1b753d2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1277,6 +1290,18 @@
           "type": "reel",
           "done": false,
           "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
           "content_id": "tt-datum-1",
           "id": "tt-datum-1",
           "status": "pending",
@@ -1297,12 +1322,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
+          "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1315,18 +1340,6 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1417,24 +1430,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1456,6 +1469,20 @@
     }
   ],
   "published": [
+    {
+      "title": "الأكل الصحي للأطفال | الحلقة ٤٦ | Healthy Food for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/oGHnWhDtTys",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
+    {
+      "title": "رحلة ١٩ | خمس طيارات دخلت المية البيضا ومحدش رجع",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/jNRLL_6spzk",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
     {
       "title": "الحلقة 19 | الظواهر السبعة غير الطبيعية (7 Abnormalities) — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
@@ -2268,7 +2295,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-25T11:52:40+02:00",
+    "generated_at": "2026-12-25T12:13:00+02:00",
     "days": [
       {
         "date": "2026-12-25",
