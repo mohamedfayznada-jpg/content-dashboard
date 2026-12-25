@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:11:31+00:00",
+  "updated_at": "2026-12-25T09:31:58+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T09:11:31+00:00",
+      "fetched_at": "2026-12-25T09:31:58+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -60,31 +60,31 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1499,
-      "fetched_at": "2026-12-25T09:11:31+00:00",
+      "fetched_at": "2026-12-25T09:31:58+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 4848,
-      "fetched_at": "2026-12-25T09:11:31+00:00",
+      "views_total": 4862,
+      "fetched_at": "2026-12-25T09:31:58+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 11,
-      "views_total": 5636,
-      "fetched_at": "2026-12-25T09:11:31+00:00",
+      "views_total": 5645,
+      "fetched_at": "2026-12-25T09:31:58+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 522,
-      "fetched_at": "2026-12-25T09:11:31+00:00",
+      "views_total": 541,
+      "fetched_at": "2026-12-25T09:31:58+00:00",
       "source": "youtube-rss"
     }
   },
