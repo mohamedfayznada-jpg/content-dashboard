@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-25T15:57:18+02:00",
- "fingerprint": "8f9fd9f529ea9ba6",
+ "ran_at": "2026-12-25T16:17:44+02:00",
+ "fingerprint": "61ff7ea8b16261b6",
  "ok": [
   "sync",
   "metrics",
@@ -28,26 +28,26 @@
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 4,
-   "tail": "done 4 عنصر === 2026-12-25T15:57:29+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "secs": 5,
+   "tail": "done 4 عنصر === 2026-12-25T16:17:55+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T15:57:33+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 304 | q: ffmpeg tool | found 20 | new 9 | added 0 | err None "
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T16:18:00+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 305 | q: subtitle generator | found 10 | new 8 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 2,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 304 | q: ffmpeg tool | found 20 | new 9 | added 0 | err None === 2026-12-25T15:57:34+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 "
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 305 | q: subtitle generator | found 10 | new 8 | added 0 | err None === 2026-12-25T16:18:01+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 2,
-   "tail": "بنود مربوطة 0 · صفوف جديدة 0 === 2026-12-25T15:57:37+02:00 refresh-matrix accounts 7 tasks 110 "
+   "secs": 1,
+   "tail": "بنود مربوطة 0 · صفوف جديدة 0 === 2026-12-25T16:18:03+02:00 refresh-matrix accounts 7 tasks 110 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-25T15:57:39+02:00 chain chain.json: {'rows': 110, 'with_plan': 46, 'with_result': 5, 'with_views': 109} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-25T16:18:04+02:00 chain chain.json: {'rows': 110, 'with_plan': 46, 'with_result': 5, 'with_views': 109} | council: True "
   }
  ],
  "state": "تمام",
