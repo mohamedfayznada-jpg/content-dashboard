@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T05:06:40+00:00",
+  "updated_at": "2026-12-25T05:26:55+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -11,7 +11,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2026-12-25T05:06:40+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-lise-2": {
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T05:06:40+00:00",
+      "fetched_at": "2026-12-25T05:26:55+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -49,8 +49,8 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T03:32:09+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T05:26:55+00:00",
+      "source": "youtube-watch",
       "frozen": false
     }
   },
@@ -58,9 +58,9 @@
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 15,
-      "views_total": 1512,
-      "fetched_at": "2026-12-25T05:06:40+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-25T05:26:55+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,7 +68,7 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T05:06:40+00:00",
+      "fetched_at": "2026-12-25T05:26:55+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,7 +76,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T05:06:40+00:00",
+      "fetched_at": "2026-12-25T05:26:55+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,12 +84,12 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T05:06:40+00:00",
+      "fetched_at": "2026-12-25T05:26:55+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
-    "yt-datum-3",
+    "yt-horror-2",
     "yt-lise-2"
   ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
