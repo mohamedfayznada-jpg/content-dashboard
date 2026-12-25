@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-25T08:07:54+02:00",
+ "generated_at": "2026-12-25T08:28:21+02:00",
  "day": "2026-12-25",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-25T08:07:54+02:00",
-  "next_due": "2026-12-25T08:27:54+02:00",
+  "last_at": "2026-12-25T08:28:21+02:00",
+  "next_due": "2026-12-25T08:48:21+02:00",
   "fingerprint": "bef976c1d9bf0af1",
   "changed": false,
   "note": "مفيش شغل جديد في الدورة دي"

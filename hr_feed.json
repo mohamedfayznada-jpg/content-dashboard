@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-25T08:07:54+02:00",
- "scan_no": 281,
- "scans_total": 281,
+ "generated_at": "2026-12-25T08:28:21+02:00",
+ "scan_no": 282,
+ "scans_total": 282,
  "query": {
-  "q": "subtitle generator",
-  "why": "ترجمة وتوقيت الحوار",
+  "q": "content generation",
+  "why": "توليد محتوى",
   "since": "2026-11-10",
-  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 10,
- "found_new": 8,
+ "found_now": 20,
+ "found_new": 15,
  "error": null,
  "candidates": [
   {
    "full_name": "Anil-matcha/Open-Generative-AI",
    "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-   "stars": 40076,
+   "stars": 40085,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
@@ -513,7 +513,7 @@
    "lang": "Python",
    "license": "NOASSERTION",
    "desc": "Turn DeepSeek Harness into a self-hosted enterprise Agent platform with knowledge, deep research, content generation, vibe coding, browser automation, governance, and admin controls.",
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-25",
    "found_at": "2026-12-22T12:05:30+02:00",
    "found_by": "content generation",
    "added": false,
@@ -536,7 +536,7 @@
  "last": {
   "full_name": "Anil-matcha/Open-Generative-AI",
   "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-  "stars": 40076,
+  "stars": 40085,
   "lang": "JavaScript",
   "license": "MIT",
   "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 10 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
