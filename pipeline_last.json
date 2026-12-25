@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-25T12:33:04+02:00",
- "fingerprint": "797eb150cb640bab",
+ "ran_at": "2026-12-25T12:53:31+02:00",
+ "fingerprint": "18f8b6fd2715c060",
  "ok": [
   "sync",
   "metrics",
@@ -16,8 +16,8 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 7,
-   "tail": "db: ok 109 cells, 1 view rows content: 19 items · 0 slot matches nochange "
+   "secs": 5,
+   "tail": "db: ok 110 cells, 1 view rows content: 19 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
@@ -29,25 +29,25 @@
    "name": "agents-feed",
    "code": 0,
    "secs": 4,
-   "tail": "done 4 عنصر === 2026-12-25T12:33:16+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "tail": "done 4 عنصر === 2026-12-25T12:53:40+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
-   "secs": 0,
-   "tail": "=== 2026-12-25T12:33:20+02:00 hr-github warn: github search failed: HTTP Error 403: rate limit exceeded wrote /tmp/cd-cycle-wt/hr_feed.json | scan 294 | q: content generation | found 0 | new 0 | added 0 | err HTTP Error 403: rate limit exce"
+   "secs": 1,
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T12:53:44+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 295 | q: blender addon | found 20 | new 11 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 294 | q: content generation | found 0 | new 0 | added 0 | err HTTP Error 403: rate limit exceeded === 2026-12-25T12:33:20+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
+   "secs": 2,
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 295 | q: blender addon | found 20 | new 11 | added 0 | err None === 2026-12-25T12:53:45+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 2,
-   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T12:33:23+02:00 refresh-matrix accounts 7 tasks 110 "
+   "secs": 1,
+   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T12:53:47+02:00 refresh-matrix accounts 7 tasks 110 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-25T12:33:25+02:00 chain chain.json: {'rows': 110, 'with_plan': 45, 'with_result': 5, 'with_views': 109} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-25T12:53:48+02:00 chain chain.json: {'rows': 110, 'with_plan': 45, 'with_result': 5, 'with_views': 109} | council: True "
   }
  ],
  "state": "تمام",
