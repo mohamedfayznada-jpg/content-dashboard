@@ -449,6 +449,7 @@
     const staleAcc = a => { const m = minsAgo(a); return m == null || m > 120; };
     const FN = S.flowNotes || {};
     const noteOf = a => { const n = FN[u.alias(a.email)]; return n && n.reason ? n.reason : null; };
+    const noteRec = a => FN[u.alias(a.email)] || null;
     const rn = S.renewals || {};
     /* الترتيب بيتحسب وقت العرض: اللي له رصيد وتجديده أقرب يطلع الأول،
        واللي مش مقروء أو رصيده صفر ينزل تحت. مفيش ترتيب ثابت في الكود. */
@@ -504,7 +505,7 @@
         '<small id="bReadMsg" style="font-size:11px;color:#55545A;text-align:left"></small>' +
       '</div>' +
       /* الإجمالي وعدد المقروء بيتحسبوا من صفوف الحسابات نفسها — مش من نص محفوظ */
-      '<div class="Dsum"><b>' + hind(accs.reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت — آخر رصيد معروف لكل حساب</span>' +
+      '<div class="Dsum"><b>' + hind(accs.filter(a => !noteOf(a)).reduce((s2, a) => s2 + Number(a.balance || 0), 0)) + '</b><span>كريدت — من الحسابات المقروءة بس</span>' +
       '<i>' + hind(readCount) + ' من ' + hind(accs.length) + ' حساب مقروء النهاردة</i></div>' +
       (f.stale || S.flowErr || staleN ? '<div class="Dwarn">الرقم مش لايف — آخر قراءة مسجلة' + (f.updated_at ? ' ' + u.dhm(f.updated_at) : '') + '. القراءة من Flow المفروض تحصل كل ساعة، حساب واحد كل ~٨ دقايق.' +
         (staleN ? ' <b>' + hind(staleN) + ' حساب قراءته أقدم من ساعتين.</b>' : '') + '</div>' : '') +
@@ -527,7 +528,9 @@
         return '<div class="Dbal"><div class="Dbalh"><span class="Dbaln" dir="ltr">' + esc(nm) + '</span>' + st + '</div>' +
           '<div class="Dbalv">' + val + '</div>' +
           '<div class="Dbalf">' + renewLine(nm) +
-          '<span class="Drd" dir="auto">' + (why ? 'مفيش قراءة جديدة — السبب مكتوب فوق' : esc(readWhen(a)) + (a.reading_at ? ' · ' + u.age(a.reading_at) : '')) + '</span></div>' +
+          '<span class="Drd" dir="auto">' + (why
+            ? 'مفيش قراءة جديدة' + (noteRec(a) && noteRec(a).last_read ? ' · آخر قراءة معروفة الساعة ' + u.hm(noteRec(a).last_read) + ' (' + u.age(noteRec(a).last_read) + ')' : '')
+            : esc(readWhen(a)) + (a.reading_at ? ' · ' + u.age(a.reading_at) : '')) + '</span></div>' +
           spendRow(nm, a) + '</div>';
       }).join('') : '<div class="Dempty">مفيش حسابات مسجّلة.</div>') +
       '<p class="Dhint" id="bNote">' +
