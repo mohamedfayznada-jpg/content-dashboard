@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-25T23:06:19+02:00",
- "scan_no": 325,
- "scans_total": 325,
+ "generated_at": "2026-12-25T23:26:41+02:00",
+ "scan_no": 326,
+ "scans_total": 326,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-10",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-10%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 11,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -80,7 +80,7 @@
   {
    "full_name": "darkzOGx/youtube-automation-agent",
    "url": "https://github.com/darkzOGx/youtube-automation-agent",
-   "stars": 5825,
+   "stars": 5826,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
@@ -444,7 +444,7 @@
   {
    "full_name": "blotato/contentskills",
    "url": "https://github.com/blotato/contentskills",
-   "stars": 1152,
+   "stars": 1156,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (11 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
