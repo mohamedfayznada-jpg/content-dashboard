@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-25T21:44:19+02:00",
- "fingerprint": "10ade6a42f6eb386",
+ "ran_at": "2026-12-25T22:04:43+02:00",
+ "fingerprint": "9570ae021c255b00",
  "ok": [
   "sync",
   "metrics",
@@ -22,32 +22,32 @@
   {
    "name": "metrics",
    "code": 0,
-   "secs": 9,
+   "secs": 8,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-25T21:44:36+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "tail": "done 4 عنصر === 2026-12-25T22:04:58+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T21:44:41+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 321 | q: arabic text to speech | found 2 | new 2 | added 0 | err None "
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T22:05:03+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 322 | q: ffmpeg tool | found 20 | new 10 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 4,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 321 | q: arabic text to speech | found 2 | new 2 | added 0 | err None === 2026-12-25T21:44:42+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
+   "secs": 3,
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 322 | q: ffmpeg tool | found 20 | new 10 | added 0 | err None === 2026-12-25T22:05:04+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 1,
-   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T21:44:46+02:00 refresh-matrix accounts 7 tasks 112 "
+   "secs": 2,
+   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T22:05:07+02:00 refresh-matrix accounts 7 tasks 112 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…» [حلقة Datum] فيسبوك · المنتج الهندسي Datum / يوتيوب · Datum الهندسية · لسه === 2026-12-25T21:44:47+02:00 chain chain.json: {'rows': 112, 'with_plan': 46, 'with_result': 5, 'with_v"
+   "tail": "  5) بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…» [حلقة Datum] فيسبوك · المنتج الهندسي Datum / يوتيوب · Datum الهندسية · لسه === 2026-12-25T22:05:09+02:00 chain chain.json: {'rows': 112, 'with_plan': 46, 'with_result': 5, 'with_v"
   }
  ],
  "state": "تمام",
