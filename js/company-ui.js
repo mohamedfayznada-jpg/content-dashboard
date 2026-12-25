@@ -76,7 +76,9 @@
   function renderKpis() {
     const st = CD.dayStats();
     const tasks = HQ.allTasks();
-    const blocked = tasks.filter(x => x.state.k === 'failed' || x.state.k === 'blocked').length;
+    /* المصدر واحد: نفس عدّاد «واقف» اللي اللوحة الرئيسية بتستخدمه (st.bad).
+       بنود المحتوى الواقفة مالهاش صف مهمة في المصفوفة، فالعدّ من المهام كان بيرجّع صفر. */
+    const blocked = (st.bad != null ? st.bad : tasks.filter(x => x.state.k === 'failed' || x.state.k === 'blocked').length);
     const waiting = st.pending != null ? st.pending : tasks.filter(x => x.state.k === 'pending').length;
     const up = (S.contentMeta && S.contentMeta.updated_at) || (S.matrix && S.matrix.updated_at);
     const meet = HQ.state.meeting;
