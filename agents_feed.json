@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-25T13:55:02+02:00",
+ "generated_at": "2026-12-25T14:15:34+02:00",
  "day": "2026-12-25",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-25T13:55:02+02:00",
-  "next_due": "2026-12-25T14:15:02+02:00",
-  "fingerprint": "c28f1925eb7e3b26",
+  "last_at": "2026-12-25T14:15:34+02:00",
+  "next_due": "2026-12-25T14:35:34+02:00",
+  "fingerprint": "0adabed46f005824",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
@@ -168,20 +168,20 @@
    "balance_after": 0
   },
   {
-   "key": "point_request:mohamedfayeznada",
-   "account": "mohamedfayeznada",
-   "points": 50,
-   "status": "done",
-   "at": "2026-12-22T17:50:11.654Z",
-   "balance_before": 50,
-   "balance_after": 0
-  },
-  {
    "key": "point_request:pixelbrain143",
    "account": "pixelbrain143",
    "points": 50,
    "status": "done",
    "at": "2026-12-22T17:50:16.199Z",
+   "balance_before": 50,
+   "balance_after": 0
+  },
+  {
+   "key": "point_request:mohamedfayeznada",
+   "account": "mohamedfayeznada",
+   "points": 50,
+   "status": "done",
+   "at": "2026-12-22T17:50:11.654Z",
    "balance_before": 50,
    "balance_after": 0
   },
@@ -514,7 +514,7 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-21T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayeznada خلص. الرصيد بقى 0.",
+   "text": "صرف 50 نقطة من pixelbrain143 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
    "reactions": [
@@ -967,7 +967,7 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-22T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayeznada خلص. الرصيد بقى 0.",
+   "text": "صرف 50 نقطة من pixelbrain143 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
    "reactions": [
@@ -1339,7 +1339,7 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-23T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayeznada خلص. الرصيد بقى 0.",
+   "text": "صرف 50 نقطة من pixelbrain143 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
    "reactions": [
@@ -1670,7 +1670,7 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-24T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayeznada خلص. الرصيد بقى 0.",
+   "text": "صرف 50 نقطة من pixelbrain143 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
    "reactions": [
@@ -2069,7 +2069,7 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-25T09:34:00+02:00",
-   "text": "صرف 50 نقطة من mohamedfayeznada خلص. الرصيد بقى 0.",
+   "text": "صرف 50 نقطة من pixelbrain143 خلص. الرصيد بقى 0.",
    "reply_to": null,
    "src": [],
    "reactions": [
