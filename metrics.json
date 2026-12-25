@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T08:10:22+00:00",
+  "updated_at": "2026-12-25T08:30:44+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,8 +10,8 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T07:09:03+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T08:30:44+00:00",
+      "source": "youtube-watch",
       "frozen": false
     },
     "yt-lise-2": {
@@ -23,8 +23,8 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T07:07:36+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T08:30:44+00:00",
+      "source": "youtube-watch",
       "frozen": false
     },
     "yt-athar-1": {
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T08:10:22+00:00",
+      "fetched_at": "2026-12-25T08:30:44+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,8 +49,8 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T07:09:03+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T08:30:44+00:00",
+      "source": "youtube-watch",
       "frozen": false
     }
   },
@@ -60,36 +60,39 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1513,
-      "fetched_at": "2026-12-25T08:10:22+00:00",
+      "fetched_at": "2026-12-25T08:30:44+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 5078,
-      "fetched_at": "2026-12-25T08:10:22+00:00",
+      "views_total": 4804,
+      "fetched_at": "2026-12-25T08:30:44+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 11,
-      "views_total": 5603,
-      "fetched_at": "2026-12-25T08:10:22+00:00",
+      "views_total": 5560,
+      "fetched_at": "2026-12-25T08:30:44+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 522,
-      "fetched_at": "2026-12-25T08:10:22+00:00",
+      "views_total": 525,
+      "fetched_at": "2026-12-25T08:30:44+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
-    "yt-athar-1"
+    "yt-athar-1",
+    "yt-datum-3",
+    "yt-horror-2",
+    "yt-lise-2"
   ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }

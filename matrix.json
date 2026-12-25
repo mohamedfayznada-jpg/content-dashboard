@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T08:10:35+00:00",
+  "updated_at": "2026-12-25T08:31:04+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1457,6 +1457,13 @@
   ],
   "published": [
     {
+      "title": "صغار الحيوانات للأطفال | الحلقة ٤٥ | Baby Animals for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/OINdG3R29_o",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
+    {
       "title": "الطيور للأطفال | الحلقة ٤٤ | Birds for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/N9fT6feotQA",
@@ -2254,7 +2261,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-25T10:10:35+02:00",
+    "generated_at": "2026-12-25T10:31:04+02:00",
     "days": [
       {
         "date": "2026-12-25",
