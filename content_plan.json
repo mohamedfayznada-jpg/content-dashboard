@@ -1325,28 +1325,36 @@
   "time": "١:٤٠م",
   "title": "قصة رعب 1 — فيسبوك (الاسم لسه ما اتحددش)",
   "platform": "فيسبوك · الرواية الأخيرة",
-  "status": "scheduled"
+  "status": "pending",
+  "reason": "الخطة بس — مش مجدول على فيسبوك (Business Suite: Scheduled/Expired فاضيين)",
+  "note": "ميعاد مقترح من الخطة، مش جدولة فعلية"
  },
  {
   "date": "2026-12-25",
   "time": "٣:٤٠م",
   "title": "قصة رعب 2 — فيسبوك (الاسم لسه ما اتحددش)",
   "platform": "فيسبوك · الرواية الأخيرة",
-  "status": "scheduled"
+  "status": "pending",
+  "reason": "الخطة بس — مش مجدول على فيسبوك (Business Suite: Scheduled/Expired فاضيين)",
+  "note": "ميعاد مقترح من الخطة، مش جدولة فعلية"
  },
  {
   "date": "2026-12-25",
   "time": "٥:٤٠م",
   "title": "قصة رعب 3 — فيسبوك (الاسم لسه ما اتحددش)",
   "platform": "فيسبوك · الرواية الأخيرة",
-  "status": "scheduled"
+  "status": "pending",
+  "reason": "الخطة بس — مش مجدول على فيسبوك (Business Suite: Scheduled/Expired فاضيين)",
+  "note": "ميعاد مقترح من الخطة، مش جدولة فعلية"
  },
  {
   "date": "2026-12-25",
   "time": "٧:٤٠م",
   "title": "قصة رعب 4 — فيسبوك (الاسم لسه ما اتحددش)",
   "platform": "فيسبوك · الرواية الأخيرة",
-  "status": "scheduled"
+  "status": "pending",
+  "reason": "الخطة بس — مش مجدول على فيسبوك (Business Suite: Scheduled/Expired فاضيين)",
+  "note": "ميعاد مقترح من الخطة، مش جدولة فعلية"
  },
  {
   "date": "2026-12-25",
