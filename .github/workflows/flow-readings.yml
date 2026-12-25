@@ -1,0 +1,28 @@
+name: قراءات أرصدة Flow
+# القارئ بيسيب قراءته في flow_readings.json (كوميت على main) أو بيبعت dispatch،
+# والووركفلو ده بيكتبها في Supabase بمفتاح الخدمة — من غير أي وسيط بشري.
+on:
+  push:
+    branches: [main]
+    paths: ['flow_readings.json']
+  repository_dispatch:
+    types: [flow-readings]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flow-readings
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: اكتب القراءات في قاعدة البيانات
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/apply-flow-readings.py
