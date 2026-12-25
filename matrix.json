@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T18:29:12+00:00",
+  "updated_at": "2026-12-25T18:44:27+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1136,6 +1136,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — السما للأطفال | الحلقة ٤٨ | The Sky for Ki…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-68a9378608",
+          "id": "auto-yt-lise-68a9378608",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1303,18 +1316,6 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
           "content_id": "tt-datum-1",
           "id": "tt-datum-1",
           "status": "pending",
@@ -1335,12 +1336,12 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
+          "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1353,6 +1354,18 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1443,24 +1456,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "حلقة الكوتشينج",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1482,6 +1495,13 @@
     }
   ],
   "published": [
+    {
+      "title": "السما للأطفال | الحلقة ٤٨ | The Sky for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/jbOTdXUI988",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
     {
       "title": "الأشكال مع الكتكوت | Shapes for kids",
       "platform": "يوتيوب · Lise world",
@@ -2322,7 +2342,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-25T20:23:07+02:00",
+    "generated_at": "2026-12-25T20:44:27+02:00",
     "days": [
       {
         "date": "2026-12-25",
@@ -2441,91 +2461,101 @@
           {
             "n": 1,
             "id": "prod-2026-12-26-1",
-            "title": "ريل ١",
+            "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
-              "يوتيوب · Lise world"
+              "يوتيوب · Lise world",
+              "تيك توك · @pixelbrain12"
             ],
             "accounts": [
-              "yt-lise"
+              "yt-lise",
+              "tt-pixelbrain12"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 2,
             "id": "prod-2026-12-26-2",
-            "title": "فيديو عرضي ١ (مانوس)",
+            "title": "قصة رعب — ٧:٠٠ص (الاسم لسه ما اتحددش)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
-              "فيسبوك · «الرواية الأخيرة»"
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
             ],
             "accounts": [
-              "fb-story"
+              "fb-story",
+              "yt-horror"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 3,
             "id": "prod-2026-12-26-3",
-            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+            "title": "TPM — تيك توك (خطة)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
+              "فيسبوك · المنتج الهندسي Datum",
+              "يوتيوب · Datum الهندسية"
             ],
             "accounts": [
-              "fb-datum"
+              "fb-datum",
+              "yt-datum"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 4,
             "id": "prod-2026-12-26-4",
-            "title": "فيديو أثر باقي",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
+            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
             "platforms": [
-              "يوتيوب · أثر باقي"
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
             ],
             "accounts": [
-              "yt-athar"
+              "fb-story",
+              "yt-horror"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           },
           {
             "n": 5,
             "id": "prod-2026-12-26-5",
-            "title": "ريل ٣",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
+            "title": "بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…»",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
             "platforms": [
-              "يوتيوب · Lise world"
+              "فيسبوك · المنتج الهندسي Datum",
+              "يوتيوب · Datum الهندسية"
             ],
             "accounts": [
-              "yt-lise"
+              "fb-datum",
+              "yt-datum"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           }
         ]

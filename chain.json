@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-25T20:23:07+02:00",
+ "generated_at": "2026-12-25T20:44:27+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 111,
+  "rows": 112,
   "with_plan": 46,
   "with_result": 5,
-  "with_views": 110
+  "with_views": 111
  },
  "council": {
   "id": "c-m7",
@@ -2589,8 +2589,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-25-ريلأطفال—Lis",
-    "day": "2026-12-25",
+    "id": "plan-2026-12-26-ريلأطفال—Lis",
+    "day": "2026-12-26",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -2624,8 +2624,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-25-ريلأطفال—Lis",
-    "day": "2026-12-25",
+    "id": "plan-2026-12-26-ريلأطفال—Lis",
+    "day": "2026-12-26",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -2659,8 +2659,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-25-ريلأطفال—Lis",
-    "day": "2026-12-25",
+    "id": "plan-2026-12-26-ريلأطفال—Lis",
+    "day": "2026-12-26",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -2694,8 +2694,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-25-ريلأطفال—Lis",
-    "day": "2026-12-25",
+    "id": "plan-2026-12-26-ريلأطفال—Lis",
+    "day": "2026-12-26",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -2729,8 +2729,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-25-ريلأطفال—Lis",
-    "day": "2026-12-25",
+    "id": "plan-2026-12-26-ريلأطفال—Lis",
+    "day": "2026-12-26",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -2910,6 +2910,39 @@
     "title": "نزل برّه الخطة — الأشكال مع الكتكوت | Shapes for kids",
     "status": "pending",
     "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-68a9378608",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-25",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-lise-68a9378608",
+    "title": "نزل برّه الخطة — السما للأطفال | الحلقة ٤٨ | The Sky for Ki…",
+    "status": "pending",
+    "type": "ep",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
@@ -3298,41 +3331,6 @@
    }
   },
   {
-   "id": "ch-tt-kids-1",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "plan-2026-12-18-ريل١",
-    "day": "2026-12-18",
-    "title": "ريل تيك توك — ريل ١",
-    "time": "١:٠٠م",
-    "platform": "تيك توك · pixelbrain12"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-kids-1",
-    "title": "ريل ١",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-datum-1",
    "decision": {
     "id": "مش متاح",
@@ -3404,16 +3402,18 @@
    }
   },
   {
-   "id": "ch-tt-datum-2",
+   "id": "ch-tt-kids-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-25",
-    "title": "مش متاح"
+    "id": "plan-2026-12-18-ريل١",
+    "day": "2026-12-18",
+    "title": "ريل تيك توك — ريل ١",
+    "time": "١:٠٠م",
+    "platform": "تيك توك · pixelbrain12"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -3421,8 +3421,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-datum-2",
-    "title": "ريل ٢",
+    "id": "tt-kids-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -3459,6 +3459,39 @@
    "task": {
     "id": "tt-horror-2",
     "title": "ريل القصة الحقيقية",
+    "status": "pending",
+    "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-datum-2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-25",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-datum-2",
+    "title": "ريل ٢",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -3710,6 +3743,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-25",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-5",
+    "title": "حلقة الكوتشينج",
+    "status": "pending",
+    "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-kids-5",
    "decision": {
     "id": "m089",
@@ -3734,39 +3800,6 @@
     "title": "فيديو عرضي ١",
     "status": "pending",
     "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-25",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-5",
-    "title": "حلقة الكوتشينج",
-    "status": "pending",
-    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
