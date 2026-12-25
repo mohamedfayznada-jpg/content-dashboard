@@ -1,6 +1,10 @@
 {
   "date": "2026-12-25",
+<<<<<<< Updated upstream
   "updated_at": "2026-12-25T08:51:19+00:00",
+=======
+  "updated_at": "2026-12-25T09:04:23+00:00",
+>>>>>>> Stashed changes
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1456,6 +1460,13 @@
     }
   ],
   "published": [
+    {
+      "title": "الحلقة 19 | الظواهر السبعة غير الطبيعية (7 Abnormalities) — سلسلة TPM",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/qdydYXKXk8Q",
+      "content_id": null,
+      "date": "2026-12-25"
+    },
     {
       "title": "صغار الحيوانات للأطفال | الحلقة ٤٥ | Baby Animals for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
