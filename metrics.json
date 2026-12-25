@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T06:48:35+00:00",
+  "updated_at": "2026-12-25T07:07:36+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,8 +10,8 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T05:04:18+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T07:07:36+00:00",
+      "source": "youtube-watch",
       "frozen": false
     },
     "yt-lise-2": {
@@ -23,8 +23,8 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T05:04:18+00:00",
-      "source": "youtube-rss",
+      "fetched_at": "2026-12-25T07:07:36+00:00",
+      "source": "youtube-watch",
       "frozen": false
     },
     "yt-athar-1": {
@@ -49,9 +49,9 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T03:32:09+00:00",
-      "source": "youtube-rss",
-      "frozen": true
+      "fetched_at": "2026-12-25T07:07:36+00:00",
+      "source": "youtube-watch",
+      "frozen": false
     }
   },
   "channels": {
@@ -60,15 +60,15 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T06:48:35+00:00",
+      "fetched_at": "2026-12-25T07:07:36+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-25T06:48:35+00:00",
+      "videos": 15,
+      "views_total": 5075,
+      "fetched_at": "2026-12-25T07:07:36+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,18 +76,22 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-25T06:48:35+00:00",
+      "fetched_at": "2026-12-25T07:07:36+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-25T06:48:35+00:00",
+      "videos": 15,
+      "views_total": 522,
+      "fetched_at": "2026-12-25T07:07:36+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [],
+  "fresh": [
+    "yt-datum-3",
+    "yt-horror-2",
+    "yt-lise-2"
+  ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }
