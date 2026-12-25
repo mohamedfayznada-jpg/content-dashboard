@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-25T21:03:30+02:00",
- "fingerprint": "ebf201f5f41ad906",
+ "ran_at": "2026-12-25T21:23:55+02:00",
+ "fingerprint": "a5b7e1c2d574fac8",
  "ok": [
   "sync",
   "metrics",
@@ -16,38 +16,38 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 6,
+   "secs": 8,
    "tail": "db: ok 112 cells, 1 view rows content: 21 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 8,
+   "secs": 7,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-25T21:03:45+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "tail": "done 4 عنصر === 2026-12-25T21:24:11+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
-   "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T21:03:50+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 319 | q: blender addon | found 20 | new 11 | added 0 | err None "
+   "secs": 0,
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-25T21:24:16+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 320 | q: video automation | found 20 | new 7 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 319 | q: blender addon | found 20 | new 11 | added 0 | err None === 2026-12-25T21:03:51+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 320 | q: video automation | found 20 | new 7 | added 0 | err None === 2026-12-25T21:24:16+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T21:03:54+02:00 refresh-matrix accounts 7 tasks 112 "
+   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-25T21:24:19+02:00 refresh-matrix accounts 7 tasks 112 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…» [حلقة Datum] فيسبوك · المنتج الهندسي Datum / يوتيوب · Datum الهندسية · لسه === 2026-12-25T21:03:56+02:00 chain chain.json: {'rows': 112, 'with_plan': 46, 'with_result': 5, 'with_v"
+   "tail": "  5) بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…» [حلقة Datum] فيسبوك · المنتج الهندسي Datum / يوتيوب · Datum الهندسية · لسه === 2026-12-25T21:24:21+02:00 chain chain.json: {'rows': 112, 'with_plan': 46, 'with_result': 5, 'with_v"
   }
  ],
  "state": "تمام",
