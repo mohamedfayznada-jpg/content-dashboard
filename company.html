@@ -1320,7 +1320,10 @@ function buildScene() {
   stairs();
   startTrips();
 
-  const stopped = ITEMS.filter(i => isStopped(i) && i.status !== 'done').length;
+  /* عدّاد «واقف» من نفس مصدر اللوحة الرئيسية (dayStats().bad) — البنود الواقفة
+     مالهاش صف مهمة في المصفوفة، فعدّها هنا بالفلترة على الحالة كان بيرجّع صفر. */
+  const dayNow = CD.dayStats() || {};
+  const stopped = (dayNow.bad != null ? dayNow.bad : ITEMS.filter(i => isStopped(i) && i.status !== 'done').length);
   const waiting = ITEMS.filter(i => i.status === 'scheduled' || i.status === 'pending').length;
   const done = ITEMS.filter(i => i.status === 'done').length;
   const pct = ITEMS.length ? Math.round(done / ITEMS.length * 100) : null;
