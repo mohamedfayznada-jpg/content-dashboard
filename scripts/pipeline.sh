@@ -47,7 +47,9 @@ run() {
   "$@" >> "$LOG" 2>&1
   code=$?
   t1=$(date +%s)
-  tail=$(tail -n 3 "$LOG" | tr '\n' ' ' | cut -c1-240)
+  # القطع لازم يكون على حروف UTF-8 مش بايتات — cut -c كان بيقطع الحرف العربي نصين
+  # فيطلّع ملف JSON مش UTF-8 سليم (guard-data وقف الدورة بسببها).
+  tail=$(tail -n 3 "$LOG" | tr '\n' ' ' | python3 -c "import sys;sys.stdout.write(sys.stdin.buffer.read().decode('utf-8','replace')[:240])")
   if [ "$code" = 0 ]; then steps_ok="$steps_ok $name"; else steps_fail="$steps_fail $name:$code"; fi
   python3 - "$name" "$code" "$((t1 - t0))" "$tail" <<'PY' >> /tmp/.pipeline_steps
 import json, sys
