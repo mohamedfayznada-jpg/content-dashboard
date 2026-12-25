@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T16:22:41+00:00",
+  "updated_at": "2026-12-25T16:40:49+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-25T16:22:41+00:00",
+      "fetched_at": "2026-12-25T16:40:49+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -59,16 +59,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 1503,
-      "fetched_at": "2026-12-25T16:22:41+00:00",
+      "views_total": 1501,
+      "fetched_at": "2026-12-25T16:40:49+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 5466,
-      "fetched_at": "2026-12-25T16:22:41+00:00",
+      "views_total": 5516,
+      "fetched_at": "2026-12-25T16:40:49+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,7 +76,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 11,
       "views_total": 5736,
-      "fetched_at": "2026-12-25T16:22:41+00:00",
+      "fetched_at": "2026-12-25T16:40:49+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,7 +84,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 653,
-      "fetched_at": "2026-12-25T16:22:41+00:00",
+      "fetched_at": "2026-12-25T16:40:49+00:00",
       "source": "youtube-rss"
     }
   },
