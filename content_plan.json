@@ -1288,12 +1288,12 @@
  {
   "date": "2026-12-25",
   "time": "٨:٣٠م",
-  "title": "ح٤٨ — الأشكال مع الكتكوت",
+  "title": "ح٤٨ — السما للأطفال",
   "platform": "يوتيوب · Lise world",
   "status": "done",
-  "url": "https://youtube.com/shorts/RybcKbW1bio",
-  "at": "2026-12-25T16:00:19+00:00",
-  "note": "نزل ٨:٣٠م — الأشكال مع الكتكوت | Shapes for kids"
+  "url": "https://youtube.com/shorts/jbOTdXUI988",
+  "at": "2026-12-25T18:30:38+00:00",
+  "note": "نزل ٨:٣٠م — السما للأطفال | الحلقة ٤٨"
  },
  {
   "date": "2026-12-25",
@@ -1560,5 +1560,16 @@
   "platform": "Datum",
   "status": "blocked",
   "reason": "دورها بعد ٢٧–٣٠ و٣١"
+ },
+ {
+  "date": "2026-12-25",
+  "time": "٦:٠٠م",
+  "title": "نزل برّه الخطة — الأشكال مع الكتكوت",
+  "platform": "يوتيوب · Lise world",
+  "status": "done",
+  "url": "https://youtube.com/shorts/RybcKbW1bio",
+  "at": "2026-12-25T16:00:19+00:00",
+  "group": "backfill",
+  "note": "نزل برّه الخطة ٦:٠٠م"
  }
 ]
