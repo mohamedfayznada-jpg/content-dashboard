@@ -34,10 +34,15 @@ def call(path, method, body=None, prefer="resolution=merge-duplicates,return=min
         except Exception: return txt
 
 def main():
-    path = os.path.join(ROOT, "flow_readings.json")
-    if not os.path.exists(path):
-        print("no-readings-file"); return 0
-    doc = json.load(open(path, encoding="utf-8"))
+    # المصدر الرسمي: payload الـrepository_dispatch (البيانات مش بتتخزن في الريبو)
+    raw = os.environ.get("READINGS_JSON", "").strip()
+    if raw and raw not in ("null", "{}", "[]"):
+        doc = json.loads(raw)
+    else:
+        path = os.path.join(ROOT, "flow_readings.json")
+        if not os.path.exists(path):
+            print("no-readings"); return 0
+        doc = json.load(open(path, encoding="utf-8"))
     at = doc.get("read_at")
     rows, notes, notes_changed = [], {}, False
     for r in doc.get("readings") or []:
