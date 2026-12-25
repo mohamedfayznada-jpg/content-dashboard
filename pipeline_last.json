@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-26T01:08:28+02:00",
- "fingerprint": "8ba56d519b79e588",
+ "ran_at": "2026-12-26T01:28:53+02:00",
+ "fingerprint": "0ab57964378c6000",
  "ok": [
   "sync",
   "metrics",
@@ -16,7 +16,7 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 6,
+   "secs": 7,
    "tail": "db: ok 112 cells, 1 view rows content: 18 items · 0 slot matches nochange "
   },
   {
@@ -28,26 +28,26 @@
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 4,
-   "tail": "done 4 عنصر === 2026-12-26T01:08:42+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "secs": 5,
+   "tail": "done 4 عنصر === 2026-12-26T01:29:07+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-26T01:08:46+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 331 | q: blender addon | found 20 | new 12 | added 0 | err None "
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-26T01:29:12+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 332 | q: video automation | found 20 | new 7 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 331 | q: blender addon | found 20 | new 12 | added 0 | err None === 2026-12-26T01:08:47+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 "
+   "secs": 2,
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 332 | q: video automation | found 20 | new 7 | added 0 | err None === 2026-12-26T01:29:13+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 2,
-   "tail": "بنود مربوطة 0 · صفوف جديدة 0 === 2026-12-26T01:08:50+02:00 refresh-matrix accounts 7 tasks 112 "
+   "secs": 3,
+   "tail": "بنود مربوطة 0 · صفوف جديدة 0 === 2026-12-26T01:29:15+02:00 refresh-matrix accounts 7 tasks 112 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-26T01:08:52+02:00 chain chain.json: {'rows': 112, 'with_plan': 47, 'with_result': 5, 'with_views': 111} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-26T01:29:18+02:00 chain chain.json: {'rows': 112, 'with_plan': 47, 'with_result': 5, 'with_views': 111} | council: True "
   }
  ],
  "state": "تمام",
