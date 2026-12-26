@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-26T16:27:23+02:00",
- "fingerprint": "c0a6fa07135dba3f",
+ "ran_at": "2026-12-26T16:47:48+02:00",
+ "fingerprint": "e007e6816151ee34",
  "ok": [
   "sync",
   "metrics",
@@ -16,50 +16,50 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 7,
-   "tail": "db: ok 115 cells, 1 view rows content: 19 items · 0 slot matches changed "
+   "secs": 6,
+   "tail": "db: ok 115 cells, 0 new view rows content: 19 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 4,
-   "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
+   "secs": 2,
+   "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: nothing-changed done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 5,
-   "tail": "done 4 عنصر === 2026-12-26T16:27:34+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "secs": 4,
+   "tail": "done 4 عنصر === 2026-12-26T16:47:57+02:00 agents-feed wrote agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
-   "secs": 1,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-26T16:27:39+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 378 | q: content generation | found 20 | new 15 | added 0 | err None "
+   "secs": 0,
+   "tail": "wrote agents_feed.json 120 messages === 2026-12-26T16:48:01+02:00 hr-github hr-github: skip (last scan 0.3h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 378 | q: content generation | found 20 | new 15 | added 0 | err None === 2026-12-26T16:27:40+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
+   "tail": "hr-github: skip (last scan 0.3h ago) === 2026-12-26T16:48:01+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 1 · updated=True "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-26T16:27:43+02:00 refresh-matrix accounts 7 tasks 115 "
+   "tail": "بنود مربوطة 1 · صفوف جديدة 1 · updated=True === 2026-12-26T16:48:04+02:00 refresh-matrix accounts 7 tasks 116 | wrote=True "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "  3) بوست Datum — (الحلقة لسه ما اتحددتش) [حلقة Datum] فيسبوك · المنتج الهندسي Datum · لسه   4) فيديو أثر باقي [أثر باقي] يوتيوب · أثر باقي · لسه   5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه "
+   "tail": "=== 2026-12-26T16:48:06+02:00 production production 2026-12-26 5 بنود production 2026-12-27 5 بنود "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-26T16:27:45+02:00 chain chain.json: {'rows': 115, 'with_plan': 47, 'with_result': 5, 'with_views': 114} | council: True "
+   "tail": "production 2026-12-27 5 بنود === 2026-12-26T16:48:06+02:00 chain chain.json: {'rows': 116, 'with_plan': 43, 'with_result': 5, 'with_views': 4} | wrote: True | council: True "
   }
  ],
  "state": "تمام",
