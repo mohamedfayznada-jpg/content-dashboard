@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T14:59:11+00:00",
+  "updated_at": "2026-12-26T15:08:30+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1327,6 +1327,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 10: عدّاد العمر (MTBF ×…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-e75800a26b",
+          "id": "auto-yt-athar-e75800a26b",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -1338,18 +1351,6 @@
       "section": "تيك توك",
       "url": null,
       "tasks": [
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
         {
           "title": "ريل ١",
           "type": "reel",
@@ -1387,12 +1388,12 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1423,12 +1424,24 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
+          "title": "ريل ٢",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1447,12 +1460,12 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
+          "title": "TPM حلقة ١",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1495,24 +1508,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "حلقة الكوتشينج",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2436,8 +2449,8 @@
       "datum": "حلقة Datum",
       "athar": "أثر باقي"
     },
-    "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T15:46:59+02:00",
+    "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
+    "generated_at": "2026-12-26T17:08:30+02:00",
     "days": [
       {
         "date": "2026-12-26",
@@ -2528,7 +2541,7 @@
           {
             "n": 5,
             "id": "prod-2026-12-26-5",
-            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
+            "title": "قصة رعب — البئر المسحور",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2539,9 +2552,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/ePMDzd627UQ",
             "source": "plan",
             "note": null
           }
