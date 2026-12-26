@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T05:46:00+00:00",
+  "updated_at": "2026-12-26T05:57:08+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2349,7 +2349,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T07:36:47+02:00",
+    "generated_at": "2026-12-26T07:57:08+02:00",
     "days": [
       {
         "date": "2026-12-26",
@@ -2360,7 +2360,7 @@
           {
             "n": 1,
             "id": "prod-2026-12-26-1",
-            "title": "ريل أطفال — Lise world",
+            "title": "ح٤٩ — الأدوات الموسيقية",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -2371,9 +2371,9 @@
               "yt-lise",
               "tt-pixelbrain12"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/vJKjCNn89VE",
             "source": "plan",
             "note": null
           },
@@ -2420,16 +2420,16 @@
           {
             "n": 4,
             "id": "prod-2026-12-26-4",
-            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
             "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
+              "يوتيوب · Lise world",
+              "تيك توك · @pixelbrain12"
             ],
             "accounts": [
-              "fb-story",
-              "yt-horror"
+              "yt-lise",
+              "tt-pixelbrain12"
             ],
             "status": "pending",
             "status_label": "لسه",
@@ -2440,16 +2440,16 @@
           {
             "n": 5,
             "id": "prod-2026-12-26-5",
-            "title": "بوست Datum — ح١٧ «مسمار واحد مفكوك أو تسريب هواء صغير…»",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
+            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
             "platforms": [
-              "فيسبوك · المنتج الهندسي Datum",
-              "يوتيوب · Datum الهندسية"
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
             ],
             "accounts": [
-              "fb-datum",
-              "yt-datum"
+              "fb-story",
+              "yt-horror"
             ],
             "status": "pending",
             "status_label": "لسه",
