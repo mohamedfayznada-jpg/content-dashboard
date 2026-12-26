@@ -1324,15 +1324,18 @@ function buildScene() {
      مالهاش صف مهمة في المصفوفة، فعدّها هنا بالفلترة على الحالة كان بيرجّع صفر. */
   const dayNow = CD.dayStats() || {};
   const stopped = (dayNow.bad != null ? dayNow.bad : ITEMS.filter(i => isStopped(i) && i.status !== 'done').length);
-  const waiting = ITEMS.filter(i => i.status === 'scheduled' || i.status === 'pending').length;
-  const done = ITEMS.filter(i => i.status === 'done').length;
-  const pct = ITEMS.length ? Math.round(done / ITEMS.length * 100) : null;
+  /* نفس أرقام اللوحة الرئيسية بالحرف: المقام = البنود النشطة (بدون الملغي)،
+     والإنجاز والمستني من dayStats — عشان الصفحتين ما يختلفوش أبدًا. */
+  const activeN = (dayNow.activeN != null ? dayNow.activeN : ITEMS.filter(i => i.status !== 'canceled').length);
+  const doneN = (dayNow.done != null ? dayNow.done : ITEMS.filter(i => i.status === 'done').length);
+  const waiting = (dayNow.pending != null ? dayNow.pending : ITEMS.filter(i => i.status === 'scheduled' || i.status === 'pending').length);
+  const pct = (dayNow.pct != null ? dayNow.pct : (activeN ? Math.round(doneN / activeN * 100) : null));
   const k = $('#kpis').children;
-  k[0].lastElementChild.textContent = num(ITEMS.length);
+  k[0].lastElementChild.textContent = num(activeN);
   k[1].lastElementChild.innerHTML = pct == null ? '—' : '<bdi dir="ltr">' + pct + '%</bdi>';
   k[2].lastElementChild.textContent = num(stopped);
   k[3].lastElementChild.textContent = num(waiting);
-  $('#cnt').innerHTML = num(ACC.length) + ' مكتب · ' + num(ITEMS.length) + ' بند';
+  $('#cnt').innerHTML = num(ACC.length) + ' مكتب · ' + num(activeN) + ' بند';
   $('#load').classList.add('gone');
   const bad = !!(CD.S && (CD.S.contentErr || CD.S.matrixErr));
   $('#warn').hidden = !bad;
