@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T13:26:39+00:00",
+  "updated_at": "2026-12-26T13:46:59+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -576,6 +576,19 @@
           "url": null,
           "content_id": "auto-yt-horror-4fc1b753d2",
           "id": "auto-yt-horror-4fc1b753d2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أطفال سودر | خمس عيال اختفوا من بيت محروق…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-9abd5bc9d1",
+          "id": "auto-yt-horror-9abd5bc9d1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1522,6 +1535,13 @@
   ],
   "published": [
     {
+      "title": "أطفال سودر | خمس عيال اختفوا من بيت محروق ومحدش لقى لهم عظمة",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/lqe39KX8kI8",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
       "title": "طويل وقصير للأطفال | الحلقة ٥٢ | Long and Short for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/mkGCtDPXdl8",
@@ -2403,7 +2423,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T14:45:42+02:00",
+    "generated_at": "2026-12-26T15:46:59+02:00",
     "days": [
       {
         "date": "2026-12-26",

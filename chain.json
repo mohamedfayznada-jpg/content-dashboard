@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-26T15:26:31+02:00",
+ "generated_at": "2026-12-26T15:46:59+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision (القرار اللي جابها) → plan (بند الخطة) → goal (الهدف الرقمي) → task (المهمة) → result (النتيجة ولينكها ومشاهداتها). أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 114,
+  "rows": 115,
   "with_plan": 47,
   "with_result": 5,
-  "with_views": 113
+  "with_views": 114
  },
  "council": {
   "id": "c-m7",
@@ -1495,6 +1495,39 @@
    "task": {
     "id": "auto-yt-horror-4fc1b753d2",
     "title": "نزل برّه الخطة — رحلة ١٩ | خمس طيارات دخلت المية البيضا ومح…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-9abd5bc9d1",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-26",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-9abd5bc9d1",
+    "title": "نزل برّه الخطة — أطفال سودر | خمس عيال اختفوا من بيت محروق…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
