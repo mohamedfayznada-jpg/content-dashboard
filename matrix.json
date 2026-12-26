@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T09:41:59+00:00",
+  "updated_at": "2026-12-26T10:02:26+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1522,6 +1522,13 @@
   ],
   "published": [
     {
+      "title": "الألوان المختلطة للأطفال | الحلقة ٥١ | Mixing Colors for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/4CTqXAIfDTQ",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
       "title": "الفضاء للأطفال | الحلقة ٥٠ | Space for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/iJjGMNS4djc",
@@ -2389,7 +2396,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T11:41:59+02:00",
+    "generated_at": "2026-12-26T12:02:26+02:00",
     "days": [
       {
         "date": "2026-12-26",
