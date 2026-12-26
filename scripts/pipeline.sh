@@ -112,7 +112,7 @@ wait_before_push() {
   fi
   # نستنى بناء Pages الشغّال يخلص (بحد أقصى ٩٦ ثانية) عشان ما نلغيهوش
   i=0
-  while [ $i -lt 12 ]; do
+  while [ $i -lt 5 ]; do
     [ "$(pages_idle)" = "idle" ] && break
     sleep 8; i=$((i+1))
   done
@@ -186,8 +186,8 @@ else
   git -c user.name="pipeline-bot" -c user.email="actions@users.noreply.github.com" \
       commit -q -m "دورة الأبلكيشن $(date +%H:%M) — ${steps_ok:-لا شيء}${steps_fail:+ | فشل:$steps_fail}" 2>/dev/null
   STATUS=""
+  wait_before_push
   for i in 1 2 3; do
-    wait_before_push
     rebase_or_take_origin
     if [ -n "${GH_TOKEN:-}" ]; then
       git push -q "$REPO" HEAD:main 2>>"$LOG" && { STATUS="pushed:$(git log --oneline -1)"; break; }
