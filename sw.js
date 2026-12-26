@@ -1,5 +1,5 @@
 /* sw.js — شبكة أولًا لملفات الواجهة والداتا (تحديث فوري، كاش للأوفلاين فقط) */
-const VERSION = 'cd-obsidian-2026-12-26d';
+const VERSION = 'cd-obsidian-2026-12-26e';
 const SHELL = [
   './',
   './index.html',

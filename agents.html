@@ -34,7 +34,7 @@
   .kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
   .kpi-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow-sm)}
   .kpi-card span{display:block;font-size:11px;color:var(--ink-3)}
-  .kpi-card b{display:block;font-family:var(--font-mono);font-size:24px;font-weight:600;margin-top:4px;line-height:1.15;color:var(--ink)}
+  .kpi-card b{display:block;font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:24px;font-weight:700;margin-top:4px;line-height:1.2;color:var(--ink);letter-spacing:0}
   .kpi-card small{display:block;font-size:10.5px;color:var(--ink-3);margin-top:4px}
   .kpi-card.ok b{color:var(--ok)}.kpi-card.bad b{color:var(--bad)}.kpi-card.gold b{color:var(--gold)}
 
@@ -65,8 +65,8 @@
   .rbody small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
   .ract{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap}
 
-  .grid-2{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:860px){.grid-2{grid-template-columns:1.25fr 1fr}}
+  .grid-2{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media(min-width:860px){.grid-2{grid-template-columns:1.15fr 1fr}}
   .grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 
   /* Agent Roster Cards */
@@ -86,12 +86,12 @@
   .hr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:15px 16px;display:flex;flex-direction:column;gap:8px}
   .hr-card.short{border-color:var(--ok-line);background:linear-gradient(180deg,var(--ok-tint),var(--surface) 45%)}
   .hr-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .hr-head a{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink);word-break:break-word}
+  .hr-head a{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink);word-break:break-word;direction:ltr}
   .hr-head a:hover{color:var(--gold)}
   .hr-stars{font-family:var(--font-mono);font-size:12px;color:var(--gold);flex:none}
-  .hr-desc{font-size:12px;color:var(--ink-2);line-height:1.6;margin:0}
+  .hr-desc{font-size:12px;color:var(--ink-2);line-height:1.6;margin:0;direction:ltr;text-align:left;unicode-bidi:plaintext}
   .hr-tags{display:flex;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--ink-3)}
-  .hr-tags span{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 8px}
+  .hr-tags span{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 8px;direction:ltr;unicode-bidi:isolate}
 
   /* Pipeline Steps Table */
   .table-wrap{overflow-x:auto}
@@ -100,6 +100,7 @@
   th{font-size:10.5px;color:var(--ink-3);font-weight:600;background:var(--surface-2)}
   tr:last-child td{border-bottom:0}
   td.mono{font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+  td.log-tail{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
 
   /* Toolbar */
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -136,7 +137,7 @@
   .mhead h3{flex:1;font-size:14.5px}
   .mbody{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
   .codebox{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:12px;
-    font-family:var(--font-mono);font-size:11.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--ink);direction:rtl}
+    font-family:var(--font-ui);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--ink);direction:rtl}
   .codebox.ltr{direction:ltr;text-align:left}
   #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);background:var(--surface-3);color:var(--ink);
     border:1px solid var(--gold-line);border-radius:99px;padding:9px 18px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:100}
@@ -399,7 +400,7 @@
     }</tbody></table></div>` : `<div class="empty">مفيش أوامر صرف نقاط.</div>`;
 
     const pipeHtml = steps.length ? `<div class="panel table-wrap"><table><thead><tr><th>الخطوة</th><th>الحالة</th><th>الوقت</th><th>آخر ناتج</th></tr></thead><tbody>${
-      steps.map(s => `<tr><td class="mono">${esc(s.name)}</td><td><span class="pill ${s.code === 0 ? 'ok' : 'bad'}">${s.code === 0 ? 'نجح' : 'فشل ' + s.code}</span></td><td class="mono">${esc(s.secs)}s</td><td style="font-size:11px;color:var(--ink-3);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.tail || '')}</td></tr>`).join('')
+      steps.map(s => `<tr><td class="mono">${esc(s.name)}</td><td><span class="pill ${s.code === 0 ? 'ok' : 'bad'}">${s.code === 0 ? 'نجح' : 'فشل ' + s.code}</span></td><td class="mono">${esc(s.secs)}s</td><td class="log-tail" title="${esc(s.tail || '')}">${esc(s.tail || '')}</td></tr>`).join('')
     }</tbody></table></div>` : `<div class="empty">مفيش سجل آخر دورة.</div>`;
 
     return `<div class="sec-h"><h2>قرارك مطلوب الآن <span class="pill bad">${blocked.length}</span></h2><small>أي ضغطة بتتكتب مباشرة في Supabase</small></div>${blockedHtml}` +
