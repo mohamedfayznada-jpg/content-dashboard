@@ -1,17 +1,17 @@
 /* sw.js — شبكة أولًا لملفات الواجهة والداتا (تحديث فوري، كاش للأوفلاين فقط) */
-const VERSION = 'cd-obsidian-2026-12-26c';
+const VERSION = 'cd-obsidian-2026-12-26d';
 const SHELL = [
   './',
   './index.html',
   './agents.html',
   './chain.html',
   './company.html',
-  './css/tokens.css?v=20261226c',
-  './css/app.css?v=20261226c',
+  './css/tokens.css?v=20261226d',
+  './css/app.css?v=20261226d',
   './fonts.css',
-  './js/core.js?v=20261226c',
-  './js/ui.js?v=20261226c',
-  './js/app.js?v=20261226c',
+  './js/core.js?v=20261226d',
+  './js/ui.js?v=20261226d',
+  './js/app.js?v=20261226d',
   './manifest.webmanifest',
   './portrait.jpg',
   './icon-192.png',

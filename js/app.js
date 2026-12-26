@@ -540,7 +540,7 @@
         swReloaded = true;
         location.reload();
       });
-      navigator.serviceWorker.register('./sw.js?v=20261226c', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=20261226d', { updateViaCache: 'none' })
         .then(reg => { try { reg.update(); } catch (e) {} })
         .catch(() => {});
     }
