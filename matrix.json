@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T08:49:56+00:00",
+  "updated_at": "2026-12-26T09:01:23+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1301,6 +1301,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: أثر باقي — الحلقة 10: عدّاد العمر (M",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-15eed23153",
+          "id": "auto-yt-athar-15eed23153",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -1319,6 +1332,18 @@
           "url": null,
           "content_id": "tt-athar-1",
           "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1349,12 +1374,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
+          "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1367,18 +1392,6 @@
           "url": null,
           "content_id": "tt-horror-2",
           "id": "tt-horror-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1469,24 +1482,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2376,7 +2389,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T10:40:43+02:00",
+    "generated_at": "2026-12-26T11:01:23+02:00",
     "days": [
       {
         "date": "2026-12-26",
@@ -2447,7 +2460,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-26-4",
-            "title": "ريل أطفال — Lise world",
+            "title": "ح٥٠ — الفضاء للأطفال",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -2458,9 +2471,9 @@
               "yt-lise",
               "tt-pixelbrain12"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/iJjGMNS4djc",
             "source": "plan",
             "note": null
           },
