@@ -1874,7 +1874,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-26T17:08:30+02:00",
+    "generated_at": "2026-12-26T22:14:44+02:00",
     "days": [
       {
         "date": "2026-12-26",
@@ -1986,98 +1986,28 @@
       },
       {
         "date": "2026-12-27",
-        "count": 5,
-        "enough": true,
+        "count": 1,
+        "enough": false,
         "note": null,
         "items": [
           {
             "n": 1,
             "id": "prod-2026-12-27-1",
-            "title": "ريل ١",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 2,
-            "id": "prod-2026-12-27-2",
-            "title": "فيديو عرضي ١ (مانوس)",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
-            "platforms": [
-              "فيسبوك · «الرواية الأخيرة»"
-            ],
-            "accounts": [
-              "fb-story"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 3,
-            "id": "prod-2026-12-27-3",
-            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+            "title": "بوست Datum — «قاعدة المصنع ١»",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
+              "فيسبوك · المنتج الهندسي Datum",
+              "يوتيوب · Datum الهندسية"
             ],
             "accounts": [
-              "fb-datum"
+              "fb-datum",
+              "yt-datum"
             ],
-            "status": "pending",
-            "status_label": "لسه",
+            "status": "scheduled",
+            "status_label": "مجدول",
             "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 4,
-            "id": "prod-2026-12-27-4",
-            "title": "فيديو أثر باقي",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
-            "platforms": [
-              "يوتيوب · أثر باقي"
-            ],
-            "accounts": [
-              "yt-athar"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2026-12-27-5",
-            "title": "ريل ٣",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
+            "source": "plan",
             "note": null
           }
         ]
