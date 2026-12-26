@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26T07:16:17+02:00",
- "scan_no": 349,
- "scans_total": 349,
+ "generated_at": "2026-12-26T07:36:40+02:00",
+ "scan_no": 350,
+ "scans_total": 350,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-11",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-11%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-11%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 12,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -41,7 +41,7 @@
   {
    "full_name": "kangarooking/cangjie-skill",
    "url": "https://github.com/kangarooking/cangjie-skill",
-   "stars": 13957,
+   "stars": 13958,
    "lang": "Python",
    "license": "MIT",
    "desc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
@@ -80,7 +80,7 @@
   {
    "full_name": "darkzOGx/youtube-automation-agent",
    "url": "https://github.com/darkzOGx/youtube-automation-agent",
-   "stars": 5833,
+   "stars": 5834,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
@@ -275,7 +275,7 @@
   {
    "full_name": "Stonewuu/ai-fusion-video",
    "url": "https://github.com/Stonewuu/ai-fusion-video",
-   "stars": 1903,
+   "stars": 1904,
    "lang": "Java",
    "license": "MIT",
    "desc": "【融光】 - 基于 Agent 的全流程AI短剧/漫剧/视频创作平台 - Java & agentscope2.0 | Agent-based end-to-end AI creation platform for short dramas, motion comics, and videos – built on Java & & agentscope 2.0.",
@@ -416,6 +416,19 @@
    "added_where": null
   },
   {
+   "full_name": "blotato/contentskills",
+   "url": "https://github.com/blotato/contentskills",
+   "stars": 1175,
+   "lang": "JavaScript",
+   "license": "MIT",
+   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
+   "pushed": "2026-12-22",
+   "found_at": "2026-12-22T09:24:17+02:00",
+   "found_by": "video automation",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "zcbacxc/movie-narrator",
    "url": "https://github.com/zcbacxc/movie-narrator",
    "stars": 1171,
@@ -423,19 +436,6 @@
    "license": "AGPL-3.0",
    "desc": "🎬 Generate narrated movie recap videos from a single prompt.",
    "pushed": "2026-12-06",
-   "found_at": "2026-12-22T09:24:17+02:00",
-   "found_by": "video automation",
-   "added": false,
-   "added_where": null
-  },
-  {
-   "full_name": "blotato/contentskills",
-   "url": "https://github.com/blotato/contentskills",
-   "stars": 1167,
-   "lang": "JavaScript",
-   "license": "MIT",
-   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
-   "pushed": "2026-12-22",
    "found_at": "2026-12-22T09:24:17+02:00",
    "found_by": "video automation",
    "added": false,
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (12 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
