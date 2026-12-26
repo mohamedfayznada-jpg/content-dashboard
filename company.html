@@ -47,7 +47,7 @@
   .legend .d{background:var(--ok)} .legend .s{background:var(--wait)}
   .legend .b{background:var(--bad)} .legend .p{background:#53636B}
   .hint{position:fixed;z-index:20;inset-inline-start:50%;transform:translateX(-50%);bottom:14px;
-        font-size:9px;color:var(--dim);pointer-events:none}
+        font-size:10px;color:#C7D3D9;background:rgba(14,20,23,.78);padding:4px 10px;border-radius:3px;border:1px solid #26333A;pointer-events:none}
 
   .warn{position:fixed;z-index:25;inset-inline:0;top:0;background:#2A1A0E;border-bottom:1px solid var(--bad);
         color:#F3C08A;font-size:10.5px;padding:7px 12px;text-align:center}
@@ -1432,9 +1432,10 @@ function openConsult(id) {
     '<div class="row"><span class="k s"></span><span class="t">مطلوب النهارده: ' + lg.need + ' ' + esc(lg.unit) + '</span><span class="v">من الأبلكيشن</span></div>' +
     '<div class="row"><span class="k p"></span><span class="t">نطاقه في البيانات: ' + esc((c.scope || {}).label || '') + '</span></div>';
   const last = lg.last;
+  const safeHref = x => (window.CD && CD.u ? CD.u.safeUrl(x) : '#');
   const lastHtml = last
     ? '<div class="row"><span class="k d"></span><span class="t">آخر شغل حقيقي: ' + esc(String(last.title || '')) + ' — ' + esc(String(last.platform || '')) + '</span><span class="v">' + esc(String(last.date || '')) + '</span></div>' +
-      (last.url ? '<div class="row"><span class="t"><a href="' + esc(last.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح الناتج</a></span></div>' : '')
+      (last.url && safeHref(last.url) !== '#' ? '<div class="row"><span class="t"><a href="' + esc(safeHref(last.url)) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح الناتج</a></span></div>' : '')
     : '<div class="row"><span class="k b"></span><span class="t">مفيش ناتج متسجّل في نطاقه لسه.</span></div>';
   const its = lg.items.slice(0, 8).map(it => {
     const st = stateOf(it);
@@ -1443,7 +1444,7 @@ function openConsult(id) {
   }).join('');
   $('#shB').innerHTML = role + head + lastHtml +
     (its ? '<div class="row"><span class="t" style="color:#7B8C94">شغله النهاردة:</span></div>' + its : '') +
-    '<div class="row"><span class="t"><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(c.name) + '</a></span></div>' +
+    '<div class="row"><span class="t"><a href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(c.name) + '</a></span></div>' +
     '<div class="row"><span class="t"><a href="./agents.html" style="color:#E9B24C">شات الوكلاء — المحادثة الدايرة</a></span></div>' +
     '<div class="foot">المستشار بيحط الخطط والمراجعات وبيقترح — التنفيذ الفعلي من فرق الشغل (الدور التاني · خط الشغل). مش شغال ٢٤ ساعة لوحده، والأرقام فوق من بيانات الأبلكيشن مش مكتوبة بالإيد.</div>';
   $('#sheet').classList.add('open');
@@ -1453,6 +1454,7 @@ function openConsult(id) {
 function openDelegate() {
   openId = null;
   const L = blenderLoop();
+  const safeHref = x => (window.CD && CD.u ? CD.u.safeUrl(x) : '#');
   const st = L.samples.length ? '#35D0A5' : '#E2603F';
   $('#shT').textContent = 'مندوب بلندر';
   $('#shS').textContent = 'عضو دايم في مجلس المستشارين · بيمثّل شغل بلندر';
@@ -1462,8 +1464,8 @@ function openDelegate() {
   ].join('');
   const sampleHtml = L.samples.length ? L.samples.slice(0, 6).map(p =>
     '<div class="row"><span class="k d"></span><span class="t">' + esc(String(p.title || '')) + '</span><span class="v">' + esc(String(p.date || '')) + '</span></div>' +
-    (p.url ? '<div class="row"><span class="t"><a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح العيّنة</a></span></div>' : '')).join('')
-    : '<div class="row"><span class="k b"></span><span class="t">لسه مفيش عيّنة بلندر واحدة في الأبلكيشن — مفيش فيديو بلينك بلينك يتعرض.</span></div>';
+    (p.url && safeHref(p.url) !== '#' ? '<div class="row"><span class="t"><a href="' + esc(safeHref(p.url)) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح العيّنة</a></span></div>' : '')).join('')
+    : '<div class="row"><span class="k b"></span><span class="t">لسه مفيش عيّنة بلندر واحدة في الأبلكيشن — مفيش فيديو بلينك يتعرض.</span></div>';
   const loop = '<div class="row"><span class="t" style="color:#E9B24C">الحلقة: بيعرض عيّنة → المجلس يراجع → شغل جديد → فيديو → عرض تاني</span></div>';
   $('#shB').innerHTML = rows + loop +
     '<div class="row"><span class="t" style="color:#7B8C94">العيّنات اللي عرضها:</span></div>' + sampleHtml +
@@ -1476,6 +1478,7 @@ function openDelegate() {
 function openHr() {
   openId = null;
   const f = HRF;
+  const safeHref = x => (window.CD && CD.u ? CD.u.safeUrl(x) : '#');
   $('#shT').textContent = 'مكتب HR';
   $('#shS').textContent = 'بيلف على GitHub ويدوّر على مشاريع مفتوحة تخدم المحتوى';
   let html = '';
@@ -1488,7 +1491,7 @@ function openHr() {
     html += (f.candidates || []).slice(0, 8).map(c =>
       '<div class="row"><span class="k ' + (c.added ? 'd' : 'p') + '"></span><span class="t">' + esc(String(c.full_name || '')) +
       ' — ★ ' + num(c.stars || 0) + ' · ' + esc(String(c.lang || '—')) + (c.added ? ' · اتضاف' : ' · لسه ما اتضافش') + '</span>' +
-      (c.url ? '<span class="v"><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">↗</a></span>' : '') + '</div>').join('');
+      (c.url && safeHref(c.url) !== '#' ? '<span class="v"><a href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener" style="color:#35D0A5">↗</a></span>' : '') + '</div>').join('');
   }
   $('#shB').innerHTML = html +
     '<div class="foot">المكتب ده بيسأل GitHub بنفسه (GitHub search API) — مفيش مشروع مكتوب بالإيد. «اتضاف» بتتحسب لما اسم المشروع يكون فعلًا موجود في داتا المحتوى؛ غير كده بيفضل «لسه ما اتضافش» لحد ما حد يقرر.</div>';
@@ -1511,12 +1514,13 @@ function openChat() {
 function openAgent(id) {
   const a = AGENTS.find(x => x.id === id);
   if (!a) return;
+  const safeHref = x => (window.CD && CD.u ? CD.u.safeUrl(x) : '#');
   openId = null;
   $('#shT').textContent = a.name;
   $('#shS').innerHTML = esc(a.tag) + ' · <bdi dir="ltr">' + esc(a.host) + '</bdi>';
   const role = a.role.split('—').map(x => '<div class="row"><span class="t">' + esc(x.trim()) + '</span></div>').join('');
   $('#shB').innerHTML = role +
-    '<div class="row"><span class="t"><a href="' + esc(a.url) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(a.name) + '</a></span></div>' +
+    '<div class="row"><span class="t"><a href="' + esc(safeHref(a.url)) + '" target="_blank" rel="noopener" style="color:#35D0A5">افتح ' + esc(a.name) + '</a></span></div>' +
     (/^bl-/.test(id)
       ? '<div class="foot">بلندر برنامج محتاج جهاز يشغّله. الوكيل بيجهّز المشاهد والسكريبتات ويجرّب، والتشغيل الفعلي على جهاز — مفيش رندر بيحصل في السحابة.</div>'
       : '<div class="foot">أداة كود من أدوات محمد — فرق الشغل بتنفّذ بيها. مش موظف ومش متوصل بالداشبورد.</div>');
@@ -1632,40 +1636,47 @@ function tick(t) {
   }
   if (autoResume && performance.now() > autoResume) { controls.autoRotate = curFloor === '-1'; autoResume = 0; }
   controls.update();
-  renderer.render(scene, camera);
+  if (!document.hidden) renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
 $('#clk').innerHTML = clockTxt();
-setInterval(() => { $('#clk').innerHTML = clockTxt(); }, 20000);
+setInterval(() => { if (!document.hidden) $('#clk').innerHTML = clockTxt(); }, 20000);
 
-/* الداتا بتتقرا كل دقيقة: لو دورة الأبلكيشن كتبت داتا جديدة، المشهد بيتبني تاني */
 let FP0 = null;
 async function watchData() {
+  if (document.hidden) return;
   try {
-    const r = await fetch('./pipeline_last.json?c=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('./pipeline_last.json?v=' + Math.floor(Date.now() / 30000));
     if (!r.ok) return;
     const j = await r.json();
     if (!FP0) { FP0 = j.fingerprint || 'x'; return; }
     if (j.fingerprint && j.fingerprint !== FP0) {
       FP0 = j.fingerprint;
-      const f = (new URLSearchParams(location.search)).get('f');
-      location.href = location.pathname + (f ? '?f=' + encodeURIComponent(f) : '');
+      await CD.loadAll({ force: true });
+      const m = (CD.S && CD.S.matrix) || {};
+      ACC = m.accounts || [];
+      TASKS = (CD.allTasks && CD.allTasks()) || [];
+      ITEMS = (CD.dayStats().items || []);
+      if (typeof updateHUD === 'function') updateHUD();
     }
   } catch (e) {}
 }
 setInterval(watchData, 60000);
 
+let sceneStarted = false;
 function boot() {
+  if (sceneStarted) return;
   if (!hrReady) {
     if (!hrTried) {
       hrTried = true;
       const done = () => { if (!hrReady) { hrReady = true; boot(); } };
-      fetch('./hr_feed.json?c=' + Date.now(), { cache: 'no-store' })
+      fetch('./hr_feed.json?v=' + Math.floor(Date.now() / 30000))
         .then(r => r.ok ? r.json() : null).then(j => { HRF = j; }).catch(() => { HRF = null; }).then(done);
       setTimeout(done, 4000);
     }
     return;
   }
+  sceneStarted = true;
   const m = (CD.S && CD.S.matrix) || {};
   ACC = m.accounts || [];
   TASKS = (CD.allTasks && CD.allTasks()) || [];
