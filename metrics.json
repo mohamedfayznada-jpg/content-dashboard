@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:31:02+00:00",
+  "updated_at": "2026-12-26T10:32:02+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-26T10:31:02+00:00",
+      "fetched_at": "2026-12-26T10:32:02+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -60,7 +60,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 1504,
-      "fetched_at": "2026-12-26T10:31:02+00:00",
+      "fetched_at": "2026-12-26T10:32:02+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,15 +68,15 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
       "views_total": 5090,
-      "fetched_at": "2026-12-26T10:31:02+00:00",
+      "fetched_at": "2026-12-26T10:32:02+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 12,
-      "views_total": 5779,
-      "fetched_at": "2026-12-26T10:31:02+00:00",
+      "views_total": 5777,
+      "fetched_at": "2026-12-26T10:32:02+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,7 +84,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 872,
-      "fetched_at": "2026-12-26T10:31:02+00:00",
+      "fetched_at": "2026-12-26T10:32:02+00:00",
       "source": "youtube-rss"
     }
   },
