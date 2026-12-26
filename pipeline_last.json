@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-26T12:27:41+02:00",
- "fingerprint": "6c9fb91c4ec0b276",
+ "ran_at": "2026-12-26T12:30:58+02:00",
+ "fingerprint": "e219d5ed2ccb347f",
  "ok": [
   "sync",
   "metrics",
@@ -16,38 +16,38 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 3,
+   "secs": 4,
    "tail": "db: ok 114 cells, 1 view rows content: 19 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 3,
+   "secs": 2,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: ok 201 done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 3,
-   "tail": "done 4 عنصر === 2026-12-26T12:27:49+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
+   "secs": 4,
+   "tail": "done 4 عنصر === 2026-12-26T12:31:05+02:00 agents-feed wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-26T12:27:52+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 364 | q: ffmpeg tool | found 20 | new 10 | added 0 | err None "
+   "tail": "wrote /tmp/cd-cycle-wt/agents_feed.json 120 messages === 2026-12-26T12:31:09+02:00 hr-github wrote /tmp/cd-cycle-wt/hr_feed.json | scan 365 | q: subtitle generator | found 10 | new 8 | added 0 | err None "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 2,
-   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 364 | q: ffmpeg tool | found 20 | new 10 | added 0 | err None === 2026-12-26T12:27:52+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
+   "tail": "wrote /tmp/cd-cycle-wt/hr_feed.json | scan 365 | q: subtitle generator | found 10 | new 8 | added 0 | err None === 2026-12-26T12:31:09+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 1,
-   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-26T12:27:54+02:00 refresh-matrix accounts 7 tasks 114 "
+   "secs": 2,
+   "tail": "بنود مربوطة 1 · صفوف جديدة 0 === 2026-12-26T12:31:11+02:00 refresh-matrix accounts 7 tasks 114 "
   },
   {
    "name": "production",
@@ -59,7 +59,7 @@
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-26T12:27:55+02:00 chain chain.json: {'rows': 114, 'with_plan': 47, 'with_result': 5, 'with_views': 113} | council: True "
+   "tail": "  5) ريل ٣ [ريل أطفال] يوتيوب · Lise world · لسه === 2026-12-26T12:31:13+02:00 chain chain.json: {'rows': 114, 'with_plan': 47, 'with_result': 5, 'with_views': 113} | council: True "
   }
  ],
  "state": "تمام",
