@@ -1,46 +1,71 @@
 # content-dashboard
 
-لوحة مهام الشركة + «مقر الشركة» ثلاثي الأبعاد (`company.html`).
+لوحة مهام محمد فايز + شات الوكلاء + السلسلة + مقر الشركة ثلاثي الأبعاد (`company.html`).
 
-- اللايف: https://mohamedfayznada-jpg.github.io/content-dashboard/company.html
-- التجارب على `preview-company.html` — اللايف ما بيتغيّرش غير بعد ما التجربة تخلص.
-- البيانات من Supabase الحقيقي (`vfxuclytapxjgxgbnprp`). لو مفيش صف، الواجهة بتكتب «مفيش بيانات» — مفيش أرقام مكتوبة بالإيد.
+- **الواجهة الرئيسية:** `index.html` (خط الإنتاج · المهام · المحتوى · الحسابات · الأرصدة)
+- **الصفحات المرتبطة:** `agents.html` (شات الوكلاء) · `chain.html` (القرار ← الخطة ← الهدف ← المهمة ← النتيجة) · `company.html` (مقر الشركة 3D بـThree.js)
+- **نظام التصميم:** `css/tokens.css` + `css/app.css` (تصميم «ورق» الكريمي والحبر، خطوط `Lemonada` و`IBM Plex Mono`)
+- **قاعدة البيانات:** Supabase (`vfxuclytapxjgxgbnprp`) — أي قيمة مش موجودة في الداتا بتتعرض «مش متاح» أو «—»، بدون أرقام مخترعة.
 
-## الدخول (Supabase Auth)
+## هيكل المشروع (بعد التنظيف)
 
-- الدخول بالإيميل والباسورد على `/auth/v1/token?grant_type=password`، والجلسة محفوظة في `localStorage` تحت `cd_auth_v1` (توكن + refresh + `expires_at`) وبتتجدد لوحدها.
-- القراءة شغالة بـanon. **الكتابة محتاجة تسجيل دخول**: `sbPatch` / `sbSetSetting` بيبعتوا `Authorization: Bearer <access_token>`، ولو مفيش جلسة بيرجعوا للـanon (وساعتها قاعدة البيانات بترفض الكتابة).
-- رسائل الخطأ بالعربي (باسورد غلط · إيميل مش متأكد · محاولات كتير · الشبكة قاطعة).
+```text
+├── index.html             # التطبيق الرئيسي (SPA)
+├── agents.html            # شات الوكلاء والمدير + بحث وفلتر بالوكيل
+├── chain.html             # سلسلة التتبع الكاملة + بحث وفلاتر
+├── company.html           # مقر الشركة 3D (Three.js)
+├── manifest.webmanifest   # إعدادات PWA (ألوان ورق + أيقونات الجذر)
+├── sw.js                  # Service Worker هجين (ignoreSearch + SWR)
+├── css/
+│   ├── tokens.css         # توكنز الألوان والخطوط والمسافات
+│   └── app.css            # هيكل ومكوّنات الواجهة المتجاوبة
+├── js/
+│   ├── core.js            # البيانات، توقيت القاهرة، شبكة، راوتر، safeUrl
+│   ├── ui.js              # الهيكل، التوست، الشيت (focus trap)، شيت المهمة
+│   └── app.js             # شاشات اللوحة الـ5 والأحداث والتحديث التلقائي
+├── scripts/
+│   ├── common.py          # وحدة مشتركة (توقيت القاهرة، Supabase، JSON ذري، YouTube)
+│   ├── sync.py            # مزامنة يوتيوب + youtube_kinds + محتوى اليوم
+│   ├── metrics.py         # أرقام يوتيوب بدون تكرار صفوف
+│   ├── agents-feed.py     # بناء agents_feed.json
+│   ├── hr-github.py       # مسح GitHub (كل 6 ساعات باستخدام GH_TOKEN لو متاح)
+│   ├── ensure_tasks.py    # ربط بنود اليوم بالمهام
+│   ├── refresh_matrix.py  # تحديث accounts/tasks في matrix.json من Supabase
+│   ├── production.py      # بناء قسم الإنتاج اليومي
+│   ├── chain.py           # بناء chain.json
+│   ├── apply-flow-readings.py
+│   ├── deliver.py         # فهرسة تسليمات Supabase Storage بدون حفظ MP4 في git
+│   ├── task_status.py
+│   ├── views.py
+│   ├── wird.py
+│   ├── check-data-json.py
+│   ├── smoke_test.py      # اختبارات سلامة قبل الـpipeline
+│   ├── pipeline.sh        # دورة التشغيل الكاملة
+│   └── guard-data.sh      # حارس يمنع حذف أو إتلاف ملفات الداتا
+├── agents/                # تعريفات أدوار الوكلاء + runner.sh + media/arabic_text.py
+├── vendor/                # three.module.min.js + addons/OrbitControls.js فقط
+├── fonts/ + fonts.css     # الخطوط المحلية
+├── deliveries/index.json  # فهرس التسليمات (الفيديوهات على Supabase Storage)
+└── *.json                 # ملفات البيانات الحية
+```
 
-## سياسات RLS (الحالة الحالية)
+## التشغيل والفحص
 
-كل جداول `public` عليها RLS مفعّل. النمط:
+```bash
+# فحص سلامة الكود والـJSON والروابط والـmanifest
+python3 scripts/smoke_test.py
 
-- `read_anon_<table>` — `SELECT` لـ`anon, authenticated` بـ`using (true)`.
-- `write_auth_<table>` — `ALL` لـ`authenticated` بـ`using (true) with check (true)`.
+# فحص صيغة السكربتات
+python3 -m py_compile scripts/*.py agents/media/*.py
+bash -n scripts/*.sh agents/runner.sh
 
-استثناءات مقصودة:
+# معاينة محلية
+python3 -m http.server 8080
+```
 
-- `flow_balances` و`daily_reports`: مفيش `SELECT` للـanon خالص — `write_auth_*` بس.
-- `flow_public` **VIEW** بيقرا `flow_balances` بصلاحيات مالكه (`postgres`)، فبيشتغل من غير أي grant على الجدول. عشان كده `anon` يقدر يقرا `alias` و`balance` من الـview، لكن `select` مباشر على `flow_balances` بيرجع 400. لو حد حب يضيف `security_invoker` للـview، القراءة هتقع — سيبها زي ما هي.
+## ملاحظات أمنية وتشغيلية
 
-### TODO أمني مكتوب بالقصد
-
-1. **`authenticated using (true)` مؤقتة.** معناها أي حساب مسجّل يقدر يكتب في كل حاجة. لازم تتحول لـ`auth.uid()` (عمود مالك للصفوف، أو جدول `members`) **أول ما يبقى فيه أكتر من مستخدم واحد** للوحة. دلوقتي فيه مستخدم واحد بس (محمد).
-2. **مسح مستخدم Auth مش بيلغي التوكن اللي اتصدر قبل كده.** الـJWT بيفضل صالح لحد ما ينتهي (ساعة افتراضيًا). اللي بيقفل الباب فعلًا هو الخروج من الواجهة (`sbSignOut` بيمسح الجلسة) + مدة التوكن. متعتمدش على مسح المستخدم كإلغاء فوري.
-3. الـanon key موجود جوه `company.html` — طبيعي (public key)، وكل الحماية جاية من الـRLS مش من سرية المفتاح.
-4. في `README` بتاع Supabase: مفاتيح الـAPI القديمة (JWT secret / anon / service_role) ليها تاريخ انتهاء في **2027** — لازم تدوير المفاتيح قبل التاريخ ده.
-
-## نشر
-
-`node deploy.mjs <local-file> <remote-path> "message"` — بيمشي على GitHub Contents API. `git push` مرفوض بقواعد الريبو. بعد الـdeploy، GitHub Pages بياخد حوالي 100 ثانية لحد ما يخدم الملف الجديد، فاتأكد بـ`?c=<random>` + `grep` على علامة في الملف.
-
-## ملفات مش بتتعدل من هنا
-
-`matrix.json` و`index.html` وجدول `app_settings` بتاع وكيل تاني — بنبلّغ عن أي تعارض، مش بنعدّل.
-
-## رجوع قرار محمد (١٧ ديسمبر ٢٠٢٦)
-
-**شاشة الدخول والكتابة بحساب اتحادلت بالكامل بقرار محمد** — المشروع خاص بيه واللينك مش هيتشارك مع حد، فمش عايز باسورد ولا شاشة دخول. الكتابة رجعت بالـanon key زي الأصل، وسياسات الكتابة رجعت للـ`anon_all_*` (الـrollback اللي في `rls_proposal.sql`).
-
-**النتيجة اللي لازم تفضل في الدماغ:** الـanon key ظاهر في مصدر الصفحة لأي حد يفتح اللينك، وأي حد معاه اللينك يقدر يكتب. **لو اللينك اتشارك يومًا مع حد، لازم نقفلها تاني** (auth + `allowed_writers`) قبل ما نشاركه.
+1. **مفتاح `anon` ظاهر في `js/core.js`** — طبيعي لمشروع Supabase خاص، ولكن **قرار 17 ديسمبر 2026** بإلغاء شاشة الدخول يعني إن أي شخص يملك اللينك يمكنه الكتابة عبر السياسات المفتوحة. لو الرابط سيُشارك مع أحد، يجب إعادة تفعيل Auth + `allowed_writers` أولًا.
+2. **متغير البيئة الموحّد:** كل سكربتات Python تقرأ `SUPABASE_SERVICE_KEY` (مع دعم احتياطي لـ`SUPABASE_SERVICE_ROLE` و`/tmp/.secrets/sb_keys.json`).
+3. **دوال RPC:** موثّقة في `docs/SUPABASE-RPC.md`. لاحظ أن تعليق `scripts/refresh_matrix.py` يوضح ضرورة تعديل `rpc/stc` في Supabase لاستخدام `done_at = excluded.done_at` بدل `coalesce`.
+4. **مفاتيح API القديمة في Supabase:** راجع تدويرها قبل تاريخ الانتهاء في 2027.

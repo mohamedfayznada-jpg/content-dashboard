@@ -1,36 +1,13 @@
-"""يضمن إن كل بند محتوى حقيقي (مجدول أو منشور) له صف مهمة في المصفوفة.
-
-القواعد (متفق عليها):
-- الصفوف بتتولد من بنود حقيقية بس (scheduled/done/in_progress/failed/blocked) اللي لها حساب.
-- معرّف ثابت من (الحساب + البند) فما يتكررش لو المشغّل اشتغل تاني.
-- معلّم عليها إنها مولّدة آليًا: المعرّف بيبدأ بـauto- وmatrix.json بياخد auto: true.
-- ممنوع نعدّل أو نمسح أي صف موجود — بنعمل INSERT للصفوف الناقصة بس.
-- بنكتب task_id على البند نفسه في content:<day> عشان الربط يبقى صريح مش تخمين.
-"""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يضمن إن كل بند محتوى حقيقي (مجدول أو منشور) له صف مهمة في المصفوفة."""
 import hashlib
-import json
-import os
 import sys
 import urllib.parse
-import urllib.request
-from datetime import datetime
 
-SB = "https://vfxuclytapxjgxgbnprp.supabase.co"
-SECRETS = "/tmp/.secrets/sb_keys.json"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from common import cairo_today, get_service_key, norm_text, sb_request
+
 LIVE = {"scheduled", "done", "in_progress", "failed", "blocked"}
-
-
-def key():
-    return json.load(open(SECRETS, encoding="utf-8"))["service_role"]
-
-
-def get(path):
-    k = key()
-    r = urllib.request.Request(SB + "/rest/v1/" + path,
-                               headers={"apikey": k, "Authorization": "Bearer " + k})
-    with urllib.request.urlopen(r, timeout=25) as f:
-        return json.loads(f.read().decode() or "[]")
 
 
 def kind_of(title):
@@ -50,88 +27,74 @@ def kind_of(title):
 
 def item_key(acc, item):
     raw = "|".join([str(acc), str(item.get("title") or ""), str(item.get("time") or item.get("at") or "")])
-    return "auto-" + str(acc) + "-" + hashlib.md5(raw.encode("utf-8")).hexdigest()[:10]
+    return f"auto-{acc}-{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:10]}"
 
 
-def patch(path, body):
-    k = key()
-    req = urllib.request.Request(SB + "/rest/v1/" + path, method="PATCH",
-                                 data=json.dumps(body).encode(),
-                                 headers={"apikey": k, "Authorization": "Bearer " + k,
-                                          "Content-Type": "application/json",
-                                          "Prefer": "return=minimal"})
-    urllib.request.urlopen(req, timeout=25)
+def real_match(tasks, acc, title):
+    nt = norm_text(title)
+    if len(nt) < 6:
+        return None
+    hits = []
+    for x in tasks:
+        if x.get("account_id") != acc or str(x.get("id")).startswith("auto-"):
+            continue
+        nx = norm_text(x.get("title"))
+        if len(nx) >= 6 and (nt == nx or (len(nt) >= 8 and len(nx) >= 8 and (nt in nx or nx in nt))):
+            hits.append(x["id"])
+    return hits[0] if len(hits) == 1 else None
 
 
-def retire_duplicate_auto_rows():
-    """صف auto- بيقول نفس كلام صف حقيقي على نفس الحساب = مكرر.
-
-    بنعمله active=false (مش بنمسحه، زي المتفق عليه)، والبند بعدها بيتحوّل للصف
-    الحقيقي عن طريق real_match — قبل كده كان البند بيتولد له صف auto مكرر ويتكتب
-    عليه task_id، فالبند يبقى مربوط بصف تاني غير مهمته الحقيقية."""
-    rows = get("tasks?select=id,account_id,title,active&limit=1000")
+def retire_duplicate_auto_rows(key):
+    _, rows = sb_request("tasks?select=id,account_id,title,active&limit=1000", key=key)
+    rows = rows or []
     real = [r for r in rows if not str(r["id"]).startswith("auto-") and r.get("active") is not False]
     dups = []
     for r in rows:
         if not str(r["id"]).startswith("auto-") or r.get("active") is False:
             continue
-        t = str(r.get("title") or "").strip()
-        if len(t) < 6:
+        nt = norm_text(r.get("title"))
+        if len(nt) < 8:
             continue
         for x in real:
             if x["account_id"] != r["account_id"]:
                 continue
-            xt = str(x.get("title") or "").strip()
-            if len(xt) >= 6 and (t.find(xt) >= 0 or xt.find(t) >= 0):
+            nx = norm_text(x.get("title"))
+            if len(nx) >= 8 and (nt in nx or nx in nt):
                 dups.append(r["id"])
                 break
     if dups:
-        patch("tasks?id=in.(%s)" % ",".join(urllib.parse.quote(d) for d in dups), {"active": False})
-        print("retired %d صف auto مكرر" % len(dups))
-
-
-def real_match(tasks, acc, title):
-    """مهمة حقيقية على نفس الحساب عنوانها جوه عنوان البند (أو العكس)."""
-    t = str(title or "").strip()
-    if len(t) < 6:
-        return None
-    for x in tasks:
-        if x.get("account_id") != acc or str(x.get("id")).startswith("auto-"):
-            continue
-        xt = str(x.get("title") or "").strip()
-        if len(xt) >= 6 and (t.find(xt) >= 0 or xt.find(t) >= 0):
-            return x["id"]
-    return None
+        in_list = ",".join(urllib.parse.quote(d, safe="") for d in dups)
+        sb_request(f"tasks?id=in.({in_list})", method="PATCH", body={"active": False}, key=key, prefer="return=minimal")
+        print(f"retired {len(dups)} صف auto مكرر")
 
 
 def main():
-    today = datetime.now().astimezone().date().isoformat()
-    # اليوم بتوقيت القاهرة زي باقي المشغّل
-    try:
-        from zoneinfo import ZoneInfo
-        today = datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
-    except Exception:
-        pass
+    key = get_service_key()
+    if not key:
+        print("ensure_tasks: skipped (no key)")
+        return 0
 
-    accs = {a["id"]: a for a in get("accounts?select=id,name,platform&limit=200")}
-    retire_duplicate_auto_rows()
-    # المهام النشطة بس: صف متعطّل (active=false) مش صف نربط عليه
-    tasks = get("tasks?select=id,account_id,title,type,position,active&active=eq.true&limit=1000")
+    today = cairo_today()
+    _, acc_rows = sb_request("accounts?select=id,name,platform&limit=200", key=key)
+    accs = {a["id"]: a for a in (acc_rows or [])}
+    retire_duplicate_auto_rows(key)
+
+    _, tasks = sb_request("tasks?select=id,account_id,title,type,position,active&active=eq.true&limit=1000", key=key)
+    tasks = tasks or []
     ids = {t["id"] for t in tasks}
     maxpos = max([int(t.get("position") or 0) for t in tasks] or [0])
 
-    ck = "content:" + today
-    rows = get("app_settings?select=key,value&key=eq." + urllib.parse.quote(ck, safe=""))
+    ck = f"content:{today}"
+    _, rows = sb_request(f"app_settings?select=key,value&key=eq.{urllib.parse.quote(ck, safe='')}", key=key)
     if not rows:
         print("مفيش بنود محتوى النهاردة — مفيش حاجة نعملها")
-        return
+        return 0
     value = rows[0].get("value") or {}
     items = value.get("items") or []
 
-    new_tasks, linked = [], 0
+    new_tasks, linked, dirty = [], 0, False
     for it in items:
-        st = str(it.get("status") or "")
-        if st not in LIVE:
+        if str(it.get("status") or "") not in LIVE:
             continue
         acc = (it.get("accounts") or [None])[0]
         if not acc or acc not in accs:
@@ -142,12 +105,16 @@ def main():
             continue
         rm = real_match(tasks, acc, it.get("title"))
         if rm and rm in ids:
-            it["task_id"] = rm
+            if it.get("task_id") != rm:
+                it["task_id"] = rm
+                dirty = True
             linked += 1
             continue
         nid = item_key(acc, it)
         if nid in ids:
-            it["task_id"] = nid
+            if it.get("task_id") != nid:
+                it["task_id"] = nid
+                dirty = True
             linked += 1
             continue
         maxpos += 1
@@ -161,36 +128,33 @@ def main():
         })
         ids.add(nid)
         it["task_id"] = nid
+        dirty = True
         linked += 1
 
     if new_tasks:
-        k = key()
-        req = urllib.request.Request(
-            SB + "/rest/v1/tasks?on_conflict=id",
+        sb_request(
+            "tasks?on_conflict=id",
             method="POST",
-            data=json.dumps(new_tasks, ensure_ascii=False).encode("utf-8"),
-            headers={"apikey": k, "Authorization": "Bearer " + k,
-                     "Content-Type": "application/json",
-                     "Prefer": "resolution=ignore-duplicates,return=minimal"},
+            body=new_tasks,
+            key=key,
+            prefer="resolution=ignore-duplicates,return=minimal",
         )
-        urllib.request.urlopen(req, timeout=25)
-
-    # اكتب task_id على البنود (نفس الصف، من غير ما نلمس باقي الحقول)
-    k = key()
-    req = urllib.request.Request(
-        SB + "/rest/v1/app_settings?on_conflict=key",
-        method="POST",
-        data=json.dumps([{"key": ck, "value": value}], ensure_ascii=False).encode("utf-8"),
-        headers={"apikey": k, "Authorization": "Bearer " + k,
-                 "Content-Type": "application/json",
-                 "Prefer": "resolution=merge-duplicates,return=minimal"},
-    )
-    urllib.request.urlopen(req, timeout=25)
-    print("بنود مربوطة", linked, "· صفوف جديدة", len(new_tasks))
+    # نكتب content:<today> فقط لو فعلًا عدّلنا روابط task_id لتفادي الكتابة فوق تعديل متزامن
+    if dirty:
+        sb_request(
+            "app_settings?on_conflict=key",
+            method="POST",
+            body=[{"key": ck, "value": value}],
+            key=key,
+            prefer="resolution=merge-duplicates,return=minimal",
+        )
+    print(f"بنود مربوطة {linked} · صفوف جديدة {len(new_tasks)} · updated={dirty}")
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except Exception as e:
         print("ensure_tasks fail:", e, file=sys.stderr)
+        sys.exit(1)

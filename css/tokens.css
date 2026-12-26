@@ -1,0 +1,142 @@
+/* ==========================================================================
+   tokens.css — نظام ألوان وتايبوجرافي «ورق» (مصدر الحقيقة الوحيد لكل الصفحات)
+   ========================================================================== */
+:root {
+  /* أسطح الورق الكريمي والحبر */
+  --bg: #F3EBD9;
+  --bg-deep: #E9DEC5;
+  --surface: #FBF6EA;
+  --surface-2: #F5ECDA;
+  --surface-3: #EAE0C9;
+  --line: #CFC09F;
+  --line-soft: #E2D6BC;
+  --ink: #16130C;
+  --ink-2: #4A3F2C;
+  --ink-3: #6B5E44;
+  --ink-4: #7E7056;
+
+  /* لمسة الذهب */
+  --gold: #7E5E10;
+  --gold-bright: #C9A23F;
+  --gold-tint: #F2E4C1;
+  --on-gold: #FFF9E8;
+
+  /* الحالات */
+  --ok: #1F5C46;
+  --ok-tint: #E2EFE8;
+  --ok-line: #9AC2B1;
+  --bad: #A32A1C;
+  --bad-tint: #F8E3DE;
+  --bad-line: #D8A59B;
+  --warn: #855200;
+  --warn-tint: #F6E9CE;
+  --warn-line: #D9BC84;
+  --info: #24476B;
+  --info-tint: #E5ECF3;
+  --info-line: #A9BCD0;
+
+  /* خطوط */
+  --font-ui: 'Lemonada', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* مقاسات ومسافات */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 22px;
+  --sp-6: 30px;
+  --r-0: 0px;
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-pill: 999px;
+  --nav-h: 64px;
+  --rail-w: 236px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --shadow-hard: 3px 3px 0 #16130C;
+  --shadow-soft: 0 8px 24px rgba(22, 19, 12, .10);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* خامة ورق خفيفة بدون إعاقة النقرات */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23p)' opacity='.45'/></svg>");
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-weight: 700;
+  color: inherit;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+bdi, .mono, .ltr {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
