@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T14:12:56+00:00",
+  "updated_at": "2026-12-26T14:27:45+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1535,6 +1535,20 @@
   ],
   "published": [
     {
+      "title": "البئر المسحور | العين اللي في الصحرا اللي بيسموها حمام العرسان",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/ePMDzd627UQ",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
+      "title": "مذبحة القلعة | ٤٧٠ مملوك دخلوا القلعة ومحدش طلع",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/rTx2H4cjQHo",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
       "title": "أطفال سودر | خمس عيال اختفوا من بيت محروق ومحدش لقى لهم عظمة",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/lqe39KX8kI8",
@@ -2423,7 +2437,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T15:46:59+02:00",
+    "generated_at": "2026-12-26T16:27:45+02:00",
     "days": [
       {
         "date": "2026-12-26",
@@ -2514,7 +2528,7 @@
           {
             "n": 5,
             "id": "prod-2026-12-26-5",
-            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
+            "title": "قصة رعب — البئر المسحور",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2525,9 +2539,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/ePMDzd627UQ",
             "source": "plan",
             "note": null
           }
