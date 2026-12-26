@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T16:50:42+00:00",
+  "updated_at": "2026-12-26T18:32:49+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1175,6 +1175,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-8d0d08b52e",
+          "id": "auto-yt-lise-8d0d08b52e",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1365,12 +1378,12 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل ١",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1401,12 +1414,12 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ١",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1429,8 +1442,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1441,20 +1454,20 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
+          "title": "TPM حلقة ١",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1473,12 +1486,12 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
+          "title": "ريل ٣",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1560,6 +1573,13 @@
     }
   ],
   "published": [
+    {
+      "title": "أصحابي للأطفال | الحلقة ٥٣ | My Friends for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/aAa9uS3rMZM",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
     {
       "title": "الألوان وقوس قزح | Colors for kids",
       "platform": "يوتيوب · Lise world",
@@ -1830,13 +1850,6 @@
       "title": "تنضيف سناني للأطفال | الحلقة ٣٥ | الكتكوت بيفرش سنانه | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/mirxpiP3JC8",
-      "content_id": null,
-      "date": "2026-12-23"
-    },
-    {
-      "title": "وقت النوم للأطفال | الحلقة ٣٤ | الكتكوت بيروح ينام بالدبدوب | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/FtCHdzBZ7dU",
       "content_id": null,
       "date": "2026-12-23"
     }

@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T18:09:46+02:00",
+ "generated_at": "2026-12-26T20:32:49+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 117,
-  "with_plan": 43,
+  "rows": 118,
+  "with_plan": 44,
   "with_result": 5,
   "with_views": 4
  },
@@ -3019,6 +3019,41 @@
    }
   },
   {
+   "id": "ch-auto-yt-lise-8d0d08b52e",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-26-ريلاطفالlise",
+    "day": "2026-12-26",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-8d0d08b52e",
+    "title": "ريل أطفال — Lise world",
+    "status": "pending",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-athar-1",
    "decision": {
     "id": "مش متاح",
@@ -3464,7 +3499,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-1",
+   "id": "ch-tt-athar-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -3477,14 +3512,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 1000,
+    "type": "video"
    },
    "task": {
-    "id": "tt-kids-1",
-    "title": "ريل ١",
+    "id": "tt-athar-1",
+    "title": "فيديو اليوم",
     "status": "pending",
-    "type": "reel",
+    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -3566,7 +3601,7 @@
    }
   },
   {
-   "id": "ch-tt-athar-1",
+   "id": "ch-tt-kids-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -3579,14 +3614,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-athar-1",
-    "title": "فيديو اليوم",
+    "id": "tt-kids-1",
+    "title": "ريل ١",
     "status": "pending",
-    "type": "video",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -3635,39 +3670,6 @@
    }
   },
   {
-   "id": "ch-tt-kids-2",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-26",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-kids-2",
-    "title": "ريل ٢",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-datum-2",
    "decision": {
     "id": "مش متاح",
@@ -3701,7 +3703,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-3",
+   "id": "ch-tt-kids-2",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -3718,10 +3720,43 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-kids-3",
-    "title": "ريل ٣",
+    "id": "tt-kids-2",
+    "title": "ريل ٢",
     "status": "pending",
     "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-datum-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-26",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
+    "status": "pending",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -3770,7 +3805,7 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
+   "id": "ch-tt-kids-3",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -3783,14 +3818,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
+    "id": "tt-kids-3",
+    "title": "ريل ٣",
     "status": "pending",
-    "type": "episode",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
