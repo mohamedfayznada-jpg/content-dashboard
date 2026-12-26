@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T16:48:06+02:00",
+ "generated_at": "2026-12-26T18:09:46+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 116,
+  "rows": 117,
   "with_plan": 43,
   "with_result": 5,
   "with_views": 4
@@ -2974,6 +2974,39 @@
     "title": "نزل برّه الخطة — السما للأطفال | الحلقة ٤٨ | The Sky for Ki…",
     "status": "pending",
     "type": "ep",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-e2d18afbb4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-26",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-e2d18afbb4",
+    "title": "نزل برّه الخطة — الألوان وقوس قزح | Colors for kids",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
