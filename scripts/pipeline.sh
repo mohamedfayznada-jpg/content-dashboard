@@ -64,11 +64,19 @@ GEN_FILES="matrix.json views.json metrics.json agents_feed.json hr_feed.json cha
 rebase_or_take_origin() {
   git fetch -q origin main 2>/dev/null || return 0
   if git rebase -q origin/main 2>/dev/null; then return 0; fi
-  git rebase --abort 2>/dev/null || true
-  for f in $GEN_FILES; do git checkout -q origin/main -- "$f" 2>/dev/null || true; done
-  git reset -q HEAD -- $GEN_FILES 2>/dev/null || true
+  # تعارض في ملف مولّد: بناخد نسخة origin للملفات المولّدة بس، وبعدين **بنكمّل الـrebase**
+  # لحد الآخر. قبل كده كنا بنعمل abort فبنفضل متأخرين عن origin والـpush بيترفض
+  # بـnon-fast-forward كل مرة (ده كان سبب push-failed المتكرر).
+  for f in $GEN_FILES; do
+    git checkout -q --ours -- "$f" 2>/dev/null || git checkout -q origin/main -- "$f" 2>/dev/null || true
+  done
   git add $GEN_FILES 2>/dev/null || true
-  echo "rebase: تعارض في ملفات مولّدة — أخدت نسخة origin"
+  if GIT_EDITOR=true git rebase --continue >/dev/null 2>&1; then
+    echo "rebase: تعارض في ملفات مولّدة — أخدت نسخة origin وكمّلت"
+    return 0
+  fi
+  git rebase --abort 2>/dev/null || true
+  echo "rebase: تعارض مش مولّد — رجعت للـrebase قبلها"
   return 0
 }
 
