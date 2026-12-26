@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T04:55:38+00:00",
+  "updated_at": "2026-12-26T05:13:19+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,9 +10,9 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
-      "source": "youtube-watch",
-      "frozen": false
+      "fetched_at": "2026-12-26T01:37:29+00:00",
+      "source": "youtube-rss",
+      "frozen": true
     },
     "yt-lise-2": {
       "account": "yt-lise",
@@ -23,9 +23,9 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
-      "source": "youtube-watch",
-      "frozen": false
+      "fetched_at": "2026-12-26T02:08:20+00:00",
+      "source": "youtube-rss",
+      "frozen": true
     },
     "yt-athar-1": {
       "account": "yt-athar",
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-26T03:09:58+00:00",
+      "fetched_at": "2026-12-26T05:13:19+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,49 +49,47 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
-      "source": "youtube-watch",
-      "frozen": false
+      "fetched_at": "2026-12-26T02:08:20+00:00",
+      "source": "youtube-rss",
+      "frozen": true
     }
   },
   "channels": {
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
+      "videos": 15,
+      "views_total": 1504,
+      "fetched_at": "2026-12-26T05:13:19+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
+      "videos": 15,
+      "views_total": 6336,
+      "fetched_at": "2026-12-26T05:13:19+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
+      "videos": 11,
+      "views_total": 5741,
+      "fetched_at": "2026-12-26T05:13:19+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 0,
-      "views_total": 0,
-      "fetched_at": "2026-12-26T04:55:38+00:00",
+      "videos": 15,
+      "views_total": 859,
+      "fetched_at": "2026-12-26T05:13:19+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
-    "yt-datum-3",
-    "yt-horror-2",
-    "yt-lise-2"
+    "yt-athar-1"
   ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية. عدد التعليقات محتاج مفتاح YouTube Data API."
 }
