@@ -1602,5 +1602,133 @@
   "platform": "فيسبوك + يوتيوب · Datum",
   "status": "scheduled",
   "note": "محجوز لبكرة ٩:٣٠م على فيسبوك ويوتيوب"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٧:٠٠ص",
+  "title": "قصة رعب — ٧:٠٠ص (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٨:٠٠ص",
+  "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٩:٠٠ص",
+  "title": "قصة رعب — ٩:٠٠ص (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "١٠:٠٠ص",
+  "title": "قصة رعب — ١٠:٠٠ص (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك + يوتيوب · الرعب",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٧:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "١٠:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "١٢:٠٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٣:٠٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٨:٣٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٢:٣٠م",
+  "title": "TPM — تيك توك (خطة)",
+  "platform": "تيك توك · pixelbrain12",
+  "status": "pending",
+  "reason": "الخطة"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "١١:٠٠ص",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "١:٣٠م",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "٣:٠٠م",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "—",
+  "title": "واقف — Datum ح٢٦ (الملف مش عند الوكيل ومحتاج من محمد)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "واقف — كما هو من ٢٦"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "—",
+  "title": "واقف — Datum ح٣١ (محتاجة إنتاج)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "واقف — كما هو من ٢٦"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "—",
+  "title": "واقف — Datum ح٣٢ (دورها بعد ٢٧–٣٠ و٣١)",
+  "platform": "Datum",
+  "status": "blocked",
+  "reason": "واقف — كما هو من ٢٦"
  }
 ]
