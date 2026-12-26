@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T08:20:08+00:00",
+  "updated_at": "2026-12-26T08:40:43+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1509,6 +1509,13 @@
   ],
   "published": [
     {
+      "title": "الفضاء للأطفال | الحلقة ٥٠ | Space for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/iJjGMNS4djc",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
       "title": "أثر باقي — الحلقة 10: عدّاد العمر (MTBF × MTTR)",
       "platform": "يوتيوب · أثر باقي",
       "url": "https://youtube.com/shorts/XU0tzqZLFQI",
@@ -2369,7 +2376,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T10:20:08+02:00",
+    "generated_at": "2026-12-26T10:40:43+02:00",
     "days": [
       {
         "date": "2026-12-26",
