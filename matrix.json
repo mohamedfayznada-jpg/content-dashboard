@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T07:59:44+00:00",
+  "updated_at": "2026-12-26T08:20:08+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1288,6 +1288,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — أثر باقي — الحلقة 10: عدّاد العمر (MTBF ×…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-fea2f54b3a",
+          "id": "auto-yt-athar-fea2f54b3a",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -1495,6 +1508,13 @@
     }
   ],
   "published": [
+    {
+      "title": "أثر باقي — الحلقة 10: عدّاد العمر (MTBF × MTTR)",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/XU0tzqZLFQI",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
     {
       "title": "الأدوات الموسيقية للأطفال | الحلقة ٤٩ | Musical Instruments for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
@@ -2349,7 +2369,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع (kind + kind_label)، المنصات اللي بينزل عليها (platforms)، والحالة (status + status_label) و لينكه لو نزل. source=plan يعني البند جاي من خطة اليوم نفسها، source=queue يعني من طابور الشغل المستني. الحالة بتتحسب من الداتا: لينك = تم، scheduled = مجدول، غير كده = لسه. مفيش عنوان مكتوب بالإيد.",
-    "generated_at": "2026-12-26T09:59:44+02:00",
+    "generated_at": "2026-12-26T10:20:08+02:00",
     "days": [
       {
         "date": "2026-12-26",
