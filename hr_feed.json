@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26T04:53:18+02:00",
- "scan_no": 342,
- "scans_total": 342,
+ "generated_at": "2026-12-26T05:13:43+02:00",
+ "scan_no": 343,
+ "scans_total": 343,
  "query": {
-  "q": "content generation",
-  "why": "توليد محتوى",
+  "q": "blender addon",
+  "why": "إضافات بلندر — تحسين شكل المحتوى",
   "since": "2026-11-11",
-  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-11%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-11%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 15,
+ "found_new": 12,
  "error": null,
  "candidates": [
   {
@@ -145,7 +145,7 @@
   {
    "full_name": "xavier150/Blender-For-UnrealEngine-Addons",
    "url": "https://github.com/xavier150/Blender-For-UnrealEngine-Addons",
-   "stars": 2758,
+   "stars": 2760,
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "I have created this addons for export asset from Blender to Unreal Engine",
@@ -158,7 +158,7 @@
   {
    "full_name": "sixtysevenlf/dsh-blender-plugin",
    "url": "https://github.com/sixtysevenlf/dsh-blender-plugin",
-   "stars": 2615,
+   "stars": 2616,
    "lang": "Python",
    "license": "BSD-3-Clause",
    "desc": "DSH × Blender 直连插件 v3.0.6：15 个模型工具让 AI 驱动 GUI Blender（视口 / 自定义视角 / 无头 worker / 作业层 / 事务回滚 / 配方库），34 family / 228 op 契约层；npm 安装 + addon zip，GUI 优先、无头备用；dsh-TUI 选中 chip / @ 提及 / /blender，随包建模 skill，支持 WSL / Windows / macOS",
@@ -210,7 +210,7 @@
   {
    "full_name": "ucupumar/ucupaint",
    "url": "https://github.com/ucupumar/ucupaint",
-   "stars": 2383,
+   "stars": 2384,
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "Ucupaint is Blender addon to manage texture layers for Eevee and Cycles renderer.",
@@ -340,11 +340,11 @@
   {
    "full_name": "saturday06/VRM-Addon-for-Blender",
    "url": "https://github.com/saturday06/VRM-Addon-for-Blender",
-   "stars": 1792,
+   "stars": 1793,
    "lang": "Python",
    "license": "MIT",
    "desc": "VRM Importer, Exporter and Utilities for Blender 2.93 to 5.3",
-   "pushed": "2026-12-25",
+   "pushed": "2026-12-26",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (12 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
