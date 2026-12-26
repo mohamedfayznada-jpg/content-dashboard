@@ -533,7 +533,16 @@
     });
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const hadController = !!navigator.serviceWorker.controller;
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swReloaded) return;
+        swReloaded = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js?v=20261226c', { updateViaCache: 'none' })
+        .then(reg => { try { reg.update(); } catch (e) {} })
+        .catch(() => {});
     }
   }
 
