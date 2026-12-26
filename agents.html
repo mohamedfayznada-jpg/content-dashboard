@@ -3,73 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3EBD9">
+<meta name="theme-color" content="#080C0F">
 <title>الوكلاء · شات الشركة — محمد فايز</title>
 <link rel="icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./fonts.css">
 <link rel="stylesheet" href="./css/tokens.css">
+<script>(function(){try{if(localStorage.getItem('cd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <style>
-  .ag-top{position:sticky;top:0;z-index:20;background:rgba(243,235,217,.96);backdrop-filter:blur(8px);
-    border-bottom:3px solid var(--ink);padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .ag-top .live{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
-  .ag-top .live.stale{background:var(--bad)}
-  .ag-top h1{font-size:15px;color:var(--ink)}
-  .ag-top h1 small{display:block;font-size:9.5px;color:var(--ink-3);font-weight:700}
+  .ag-top{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ag-top .live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
+  .ag-top .live.stale{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+  .ag-top h1{font-size:15.5px;color:var(--ink)}
+  .ag-top h1 small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
   .ag-top .sp{flex:1}
-  .ag-btn{border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:10px;
-    padding:5px 10px;cursor:pointer;white-space:nowrap}
-  .ag-btn:hover{background:var(--gold-tint)}
-  .strip{display:flex;gap:6px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
-  .chip{font-size:9.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:3px 9px}
-  .chip b{font-family:var(--font-mono);color:var(--gold)}
+  .ag-btn{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:500;
+    padding:6px 12px;border-radius:var(--r-md);cursor:pointer;white-space:nowrap;transition:background .15s var(--ease)}
+  .ag-btn:hover{background:var(--surface-3)}
+  .strip-wrap{background:var(--surface);border-bottom:1px solid var(--line)}
+  .strip{max-width:920px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px}
+  .chip{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:4px 11px;border-radius:var(--r-pill)}
+  .chip b{font-family:var(--font-mono);color:var(--gold);margin-inline-start:4px}
   .chip.ok b{color:var(--ok)}.chip.bad b{color:var(--bad)}
-  .roster{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}
-  .who{flex:none;display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);
-    padding:4px 10px 4px 6px;cursor:pointer;font-size:10px}
-  .who.on{border-color:var(--ink);background:var(--gold-tint)}
-  .who .av,.m .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;color:#fff;flex:none}
-  .who i{display:block;font-style:normal;font-size:8.5px;color:var(--ink-3)}
-  .feed{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:14px 14px 44px}
-  .tools{max-width:860px;margin:12px auto 0;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-  .tools input{flex:1 1 200px;border:2px solid var(--ink);background:var(--surface);padding:7px 10px;font-size:11.5px}
-  .cyclehead{margin:14px 0 10px;border:2px solid var(--ink);border-inline-start:5px solid var(--gold-bright);
-    background:var(--gold-tint);padding:9px 12px}
-  .cyclehead b{font-size:11.5px;display:block}
-  .cyclehead i{font-style:normal;font-size:9.5px;color:var(--ink-2);display:block;margin-top:3px}
-  .nc{margin:10px 0 14px;border:1px dashed var(--line);background:var(--surface);padding:9px 12px;font-size:10px}
-  .nc em{font-style:normal;color:var(--bad)}
-  .day{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
-  .day span{font-size:9.5px;background:var(--ink);color:var(--bg);padding:3px 10px;white-space:nowrap}
-  .day i{flex:1;border-top:1.5px dashed var(--line)}
-  .m{display:flex;gap:9px;margin-bottom:11px;align-items:flex-start}
-  .m .av{width:30px;height:30px;font-size:10.5px;margin-top:2px}
-  .m .bd{flex:1;min-width:0;max-width:720px}
-  .m .hd{display:flex;align-items:baseline;gap:7px;margin-bottom:3px;flex-wrap:wrap}
-  .m .hd b{font-size:11.5px}
-  .m .hd em{font-style:normal;font-size:9px;color:var(--ink-3)}
-  .m .hd time{font-family:var(--font-mono);font-size:9px;color:var(--ink-4);margin-inline-start:auto}
+  .roster{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px}
+  .who{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-pill);padding:4px 12px 4px 6px;cursor:pointer;font-size:11.5px;color:var(--ink-2);transition:all .15s var(--ease)}
+  .who:hover{background:var(--surface-2);color:var(--ink)}
+  .who.on{border-color:var(--gold-line);background:var(--gold-tint);color:var(--gold)}
+  .who .av,.m .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;color:#080C0F;flex:none}
+  .who i{display:block;font-style:normal;font-size:9.5px;color:var(--ink-3)}
+  .tools{max-width:920px;margin:8px auto 0;padding:0 18px;display:flex;gap:8px}
+  .tools input{flex:1;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:9px 14px;font-size:13px;font-weight:400}
+  .tools input:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-tint)}
+  .feed{max-width:920px;margin:0 auto;padding:14px 18px 48px}
+  .cyclehead{margin:16px 0 12px;border:1px solid var(--gold-line);background:var(--gold-tint);border-radius:var(--r-lg);padding:12px 16px}
+  .cyclehead b{font-size:13px;color:var(--gold);display:block}
+  .cyclehead i{font-style:normal;font-size:11.5px;color:var(--ink-2);display:block;margin-top:3px}
+  .day{display:flex;align-items:center;gap:12px;margin:22px 0 12px}
+  .day span{font-size:11px;font-weight:600;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink-2);padding:3px 12px;border-radius:var(--r-pill);white-space:nowrap}
+  .day i{flex:1;height:1px;background:var(--line)}
+  .m{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+  .m .av{width:34px;height:34px;font-size:11.5px;margin-top:2px}
+  .m .bd{flex:1;min-width:0;max-width:740px}
+  .m .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+  .m .hd b{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .m .hd em{font-style:normal;font-size:11px;color:var(--ink-3)}
+  .m .hd time{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-4);margin-inline-start:auto}
   .bub{display:inline-block;max-width:100%;background:var(--surface);border:1px solid var(--line);
-    border-inline-start:3px solid var(--ink-2);padding:9px 12px;font-size:12px;line-height:1.85;word-break:break-word}
-  .m.manager .bub{background:var(--gold-tint);border-inline-start-color:var(--gold)}
-  .tag{display:inline-block;font-size:8.5px;padding:1px 6px;margin-inline-end:6px;border:1px solid var(--ink-2);background:var(--surface-2)}
-  .tag.decision,.tag.executed{color:var(--ok);border-color:var(--ok);background:var(--ok-tint)}
-  .tag.objection{color:var(--bad);border-color:var(--bad);background:var(--bad-tint)}
-  .tag.assign{color:var(--warn);border-color:var(--warn-line);background:var(--warn-tint)}
-  .quote{display:flex;gap:6px;font-size:9.5px;color:var(--ink-3);background:var(--surface-2);
-    border-inline-start:2px solid var(--gold-bright);padding:4px 8px;margin-bottom:7px}
+    border-radius:4px 14px 14px 14px;padding:11px 15px;font-size:13px;line-height:1.75;color:var(--ink);word-break:break-word;box-shadow:var(--shadow-sm)}
+  .m.manager .bub{background:linear-gradient(135deg,var(--gold-tint),var(--surface));border-color:var(--gold-line)}
+  .tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 8px;border-radius:var(--r-pill);margin-inline-end:6px;background:var(--surface-3);color:var(--ink-2)}
+  .tag.decision,.tag.executed{color:var(--ok);background:var(--ok-tint)}
+  .tag.objection{color:var(--bad);background:var(--bad-tint)}
+  .tag.assign{color:var(--gold);background:var(--gold-tint)}
+  .quote{display:flex;gap:7px;font-size:11px;color:var(--ink-3);background:var(--surface-2);
+    border-inline-start:2px solid var(--gold);border-radius:4px;padding:5px 10px;margin-bottom:8px}
   .quote span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .src{margin-top:7px;display:flex;flex-direction:column;gap:3px}
-  .src a{font-size:10px;color:var(--ok)}
+  .src{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+  .src a{font-size:11.5px;color:var(--ok)}
   .src a:hover{text-decoration:underline}
-  .react{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
-  .react span{font-size:9.5px;background:var(--surface-2);border:1px solid var(--line);padding:1px 7px}
-  .empty{background:var(--surface);border:1px dashed var(--line);padding:20px;text-align:center;color:var(--ink-3);font-size:11.5px}
-  .foot{max-width:860px;margin:0 auto 30px;padding:12px 14px;border-top:3px solid var(--ink);font-size:9.5px;color:var(--ink-3);line-height:1.9;position:relative;z-index:1}
-  details.caps{max-width:860px;margin:10px auto 0;padding:0 14px;position:relative;z-index:1}
-  details.caps summary{cursor:pointer;font-size:10.5px;background:var(--surface);border:1.5px solid var(--ink);padding:7px 11px}
-  .caps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
-  .cap{background:var(--surface);border:1px solid var(--line);padding:9px 11px;display:flex;gap:8px;align-items:flex-start;font-size:10px}
-  .cap i{font-style:normal;color:var(--ink-3);display:block;font-size:9.5px}
+  .react{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .react span{font-size:10.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:1px 8px}
+  .empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r-xl);padding:26px;text-align:center;color:var(--ink-3);font-size:12.5px}
+  .foot{max-width:920px;margin:0 auto 36px;padding:14px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3);line-height:1.8}
+  details.caps{max-width:920px;margin:4px auto 10px;padding:0 18px}
+  details.caps summary{cursor:pointer;font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 14px;color:var(--ink-2)}
+  .caps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+  .cap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 13px;display:flex;gap:10px;align-items:flex-start;font-size:11.5px}
+  .cap i{font-style:normal;color:var(--ink-3);display:block;font-size:10.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -81,8 +85,10 @@
   <a class="ag-btn" href="./chain.html">السلسلة</a>
   <a class="ag-btn" href="./company.html">الشركة 3D</a>
 </header>
-<div class="strip" id="cycle"></div>
-<div class="strip" id="loop"></div>
+<div class="strip-wrap">
+  <div class="strip" id="cycle"></div>
+  <div class="strip" id="loop" style="padding-top:0"></div>
+</div>
 <div class="roster" id="roster"></div>
 <details class="caps"><summary>قدرات المستشارين · كل واحد بيعمل إيه فعلاً</summary><div class="caps-grid" id="capsGrid"></div></details>
 <div class="tools"><input id="q" type="search" placeholder="ابحث في رسايل الشات..." aria-label="بحث في رسائل الشات"></div>
@@ -104,17 +110,12 @@ const dayLabel = iso => {
 const initials = name => String(name || '?').trim().slice(0, 2);
 
 let FEED = null, BY_ID = {}, AGENT_FILTER = '', QUERY = '';
-
-function findAgent(id) {
-  if (id === 'manager') return FEED.manager || { name: 'المدير', color: '#7E5E10' };
-  return (FEED.agents || []).find(x => x.id === id) || { name: id, color: '#6B5E44' };
-}
+const findAgent = id => id === 'manager' ? (FEED.manager || { name: 'المدير', color: '#E9B24C' }) : ((FEED.agents || []).find(x => x.id === id) || { name: id, color: '#7D8E98' });
 
 function renderLoop() {
   const b = (FEED && FEED.blender) || null;
   const chip = (lbl, val, ok) => '<span class="chip' + (ok ? ' ok' : '') + '">' + esc(lbl) + ' <b>' + (val == null ? '—' : esc(String(val))) + '</b></span>';
-  if (!b) { $('#loop').innerHTML = chip('حلقة بلندر', 'مش متاح', false); return; }
-  $('#loop').innerHTML = chip('حلقة بلندر', b.stage || '—', false) + chip('عيّنة معروضة', b.samples, b.samples > 0) + chip('شغل مطلوب', b.open_work, b.open_work > 0) + chip('فيديو', b.videos, b.videos > 0);
+  $('#loop').innerHTML = b ? (chip('حلقة بلندر', b.stage || '—', false) + chip('عيّنة معروضة', b.samples, b.samples > 0) + chip('شغل مطلوب', b.open_work, b.open_work > 0) + chip('فيديو', b.videos, b.videos > 0)) : chip('حلقة بلندر', 'مش متاح', false);
 }
 
 function renderCycle() {
@@ -134,25 +135,15 @@ function renderRoster() {
   const list = [FEED.manager].concat(FEED.agents || []).filter(Boolean);
   $('#roster').innerHTML =
     '<button type="button" class="who' + (!AGENT_FILTER ? ' on' : '') + '" data-af="">الكل</button>' +
-    list.map(a =>
-      '<button type="button" class="who' + (AGENT_FILTER === a.id ? ' on' : '') + '" data-af="' + esc(a.id) + '">' +
-        '<span class="av" style="background:' + esc(a.color || '#6B5E44') + '">' + esc(initials(a.name)) + '</span>' +
-        '<span><b>' + esc(a.name) + '</b><i>' + esc(a.role || '') + '</i></span>' +
-      '</button>'
-    ).join('');
-  $('#capsGrid').innerHTML = list.map(a =>
-    '<div class="cap"><span class="av" style="background:' + esc(a.color || '#6B5E44') + ';width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:9.5px;flex:none">' + esc(initials(a.name)) + '</span>' +
-    '<span><b>' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') + '</b><i>' + esc(a.can || a.role || '') + '</i></span></div>'
-  ).join('');
+    list.map(a => '<button type="button" class="who' + (AGENT_FILTER === a.id ? ' on' : '') + '" data-af="' + esc(a.id) + '">' +
+      '<span class="av" style="background:' + esc(a.color || '#7D8E98') + '">' + esc(initials(a.name)) + '</span>' +
+      '<span><b>' + esc(a.name) + '</b><i>' + esc(a.role || '') + '</i></span></button>').join('');
+  $('#capsGrid').innerHTML = list.map(a => '<div class="cap"><span class="av" style="background:' + esc(a.color || '#7D8E98') + ';width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#080C0F;font-size:10px;font-weight:600;flex:none">' + esc(initials(a.name)) + '</span><span><b>' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') + '</b><i>' + esc(a.can || a.role || '') + '</i></span></div>').join('');
 }
 
 function renderFeed() {
   const q = QUERY.trim().toLowerCase();
-  const msgs = ((FEED && FEED.messages) || []).filter(m => {
-    if (AGENT_FILTER && m.agent !== AGENT_FILTER) return false;
-    if (q && (String(m.text || '') + ' ' + String(m.speaker || '')).toLowerCase().indexOf(q) < 0) return false;
-    return true;
-  });
+  const msgs = ((FEED && FEED.messages) || []).filter(m => (!AGENT_FILTER || m.agent === AGENT_FILTER) && (!q || (String(m.text || '') + ' ' + String(m.speaker || '')).toLowerCase().indexOf(q) >= 0));
   if (!msgs.length) { $('#feed').innerHTML = '<div class="empty">مفيش رسايل مطابقة للفلتر الحالي.</div>'; return; }
   const LABELS = { assign:'توزيع', objection:'اعتراض', answer:'رد المدير', decision:'القرار', executed:'اتنفّذ', status:'حالة', opening:'فتح الدورة', plan_review:'مراجعة خطة' };
   let out = '', day = '', cycleDone = false;
@@ -160,10 +151,7 @@ function renderFeed() {
   msgs.forEach(m => {
     const d = String(m.ts || '').slice(0, 10);
     if (d !== day) { day = d; out += '<div class="day"><span>' + dayLabel(d) + '</span><i></i></div>'; }
-    if (C && m.cycle === 'plan_review' && !cycleDone) {
-      cycleDone = true;
-      out += '<div class="cyclehead"><b>' + esc(C.label || 'دورة مراجعة خطة') + '</b><i>' + esc(C.session || '') + ' · ' + esc(C.date || '') + '</i></div>';
-    }
+    if (C && m.cycle === 'plan_review' && !cycleDone) { cycleDone = true; out += '<div class="cyclehead"><b>' + esc(C.label || 'دورة مراجعة خطة') + '</b><i>' + esc(C.session || '') + ' · ' + esc(C.date || '') + '</i></div>'; }
     const a = findAgent(m.agent);
     const repId = typeof m.reply_to === 'string' ? m.reply_to : (m.reply_to && m.reply_to.id);
     const rep = repId ? BY_ID[repId] : null;
@@ -172,21 +160,16 @@ function renderFeed() {
     const src = (m.src || []).filter(s => s && safeUrl(s.url) !== '#').slice(0, 4).map(s => '<a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">↗ ' + rich(s.label || s.url) + '</a>').join('');
     const react = (m.reactions || []).map(r => '<span>' + esc(r.e) + ' ' + esc(r.n) + '</span>').join('');
     out += '<article class="m' + (m.agent === 'manager' ? ' manager' : '') + '">' +
-      '<span class="av" style="background:' + esc(a.color || '#6B5E44') + '">' + esc(initials(a.name)) + '</span>' +
+      '<span class="av" style="background:' + esc(a.color || '#7D8E98') + '">' + esc(initials(a.name)) + '</span>' +
       '<div class="bd"><div class="hd"><b>' + esc(a.name) + (a.sub ? ' · ' + esc(a.sub) : '') + '</b><em>' + esc(a.role || '') + '</em><time>' + hhmm(m.ts) + '</time></div>' +
-      '<div class="bub">' +
-        (rep && rep.type !== 'opening' ? '<div class="quote"><b>' + esc(repA.name || '') + '</b><span>' + rich(String(rep.text || '').slice(0, 90)) + '</span></div>' : '') +
-        tag + rich(m.text) +
-        (src ? '<div class="src">' + src + '</div>' : '') +
-        (react ? '<div class="react">' + react + '</div>' : '') +
-      '</div></div></article>';
+      '<div class="bub">' + (rep && rep.type !== 'opening' ? '<div class="quote"><b>' + esc(repA.name || '') + '</b><span>' + rich(String(rep.text || '').slice(0, 90)) + '</span></div>' : '') + tag + rich(m.text) + (src ? '<div class="src">' + src + '</div>' : '') + (react ? '<div class="react">' + react + '</div>' : '') + '</div></div></article>';
   });
   $('#feed').innerHTML = out;
 }
 
 function renderFoot() {
   const c = (FEED && FEED.cycle) || {};
-  $('#foot').innerHTML = 'الشات ده مبني من الشغل الحقيقي بس (مصفوفة + بنود اليوم + نص المجلس). كل رسالة مربوطة بمصدرها. الدورة كل <bdi dir="ltr">' + (c.interval_minutes || 20) + '</bdi> دقيقة.';
+  $('#foot').innerHTML = 'الشات مبني من الشغل الحقيقي بس (المصفوفة + بنود اليوم + نص المجلس). كل رسالة مربوطة بمصدرها. الدورة كل <bdi dir="ltr">' + (c.interval_minutes || 20) + '</bdi> دقيقة.';
 }
 
 async function load() {
@@ -194,23 +177,15 @@ async function load() {
     const r = await fetch('./agents_feed.json?v=' + Math.floor(Date.now() / 30000));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     FEED = await r.json();
-    BY_ID = {};
-    (FEED.messages || []).forEach(m => { BY_ID[m.id] = m; });
+    BY_ID = {}; (FEED.messages || []).forEach(m => { BY_ID[m.id] = m; });
     renderCycle(); renderLoop(); renderRoster(); renderFeed(); renderFoot();
   } catch (e) {
     $('#dot').className = 'live stale';
     $('#feed').innerHTML = '<div class="empty">تعذّر تحميل <bdi>agents_feed.json</bdi>: ' + esc(e.message) + '</div>';
   }
 }
-
-$('#roster').addEventListener('click', e => {
-  const b = e.target.closest('[data-af]');
-  if (!b) return;
-  AGENT_FILTER = b.getAttribute('data-af');
-  renderRoster(); renderFeed();
-});
+$('#roster').addEventListener('click', e => { const b = e.target.closest('[data-af]'); if (!b) return; AGENT_FILTER = b.getAttribute('data-af'); renderRoster(); renderFeed(); });
 $('#q').addEventListener('input', e => { QUERY = e.target.value; renderFeed(); });
-
 load();
 setInterval(() => { if (!document.hidden && FEED) renderCycle(); }, 30000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);

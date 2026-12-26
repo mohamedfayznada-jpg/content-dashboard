@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ui.js — مكوّنات الواجهة القابلة لإعادة الاستخدام (الهيكل، التوست، الشيت، شيت المهمة)
+   ui.js — مكوّنات الواجهة (Obsidian Studio: أيقونات SVG، تبديل الثيم، الشيت، التوست)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -8,6 +8,19 @@
   const S = CD.S;
   const ui = {};
   const STATUS_LBL = { pending: 'مستني', scheduled: 'مجدول', done: 'تم', blocked: 'واقف' };
+
+  const ICONS = {
+    home: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+    tasks: '<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    content: '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M10 9l5 3-5 3z"/></svg>',
+    accounts: '<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+    balances: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>',
+    agents: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    chain: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    company: '<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg>'
+  };
+
+  ui.icon = name => ICONS[name] || '';
 
   ui.toast = function (msg, ms) {
     let t = document.getElementById('toast');
@@ -46,27 +59,23 @@
       const first = host.querySelector('.sheet button, .sheet [href], .sheet input, .sheet textarea');
       if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
     });
-    host.addEventListener('click', e => {
-      if (e.target.closest('[data-close]')) ui.closeSheet();
-    });
+    host.addEventListener('click', e => { if (e.target.closest('[data-close]')) ui.closeSheet(); });
     if (!ui._keyHandler) {
       ui._keyHandler = e => {
         if (e.key === 'Escape') { ui.closeSheet(); return; }
         if (e.key !== 'Tab') return;
         const h = document.getElementById('sheetHost');
         if (!h) return;
-        const focusables = h.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        if (!focusables.length) return;
-        const first = focusables[0], last = focusables[focusables.length - 1];
+        const fs = h.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!fs.length) return;
+        const first = fs[0], last = fs[fs.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       };
     }
     document.removeEventListener('keydown', ui._keyHandler);
     document.addEventListener('keydown', ui._keyHandler);
-    if (typeof o.onMount === 'function') {
-      o.onMount(document.getElementById('sheetBody'), () => ui.closeSheet());
-    }
+    if (typeof o.onMount === 'function') o.onMount(document.getElementById('sheetBody'), () => ui.closeSheet());
     return host;
   };
 
@@ -83,10 +92,7 @@
 
   ui.taskSheet = function (id, preset) {
     const t = CD.allTasks().find(x => x.id === id) || CD.itemOfId(id);
-    if (!t) {
-      ui.toast('مش لاقي تفاصيل المهمة دي');
-      return;
-    }
+    if (!t) { ui.toast('مش لاقي تفاصيل المهمة دي'); return; }
     const c = CD.cellOf(t) || {};
     const r = CD.realState(t);
     const shot = (S.shots || {})[id];
@@ -101,26 +107,22 @@
 
     const curUrl = c.url || t.url || '';
     const safeLink = curUrl ? u.safeUrl(curUrl) : '#';
-    const hasValidLink = safeLink !== '#';
     const initialStatus = preset || (c.status === 'failed' ? 'blocked' : c.status) || 'pending';
 
     ui.sheet({
       title: t.title || 'تفاصيل المهمة',
       body:
-        '<p class="hint" style="margin:0 0 8px">' +
-          u.esc(t.account ? (t.account.name + ' · ' + t.account.platform) : '') +
-          (t.auto ? ' · صف مولّد آليًا' : '') +
-        '</p>' +
+        '<p class="hint" style="margin:0 0 8px">' + u.esc(t.account ? (t.account.name + ' · ' + t.account.platform) : '') + (t.auto ? ' · صف مولّد آليًا' : '') + '</p>' +
         kv +
-        (hasValidLink ? '<a class="btn wide" style="margin-top:10px" href="' + u.esc(safeLink) + '" target="_blank" rel="noopener">افتح المحتوى ↗</a>' : '') +
-        (shot && u.safeUrl(shot) !== '#' ? '<img src="' + u.esc(u.safeUrl(shot)) + '" alt="صورة من الحساب" loading="lazy" style="width:100%;margin-top:10px;border:1px solid var(--line)">' : '') +
-        '<div class="sec-head" style="margin-top:14px"><h3>تعديل الحالة</h3></div>' +
+        (safeLink !== '#' ? '<a class="btn wide" style="margin-top:12px" href="' + u.esc(safeLink) + '" target="_blank" rel="noopener">افتح المحتوى ↗</a>' : '') +
+        (shot && u.safeUrl(shot) !== '#' ? '<img src="' + u.esc(u.safeUrl(shot)) + '" alt="صورة من الحساب" loading="lazy" style="width:100%;margin-top:12px;border-radius:12px;border:1px solid var(--line)">' : '') +
+        '<div class="sec-head" style="margin:16px 0 6px"><h3>تعديل الحالة</h3></div>' +
         '<div class="seg" id="stSeg">' +
           ['pending', 'scheduled', 'done', 'blocked'].map(k =>
             '<button type="button" data-st="' + k + '" aria-pressed="' + (initialStatus === k) + '">' + STATUS_LBL[k] + '</button>'
           ).join('') +
         '</div>' +
-        '<label class="field"><span>ميعاد النشر (زي 7:30 م)</span><input id="stTime" value="' + u.esc(c.scheduled_label || '') + '" placeholder="7:30 م"></label>' +
+        '<label class="field"><span>ميعاد النشر (مثال: 7:30 م)</span><input id="stTime" value="' + u.esc(c.scheduled_label || '') + '" placeholder="7:30 م"></label>' +
         '<label class="field"><span>لينك المحتوى</span><input id="stUrl" dir="ltr" value="' + u.esc(curUrl) + '" placeholder="https://..."></label>' +
         '<label class="field"><span>سبب الوقفة (لو واقفة)</span><input id="stBlock" value="' + u.esc(c.blocker || '') + '" placeholder="مثال: محتاج كريدت"></label>' +
         '<button type="button" class="btn gold wide" id="stSave" style="margin-top:14px">حفظ الحالة</button>' +
@@ -135,8 +137,7 @@
         });
         body.querySelector('#stSave').addEventListener('click', async ev => {
           const saveBtn = ev.currentTarget;
-          saveBtn.disabled = true;
-          saveBtn.textContent = 'بيحفظ…';
+          saveBtn.disabled = true; saveBtn.textContent = 'بيحفظ…';
           const time = body.querySelector('#stTime').value.trim();
           const url = body.querySelector('#stUrl').value.trim();
           const block = body.querySelector('#stBlock').value.trim();
@@ -152,8 +153,7 @@
             close();
             CD.router.render();
           } catch (e) {
-            saveBtn.disabled = false;
-            saveBtn.textContent = 'حفظ الحالة';
+            saveBtn.disabled = false; saveBtn.textContent = 'حفظ الحالة';
             ui.toast('مش قادر أحفظ — ' + e.message);
           }
         });
@@ -161,18 +161,49 @@
     });
   };
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const isLight = root.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      root.removeAttribute('data-theme');
+      try { localStorage.setItem('cd_theme', 'dark'); } catch (e) {}
+    } else {
+      root.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('cd_theme', 'light'); } catch (e) {}
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isLight ? '#080C0F' : '#F6F7F8');
+    const btn = document.getElementById('btnTheme');
+    if (btn) btn.textContent = isLight ? '☀' : '☾';
+  }
+
   ui.shell = function () {
     const app = document.getElementById('app');
     if (!app || app.dataset.built) return;
     app.dataset.built = '1';
     app.className = 'app-shell';
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+    const mainRoutes = CD.ROUTES.filter(r => !r.external);
+    const extRoutes = CD.ROUTES.filter(r => r.external);
+    const renderLink = r =>
+      '<a class="nav-link" href="' + r.href + '" data-nav="' + r.key + '">' +
+        ui.icon(r.key) + '<span>' + r.label + '</span>' +
+      '</a>';
+
     app.innerHTML =
       '<aside class="nav-rail" aria-label="أقسام اللوحة">' +
         '<div class="nav-brand">' +
           '<img src="./portrait.jpg" alt="محمد فايز" width="42" height="42">' +
           '<div><b>محمد فايز</b><small>صانع محتوى · إنتاج</small></div>' +
         '</div>' +
-        '<nav class="nav-inner" id="navInner"></nav>' +
+        '<nav class="nav-inner" id="navInner">' +
+          '<span class="nav-group-label">اللوحة</span>' +
+          mainRoutes.map(renderLink).join('') +
+          '<span class="nav-sep"></span>' +
+          '<span class="nav-group-label">المقر والوكلاء</span>' +
+          extRoutes.map(renderLink).join('') +
+        '</nav>' +
       '</aside>' +
       '<header class="topbar">' +
         '<div class="topbar-row">' +
@@ -182,40 +213,29 @@
           '<span class="topbar-spacer"></span>' +
           '<span class="stop-chip" id="topStop" hidden>واقف <b id="topStopN">0</b></span>' +
           '<span class="clock" id="topClock">' + u.cairoClock() + '</span>' +
+          '<button type="button" class="icon-btn" id="btnTheme" aria-label="تبديل المظهر" title="تبديل المظهر">' + (isLight ? '☾' : '☀') + '</button>' +
           '<button type="button" class="icon-btn" id="btnRefresh" aria-label="تحديث البيانات" title="تحديث">⟳</button>' +
         '</div>' +
       '</header>' +
       '<main class="main-area" id="page" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>';
 
-    document.getElementById('navInner').innerHTML = CD.ROUTES.map(r =>
-      '<a class="nav-link" href="' + r.href + '" data-nav="' + r.key + '">' +
-        '<i aria-hidden="true">' + r.icon + '</i><span>' + r.label + '</span>' +
-      '</a>'
-    ).join('');
-
+    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
     document.getElementById('btnRefresh').addEventListener('click', async ev => {
       const btn = ev.currentTarget;
       btn.classList.add('spin');
-      try {
-        await CD.loadAll({ force: true });
-        await CD.router.render();
-        ui.toast('تم التحديث');
-      } catch (e) {
-        ui.toast('تعذّر التحديث');
-      } finally {
-        btn.classList.remove('spin');
-      }
+      try { await CD.loadAll({ force: true }); await CD.router.render(); ui.toast('تم التحديث'); }
+      catch (e) { ui.toast('تعذّر التحديث'); }
+      finally { btn.classList.remove('spin'); }
     });
   };
 
   ui.paintNav = function (key, stopCount) {
     const route = CD.ROUTES.find(r => r.key === key);
     const titleEl = document.getElementById('topTitle');
-    if (titleEl && route) titleEl.textContent = key === 'home' ? 'خط الإنتاج' : route.label;
+    if (titleEl && route) titleEl.textContent = key === 'home' ? 'اليوم · خط الإنتاج' : route.label;
 
     document.querySelectorAll('[data-nav]').forEach(a => {
-      const isCur = a.getAttribute('data-nav') === key;
-      if (isCur) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
 
@@ -227,21 +247,15 @@
 
     const n = stopCount != null ? stopCount : (CD.dayStats().items || []).filter(it => {
       const st = it.status || 'pending';
-      const held = st !== 'done' && /موقوف|محتاج|مستني|قرار|واقف/.test(String(it.reason || it.blocker || ''));
+      if (st === 'canceled' || st === 'done') return false;
+      const held = /موقوف|محتاج|مستني|قرار|واقف/.test(String(it.reason || it.blocker || ''));
       return st === 'failed' || st === 'blocked' || held;
     }).length;
     const chip = document.getElementById('topStop');
     const chipN = document.getElementById('topStopN');
     const dot = document.getElementById('brandDot');
-    if (chip && chipN) {
-      chip.hidden = n <= 0;
-      chipN.textContent = String(n);
-    }
+    if (chip && chipN) { chip.hidden = n <= 0; chipN.textContent = String(n); }
     if (dot) dot.classList.toggle('has-stop', n > 0);
-  };
-
-  ui.skels = function (n) {
-    return new Array(n || 3).fill('<div class="skel"></div>').join('');
   };
 
   CD.ui = ui;

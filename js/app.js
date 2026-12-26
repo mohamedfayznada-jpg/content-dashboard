@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app.js — شاشات اللوحة الـ5 + التشغيل التلقائي + مستمع أحداث موحّد
+   app.js — شاشات Obsidian Studio الـ5 (حلقة إنجاز SVG + صور يوتيوب حقيقية + تصفية سريعة)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -16,8 +16,6 @@
     { k: 'confirm', t: 'التأكيد' },
     { k: 'stop', t: 'واقف' }
   ];
-  const DAY_START = 6 * 60;
-  const DAY_END = 24 * 60;
 
   function stageOf(it) {
     const st = it.status || 'pending';
@@ -33,37 +31,21 @@
 
   function bucketize(items) {
     const b = { make: [], queue: [], publish: [], confirm: [], stop: [] };
-    (items || []).forEach(it => b[stageOf(it)].push(it));
+    (items || []).filter(it => it.status !== 'canceled').forEach(it => b[stageOf(it)].push(it));
     return b;
   }
 
-  function nowPercent() {
-    return Math.max(3, Math.min(97, (u.nowMin() - DAY_START) / (DAY_END - DAY_START) * 100));
-  }
-
-  function renderStageBar(buckets, sel, maxTok) {
-    const limit = maxTok || 5;
-    return '<div class="line-wrap">' +
-      '<div class="stage-track">' +
-      STAGES.map(st => {
-        const arr = buckets[st.k] || [];
-        const shown = arr.slice(0, limit);
-        const toks = shown.map(it => {
-          const t = CD.taskForItem(it);
-          const key = t ? t.id : CD.itemKey(it);
-          if (!t) CD.registerItem(key, it);
-          const cls = st.k === 'stop' ? ' st' : st.k === 'confirm' ? ' ok' : st.k === 'queue' ? ' q' : '';
-          return '<span class="tok' + cls + '" role="button" tabindex="0" data-task="' + esc(key) + '" aria-label="' + esc(it.title || '') + '" title="' + esc(it.title || '') + '"></span>';
-        }).join('');
-        const extra = arr.length > limit ? '<span class="tok-more">+' + (arr.length - limit) + '</span>' : '';
-        return '<button type="button" class="stage-card' + (sel === st.k ? ' active' : '') + (st.k === 'stop' ? ' is-stop' : '') + '" data-stage="' + st.k + '">' +
-          '<span class="stage-head">' + st.t + '<b>' + arr.length + '</b></span>' +
-          '<span class="stage-bin">' + toks + extra + '</span>' +
-        '</button>';
-      }).join('') +
-      '</div>' +
-      '<div class="belt"><span class="belt-now" id="beltNow" data-t="' + u.cairoClock() + '" style="right:' + nowPercent() + '%"></span></div>' +
-    '</div>';
+  function renderStageBar(buckets, sel, total) {
+    const denom = Math.max(1, total || 1);
+    return '<div class="stage-track">' + STAGES.map(st => {
+      const arr = buckets[st.k] || [];
+      const pct = Math.min(100, Math.round(arr.length / denom * 100));
+      return '<button type="button" class="stage-card' + (sel === st.k ? ' active' : '') + (st.k === 'stop' ? ' is-stop' : '') + '" data-stage="' + st.k + '">' +
+        '<span class="stage-top"><span class="stage-name">' + st.t + '</span><span class="stage-dot" aria-hidden="true"></span></span>' +
+        '<span class="stage-num">' + arr.length + '</span>' +
+        '<span class="stage-bar"><i style="width:' + pct + '%"></i></span>' +
+      '</button>';
+    }).join('') + '</div>';
   }
 
   function renderItemRow(it) {
@@ -76,7 +58,7 @@
     const when = rawTime ? (u.t12(rawTime) || rawTime) : (it.reason || CD.statusMeta(it.status).label);
     const sub = [when, it.platform, rawTime ? it.reason : ''].filter(Boolean).join(' · ');
     const links = [];
-    if (it.url && u.safeUrl(it.url) !== '#') links.push([u.safeUrl(it.url), 'لينك ↗']);
+    if (it.url && u.safeUrl(it.url) !== '#') links.push([u.safeUrl(it.url), 'فتح الرابط ↗']);
     if (it.fb_url && u.safeUrl(it.fb_url) !== '#') links.push([u.safeUrl(it.fb_url), 'فيسبوك ↗']);
     const linksHtml = links.length
       ? '<div class="item-links">' + links.map(([href, label]) =>
@@ -84,12 +66,12 @@
         ).join('') + '</div>'
       : '';
     return '<div class="item-row">' +
-      '<span class="status-sq' + dotCls + '" aria-hidden="true"></span>' +
+      '<span class="status-dot' + dotCls + '" aria-hidden="true"></span>' +
       '<div class="item-body"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small>' + linksHtml + '</div>' +
       '<div class="item-actions">' +
         (!t ? '<span class="pill-out" title="مش مربوط بمهمة في المصفوفة">خارج المصفوفة</span>' : '') +
         (k !== 'confirm' ? '<button type="button" class="btn primary" data-done-task="' + esc(key) + '">تم</button>' : '') +
-        '<button type="button" class="btn" data-task="' + esc(key) + '">فتح</button>' +
+        '<button type="button" class="btn" data-task="' + esc(key) + '">التفاصيل</button>' +
       '</div>' +
     '</div>';
   }
@@ -101,55 +83,70 @@
     const bf = st.backfill || [];
     const buckets = bucketize(items);
     let sel = ['stop', 'publish', 'queue', 'make', 'confirm'].find(k => buckets[k].length) || 'make';
-    const pct = st.pct == null ? '—' : st.pct + '%';
+    const pctNum = st.pct == null ? 0 : Math.max(0, Math.min(100, st.pct));
+    const pctLabel = st.pct == null ? '—' : pctNum + '%';
+    const r = 45;
+    const circ = 2 * Math.PI * r;
+    const offset = circ - (pctNum / 100) * circ;
 
     function drawPanel() {
       const arr = buckets[sel] || [];
       const meta = STAGES.find(x => x.k === sel);
-      return '<div class="sec-head"><h3>' + (sel === 'stop' ? 'واقف على اللاين' : meta.t) + '</h3><small>' + arr.length + ' بند</small></div>' +
-        (arr.length ? arr.map(renderItemRow).join('') : '<div class="empty-box">مفيش بنود في المحطة دي.</div>');
+      return '<div class="sec-head"><h3>' + (sel === 'stop' ? 'واقف على الخط' : meta.t) + ' <span class="count-pill">' + arr.length + '</span></h3><small>اضغط على أي بند لتعديل حالته</small></div>' +
+        (arr.length ? '<div class="panel-list">' + arr.map(renderItemRow).join('') + '</div>' : '<div class="empty-box">مفيش بنود في المحطة دي دلوقتي.</div>');
     }
 
     const errBanner = (S.contentErr || S.cellsErr)
-      ? '<div class="notice">فيه مصدر بيانات مش مستجيب دلوقتي — الأرقام ممكن تكون ناقصة.</div>'
+      ? '<div class="notice">فيه مصدر بيانات مش مستجيب دلوقتي — الأرقام المعروضة من النسخة المحلية المتاحة.</div>'
       : '';
 
     page.innerHTML =
       errBanner +
-      '<section id="homeLine">' + renderStageBar(buckets, sel, 5) + '</section>' +
-      '<section class="summary-strip" aria-label="ملخص اليوم">' +
-        '<div class="stat-tile gold"><span>نسبة الإنجاز</span><b class="mono">' + pct + '</b></div>' +
-        '<div class="stat-tile ok"><span>تم النشر</span><b class="mono">' + st.done + ' / ' + st.activeN + '</b></div>' +
-        '<div class="stat-tile"><span>مجدول</span><b class="mono">' + st.sch + '</b></div>' +
-        '<div class="stat-tile bad"><span>واقف</span><b class="mono">' + st.bad + '</b></div>' +
+      '<section class="hero-card" aria-label="ملخص اليوم">' +
+        '<div class="ring-wrap">' +
+          '<svg viewBox="0 0 108 108" aria-hidden="true">' +
+            '<circle class="ring-track" cx="54" cy="54" r="' + r + '"/>' +
+            '<circle class="ring-fill" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/>' +
+          '</svg>' +
+          '<div class="ring-center"><b>' + pctLabel + '</b><span>إنجاز اليوم</span></div>' +
+        '</div>' +
+        '<div class="hero-body">' +
+          '<div class="hero-title-row"><h2>ملخص شغل النهاردة</h2><small>' + esc(S.day) + (S.prevContent ? ' · أمس: ' + S.prevContent.done + ' من ' + S.prevContent.total : '') + '</small></div>' +
+          '<div class="hero-metrics">' +
+            '<div class="kpi-box ok"><span>تم النشر</span><b>' + (items.length ? buckets.confirm.length : st.done) + '/' + st.activeN + '</b></div>' +
+            '<div class="kpi-box gold"><span>مجدول</span><b>' + (items.length ? (buckets.queue.length + buckets.publish.length) : st.sch) + '</b></div>' +
+            '<div class="kpi-box bad"><span>واقف</span><b>' + (items.length ? buckets.stop.length : st.bad) + '</b></div>' +
+            '<div class="kpi-box"><span>قيد الإنتاج</span><b>' + (items.length ? buckets.make.length : st.pending) + '</b></div>' +
+          '</div>' +
+        '</div>' +
       '</section>' +
+      '<section id="homeLine">' + renderStageBar(buckets, sel, st.activeN) + '</section>' +
       '<section id="homePanel">' + drawPanel() + '</section>' +
       (bf.length
-        ? '<section><div class="sec-head"><h3>باكفيل</h3><small>' + bf.length + ' بند نزل برّه الخطة (مش محسوب في النسبة)</small></div>' +
-          bf.map(x => renderItemRow(Object.assign({}, x, { title: String(x.title || '').replace(/^نزل برّه الخطة — /, '') }))).join('') +
-          '</section>'
+        ? '<section><div class="sec-head"><h3>نزل برّه الخطة <span class="count-pill">' + bf.length + '</span></h3><small>مش محسوب في نسبة الإنجاز</small></div>' +
+          '<div class="panel-list">' + bf.map(x => renderItemRow(Object.assign({}, x, { title: String(x.title || '').replace(/^نزل برّه الخطة — /, '') }))).join('') + '</div></section>'
         : '') +
-      '<div class="quick-links">' +
-        '<a class="btn" href="./agents.html">◉ شات الوكلاء</a>' +
-        '<a class="btn" href="./chain.html">⇄ السلسلة الكاملة</a>' +
-        '<a class="btn" href="./company.html">▤ مقر الشركة 3D</a>' +
-      '</div>' +
-      '<div class="legend">' +
-        '<span><i class="status-sq"></i>في الإنتاج</span>' +
-        '<span><i class="status-sq q"></i>مجدول</span>' +
-        '<span><i class="status-sq st"></i>واقف</span>' +
-        '<span><i class="status-sq ok"></i>اتنشر</span>' +
-        '<span class="src-note">المصدر: بنود اليوم + حالات المهام في Supabase' +
-          (S.prevContent ? ' · أمس: ' + S.prevContent.done + ' من ' + S.prevContent.total : '') +
-        '</span>' +
-      '</div>';
+      '<section class="doors-grid" aria-label="أقسام المقر">' +
+        '<a class="door-card" href="./agents.html"><span class="door-icon">' + ui.icon('agents') + '</span><span class="door-text"><b>شات الوكلاء</b><small>متابعة قرارات المدير والمستشارين</small></span><span class="door-arrow">‹</span></a>' +
+        '<a class="door-card" href="./chain.html"><span class="door-icon">' + ui.icon('chain') + '</span><span class="door-text"><b>السلسلة الكاملة</b><small>قرار ← خطة ← هدف ← مهمة ← نتيجة</small></span><span class="door-arrow">‹</span></a>' +
+        '<a class="door-card" href="./company.html"><span class="door-icon">' + ui.icon('company') + '</span><span class="door-text"><b>مقر الشركة 3D</b><small>مجسم الأدوار الأربعة لايف</small></span><span class="door-arrow">‹</span></a>' +
+      '</section>' +
+      '<footer class="foot-note">' +
+        '<div class="legend-inline">' +
+          '<span><i class="status-dot"></i>إنتاج</span>' +
+          '<span><i class="status-dot q"></i>مجدول</span>' +
+          '<span><i class="status-dot st"></i>واقف</span>' +
+          '<span><i class="status-dot ok"></i>اتنشر</span>' +
+        '</div>' +
+        '<span>المصدر: Supabase + matrix.json</span>' +
+      '</footer>';
 
     ui.paintNav('home', buckets.stop.length);
     page.onclick = e => {
       const btn = e.target.closest && e.target.closest('[data-stage]');
       if (!btn) return;
       sel = btn.getAttribute('data-stage');
-      page.querySelector('#homeLine').innerHTML = renderStageBar(buckets, sel, 5);
+      page.querySelector('#homeLine').innerHTML = renderStageBar(buckets, sel, st.activeN);
       page.querySelector('#homePanel').innerHTML = drawPanel();
     };
   };
@@ -176,23 +173,23 @@
         const label = STAGES.find(x => x.k === k).t;
         const isOpen = openK === k || !!needle;
         return '<section class="grp' + (k === 'stop' ? ' bad' : '') + '">' +
-          '<button type="button" class="grp-head" data-gk="' + k + '"><span>' + label + '</span><b>' + arr.length + '</b><i>' + (isOpen ? '−' : '+') + '</i></button>' +
-          (isOpen ? '<div class="grp-body">' + (arr.length ? arr.map(renderItemRow).join('') : '<div class="empty-box" style="margin:8px 0">مفيش بنود هنا.</div>') + '</div>' : '') +
+          '<button type="button" class="grp-head" data-gk="' + k + '"><span>' + label + '</span><span class="count-pill">' + arr.length + '</span><i>' + (isOpen ? '−' : '+') + '</i></button>' +
+          (isOpen ? '<div class="grp-body">' + (arr.length ? arr.map(renderItemRow).join('') : '<div class="empty-box" style="margin:12px;border:0">مفيش بنود هنا.</div>') + '</div>' : '') +
         '</section>';
       }).join('');
     }
 
     page.innerHTML =
-      '<section id="taskLine">' + renderStageBar(buckets, openK, 4) + '</section>' +
+      '<section id="taskLine">' + renderStageBar(buckets, openK, st.activeN) + '</section>' +
       '<div class="toolbar">' +
-        '<label class="search-box"><span aria-hidden="true">⌕</span><input id="taskSearch" type="search" placeholder="ابحث في المهام..." aria-label="بحث في المهام"></label>' +
+        '<label class="search-box"><span aria-hidden="true">⌕</span><input id="taskSearch" type="search" placeholder="ابحث في المهام أو المنصة أو السبب..." aria-label="بحث في المهام"></label>' +
       '</div>' +
-      '<div class="filter-strip" id="taskAccs">' +
+      '<div class="filter-strip" id="taskAccs" style="margin-bottom:14px">' +
         ['الكل'].concat(accNames).map(a =>
           '<button type="button" class="filter-btn' + (a === acc ? ' on' : '') + '" data-acc="' + esc(a) + '">' + esc(a) + '</button>'
         ).join('') +
       '</div>' +
-      '<div id="taskGroups" style="margin-top:10px">' + drawList() + '</div>';
+      '<div id="taskGroups">' + drawList() + '</div>';
 
     ui.paintNav('tasks', buckets.stop.length);
     page.querySelector('#taskSearch').addEventListener('input', e => {
@@ -210,13 +207,13 @@
       const g = e.target.closest && (e.target.closest('[data-gk]') || e.target.closest('[data-stage]'));
       if (g) {
         openK = g.getAttribute('data-gk') || g.getAttribute('data-stage');
-        page.querySelector('#taskLine').innerHTML = renderStageBar(buckets, openK, 4);
+        page.querySelector('#taskLine').innerHTML = renderStageBar(buckets, openK, st.activeN);
         page.querySelector('#taskGroups').innerHTML = drawList();
       }
     };
   };
 
-  /* ======================= المحتوى ======================= */
+  /* ======================= المحتوى (مع صور YouTube المصغّرة) ======================= */
   CD.views.content = function (page) {
     const all = CD.allTasks();
     const rows = [];
@@ -240,11 +237,16 @@
       });
       if (!list.length) return '<div class="empty-box">مفيش محتوى مطابق للبحث أو الفلتر.</div>';
       return '<div class="content-grid">' + list.map(({ t, vv, acc }) => {
-        const views = vv && vv.views != null ? u.num(vv.views) : '—';
+        const views = vv && vv.views != null ? u.num(vv.views) + ' مشاهدة' : '—';
+        const thumb = u.ytThumb((vv && vv.url) || t.url, t.video_id);
         const when = vv && vv.fetched_at ? u.age(vv.fetched_at) : '';
-        return '<button type="button" class="content-row" data-task="' + esc(t.id) + '">' +
-          '<span class="content-views">' + views + '<small>مشاهدة</small></span>' +
-          '<span class="item-body"><b>' + esc(t.title || '') + '</b><small>' + esc(acc.name || '') + ' · ' + esc(acc.platform || '') + (when ? ' · ' + when : '') + '</small></span>' +
+        return '<button type="button" class="media-card" data-task="' + esc(t.id) + '">' +
+          '<div class="media-thumb">' +
+            (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '<div class="media-thumb-fallback" aria-hidden="true">▶</div>') +
+            '<span class="media-plat-badge">' + esc(acc.platform || '') + '</span>' +
+            '<span class="media-views-badge">' + esc(views) + '</span>' +
+          '</div>' +
+          '<div class="media-body"><b>' + esc(t.title || '') + '</b><small>' + esc(acc.name || '') + (when ? ' · ' + when : '') + '</small></div>' +
         '</button>';
       }).join('') + '</div>';
     }
@@ -253,20 +255,20 @@
       '<div class="toolbar">' +
         '<label class="search-box"><span aria-hidden="true">⌕</span><input id="contentSearch" type="search" placeholder="ابحث في المحتوى..." aria-label="بحث في المحتوى"></label>' +
       '</div>' +
-      '<div class="filter-strip">' +
+      '<div class="filter-strip" style="margin-bottom:8px">' +
         plats.map(p => '<button type="button" class="filter-btn' + (p === plat ? ' on' : '') + '" data-plat="' + esc(p) + '">' + esc(p) + '</button>').join('') +
       '</div>' +
-      '<div class="sec-head"><h3>بنود المحتوى</h3><small>' + rows.length + ' بند مرتّب بالمشاهدات</small></div>' +
+      '<div class="sec-head"><h3>أعلى المحتوى أداءً <span class="count-pill">' + rows.length + '</span></h3><small>مرتّب بالمشاهدات</small></div>' +
       '<div id="contentList">' + drawList() + '</div>' +
-      '<div class="sec-head" style="margin-top:24px"><h3>نزل النهاردة</h3><small>' + pubs.length + ' لينك</small></div>' +
+      '<div class="sec-head" style="margin-top:26px"><h3>نزل النهاردة <span class="count-pill">' + pubs.length + '</span></h3></div>' +
       (pubs.length
-        ? pubs.map(p =>
-            '<a class="content-row" href="' + esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener" style="margin-bottom:8px;border-inline-start-color:var(--ok)">' +
-              '<span class="status-sq ok" aria-hidden="true"></span>' +
+        ? '<div class="panel-list">' + pubs.map(p =>
+            '<a class="item-row" href="' + esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener">' +
+              '<span class="status-dot ok" aria-hidden="true"></span>' +
               '<span class="item-body"><b>' + esc(p.title || '') + '</b><small>' + esc(p.platform || '') + '</small></span>' +
-              '<span class="mono">↗</span>' +
+              '<span class="mono" style="color:var(--gold)">↗</span>' +
             '</a>'
-          ).join('')
+          ).join('') + '</div>'
         : '<div class="empty-box">مفيش نشر النهاردة — اللينكات بتظهر أول ما تتنشر.</div>');
 
     ui.paintNav('content');
@@ -301,30 +303,34 @@
       const list = byAcc.get(a.id) || [];
       const done = list.filter(x => x.status === 'done').length;
       const bad = list.filter(x => stageOf(x) === 'stop').length;
+      const pct = list.length ? Math.round(done / list.length * 100) : 0;
       const vs = (a.tasks || []).map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
       const tv = vs.reduce((sum, v) => sum + Number(v.views || 0), 0);
       const accName = String(a.name || '');
       const nameHtml = /^@/.test(accName) ? '<bdi dir="ltr">' + esc(accName) + '</bdi>' : esc(accName);
+      const plat = String(a.platform || '');
+      const glyph = plat.indexOf('يوتيوب') >= 0 ? '▶' : plat.indexOf('تيك') >= 0 ? '♪' : 'f';
       return '<article class="acc-card">' +
-        '<span class="acc-plat">' + esc(a.platform || '') + '</span>' +
+        '<span class="acc-avatar" aria-hidden="true">' + glyph + '</span>' +
         '<div class="acc-info"><b>' + nameHtml + '</b>' +
-        '<small>' + (list.length ? list.length + ' بند النهاردة · ' + done + ' تم' + (bad ? ' · ' + bad + ' واقف' : '') : 'مفيش بنود النهاردة') + '</small></div>' +
+        '<small>' + esc(plat) + ' · ' + (list.length ? list.length + ' بند · ' + done + ' تم' + (bad ? ' · ' + bad + ' واقف' : '') : 'مفيش بنود النهاردة') + '</small>' +
+        (list.length ? '<div class="acc-bar"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
         '<div class="acc-views">' + (tv ? u.num(tv) : '—') + '<small>مشاهدة</small></div>' +
       '</article>';
     }).join('');
 
     const looseCard = loose.length
-      ? '<article class="acc-card" style="border-top-color:var(--warn)">' +
-          '<span class="acc-plat">—</span>' +
+      ? '<article class="acc-card" style="border-color:var(--warn-line)">' +
+          '<span class="acc-avatar" style="color:var(--warn)">!</span>' +
           '<div class="acc-info"><b>بنود من غير حساب</b><small>' + loose.length + ' بند مش مربوط بحساب في المصفوفة</small></div>' +
           '<div class="acc-views">—<small>مشاهدة</small></div>' +
         '</article>'
       : '';
 
     page.innerHTML =
-      '<div class="sec-head" style="margin-top:0"><h3>الحسابات</h3><small>' + accounts.length + ' حساب · ' + items.length + ' بند النهاردة</small></div>' +
+      '<div class="sec-head" style="margin-top:0"><h3>الحسابات <span class="count-pill">' + accounts.length + '</span></h3><small>' + items.length + ' بند النهاردة</small></div>' +
       (accounts.length ? '<div class="acc-grid">' + cards + looseCard + '</div>' : '<div class="empty-box">مفيش حسابات في المصفوفة.</div>') +
-      '<p class="hint">المشاهدات من آخر قراءة مسجّلة لكل حساب، وبنود اليوم مربوطة بالحساب عبر معرّفه الرسمي.</p>';
+      '<p class="hint">المشاهدات من آخر قراءة مسجّلة لكل حساب، وبنود اليوم مربوطة عبر معرّف الحساب الرسمي.</p>';
 
     ui.paintNav('accounts');
   };
@@ -364,8 +370,8 @@
       const t = renewMs(nm);
       if (t == null) return 'التجديد: غير معروف';
       const h = Math.floor((t - Date.now()) / 3600000);
-      const left = h <= 0 ? 'فات' : h < 1 ? 'أقل من ساعة' : h < 24 ? h + ' ساعة' : h < 48 ? 'بكرة' : Math.round(h / 24) + ' يوم';
-      return 'التجديد ' + u.hm(RN[nm].renews_at) + ' · فاضل ' + left;
+      const left = h <= 0 ? 'عدّى الميعاد' : h < 1 ? 'فاضل أقل من ساعة' : h < 24 ? 'فاضل ' + h + ' ساعة' : h < 48 ? 'فاضل يوم' : 'فاضل ' + Math.round(h / 24) + ' يوم';
+      return 'التجديد ' + u.hm(RN[nm].renews_at) + ' · ' + left;
     }
 
     function spendBlock(nm, a) {
@@ -382,7 +388,7 @@
       if (!a.reading_at || noteOf(a) || bal <= 0) return '';
       return '<div class="spend-row">' +
         '<button type="button" class="btn gold" data-spend="' + esc(nm) + '" data-pts="' + bal + '">استغل ' + u.num(bal) + ' نقطة</button>' +
-        '<span class="hint" style="margin:0">بيسجّل طلب للمكتب — مش صرف تلقائي</span>' +
+        '<span style="color:var(--ink-3);font-size:11px">طلب للمكتب — مش صرف تلقائي</span>' +
       '</div>';
     }
 
@@ -392,13 +398,9 @@
       const missing = why || !a.reading_at || a.balance == null;
       const stale = !missing && isStale(a);
       const cls = missing ? 'bad' : stale ? 'warn' : 'ok';
-      const stateText = why ? why
-        : !a.reading_at ? 'مفيش قراءة'
-        : a.balance == null ? 'قراءة فاضية'
-        : stale ? ('قديمة · ' + u.age(a.reading_at))
-        : 'مقروء';
+      const stateText = why ? why : !a.reading_at ? 'مفيش قراءة' : a.balance == null ? 'قراءة فاضية' : stale ? ('قديمة · ' + u.age(a.reading_at)) : 'مقروء';
       return '<article class="bal-card ' + cls + '">' +
-        '<div class="bal-top"><span class="bal-name ltr">' + esc(nm) + '</span><span class="bal-state ' + cls + '">' + esc(stateText) + '</span></div>' +
+        '<div class="bal-top"><span class="bal-name ltr">' + esc(nm) + '</span><span class="bal-pill ' + cls + '">' + esc(stateText) + '</span></div>' +
         '<div class="bal-val">' + (missing ? '<b class="na">مش متاح</b>' : '<b>' + u.num(a.balance) + '</b><span>كريدت</span>') + '</div>' +
         '<div class="bal-foot"><span>' + esc(renewText(nm)) + '</span><span>' + (a.reading_at ? 'آخر قراءة ' + u.hm(a.reading_at) : '—') + '</span></div>' +
         spendBlock(nm, a) +
@@ -408,15 +410,10 @@
     page.innerHTML =
       '<div class="balance-hero">' +
         '<div class="big-num">' + u.num(total) + '</div>' +
-        '<div class="meta"><b>إجمالي الكريدت المقروء</b><br>' +
-          readable.length + ' من ' + accs.length + ' حساب مقروء' +
-          (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) : '') +
-        '</div>' +
+        '<div class="meta"><b>إجمالي الكريدت المقروء</b>' + readable.length + ' من ' + accs.length + ' حساب مقروء' + (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) : '') + '</div>' +
         '<button type="button" class="btn gold" id="bReadNow">اطلب قراءة جديدة</button>' +
       '</div>' +
-      (S.flowErr || f.stale || staleCount
-        ? '<div class="notice">الأرقام مش لايف — ' + (staleCount ? staleCount + ' حساب قراءته أقدم من ساعتين. ' : '') + 'آخر تحديث ' + (f.updated_at ? u.dhm(f.updated_at) : 'غير متاح') + '.</div>'
-        : '') +
+      (S.flowErr || f.stale || staleCount ? '<div class="notice">الأرقام مش لايف — ' + (staleCount ? staleCount + ' حساب قراءته أقدم من ساعتين. ' : '') + 'آخر تحديث ' + (f.updated_at ? u.dhm(f.updated_at) : 'غير متاح') + '.</div>' : '') +
       '<div id="bReadMsg" class="hint" style="margin:0 0 10px"></div>' +
       (accs.length ? '<div class="bal-grid">' + cards + '</div>' : '<div class="empty-box">مفيش حسابات أرصدة مسجّلة.</div>');
 
@@ -425,8 +422,7 @@
     const rnBtn = page.querySelector('#bReadNow');
     if (rnBtn) rnBtn.addEventListener('click', async () => {
       const msg = page.querySelector('#bReadMsg');
-      rnBtn.disabled = true;
-      msg.textContent = 'بيسجّل الطلب…';
+      rnBtn.disabled = true; msg.textContent = 'بيسجّل الطلب…';
       const at = new Date().toISOString();
       try {
         await CD.sb('app_settings?on_conflict=key', {
@@ -447,8 +443,7 @@
         const nm = btn.getAttribute('data-spend');
         const pts = Number(btn.getAttribute('data-pts') || 0);
         if (!confirm('هيتسجّل طلب صرف ' + pts + ' نقطة من حساب ' + nm + '. متأكد؟')) return;
-        btn.disabled = true;
-        btn.textContent = 'بيسجّل…';
+        btn.disabled = true; btn.textContent = 'بيسجّل…';
         try {
           await CD.sb('rpc/request_points', {
             method: 'POST',
@@ -459,15 +454,14 @@
           ui.toast('تم تسجيل طلب الصرف');
           CD.router.render('balances');
         } catch (e) {
-          btn.disabled = false;
-          btn.textContent = 'جرّب تاني';
+          btn.disabled = false; btn.textContent = 'جرّب تاني';
           ui.toast('تعذّر تسجيل الطلب');
         }
       });
     });
   };
 
-  /* ---------- أحداث عامة موحّدة (بدون تكرار) ---------- */
+  /* ---------- أحداث عامة ---------- */
   document.addEventListener('click', e => {
     const quick = e.target.closest && e.target.closest('[data-done-task]');
     if (quick) { e.preventDefault(); ui.taskSheet(quick.getAttribute('data-done-task'), 'done'); return; }
@@ -477,23 +471,14 @@
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const t = e.target.closest && e.target.closest('[data-task]');
-    if (t && t.tagName !== 'BUTTON' && t.tagName !== 'A') {
-      e.preventDefault();
-      ui.taskSheet(t.getAttribute('data-task'));
-    }
+    if (t && t.tagName !== 'BUTTON' && t.tagName !== 'A') { e.preventDefault(); ui.taskSheet(t.getAttribute('data-task')); }
   });
 
-  /* ---------- التشغيل ---------- */
   function startClock() {
     setInterval(() => {
       if (document.hidden) return;
       const clk = document.getElementById('topClock');
       if (clk) clk.textContent = u.cairoClock();
-      const belt = document.getElementById('beltNow');
-      if (belt) {
-        belt.style.right = nowPercent() + '%';
-        belt.setAttribute('data-t', u.cairoClock());
-      }
     }, 20000);
   }
 
@@ -513,10 +498,7 @@
     try {
       await CD.loadAll({
         force: true,
-        onFast: () => {
-          clearTimeout(watchdog);
-          CD.router.render(CD.router.parse());
-        }
+        onFast: () => { clearTimeout(watchdog); CD.router.render(CD.router.parse()); }
       });
     } finally {
       clearTimeout(watchdog);

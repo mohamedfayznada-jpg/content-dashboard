@@ -56,7 +56,7 @@ def main():
     for icon in (man.get("icons") or []):
         src = str(icon.get("src") or "").split("?")[0]
         check((ROOT / src).exists(), f"missing manifest icon: {src}")
-    check(man.get("background_color") == "#F3EBD9", "manifest background_color mismatch")
+    check(man.get("background_color") == "#080C0F", "manifest background_color mismatch")
     check(man.get("id") == "/content-dashboard/", "manifest id mismatch")
 
     # 6) فحص المراجع المحلية في صفحات HTML

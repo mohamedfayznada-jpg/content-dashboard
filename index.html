@@ -3,17 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3EBD9">
+<meta name="theme-color" content="#080C0F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لوحة المهام">
-<meta name="description" content="لوحة مهام محمد فايز — خط الإنتاج، المهام، المحتوى، الحسابات، أرصدة Flow، شات الوكلاء، ومقر الشركة.">
+<meta name="description" content="لوحة مهام محمد فايز — خط الإنتاج، المهام، المحتوى، الحسابات، أرصدة Flow، شات الوكلاء، ومقر الشركة 3D.">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>لوحة المهام — محمد فايز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./fonts.css">
 <link rel="stylesheet" href="./css/tokens.css">
 <link rel="stylesheet" href="./css/app.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('cd_theme');
+    if (t === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#F6F7F8');
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div id="splash" role="status" aria-label="جاري الفتح">
@@ -33,8 +48,8 @@
   }
   window.__splashDrop = drop;
   if (/[?&]splash=1/.test(location.search)) return;
-  setTimeout(drop, 2500);
-  window.addEventListener('load', function () { setTimeout(drop, 350); });
+  setTimeout(drop, 2200);
+  window.addEventListener('load', function () { setTimeout(drop, 300); });
 })();
 </script>
 <div id="app"></div>

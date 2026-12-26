@@ -3,46 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3EBD9">
+<meta name="theme-color" content="#080C0F">
 <title>السلسلة · قرار → خطة → هدف → مهمة → نتيجة</title>
 <link rel="icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./fonts.css">
 <link rel="stylesheet" href="./css/tokens.css">
+<script>(function(){try{if(localStorage.getItem('cd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <style>
-  .ch-top{position:sticky;top:0;z-index:20;background:rgba(243,235,217,.96);backdrop-filter:blur(8px);
-    border-bottom:3px solid var(--ink);padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .ch-top h1{font-size:15px;color:var(--ink)}
-  .ch-top h1 small{display:block;font-size:9.5px;color:var(--ink-3);font-weight:700}
+  .ch-top{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ch-top h1{font-size:15.5px;color:var(--ink)}
+  .ch-top h1 small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
   .ch-top .sp{flex:1}
-  .ch-btn{border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:10px;
-    padding:5px 10px;cursor:pointer;white-space:nowrap}
-  .ch-btn.on{background:var(--ink);color:var(--bg)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:9px max(14px,calc(50% - 466px));border-bottom:1px solid var(--line);background:var(--surface-2)}
-  .chip{font-size:9.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:3px 9px}
-  .chip b{font-family:var(--font-mono);color:var(--gold)}
-  .tools{max-width:960px;margin:12px auto 0;padding:0 14px;display:flex;gap:8px;position:relative;z-index:1}
-  .tools input{flex:1;border:2px solid var(--ink);background:var(--surface);padding:7px 10px;font-size:11.5px}
-  .wrap{max-width:960px;margin:0 auto;padding:12px 14px 44px;position:relative;z-index:1}
-  .council{border:2px solid var(--ink);border-inline-start:5px solid var(--gold-bright);background:var(--gold-tint);padding:10px 12px;margin-bottom:12px}
-  .council b{font-size:11.5px;display:block}
-  .council i{font-style:normal;font-size:9.5px;color:var(--ink-2);display:block;margin-top:3px}
-  .row{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);margin-bottom:10px;padding:11px 12px}
-  .row h3{font-size:12.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .row h3 small{font-size:9.5px;color:var(--ink-3)}
-  .st{font-size:9px;border:1px solid var(--line);padding:1px 7px;margin-inline-start:auto}
-  .st.done{color:var(--ok);border-color:var(--ok);background:var(--ok-tint)}
-  .st.pending{color:var(--warn);border-color:var(--warn-line);background:var(--warn-tint)}
-  .chain{display:grid;grid-template-columns:1fr;gap:6px}
-  .step{display:flex;gap:8px;align-items:flex-start;border-inline-start:3px solid var(--line);padding:6px 9px;background:var(--bg)}
-  .step .k{flex:none;font-size:9px;color:var(--ink-3);min-width:46px}
-  .step .v{font-size:10.5px;line-height:1.7;min-width:0;word-break:break-word}
-  .step .v i{font-style:normal;color:var(--ink-3);font-size:9.5px;display:block}
+  .ch-btn{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:500;
+    padding:6px 12px;border-radius:var(--r-md);cursor:pointer;white-space:nowrap;transition:all .15s var(--ease)}
+  .ch-btn:hover{background:var(--surface-3)}
+  .ch-btn.on{background:var(--gold);border-color:transparent;color:var(--on-gold);font-weight:600}
+  .chips-wrap{background:var(--surface);border-bottom:1px solid var(--line)}
+  .chips{max-width:980px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px}
+  .chip{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:4px 11px;border-radius:var(--r-pill)}
+  .chip b{font-family:var(--font-mono);color:var(--gold);margin-inline-start:4px}
+  .tools{max-width:980px;margin:14px auto 0;padding:0 18px;display:flex;gap:8px}
+  .tools input{flex:1;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:9px 14px;font-size:13px;font-weight:400}
+  .tools input:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-tint)}
+  .wrap{max-width:980px;margin:0 auto;padding:14px 18px 48px}
+  .council{border:1px solid var(--gold-line);background:var(--gold-tint);border-radius:var(--r-lg);padding:12px 16px;margin-bottom:14px}
+  .council b{font-size:13px;color:var(--gold);display:block}
+  .council i{font-style:normal;font-size:11px;color:var(--ink-2);display:block;margin-top:3px}
+  .row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);margin-bottom:12px;padding:15px 16px;box-shadow:var(--shadow-sm)}
+  .row h3{font-size:13.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row h3 small{font-size:11px;color:var(--ink-3);font-weight:400}
+  .st{font-size:10.5px;font-weight:500;padding:2px 10px;border-radius:var(--r-pill);margin-inline-start:auto;background:var(--surface-3);color:var(--ink-2)}
+  .st.done{color:var(--ok);background:var(--ok-tint)}
+  .st.pending{color:var(--warn);background:var(--warn-tint)}
+  .chain{display:grid;grid-template-columns:1fr;gap:8px}
+  .step{display:flex;gap:10px;align-items:flex-start;border-inline-start:3px solid var(--line-strong);border-radius:var(--r-md);padding:8px 11px;background:var(--surface-2)}
+  .step .k{flex:none;font-size:10.5px;font-weight:600;color:var(--ink-3);min-width:50px}
+  .step .v{font-size:12px;line-height:1.65;min-width:0;color:var(--ink);word-break:break-word}
+  .step .v i{font-style:normal;color:var(--ink-3);font-size:10.5px;display:block;margin-top:2px}
   .step.na .v{color:var(--ink-4)}
-  .step.dec{border-inline-start-color:var(--gold-bright)}.step.pln{border-inline-start-color:var(--info)}
-  .step.gol{border-inline-start-color:var(--gold)}.step.tsk{border-inline-start-color:var(--ink-2)}
+  .step.dec{border-inline-start-color:var(--gold)}.step.pln{border-inline-start-color:var(--info)}
+  .step.gol{border-inline-start-color:var(--warn)}.step.tsk{border-inline-start-color:var(--ink-3)}
   .step.res{border-inline-start-color:var(--ok)}
-  .id{font-family:var(--font-mono);font-size:9px;color:var(--ink-3)}
-  .foot{font-size:9.5px;color:var(--ink-3);border-top:3px solid var(--ink);padding-top:10px;margin-top:14px}
+  .id{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+  .foot{font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
   @media(min-width:760px){.chain{grid-template-columns:1fr 1fr}.step.res{grid-column:1 / -1}}
 </style>
 </head>
@@ -50,14 +57,16 @@
 <header class="ch-top">
   <h1>السلسلة<small>قرار المجلس → الخطة → الهدف → المهمة → النتيجة</small></h1>
   <span class="sp"></span>
-  <button class="ch-btn on" id="fAll" type="button">الكل</button>
-  <button class="ch-btn" id="fRes" type="button">اللي نزل</button>
-  <button class="ch-btn" id="fGap" type="button">الناقص</button>
+  <div style="display:inline-flex;gap:6px;padding-inline-end:10px;border-inline-end:1px solid var(--line-strong)">
+    <button class="ch-btn on" id="fAll" type="button">الكل</button>
+    <button class="ch-btn" id="fRes" type="button">اللي نزل</button>
+    <button class="ch-btn" id="fGap" type="button">الناقص</button>
+  </div>
   <a class="ch-btn" href="./index.html">← اللوحة</a>
   <a class="ch-btn" href="./agents.html">الوكلاء</a>
   <a class="ch-btn" href="./company.html">الشركة 3D</a>
 </header>
-<div class="chips" id="chips"></div>
+<div class="chips-wrap"><div class="chips" id="chips"></div></div>
 <div class="tools"><input id="q" type="search" placeholder="ابحث في المهام أو الحسابات..." aria-label="بحث في السلسلة"></div>
 <main class="wrap" id="wrap"><div class="council">بحمّل السلسلة…</div></main>
 <script>
@@ -79,7 +88,6 @@ function chips() {
     '<span class="chip">ليها مشاهدات فعلية <b>' + realViews + '</b></span>' +
     (DATA && DATA.generated_at ? '<span class="chip">تحديث <b>' + esc(String(DATA.generated_at).slice(11, 16)) + '</b></span>' : '');
 }
-
 const step = (cls, k, v, extra) => '<div class="step ' + cls + (isNA(v) ? ' na' : '') + '"><span class="k">' + k + '</span><span class="v">' + (isNA(v) ? NA : v) + (extra || '') + '</span></div>';
 
 function rowHtml(r) {
@@ -87,18 +95,13 @@ function rowHtml(r) {
   const stCls = t.status === 'done' ? 'done' : (t.status === 'scheduled' ? '' : 'pending');
   const stLbl = ({ done:'تم', scheduled:'مجدول', pending:'لسه', failed:'فشل', blocked:'واقف' })[t.status] || t.status || NA;
   const href = safeUrl(res.url);
-  const resTxt = (isNA(res.url) || href === '#') ? NA
-    : '<a href="' + esc(href) + '" target="_blank" rel="noopener">افتح النتيجة ↗</a>' +
-      (typeof res.views === 'number' ? '<i>مشاهدات: ' + res.views.toLocaleString('en-US') + '</i>' : '<i>مشاهدات: مش متاح</i>');
-  return '<article class="row">' +
-    '<h3><span>' + esc(t.title || NA) + '</span><small>' + esc(t.account_name || t.account || '') + ' · ' + esc(t.platform || '') + '</small><span class="st ' + stCls + '">' + esc(stLbl) + '</span></h3>' +
-    '<div class="chain">' +
-      step('dec', 'القرار', !isNA(d.text) ? esc(String(d.text).slice(0, 140)) : NA, !isNA(d.at) ? '<i>' + esc(d.label || '') + ' · ' + esc(String(d.at).slice(0, 16).replace('T', ' ')) + '</i>' : '') +
-      step('pln', 'الخطة', !isNA(p.title) ? esc(p.title) : NA, !isNA(p.day) ? '<i>' + esc(p.day) + (p.platform ? ' · ' + esc(p.platform) : '') + '</i>' : '') +
-      step('gol', 'الهدف', !isNA(g.target) ? esc(g.target) + ' ' + esc(g.metric || '') : NA, g.type ? '<i>نوع: ' + esc(g.type) + '</i>' : '') +
-      step('tsk', 'المهمة', '<span class="id">' + esc(t.id || '') + '</span> ' + esc(t.title || NA)) +
-      step('res', 'النتيجة', resTxt) +
-    '</div></article>';
+  const resTxt = (isNA(res.url) || href === '#') ? NA : '<a href="' + esc(href) + '" target="_blank" rel="noopener">افتح النتيجة ↗</a>' + (typeof res.views === 'number' ? '<i>مشاهدات: ' + res.views.toLocaleString('en-US') + '</i>' : '<i>مشاهدات: مش متاح</i>');
+  return '<article class="row"><h3><span>' + esc(t.title || NA) + '</span><small>' + esc(t.account_name || t.account || '') + ' · ' + esc(t.platform || '') + '</small><span class="st ' + stCls + '">' + esc(stLbl) + '</span></h3><div class="chain">' +
+    step('dec', 'القرار', !isNA(d.text) ? esc(String(d.text).slice(0, 140)) : NA, !isNA(d.at) ? '<i>' + esc(d.label || '') + ' · ' + esc(String(d.at).slice(0, 16).replace('T', ' ')) + '</i>' : '') +
+    step('pln', 'الخطة', !isNA(p.title) ? esc(p.title) : NA, !isNA(p.day) ? '<i>' + esc(p.day) + (p.platform ? ' · ' + esc(p.platform) : '') + '</i>' : '') +
+    step('gol', 'الهدف', !isNA(g.target) ? esc(g.target) + ' ' + esc(g.metric || '') : NA, g.type ? '<i>نوع: ' + esc(g.type) + '</i>' : '') +
+    step('tsk', 'المهمة', '<span class="id">' + esc(t.id || '') + '</span> ' + esc(t.title || NA)) +
+    step('res', 'النتيجة', resTxt) + '</div></article>';
 }
 
 function render() {
@@ -106,31 +109,18 @@ function render() {
   const list = ((DATA && DATA.rows) || []).filter(r => {
     if (FILTER === 'res' && isNA((r.result || {}).url)) return false;
     if (FILTER === 'gap' && !(isNA((r.plan || {}).id) || isNA((r.result || {}).url))) return false;
-    if (q) {
-      const hay = ((r.task && r.task.title) || '') + ' ' + ((r.task && r.task.account_name) || '') + ' ' + ((r.task && r.task.id) || '');
-      if (hay.toLowerCase().indexOf(q) < 0) return false;
-    }
+    if (q) { const hay = ((r.task && r.task.title) || '') + ' ' + ((r.task && r.task.account_name) || '') + ' ' + ((r.task && r.task.id) || ''); if (hay.toLowerCase().indexOf(q) < 0) return false; }
     return true;
   });
   const c = DATA && DATA.council;
-  $('#wrap').innerHTML =
-    (c ? '<div class="council"><b>' + esc(c.label || 'مراجعة خطة') + '</b><i>مرجع <span class="id">' + esc(c.id || '') + '</span>' + (c.at ? ' · ' + esc(String(c.at).slice(0, 16).replace('T', ' ')) : '') + '</i></div>' : '') +
-    (list.length ? list.map(rowHtml).join('') : '<div class="council">مفيش صفوف مطابقة.</div>') +
-    '<footer class="foot">أي حقل غير متوفر في الداتا مكتوب <b>مش متاح</b> — بدون أرقام مُخترعة.</footer>';
+  $('#wrap').innerHTML = (c ? '<div class="council"><b>' + esc(c.label || 'مراجعة خطة') + '</b><i>مرجع <span class="id">' + esc(c.id || '') + '</span>' + (c.at ? ' · ' + esc(String(c.at).slice(0, 16).replace('T', ' ')) : '') + '</i></div>' : '') + (list.length ? list.map(rowHtml).join('') : '<div class="council">مفيش صفوف مطابقة.</div>') + '<footer class="foot">أي حقل غير متوفر في الداتا مكتوب <b>مش متاح</b> — بدون أرقام مُخترعة.</footer>';
   document.querySelectorAll('.ch-btn[id^="f"]').forEach(b => b.classList.remove('on'));
-  const act = { all:'#fAll', res:'#fRes', gap:'#fGap' }[FILTER];
-  if (act) $(act).classList.add('on');
+  const act = { all:'#fAll', res:'#fRes', gap:'#fGap' }[FILTER]; if (act) $(act).classList.add('on');
 }
 
 async function load() {
-  try {
-    const r = await fetch('./chain.json?v=' + Math.floor(Date.now() / 30000));
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    DATA = await r.json();
-    chips(); render();
-  } catch (e) {
-    $('#wrap').innerHTML = '<div class="council">تعذّر قراءة <bdi>chain.json</bdi>: ' + esc(e.message) + '</div>';
-  }
+  try { const r = await fetch('./chain.json?v=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw new Error('HTTP ' + r.status); DATA = await r.json(); chips(); render(); }
+  catch (e) { $('#wrap').innerHTML = '<div class="council">تعذّر قراءة <bdi>chain.json</bdi>: ' + esc(e.message) + '</div>'; }
 }
 $('#fAll').addEventListener('click', () => { FILTER = 'all'; render(); });
 $('#fRes').addEventListener('click', () => { FILTER = 'res'; render(); });

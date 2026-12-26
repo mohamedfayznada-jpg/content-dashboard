@@ -1,5 +1,5 @@
 /* sw.js — استراتيجية هجينة: شبكة أولًا للـHTML/JSON، وكاش مع تحديث بالخلفية للملفات الثابتة */
-const VERSION = 'cd-clean-2026-12-26';
+const VERSION = 'cd-obsidian-2026-12-26b';
 const SHELL = [
   './',
   './index.html',

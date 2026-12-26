@@ -1,60 +1,105 @@
 /* ==========================================================================
-   tokens.css — نظام ألوان وتايبوجرافي «ورق» (مصدر الحقيقة الوحيد لكل الصفحات)
+   tokens.css — نظام تصميم Obsidian Studio الموحّد (يتطابق مع شاشة البداية ومقر الشركة 3D)
    ========================================================================== */
 :root {
-  /* أسطح الورق الكريمي والحبر */
-  --bg: #F3EBD9;
-  --bg-deep: #E9DEC5;
-  --surface: #FBF6EA;
-  --surface-2: #F5ECDA;
-  --surface-3: #EAE0C9;
-  --line: #CFC09F;
-  --line-soft: #E2D6BC;
-  --ink: #16130C;
-  --ink-2: #4A3F2C;
-  --ink-3: #6B5E44;
-  --ink-4: #7E7056;
+  color-scheme: dark;
+  /* خلفيات وأسطح متدرجة بدون حدود سميكة */
+  --bg: #080C0F;
+  --bg-glow-a: rgba(233, 178, 76, 0.08);
+  --bg-glow-b: rgba(53, 208, 165, 0.05);
+  --surface: #0F151A;
+  --surface-2: #151D24;
+  --surface-3: #1B252E;
+  --glass: rgba(12, 17, 21, 0.82);
 
-  /* لمسة الذهب */
-  --gold: #7E5E10;
-  --gold-bright: #C9A23F;
-  --gold-tint: #F2E4C1;
-  --on-gold: #FFF9E8;
+  /* حدود شعرية ناعمة */
+  --line: rgba(230, 238, 242, 0.08);
+  --line-strong: rgba(230, 238, 242, 0.14);
+
+  /* تدرج النصوص */
+  --ink: #F2F6F8;
+  --ink-2: #BAC8D0;
+  --ink-3: #8FA0AA;
+  --ink-4: #6E808A;
+
+  /* الهوية الذهبية (مطابقة للسبلاش ومقر الشركة) */
+  --gold: #E9B24C;
+  --gold-bright: #F5C542;
+  --gold-tint: rgba(233, 178, 76, 0.12);
+  --gold-line: rgba(233, 178, 76, 0.30);
+  --on-gold: #151107;
 
   /* الحالات */
-  --ok: #1F5C46;
-  --ok-tint: #E2EFE8;
-  --ok-line: #9AC2B1;
-  --bad: #A32A1C;
-  --bad-tint: #F8E3DE;
-  --bad-line: #D8A59B;
-  --warn: #855200;
-  --warn-tint: #F6E9CE;
-  --warn-line: #D9BC84;
-  --info: #24476B;
-  --info-tint: #E5ECF3;
-  --info-line: #A9BCD0;
+  --ok: #35D0A5;
+  --ok-tint: rgba(53, 208, 165, 0.12);
+  --ok-line: rgba(53, 208, 165, 0.28);
 
-  /* خطوط */
-  --font-ui: 'Lemonada', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bad: #EF6B52;
+  --bad-tint: rgba(239, 107, 82, 0.12);
+  --bad-line: rgba(239, 107, 82, 0.30);
+
+  --warn: #F0B94C;
+  --warn-tint: rgba(240, 185, 76, 0.12);
+  --warn-line: rgba(240, 185, 76, 0.28);
+
+  --info: #6CA8E0;
+  --info-tint: rgba(108, 168, 224, 0.12);
+  --info-line: rgba(108, 168, 224, 0.28);
+
+  /* الخطوط — خط واجهة عربي عصري واضح بدل Lemonada Bold الثقيل */
+  --font-ui: 'IBM Plex Sans Arabic', 'Noto Kufi', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* مقاسات ومسافات */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 22px;
-  --sp-6: 30px;
-  --r-0: 0px;
-  --r-sm: 3px;
-  --r-md: 6px;
+  /* مقاسات ومسافات ناعمة */
+  --r-xl: 18px;
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 7px;
   --r-pill: 999px;
-  --nav-h: 64px;
-  --rail-w: 236px;
+  --nav-h: 66px;
+  --rail-w: 248px;
   --ease: cubic-bezier(.22, .61, .36, 1);
-  --shadow-hard: 3px 3px 0 #16130C;
-  --shadow-soft: 0 8px 24px rgba(22, 19, 12, .10);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-gold: 0 6px 22px rgba(233, 178, 76, 0.18);
+}
+
+/* وضع فاتح أنيق اختياري (Alabaster) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F7F8;
+  --bg-glow-a: rgba(196, 146, 46, 0.08);
+  --bg-glow-b: rgba(31, 145, 114, 0.05);
+  --surface: #FFFFFF;
+  --surface-2: #F2F4F6;
+  --surface-3: #E7EBEE;
+  --glass: rgba(255, 255, 255, 0.86);
+  --line: rgba(15, 23, 30, 0.08);
+  --line-strong: rgba(15, 23, 30, 0.14);
+  --ink: #11181C;
+  --ink-2: #3D4B54;
+  --ink-3: #56656F;
+  --ink-4: #70808A;
+  --gold: #9E6F10;
+  --gold-bright: #C8931E;
+  --gold-tint: rgba(200, 147, 30, 0.10);
+  --gold-line: rgba(200, 147, 30, 0.28);
+  --on-gold: #FFFFFF;
+  --ok: #137A5E;
+  --ok-tint: rgba(19, 122, 94, 0.09);
+  --ok-line: rgba(19, 122, 94, 0.24);
+  --bad: #C43D28;
+  --bad-tint: rgba(196, 61, 40, 0.09);
+  --bad-line: rgba(196, 61, 40, 0.24);
+  --warn: #A66500;
+  --warn-tint: rgba(166, 101, 0, 0.09);
+  --warn-line: rgba(166, 101, 0, 0.22);
+  --info: #225E96;
+  --info-tint: rgba(34, 94, 150, 0.09);
+  --info-line: rgba(34, 94, 150, 0.22);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 30, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 30, 0.10);
+  --shadow-gold: 0 6px 18px rgba(158, 111, 16, 0.16);
 }
 
 *, *::before, *::after {
@@ -71,36 +116,31 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, var(--bg-glow-a), transparent 65%),
+    radial-gradient(50% 40% at 10% 95%, var(--bg-glow-b), transparent 65%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-}
-
-/* خامة ورق خفيفة بدون إعاقة النقرات */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: .22;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23p)' opacity='.45'/></svg>");
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-ui);
   font-weight: 700;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 button, input, select, textarea {
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 500;
   color: inherit;
 }
 
@@ -122,6 +162,7 @@ bdi, .mono, .ltr {
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .sr-only {
@@ -132,6 +173,12 @@ bdi, .mono, .ltr {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* سكرول بار أنيق */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
