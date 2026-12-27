@@ -69,7 +69,7 @@
       '<span class="status-dot' + dotCls + '" aria-hidden="true"></span>' +
       '<div class="item-body"><b>' + esc(it.title || '') + '</b><small>' + esc(sub) + '</small>' + linksHtml + '</div>' +
       '<div class="item-actions">' +
-        (!t ? '<span class="pill-out" title="مش مربوط بمهمة في المصفوفة">خارج المصفوفة</span>' : '') +
+        (!t && !(CD.accountsOfItem ? CD.accountsOfItem(it).length : CD.accountOfItem(it)) ? '<span class="pill-out" title="مش مربوط بأي حساب في المصفوفة">خارج المصفوفة</span>' : '') +
         (k !== 'confirm' ? '<button type="button" class="btn primary" data-done-task="' + esc(key) + '">تم</button>' : '') +
         '<button type="button" class="btn" data-task="' + esc(key) + '">التفاصيل</button>' +
       '</div>' +
