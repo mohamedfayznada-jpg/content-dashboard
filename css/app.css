@@ -496,6 +496,7 @@
 
 .item-body b {
   display: block;
+  unicode-bidi: plaintext;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
@@ -507,6 +508,7 @@
 
 .item-body small {
   display: block;
+  unicode-bidi: plaintext;
   font-size: 11.5px;
   color: var(--ink-3);
   line-height: 1.5;
