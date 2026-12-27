@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T17:11:51+00:00",
+  "updated_at": "2026-12-27T17:20:42+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1187,6 +1187,19 @@
           "url": null,
           "content_id": "auto-yt-lise-d87c396e9f",
           "id": "auto-yt-lise-d87c396e9f",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — واحد اتنين تلاتة | Counting for kids",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-0bd2da4672",
+          "id": "auto-yt-lise-0bd2da4672",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
