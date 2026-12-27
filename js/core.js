@@ -485,7 +485,8 @@
   }
 
   function matrixCounts() {
-    const all = allTasks();
+    /* صفوف auto- سجل مطابقة للمنشور، مش خانات خطة — متتحسبش في المقام */
+    const all = allTasks().filter(t => !(t.auto === true || String(t.id || '').indexOf('auto-') === 0));
     const c = { done: 0, scheduled: 0, failed: 0, pending: 0, nodata: 0 };
     all.forEach(t => { const k = realState(t).k; c[k] = (c[k] || 0) + 1; });
     return { all, c, done: c.done, total: all.length, pct: all.length ? Math.round(c.done / all.length * 100) : 0 };
