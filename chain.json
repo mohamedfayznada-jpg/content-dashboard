@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T12:32:17+02:00",
+ "generated_at": "2026-12-27T15:15:44+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 117,
-  "with_plan": 45,
+  "rows": 118,
+  "with_plan": 46,
   "with_result": 5,
   "with_views": 4
  },
@@ -3019,6 +3019,41 @@
    }
   },
   {
+   "id": "ch-auto-yt-lise-d87c396e9f",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-28-ريلاطفالlise",
+    "day": "2026-12-28",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-d87c396e9f",
+    "title": "ريل أطفال — Lise world",
+    "status": "pending",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-athar-1",
    "decision": {
     "id": "مش متاح",
@@ -3464,19 +3499,16 @@
    }
   },
   {
-   "id": "ch-tt-horror-1",
+   "id": "ch-tt-kids-1",
    "decision": {
-    "id": "m045",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ1 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 18.",
-    "at": "2026-12-24T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-24-ريلالاسطوره",
-    "day": "2026-12-24",
-    "title": "قصة رعب ١ — ريل الأسطورة",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
+    "id": "مش متاح",
+    "day": "2026-12-27",
+    "title": "مش متاح"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -3484,8 +3516,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-horror-1",
-    "title": "ريل الأسطورة",
+    "id": "tt-kids-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -3533,16 +3565,19 @@
    }
   },
   {
-   "id": "ch-tt-kids-1",
+   "id": "ch-tt-horror-1",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m045",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ1 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 18.",
+    "at": "2026-12-24T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-27",
-    "title": "مش متاح"
+    "id": "plan-2026-12-24-ريلالاسطوره",
+    "day": "2026-12-24",
+    "title": "قصة رعب ١ — ريل الأسطورة",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
    },
    "goal": {
     "metric": "مشاهدات",
@@ -3550,8 +3585,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-kids-1",
-    "title": "ريل ١",
+    "id": "tt-horror-1",
+    "title": "ريل الأسطورة",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -3701,6 +3736,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-27",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
+    "status": "pending",
+    "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-horror-3",
    "decision": {
     "id": "m045",
@@ -3770,27 +3838,30 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
+   "id": "ch-tt-horror-4",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m045",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ1 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 18.",
+    "at": "2026-12-24T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-27",
-    "title": "مش متاح"
+    "id": "plan-2026-12-24-فيديوعرضي٢",
+    "day": "2026-12-24",
+    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
+    "target": 1000,
+    "type": "video"
    },
    "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
+    "id": "tt-horror-4",
+    "title": "فيديو عرضي ٢",
     "status": "pending",
-    "type": "episode",
+    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -3857,42 +3928,6 @@
     "title": "ريل ٤",
     "status": "pending",
     "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-horror-4",
-   "decision": {
-    "id": "m045",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ1 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 18.",
-    "at": "2026-12-24T21:00:00+02:00",
-    "label": "قرار الدورة"
-   },
-   "plan": {
-    "id": "plan-2026-12-24-فيديوعرضي٢",
-    "day": "2026-12-24",
-    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
-   },
-   "task": {
-    "id": "tt-horror-4",
-    "title": "فيديو عرضي ٢",
-    "status": "pending",
-    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
