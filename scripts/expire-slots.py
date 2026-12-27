@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""يحوّل أي خانة «خطة» عدّى وقتها في خطة اليوم لحالة نهائية واضحة.
+"""يقفل أي خانة «خطة» عدّى وقتها في لوحة اليوم على Supabase.
 
-القاعدة: بعد ما الوقت يعدّي، الخانة لازم تبقى تم / لم يتم بسبب / واقف — مينفعش تفضل «خطة».
-السكربت بيبصّ على content_plan.json لليوم الحالي (توقيت القاهرة) وبيحوّل أي pending
-وقته عدّى بأكتر من 30 دقيقة ومالوش لينك لـ blocked بسبب «لم يتم — الميعاد عدّى».
-الخانات اللي ليها سبب خاص بيفضل زي ما هو مع إضافة بادئة «لم يتم — ».
+القاعدة اللي طلبها main: بعد ما الوقت يعدّي، الخانة لازم تبقى تم / لم يتم بسبب / واقف.
+مينفعش تفضل «خطة».
+
+بيشتغل على اللوحة نفسها (app_settings[key=content:<today>]) بعد sync، مش على
+content_plan.json، عشان ما يلمسش خانة اتسجلت «تم» من لينك منشور.
 """
 import datetime
 import json
-import os
 import re
 import sys
+import urllib.parse
+
+from common import cairo_today, get_service_key, sb_request
 
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))
 AR = {'٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
@@ -23,7 +26,6 @@ def ar2en(s):
 
 
 def slot_minutes(t):
-    """«٩:٣٠م» → 570. بيرجّع None لو الخانة مش وقت."""
     m = re.match(r'^\s*([0-9٠-٩]{1,2})\s*[:.]\s*([0-9٠-٩]{2})\s*([صم]?)', ar2en(t))
     if not m:
         return None
@@ -36,33 +38,41 @@ def slot_minutes(t):
 
 
 def main():
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content_plan.json')
-    if not os.path.exists(path):
-        print('expire: no content_plan.json')
+    key = get_service_key()
+    if not key:
+        print('expire: skipped (no key)')
         return 0
-    plan = json.load(open(path, encoding='utf-8'))
+    day = cairo_today()
     now = datetime.datetime.now(CAIRO)
-    today = now.date().isoformat()
     now_min = now.hour * 60 + now.minute
+    q = 'app_settings?select=value&key=eq.' + urllib.parse.quote('content:' + day, safe='')
+    rows = sb_request(q, key=key)[1] or []
+    if not rows:
+        print('expire: no board for', day)
+        return 0
+    val = rows[0].get('value') or {}
+    items = val.get('items') or []
     changed = 0
-    for r in plan:
-        if r.get('date') != today:
+    for it in items:
+        if (it.get('group') or 'plan') == 'backfill':
             continue
-        if r.get('status') != 'pending':
+        if it.get('status') != 'pending' or it.get('url'):
             continue
-        if r.get('url') or r.get('at'):
-            continue
-        sm = slot_minutes(r.get('time'))
+        sm = slot_minutes(it.get('time'))
         if sm is None or now_min - sm < GRACE_MIN:
             continue
-        old = str(r.get('reason') or '').strip()
+        old = str(it.get('reason') or '').strip()
         base = re.sub(r'^لم يتم\s*—\s*', '', old)
-        r['reason'] = 'لم يتم — الميعاد عدّى' + (' · ' + base if base and base != 'الخطة' else '')
-        r['status'] = 'blocked'
+        it['reason'] = 'لم يتم — الميعاد عدّى' + (' · ' + base if base and base != 'الخطة' else '')
+        it['status'] = 'blocked'
         changed += 1
-        print('expired:', r.get('time'), str(r.get('title'))[:45])
+        print('expired:', it.get('time'), str(it.get('title'))[:45])
     if changed:
-        json.dump(plan, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        val['items'] = items
+        val['updated_at'] = now.isoformat()
+        sb_request('app_settings', method='POST', key=key,
+                   body=[{'key': 'content:' + day, 'value': val}],
+                   prefer='resolution=merge-duplicates,return=minimal')
     print('expired-slots:', changed)
     return 0
 
