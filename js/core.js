@@ -586,7 +586,7 @@
 
   /* تفصيل الواقف: ناقص محتوى من المصدر ولا مشكلة حقيقية */
   function stopBreakdown() {
-    const items = (dayStats().items || []).filter(x => stageOf(x) === 'stop');
+    const items = (dayStats().items || []).filter(x => x.status === 'blocked' || x.status === 'failed');
     const noContent = /مفيش\s+(حلقة|محتوى|سلوت|نزول|بوست|قصة)/;
     let noc = 0, issue = 0;
     items.forEach(x => { (noContent.test(String(x.reason || '')) ? noc++ : issue++); });
