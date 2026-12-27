@@ -1734,5 +1734,23 @@
   "platform": "Datum",
   "status": "blocked",
   "reason": "واقف — كما هو من ٢٦"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "١٠:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة",
+  "note": "٣٠–٤٠ ثانية"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "٨:٣٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة",
+  "note": "٣٠–٤٠ ثانية"
  }
 ]

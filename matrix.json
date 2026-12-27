@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T10:11:52+00:00",
+  "updated_at": "2026-12-27T10:21:05+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -973,54 +973,6 @@
           "link": "https://youtube.com/shorts/Heb1zbg3g6I"
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "yt-lise-3",
-          "id": "yt-lise-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "yt-lise-4",
-          "id": "yt-lise-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "yt-lise-5",
-          "id": "yt-lise-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "yt-lise-6",
-          "id": "yt-lise-6",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
           "done": false,
@@ -1417,12 +1369,12 @@
       "url": null,
       "tasks": [
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل الأسطورة",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1441,24 +1393,36 @@
           "link": null
         },
         {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-1",
           "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1481,32 +1445,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
           "content_id": "tt-kids-2",
           "id": "tt-kids-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1537,6 +1477,18 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -1549,24 +1501,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٤",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1612,13 +1564,6 @@
     }
   ],
   "published": [
-    {
-      "title": "الكورة للأطفال | الحلقة ٥٦ | Football for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/94hqeEm08Rc",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
     {
       "title": "عبارة السلام ٩٨ | ألف راكب غرقوا والسفينة كانت على ٥٧ ميل من الساحل",
       "platform": "يوتيوب · رعب مصري",
@@ -1889,6 +1834,13 @@
       "title": "فوق وتحت للأطفال | الحلقة ٣٧ | الكتكوت بيلعب فوق وتحت | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/vPo1CLV84Yc",
+      "content_id": null,
+      "date": "2026-12-23"
+    },
+    {
+      "title": "أثر باقي — الحلقة 5: حق الطريق والذوق العام",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/gJxIJmdFk5c",
       "content_id": null,
       "date": "2026-12-23"
     }
