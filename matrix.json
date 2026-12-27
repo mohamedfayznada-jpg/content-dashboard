@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T19:43:31+00:00",
+  "updated_at": "2026-12-27T19:45:49+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -932,19 +932,6 @@
           "url": null,
           "content_id": "auto-yt-datum-df11fc7f37",
           "id": "auto-yt-datum-df11fc7f37",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — قاعدة المصنع | الحلقة 1: قبل ما تصلّح الور…",
-          "type": "ep",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-70dd552a11",
-          "id": "auto-yt-datum-70dd552a11",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
