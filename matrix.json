@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-27T22:06:24+00:00",
+  "updated_at": "2026-12-27T22:19:54+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -49,9 +49,9 @@
           "url": null,
           "content_id": "fb-story-3",
           "id": "fb-story-3",
-          "status": "pending",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "موقوفة على موافقة محمد على صوت مانوس",
           "link": null
         },
         {
@@ -1885,9 +1885,9 @@
     }
   ],
   "prev": {
-    "date": "2026-12-26",
-    "total": 20,
-    "done": 14
+    "date": "2026-12-27",
+    "total": 22,
+    "done": 13
   },
   "production": {
     "rule": "٣–٥ مخرجات أصلية في اليوم · كل مخرج ينزل على كل منصاته · الترتيب: الأطفال ← الرعب ← Datum ← أثر باقي",
@@ -1904,8 +1904,114 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-28T00:06:24+02:00",
+    "generated_at": "2026-12-27T22:24:14+02:00",
     "days": [
+      {
+        "date": "2026-12-27",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2026-12-27-1",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world",
+              "تيك توك · @pixelbrain12"
+            ],
+            "accounts": [
+              "yt-lise",
+              "tt-pixelbrain12"
+            ],
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2026-12-27-2",
+            "title": "قصة رعب — عبارة السلام ٩٨",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
+            ],
+            "accounts": [
+              "fb-story",
+              "yt-horror"
+            ],
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtu.be/TdWxnEJLRu8",
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2026-12-27-3",
+            "title": "بوست Datum — «قاعدة المصنع ١»",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum",
+              "يوتيوب · Datum الهندسية"
+            ],
+            "accounts": [
+              "fb-datum",
+              "yt-datum"
+            ],
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/cBsBf93sL84",
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-27-4",
+            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "kind": "athar",
+            "kind_label": "أثر باقي",
+            "platforms": [
+              "يوتيوب · أثر باقي"
+            ],
+            "accounts": [
+              "yt-athar"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-27-5",
+            "title": "قصة رعب — قصر البارون",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»",
+              "يوتيوب · رعب مصري"
+            ],
+            "accounts": [
+              "fb-story",
+              "yt-horror"
+            ],
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtu.be/DKZztfZKeoM",
+            "source": "plan",
+            "note": null
+          }
+        ]
+      },
       {
         "date": "2026-12-28",
         "count": 5,
@@ -2008,104 +2114,6 @@
             "status_label": "لسه",
             "url": null,
             "source": "plan",
-            "note": null
-          }
-        ]
-      },
-      {
-        "date": "2026-12-29",
-        "count": 5,
-        "enough": true,
-        "note": null,
-        "items": [
-          {
-            "n": 1,
-            "id": "prod-2026-12-29-1",
-            "title": "ريل ١",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 2,
-            "id": "prod-2026-12-29-2",
-            "title": "فيديو عرضي ١ (مانوس)",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
-            "platforms": [
-              "فيسبوك · «الرواية الأخيرة»"
-            ],
-            "accounts": [
-              "fb-story"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 3,
-            "id": "prod-2026-12-29-3",
-            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 4,
-            "id": "prod-2026-12-29-4",
-            "title": "فيديو أثر باقي",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
-            "platforms": [
-              "يوتيوب · أثر باقي"
-            ],
-            "accounts": [
-              "yt-athar"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2026-12-29-5",
-            "title": "ريل أطفال — Lise world",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "queue",
             "note": null
           }
         ]
