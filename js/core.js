@@ -287,10 +287,12 @@
       const ry = await sb('app_settings?select=value&key=eq.' + encodeURIComponent('content:' + y), { timeout: 6000 });
       const its = (ry && ry.length ? (ry[0].value || {}).items : []) || [];
       if (its.length) {
+        /* الباكفيل مش من بنود الخطة — ميتحسبش في رقم أمس */
+        const plan = its.filter(x => x.group !== 'backfill');
         S.prevContent = {
           day: y,
-          done: its.filter(x => x.status === 'done').length,
-          total: its.filter(x => x.status !== 'canceled').length
+          done: plan.filter(x => x.status === 'done').length,
+          total: plan.filter(x => x.status !== 'canceled').length
         };
       }
     } catch (e) {}
