@@ -1,0 +1,61 @@
+name: عامل الشركة الحي
+# ينفّذ المهام الحقيقية المعلّقة (job:*) في Supabase كل 5 دقائق أو فورًا عبر workflow_dispatch.
+# لا يعمل commit على git في التشغيل العادي لتفادي إغراق تاريخ الريبو أو إعادة بناء Pages.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      role:
+        description: 'دور الوكيل (اختياري لإنشاء وتنفيذ مهمة فورية)'
+        required: false
+        type: choice
+        options:
+          - ''
+          - researcher
+          - production-manager
+          - flow-manager
+          - publisher
+          - analyst
+          - brand-reviewer
+          - technical-reviewer
+          - script-writer
+      title:
+        description: 'عنوان المهمة الفورية (اختياري)'
+        required: false
+        type: string
+      instructions:
+        description: 'تعليمات إضافية (اختياري)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: company-worker
+  cancel-in-progress: false
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تنفيذ طابور المهام الحقيقي
+        env:
+          TZ: Africa/Cairo
+          WORKER_RUNNER: github-actions
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INPUT_ROLE: ${{ github.event.inputs.role }}
+          INPUT_TITLE: ${{ github.event.inputs.title }}
+          INPUT_INSTR: ${{ github.event.inputs.instructions }}
+        run: |
+          if [ -n "$INPUT_ROLE" ] && [ -n "$INPUT_TITLE" ]; then
+            python3 scripts/worker.py --dispatch "$INPUT_ROLE" "$INPUT_TITLE" "$INPUT_INSTR"
+          else
+            python3 scripts/worker.py
+          fi

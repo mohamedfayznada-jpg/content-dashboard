@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./fonts.css">
-<link rel="stylesheet" href="./css/tokens.css?v=20261226d">
+<link rel="stylesheet" href="./css/tokens.css?v=20261227f">
 <script>(function(){try{if(localStorage.getItem('cd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <style>
   .cmd-top{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -147,16 +147,34 @@
   .seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);font-weight:600}
   .field{display:block;font-size:11.5px;color:var(--ink-2)}
   .field input{width:100%;margin-top:4px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:9px 12px;font-size:13px}
+  .worker-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;
+    border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+  .worker-bar.on{border-color:var(--ok-line);background:linear-gradient(135deg,var(--ok-tint),var(--surface) 55%)}
+  .worker-bar.busy{border-color:var(--gold-line);background:linear-gradient(135deg,var(--gold-tint),var(--surface) 55%)}
+  .worker-bar .wtxt{flex:1;min-width:200px;font-size:12px;color:var(--ink-2)}
+  .worker-bar .wtxt b{color:var(--ink);font-size:13px}
+  .recipes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .recipe{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:var(--r-pill);
+    padding:6px 12px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s var(--ease)}
+  .recipe:hover{border-color:var(--gold-line);color:var(--gold);background:var(--gold-tint)}
+  .ev-feed{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .ev-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:12px}
+  .ev-item small{color:var(--ink-3);margin-inline-start:auto;font-family:var(--font-mono);font-size:10.5px;flex:none}
+  .job-row{cursor:pointer}
+  .job-row .jeng{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);padding:2px 7px;border-radius:99px}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+  .live.busy{background:var(--gold)!important;box-shadow:0 0 12px var(--gold)!important;animation:pulseDot 1.1s infinite}
 </style>
 </head>
 <body>
 <header class="cmd-top">
   <span class="live" id="dot" aria-hidden="true"></span>
-  <h1>مركز القيادة والوكلاء<small id="sub">شغل حقيقي · 8 أدوار إنتاج · قرارات وموافقات مباشرة</small></h1>
+  <h1>مركز القيادة والوكلاء<small id="sub">شركة حقيقية · طابور مهام حي · 8 أدوار منفّذة</small></h1>
   <span class="sp"></span>
-  <a class="cbtn" href="./index.html">← اللوحة</a>
+  <button class="cbtn gold" id="btnNewJob" type="button">+ أمر شغل جديد</button>
   <a class="cbtn" href="./company.html">الشركة 3D</a>
   <a class="cbtn" href="./chain.html">السلسلة</a>
+  <a class="cbtn" href="./index.html">← اللوحة</a>
   <button class="cbtn" id="btnTheme" type="button" title="تبديل المظهر">☀</button>
   <button class="cbtn" id="btnRefresh" type="button" title="تحديث">⟳</button>
 </header>
@@ -164,13 +182,14 @@
 <main class="wrap">
   <section class="kpi-strip" id="kpis"></section>
   <nav class="tabs" id="tabs" aria-label="أقسام مركز القيادة">
-    <button type="button" class="tab on" data-tab="ops">غرفة العمليات <span class="cnt" id="cntOps">—</span></button>
+    <button type="button" class="tab on" data-tab="jobs">طابور التنفيذ الحي <span class="cnt" id="cntJobs">0</span></button>
+    <button type="button" class="tab" data-tab="ops">غرفة العمليات <span class="cnt" id="cntOps">—</span></button>
     <button type="button" class="tab" data-tab="roles">فريق الوكلاء <span class="cnt">8</span></button>
     <button type="button" class="tab" data-tab="council">مجلس المستشارين <span class="cnt" id="cntCouncil">—</span></button>
     <button type="button" class="tab" data-tab="hr">مكتب HR (GitHub) <span class="cnt" id="cntHr">—</span></button>
     <button type="button" class="tab" data-tab="log">سجل الدورات <span class="cnt" id="cntLog">—</span></button>
   </nav>
-  <div id="view"><div class="empty">بحمّل بيانات العمليات الحقيقية…</div></div>
+  <div id="view"><div class="empty">بحمّل بيانات العمليات وطابور المهام الحي…</div></div>
 </main>
 
 <div class="modal-host" id="modalHost" role="dialog" aria-modal="true">
@@ -182,11 +201,12 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="./js/core.js?v=20261226d"></script>
+<script src="./js/core.js?v=20261227f"></script>
+<script src="./js/jobs.js?v=20261227f"></script>
 <script>
 (function () {
   'use strict';
-  const CD = window.CD, u = CD.u, S = CD.S, esc = u.esc;
+  const CD = window.CD, CDJ = window.CDJobs, u = CD.u, S = CD.S, esc = u.esc;
   const $ = s => document.querySelector(s);
 
   const ROLES = [
@@ -224,7 +244,7 @@
       out:'جدول أرقام + مصدر كل رقم + وقت القراءة.' }
   ];
 
-  let FEED = null, HRF = null, PIPE = null, TAB = 'ops', SHORTLIST = new Set(), HR_Q = '', HR_CAT = 'all', HR_SORT = 'stars', LOG_AGENT = '', LOG_Q = '';
+  let FEED = null, HRF = null, PIPE = null, TAB = 'jobs', JOB_FILTER = 'all', SHORTLIST = new Set(), HR_Q = '', HR_CAT = 'all', HR_SORT = 'stars', LOG_AGENT = '', LOG_Q = '';
 
   function toast(msg) {
     const t = $('#toast');
@@ -350,20 +370,87 @@
   function renderKpis() {
     const st = CD.dayStats();
     const blocked = (st.items || []).filter(isBlocked);
-    const pr = (FEED && FEED.point_requests) || [];
+    const jc = CDJ.counts();
+    const wOnline = CDJ.workerIsOnline();
+    const wBusy = jc.running > 0 || (CDJ.state.worker && CDJ.state.worker.state === 'running');
     const pipeOk = PIPE && PIPE.state === 'تمام' && !(PIPE.failed || []).length;
     const flowTotal = (S.flow && S.flow.accounts || []).filter(a => !(S.flowNotes && S.flowNotes[u.alias(a.email)] && S.flowNotes[u.alias(a.email)].reason) && a.reading_at && a.balance != null).reduce((s, a) => s + Number(a.balance || 0), 0);
-    $('#dot').className = 'live' + (PIPE && !pipeOk ? ' stale' : '');
+    $('#dot').className = 'live' + (wBusy ? ' busy' : ((PIPE && !pipeOk) ? ' stale' : ''));
+    const wSub = CDJ.state.worker && CDJ.state.worker.last_run_at ? ('آخر نبضة ' + u.age(CDJ.state.worker.last_run_at)) : 'بانتظار أول تشغيل';
+    $('#sub').textContent = (wBusy ? 'شغّال الآن على مهمة حقيقية' : (wOnline ? 'العامل الآلي نشط · ' + wSub : 'جاهز للإرسال · ' + wSub)) + ' · 8 أدوار منفّذة';
     $('#kpis').innerHTML =
+      `<div class="kpi-card ${wBusy ? 'gold' : (wOnline ? 'ok' : '')}"><span>المهام الحية</span><b>${jc.active} شغّال</b><small>${jc.review} للمراجعة · ${jc.approved} معتمدة</small></div>` +
       `<div class="kpi-card ${pipeOk ? 'ok' : 'bad'}"><span>حالة الدورة الآلية</span><b>${PIPE ? (pipeOk ? 'تمام' : 'تحذير') : '—'}</b><small>${PIPE && PIPE.ran_at ? 'آخر تشغيل ' + u.hm(PIPE.ran_at) : '—'}</small></div>` +
       `<div class="kpi-card bad"><span>قرارات مستنية محمد</span><b>${blocked.length}</b><small>بنود واقفة/موقوفة</small></div>` +
       `<div class="kpi-card ok"><span>إنجاز اليوم الحقيقي</span><b>${st.pct == null ? '—' : st.pct + '%'}</b><small>${st.done} من ${st.activeN} بند</small></div>` +
-      `<div class="kpi-card gold"><span>أرصدة Flow المقروءة</span><b>${u.num(flowTotal)}</b><small>${pr.length} أمر صرف مسجّل</small></div>` +
-      `<div class="kpi-card"><span>مرشّحو HR المعتمدون</span><b>${SHORTLIST.size}</b><small>من ${((HRF && HRF.candidates) || []).length} مشروع GitHub</small></div>`;
+      `<div class="kpi-card gold"><span>أرصدة Flow المقروءة</span><b>${u.num(flowTotal)}</b><small>${SHORTLIST.size} أداة HR معتمدة</small></div>`;
+    $('#cntJobs').textContent = jc.active + jc.review;
     $('#cntOps').textContent = blocked.length;
     $('#cntCouncil').textContent = ((FEED && FEED.council && FEED.council.message_ids) || []).length;
     $('#cntHr').textContent = ((HRF && HRF.candidates) || []).length;
     $('#cntLog').textContent = ((FEED && FEED.messages) || []).length;
+  }
+
+  function renderJobs() {
+    const jc = CDJ.counts();
+    const w = CDJ.state.worker;
+    const wOnline = CDJ.workerIsOnline();
+    const wBusy = jc.running > 0 || (w && w.state === 'running');
+    const llmLbl = w && w.llm_enabled ? ('AI مفعّل (' + esc(w.llm_provider || 'LLM') + ')') : 'وضع Live-Ops (بدون مفتاح AI)';
+
+    const workerHtml = `<div class="worker-bar ${wBusy ? 'busy' : (wOnline ? 'on' : '')}">
+      <span class="dot ${wBusy ? 'warn' : (wOnline ? 'ok' : '')}"></span>
+      <div class="wtxt">
+        <b>${wBusy ? 'العامل الآلي ينفّذ مهمة الآن…' : (wOnline ? 'العامل الآلي متصل ونشط' : 'العامل الآلي بانتظار الدورة القادمة')}</b>
+        <div>${w && w.last_run_at ? 'آخر نبضة: ' + esc(u.dhm(w.last_run_at)) + ' (' + esc(u.age(w.last_run_at)) + ') · المنفّذ: <bdi dir="ltr">' + esc(w.runner || '—') + '</bdi>' : 'يعمل كل 5 دقائق على GitHub Actions (company-worker.yml) أو كل 5 ثوانٍ محليًا بـ <bdi dir="ltr">python3 scripts/worker.py --watch</bdi>.'} · ${llmLbl}</div>
+      </div>
+      <button type="button" class="cbtn gold" id="btnDispatchInline">+ أمر شغل جديد</button>
+    </div>`;
+
+    const recipesHtml = `<div class="sec-h"><h2>تشغيل فوري بضغطة واحدة</h2><small>أي أمر يُكتب فورًا في Supabase وينفّذه العامل الآلي</small></div>
+      <div class="recipes">${CDJ.QUICK_RECIPES.map((rc, i) =>
+        `<button type="button" class="recipe" data-recipe="${i}">${CDJ.roleInfo(rc.role).icon} ${esc(rc.title)}</button>`
+      ).join('')}</div>`;
+
+    const filters = [
+      ['all', 'الكل', jc.total],
+      ['queued', 'في الطابور', jc.queued],
+      ['running', 'شغّال', jc.running],
+      ['review', 'للمراجعة', jc.review],
+      ['approved', 'معتمد', jc.approved],
+      ['failed', 'فشل', jc.failed]
+    ];
+    const filterHtml = `<div class="recipes">${filters.map(([k, lbl, n]) =>
+      `<button type="button" class="cbtn ${JOB_FILTER === k ? 'gold' : ''}" data-jfilter="${k}">${lbl} <span class="pill">${n}</span></button>`
+    ).join('')}</div>`;
+
+    const list = CDJ.state.jobs.filter(j => JOB_FILTER === 'all' || j.status === JOB_FILTER);
+    const jobsHtml = list.length ? `<div class="panel">${list.map(j => {
+      const r = CDJ.roleInfo(j.role);
+      const sm = CDJ.STATUS_META[j.status] || { label: j.status, cls: '' };
+      const dotCls = j.status === 'approved' ? 'ok' : (j.status === 'failed' || j.status === 'rejected') ? 'bad' : (j.status === 'queued' || j.status === 'running') ? 'warn' : '';
+      return `<div class="row job-row" data-job-id="${esc(j.id)}">
+        <span class="dot ${dotCls}"></span>
+        <div class="rbody">
+          <b>${r.icon} ${esc(j.title)}</b>
+          <small>${esc(r.title)}${j.summary ? ' · ' + esc(j.summary) : (j.error ? ' · ' + esc(j.error) : '')}</small>
+        </div>
+        <div class="ract">
+          ${j.engine ? `<span class="jeng">${esc(j.engine)}</span>` : ''}
+          <span class="pill ${sm.cls}">${esc(sm.label)}</span>
+          <small style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)">${esc(u.hm(j.finished_at || j.started_at || j.created_at))}</small>
+        </div>
+      </div>`;
+    }).join('')}</div>` : `<div class="empty">مفيش مهام في هذا التصنيف لسه — جرّب أي أمر فوري فوق أو اضغط «+ أمر شغل جديد» عشان الشركة تبدأ تنفّذ فورًا.</div>`;
+
+    const evs = CDJ.state.events.slice(0, 10);
+    const evHtml = evs.length ? `<div class="sec-h" style="margin-top:22px"><h2>البث الحي لأحداث الشركة</h2><small>آخر ${evs.length} حدث من Supabase</small></div>
+      <div class="ev-feed">${evs.map(ev => {
+        const dc = ev.level === 'ok' ? 'ok' : ev.level === 'bad' ? 'bad' : 'warn';
+        return `<div class="ev-item"><span class="dot ${dc}"></span><span><b>${esc(ev.title)}</b>${ev.detail ? ' — <span style="color:var(--ink-3)">' + esc(ev.detail) + '</span>' : ''}</span><small>${esc(u.age(ev.at))}</small></div>`;
+      }).join('')}</div>` : '';
+
+    return workerHtml + recipesHtml + filterHtml + jobsHtml + evHtml;
   }
 
   function renderOps() {
@@ -409,18 +496,21 @@
   }
 
   function renderRoles() {
-    return `<div class="sec-h"><h2>فريق الإنتاج الرسمي (8 أدوار)</h2><small>مستخرج مباشرة من ملفات <code>agents/*.md</code> — اضغط لتجهيز Brief حقيقي من داتا النهاردة</small></div>
-      <div class="grid-cards">${ROLES.map(r =>
-        `<article class="role-card">
-          <div class="role-top"><span class="role-ic">${r.icon}</span><div><b>${esc(r.title)}</b><small>${esc(r.id)} · ${esc(r.zone)}</small></div></div>
+    return `<div class="sec-h"><h2>فريق الإنتاج الرسمي (8 أدوار حقيقية)</h2><small>كل دور مربوط بمنفّذ حي داخل <code>scripts/worker.py</code> وتعليماته من <code>agents/*.md</code></small></div>
+      <div class="grid-cards">${ROLES.map(r => {
+        const info = CDJ.roleInfo(r.id);
+        return `<article class="role-card">
+          <div class="role-top"><span class="role-ic">${r.icon}</span><div><b>${esc(r.title)}</b><small>${esc(r.id)} · ${esc(info.engine)}</small></div></div>
           <p class="role-desc">${esc(r.when)}</p>
           <div class="role-meta">${r.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
           <div class="role-out"><b>الناتج:</b> ${esc(r.out)}</div>
           <div class="role-acts">
-            <button type="button" class="cbtn gold" data-brief="${r.id}">توليد Brief حي</button>
-            <button type="button" class="cbtn" data-cmd="${r.id}">نسخ أمر runner.sh</button>
+            <button type="button" class="cbtn gold" data-dispatch-role="${r.id}">تشغيل مهمة فورية</button>
+            <button type="button" class="cbtn" data-brief="${r.id}">Brief</button>
+            <button type="button" class="cbtn" data-cmd="${r.id}">runner.sh</button>
           </div>
-        </article>`).join('')}</div>`;
+        </article>`;
+      }).join('')}</div>`;
   }
 
   function renderCouncil() {
@@ -472,6 +562,7 @@
           <option value="stars" ${HR_SORT==='stars'?'selected':''}>الأعلى نجومًا</option>
           <option value="pushed" ${HR_SORT==='pushed'?'selected':''}>الأحدث تحديثًا</option>
         </select>
+        <button type="button" class="cbtn gold" id="btnHrResearch">🔎 بحث حي جديد</button>
       </div>
       <div class="sec-h"><h2>نتائج المسح رقم ${esc((HRF && HRF.scan_no) || '—')} <span class="pill ok">${SHORTLIST.size} معتمدة</span></h2><small>${esc((HRF && HRF.query && HRF.query.why) || '')}</small></div>
       ${list.length ? `<div class="grid-cards">${list.map(c => {
@@ -517,12 +608,15 @@
     renderKpis();
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === TAB));
     const el = $('#view');
-    if (TAB === 'ops') el.innerHTML = renderOps();
+    if (TAB === 'jobs') el.innerHTML = renderJobs();
+    else if (TAB === 'ops') el.innerHTML = renderOps();
     else if (TAB === 'roles') el.innerHTML = renderRoles();
     else if (TAB === 'council') el.innerHTML = renderCouncil();
     else if (TAB === 'hr') el.innerHTML = renderHr();
     else el.innerHTML = renderLog();
 
+    const bi = $('#btnDispatchInline'); if (bi) bi.addEventListener('click', () => CDJ.openDispatch({}, () => { toast('تم إرسال المهمة للطابور ✓'); render(); }));
+    const bh = $('#btnHrResearch'); if (bh) bh.addEventListener('click', () => CDJ.openDispatch({ role: 'researcher', title: HR_Q ? ('بحث GitHub: ' + HR_Q) : 'بحث أدوات أتمتة فيديو ومحتوى', instructions: HR_Q || 'ai video automation open source' }, () => { TAB = 'jobs'; history.replaceState(null, '', '#jobs'); toast('تم إرسال مهمة البحث للطابور ✓'); render(); }));
     const hrQ = $('#hrQ'); if (hrQ) hrQ.addEventListener('input', e => { HR_Q = e.target.value; render(); });
     const hrC = $('#hrCat'); if (hrC) hrC.addEventListener('change', e => { HR_CAT = e.target.value; render(); });
     const hrS = $('#hrSort'); if (hrS) hrS.addEventListener('change', e => { HR_SORT = e.target.value; render(); });
@@ -540,8 +634,32 @@
     history.replaceState(null, '', '#' + TAB);
     render();
   });
+  $('#btnNewJob').addEventListener('click', () => CDJ.openDispatch({}, () => { TAB = 'jobs'; history.replaceState(null, '', '#jobs'); toast('تم إرسال المهمة للطابور ✓'); render(); }));
 
   $('#view').addEventListener('click', async e => {
+    const rc = e.target.closest('[data-recipe]');
+    if (rc) {
+      const item = CDJ.QUICK_RECIPES[Number(rc.dataset.recipe)];
+      if (!item) return;
+      rc.disabled = true;
+      try { await CDJ.createJob(item); toast('اتضافت للطابور: ' + item.title); render(); }
+      catch (err) { toast('تعذّر الإرسال: ' + err.message); }
+      finally { rc.disabled = false; }
+      return;
+    }
+    const jf = e.target.closest('[data-jfilter]');
+    if (jf) { JOB_FILTER = jf.dataset.jfilter; render(); return; }
+    const jr = e.target.closest('[data-job-id]');
+    if (jr) {
+      const job = CDJ.state.jobs.find(x => x.id === jr.dataset.jobId);
+      if (job) CDJ.openJobDetail(job, () => { toast('تم تحديث حالة المهمة ✓'); render(); });
+      return;
+    }
+    const dr = e.target.closest('[data-dispatch-role]');
+    if (dr) {
+      CDJ.openDispatch({ role: dr.dataset.dispatchRole }, () => { TAB = 'jobs'; history.replaceState(null, '', '#jobs'); toast('تم إرسال المهمة للدور ✓'); render(); });
+      return;
+    }
     const q = e.target.closest('[data-quick]');
     if (q) { openQuickEdit(q.dataset.quick, 'done'); return; }
     const ed = e.target.closest('[data-edit]');
@@ -575,18 +693,30 @@
   });
   $('#btnRefresh').addEventListener('click', () => loadAll());
 
+  CDJ.subscribe((_, changes) => {
+    if (changes && changes.length) {
+      const c = changes[0];
+      if (c.to === 'running') toast('بدأ التنفيذ: ' + c.job.title);
+      else if (c.to === 'review') toast('خلص للمراجعة: ' + c.job.title);
+      else if (c.to === 'failed') toast('فشلت مهمة: ' + c.job.title);
+    }
+    if (TAB === 'jobs') render();
+    else renderKpis();
+  });
+
   async function loadAll() {
     $('#btnRefresh').classList.add('spin');
     try {
       await Promise.all([
         CD.loadAll({ force: true }),
+        CDJ.load(),
         loadShortlist(),
         CD.file('agents_feed.json').then(j => { FEED = j; }).catch(() => {}),
         CD.file('hr_feed.json').then(j => { HRF = j; }).catch(() => {}),
         CD.file('pipeline_last.json').then(j => { PIPE = j; }).catch(() => {})
       ]);
       const h = (location.hash || '').replace('#', '');
-      if (['ops','roles','council','hr','log'].includes(h)) TAB = h;
+      if (['jobs','ops','roles','council','hr','log'].includes(h)) TAB = h;
       render();
     } finally {
       $('#btnRefresh').classList.remove('spin');

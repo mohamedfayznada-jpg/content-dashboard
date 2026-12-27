@@ -117,9 +117,11 @@
 <canvas id="gl"></canvas>
 
 <div class="top">
-  <span class="live" aria-hidden="true"></span>
+  <span class="live" id="liveDot" aria-hidden="true"></span>
   <span class="ttl">مقر الشركة 3D<small id="flr">المبنى · 4 أدوار</small></span>
   <span class="sp"></span>
+  <button class="btn on" id="btnNewJob" type="button">+ مهمة</button>
+  <button class="btn" id="btnJobs" type="button">المهام <bdi id="btnJobsN">0</bdi></button>
   <button class="btn bad" id="btnDec" type="button" hidden>قرارات <bdi id="btnDecN">0</bdi></button>
   <button class="btn" id="btnLabels" type="button" title="إظهار/إخفاء لافتات المكاتب">اللافتات</button>
   <span class="clk" id="clk">—</span>
@@ -148,7 +150,7 @@
   <span><i class="b"></i>واقف</span><span><i class="p"></i>لسه</span>
   <span id="cnt"></span>
 </div>
-<div class="hint">اسحب للتدوير · اختر دور لإظهار كل اللافتات · دوس على أي مكتب للتنفيذ</div>
+<div class="hint" id="ticker">اسحب للتدوير · دوس على أي مكتب لتشغيل مهمة حقيقية</div>
 <div class="warn" id="warn" hidden>مش قادر أقرا داتا الشركة دلوقتي — اللي في المبنى مش محدّث.</div>
 <div class="load" id="load">ببني مقر الشركة 3D…</div>
 <div class="toast" id="toast"></div>
@@ -159,7 +161,8 @@
   <div class="sb" id="shB"></div>
 </aside>
 
-<script src="./js/core.js?v=20261226d"></script>
+<script src="./js/core.js?v=20261227f"></script>
+<script src="./js/jobs.js?v=20261227f"></script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
@@ -183,7 +186,31 @@ const isStopped = it => {
 const stateOf = it => isStopped(it) ? 'blocked' : (it.status || 'pending');
 const safeHref = x => (window.CD && CD.u ? CD.u.safeUrl(x) : '#');
 
-let detailLabels = [], floorSigns = [], showAllLabels = false, SHORTLIST = new Set();
+const CDJ = window.CDJobs;
+let detailLabels = [], floorSigns = [], liveBeacons = [], showAllLabels = false, SHORTLIST = new Set();
+const CONSULT_ROLE = {
+  antigravity: 'technical-reviewer',
+  gemini: 'researcher',
+  claude: 'script-writer',
+  chatgpt: 'script-writer',
+  qwen: 'researcher',
+  manus: 'production-manager',
+  genspark: 'analyst'
+};
+function roleForConsult(id) { return CONSULT_ROLE[id] || 'production-manager'; }
+function updateLiveHUD() {
+  if (!CDJ) return;
+  const c = CDJ.counts();
+  const nEl = $('#btnJobsN'), bEl = $('#btnJobs'), dot = $('#liveDot'), tk = $('#ticker');
+  if (nEl) nEl.textContent = String(c.active + c.review);
+  if (bEl) bEl.className = 'btn' + (c.running > 0 ? ' on' : (c.review > 0 ? ' ok' : ''));
+  if (dot) {
+    dot.style.background = c.running > 0 ? 'var(--gold)' : (CDJ.workerIsOnline() ? 'var(--ok)' : '#6D7F89');
+    dot.style.boxShadow = c.running > 0 ? '0 0 14px var(--gold)' : (CDJ.workerIsOnline() ? '0 0 10px var(--ok)' : 'none');
+  }
+  const latest = CDJ.state.events[0];
+  if (tk && latest) tk.textContent = 'الآن: ' + latest.title;
+}
 let toastTimer = null;
 function showToast(msg) {
   const el = $('#toast'); if (!el) return;
@@ -967,6 +994,7 @@ function consultStation(parent, c, x, z, face) {
   const ring = new THREE.Mesh(new THREE.RingGeometry(.8, .98, 30),
     new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .18, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = .11; g.add(ring);
+  liveBeacons.push({ role: roleForConsult(c.id), ring, led });
   const pl = new THREE.PointLight(col, 4.4, 4.2, 2.0); pl.position.set(0, 1.35, .1); g.add(pl);
   const ch = chair(); ch.position.set(0, 0, .62); g.add(ch);
   g.userData = { consult: c.id };
@@ -1480,6 +1508,11 @@ $('#btnLabels').addEventListener('click', () => {
   showToast(showAllLabels ? 'تم إظهار كل لافتات المكاتب' : 'إظهار اللافتات داخل كل دور فقط');
 });
 $('#btnDec').addEventListener('click', () => openDecisions());
+$('#btnNewJob').addEventListener('click', () => {
+  if (!CDJ) return;
+  CDJ.openDispatch({}, () => { showToast('اترسلت المهمة لطابور التنفيذ ✓'); updateLiveHUD(); });
+});
+$('#btnJobs').addEventListener('click', () => openJobsDrawer());
 
 /* ---------------- interaction ---------------- */
 const ray = new THREE.Raycaster();
@@ -1584,6 +1617,45 @@ function openDecisions() {
   });
 }
 
+function openJobsDrawer() {
+  openId = null;
+  if (!CDJ) return;
+  const c = CDJ.counts();
+  const w = CDJ.state.worker;
+  const wOnline = CDJ.workerIsOnline();
+  const list = CDJ.state.jobs.slice(0, 20);
+  const wRow = '<div class="row">' +
+    '<span class="k ' + (c.running > 0 ? 's' : (wOnline ? 'd' : 'p')) + '"></span>' +
+    '<div class="t"><b>' + (c.running > 0 ? 'ينفّذ مهمة الآن…' : (wOnline ? 'العامل الآلي نشط' : 'العامل الآلي ينتظر الدورة القادمة')) + '</b>' +
+      '<div style="font-size:10.5px;color:var(--mut)">' + (w && w.last_run_at ? 'آخر نبضة: ' + esc(CD.u.age(w.last_run_at)) : 'كل 5 دقائق على GitHub Actions أو فوريًا محليًا') + '</div></div>' +
+    '<button class="btn on" type="button" id="drNewJob">+ مهمة</button>' +
+  '</div>';
+
+  const rows = list.length ? list.map(j => {
+    const r = CDJ.roleInfo(j.role);
+    const sm = CDJ.STATUS_META[j.status] || { label: j.status, cls: '' };
+    const dot = j.status === 'approved' ? 'd' : (j.status === 'failed' || j.status === 'rejected') ? 'b' : (j.status === 'queued' || j.status === 'running') ? 's' : 'p';
+    return '<div class="row" style="cursor:pointer;gap:8px" data-open-job="' + esc(j.id) + '">' +
+      '<span class="k ' + dot + '"></span>' +
+      '<div class="t"><b>' + r.icon + ' ' + esc(j.title) + '</b>' +
+        '<div style="font-size:10.5px;color:var(--mut)">' + esc(r.title) + (j.summary ? ' · ' + esc(j.summary) : '') + '</div></div>' +
+      '<span class="v">' + esc(sm.label) + '</span>' +
+    '</div>';
+  }).join('') : '<div class="row"><span class="t">مفيش مهام لسه — اضغط «+ مهمة» لتشغيل أول شغل حقيقي.</span></div>';
+
+  openSheet('طابور المهام الحية', c.active + ' شغّال · ' + c.review + ' للمراجعة · ' + c.approved + ' معتمدة',
+    wRow + rows +
+    '<div class="row"><a class="btn" href="./agents.html#jobs">فتح مركز القيادة الكامل ←</a></div>');
+  const nj = $('#drNewJob');
+  if (nj) nj.addEventListener('click', () => CDJ.openDispatch({}, () => { showToast('اترسلت المهمة للطابور ✓'); updateLiveHUD(); openJobsDrawer(); }));
+  $('#shB').querySelectorAll('[data-open-job]').forEach(el => {
+    el.addEventListener('click', () => {
+      const job = CDJ.state.jobs.find(x => x.id === el.dataset.openJob);
+      if (job) CDJ.openJobDetail(job, () => { showToast('تم تحديث المهمة ✓'); updateLiveHUD(); openJobsDrawer(); });
+    });
+  });
+}
+
 function openConsult(id) {
   const c = CONSULTANTS.find(x => x.id === id);
   if (!c) return;
@@ -1623,12 +1695,15 @@ function openConsult(id) {
   openSheet(c.name, esc(c.short) + ' · <bdi dir="ltr">' + esc(c.host) + '</bdi>',
     role + head + lastHtml +
     '<div class="row" style="gap:8px;flex-wrap:wrap">' +
-      '<button class="btn on" type="button" id="copyConsultBrief">نسخ Brief حي</button>' +
-      '<a class="btn" href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener">افتح ' + esc(c.name) + ' ↗</a>' +
-      '<a class="btn" href="./agents.html#council">مجلس المستشارين</a>' +
+      '<button class="btn on" type="button" id="dispatchConsult">تشغيل مهمة حقيقية</button>' +
+      '<button class="btn" type="button" id="copyConsultBrief">نسخ Brief</button>' +
+      '<a class="btn" href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener">↗</a>' +
+      '<a class="btn" href="./agents.html#council">المجلس</a>' +
     '</div>' +
     (its ? '<div class="row"><span class="t" style="color:var(--mut)">شغله النهاردة:</span></div>' + its : '') +
-    '<div class="foot">المستشار بيحط الخطط والمراجعات — التنفيذ الفعلي بيتم من فريق الوكلاء وخط الشغل. الأرقام كلها حيّة من Supabase وملفات الداتا بدون أرقام مختلَقة.</div>');
+    '<div class="foot">المستشار مربوط بمحرك المهام الحي — اضغط «تشغيل مهمة حقيقية» لإرسال أمر تنفيذ مباشر إلى العامل الآلي.</div>');
+  const dc = $('#dispatchConsult');
+  if (dc && CDJ) dc.addEventListener('click', () => CDJ.openDispatch({ role: roleForConsult(c.id), title: 'مهمة ' + c.name + ': ' + c.short, instructions: liveBrief }, () => { showToast('اترسلت المهمة لطابور التنفيذ ✓'); updateLiveHUD(); }));
   const cb = $('#copyConsultBrief');
   if (cb) cb.addEventListener('click', () => copyText(liveBrief, 'اتنسخ الـ Brief الحي للمستشار ✓'));
 }
@@ -1693,8 +1768,14 @@ function openHr() {
   }
   openSheet('مكتب HR · GitHub', 'مسح حقيقي لمشاريع مفتوحة تخدم المحتوى',
     html +
-    '<div class="row"><a class="btn on" href="./agents.html#hr">فتح كل الـ ' + num((f && f.candidates ? f.candidates.length : 0)) + ' مرشّح ←</a></div>' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap">' +
+      '<button class="btn on" type="button" id="hrRunSearch">🔎 بحث GitHub حي جديد</button>' +
+      '<a class="btn" href="./agents.html#hr">كل المرشّحين ←</a>' +
+    '</div>' +
     '<div class="foot">الاعتماد بيتحفظ مباشرةً في Supabase (<bdi dir="ltr">app_settings.hr_shortlist</bdi>) ويظهر في مكتب HR بصفحة الوكلاء.</div>');
+
+  const hs = $('#hrRunSearch');
+  if (hs && CDJ) hs.addEventListener('click', () => CDJ.openDispatch({ role: 'researcher', title: 'بحث أدوات مفتوحة جديدة على GitHub', instructions: 'ai video automation open source' }, () => { showToast('اترسلت مهمة البحث للطابور ✓'); updateLiveHUD(); }));
 
   $('#shB').querySelectorAll('[data-hr-repo]').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -1773,7 +1854,11 @@ function openAcc(id) {
     (w.cur ? '<br>الأولوية الحالية: ' + esc(w.cur.title || '') : '') + '</div>';
 
   openSheet(a.name || a.id, esc(a.platform || '') + ' · ' + num(mine.length) + ' بند اليوم · ' + num(tasks.length) + ' مهمة',
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn on" type="button" id="accDispatch">تشغيل تدقيق/مهمة لهذا الحساب</button><a class="btn" href="./agents.html#jobs">الطابور الحي</a></div>' +
     statsHtml + rows + wk);
+
+  const ad = $('#accDispatch');
+  if (ad && CDJ) ad.addEventListener('click', () => CDJ.openDispatch({ role: 'production-manager', account_id: a.id, title: 'مراجعة إنتاج حساب: ' + (a.name || a.id), instructions: 'راجع البنود الواقفة والمنشورة لحساب ' + (a.name || a.id) }, () => { showToast('اترسلت مهمة الحساب للطابور ✓'); updateLiveHUD(); }));
 
   $('#shB').querySelectorAll('[data-acc-done]').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -1865,6 +1950,27 @@ function tick(t) {
       o.m.position.y = o.y + Math.sin(k * Math.PI * 6) * .015;
     }
   }
+  if (CDJ && liveBeacons.length) {
+    for (let i = 0; i < liveBeacons.length; i++) {
+      const b = liveBeacons[i];
+      const hasRun = CDJ.state.jobs.some(j => j.role === b.role && (j.status === 'running' || j.status === 'queued'));
+      const hasRev = !hasRun && CDJ.state.jobs.some(j => j.role === b.role && j.status === 'review');
+      if (hasRun) {
+        const s = 1 + Math.sin(t / 190 + i) * .12;
+        b.ring.scale.set(s, s, 1);
+        b.ring.material.opacity = .42 + Math.sin(t / 190 + i) * .18;
+        if (b.led && b.led.material) b.led.material.emissiveIntensity = 2.0 + Math.sin(t / 150 + i) * .9;
+      } else if (hasRev) {
+        b.ring.scale.set(1.04, 1.04, 1);
+        b.ring.material.opacity = .32;
+        if (b.led && b.led.material) b.led.material.emissiveIntensity = 1.9;
+      } else {
+        b.ring.scale.set(1, 1, 1);
+        b.ring.material.opacity = .18;
+        if (b.led && b.led.material) b.led.material.emissiveIntensity = 1.3;
+      }
+    }
+  }
   if (autoResume && performance.now() > autoResume) { controls.autoRotate = curFloor === '-1'; autoResume = 0; }
   controls.update();
   if (!document.hidden) renderer.render(scene, camera);
@@ -1904,7 +2010,8 @@ function boot() {
       Promise.all([
         fetch('./hr_feed.json?v=' + Math.floor(Date.now() / 30000))
           .then(r => r.ok ? r.json() : null).then(j => { HRF = j; }).catch(() => { HRF = null; }),
-        loadHrShortlist()
+        loadHrShortlist(),
+        CDJ ? CDJ.load().catch(() => {}) : Promise.resolve()
       ]).then(done);
       setTimeout(done, 4000);
     }
@@ -1916,6 +2023,18 @@ function boot() {
   TASKS = (CD.allTasks && CD.allTasks()) || [];
   ITEMS = (CD.dayStats().items || []);
   buildScene();
+  updateLiveHUD();
+  if (CDJ) {
+    CDJ.subscribe((_, changes) => {
+      updateLiveHUD();
+      if (changes && changes.length) {
+        const c = changes[0];
+        if (c.to === 'running') showToast('بدأ التنفيذ: ' + c.job.title);
+        else if (c.to === 'review') showToast('خلص للمراجعة: ' + c.job.title);
+        else if (c.to === 'failed') showToast('فشلت مهمة: ' + c.job.title);
+      }
+    });
+  }
   const qf = (new URLSearchParams(location.search)).get('f');
   setView(qf != null && VIEWS[qf] ? qf : '-1');
 }
