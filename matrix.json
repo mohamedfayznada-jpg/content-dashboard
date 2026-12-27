@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T13:35:45+00:00",
+  "updated_at": "2026-12-27T13:56:28+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1179,6 +1179,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-d87c396e9f",
+          "id": "auto-yt-lise-d87c396e9f",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1369,12 +1382,12 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل الأسطورة",
+          "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1393,12 +1406,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
+          "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1453,6 +1466,18 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
@@ -1477,12 +1502,12 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
+          "title": "فيديو عرضي ٢",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1507,18 +1532,6 @@
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
