@@ -584,6 +584,15 @@
     };
   }
 
+  /* تفصيل الواقف: ناقص محتوى من المصدر ولا مشكلة حقيقية */
+  function stopBreakdown() {
+    const items = (dayStats().items || []).filter(x => stageOf(x) === 'stop');
+    const noContent = /مفيش\s+(حلقة|محتوى|سلوت|نزول|بوست|قصة)/;
+    let noc = 0, issue = 0;
+    items.forEach(x => { (noContent.test(String(x.reason || '')) ? noc++ : issue++); });
+    return { total: items.length, nocontent: noc, issue: issue };
+  }
+
   function publishedToday() {
     const pubs = (S.matrix && S.matrix.published) || [];
     return pubs.filter(p => !p.date || p.date === S.day);
@@ -648,7 +657,7 @@
   global.CD = {
     CFG, u, sb, file, S, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll,
     saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats,
-    publishedToday, taskForItem, accountOfItem, accountsOfItem, itemKey, registerItem, itemOfId, itemTime,
+    publishedToday, stopBreakdown, taskForItem, accountOfItem, accountsOfItem, itemKey, registerItem, itemOfId, itemTime,
     statusMeta, ROUTES, router, views: {}
   };
 })(window);

@@ -161,6 +161,14 @@
     let q = '';
     let openK = ['stop', 'publish', 'queue', 'make', 'confirm'].find(k => buckets[k].length) || 'stop';
 
+    function stopLine() {
+      const b = CD.stopBreakdown ? CD.stopBreakdown() : null;
+      if (!b || !b.total) return '';
+      return '<p class="hint" style="margin-top:12px">واقف ' + b.total + ' بند: ' +
+        '<b style="color:var(--warn)">' + b.nocontent + '</b> بسبب مفيش محتوى جديد من المصدر · ' +
+        '<b>' + b.issue + '</b> بسبب مشكلة محتاجة تصرّف.</p>';
+    }
+
     function drawList() {
       const order = ['stop', 'publish', 'queue', 'make', 'confirm'];
       const needle = u.norm(q);
@@ -189,7 +197,7 @@
           '<button type="button" class="filter-btn' + (a === acc ? ' on' : '') + '" data-acc="' + esc(a) + '">' + esc(a) + '</button>'
         ).join('') +
       '</div>' +
-      '<div id="taskGroups">' + drawList() + '</div>';
+      '<div id="taskGroups">' + drawList() + '</div>' + stopLine();
 
     ui.paintNav('tasks', buckets.stop.length);
     page.querySelector('#taskSearch').addEventListener('input', e => {
