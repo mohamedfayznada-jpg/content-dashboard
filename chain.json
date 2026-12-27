@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T15:15:44+02:00",
+ "generated_at": "2026-12-27T18:39:49+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 118,
+  "rows": 119,
   "with_plan": 46,
   "with_result": 5,
   "with_views": 4
@@ -3042,6 +3042,39 @@
     "title": "ريل أطفال — Lise world",
     "status": "pending",
     "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-0bd2da4672",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-27",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-0bd2da4672",
+    "title": "نزل برّه الخطة — واحد اتنين تلاتة | Counting for kids",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",

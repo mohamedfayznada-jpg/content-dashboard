@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-27T15:56:18+02:00",
+ "generated_at": "2026-12-27T18:39:39+02:00",
  "day": "2026-12-27",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-27T15:56:18+02:00",
-  "next_due": "2026-12-27T16:16:18+02:00",
-  "fingerprint": "0a231ec2706ec4b4",
+  "last_at": "2026-12-27T18:39:39+02:00",
+  "next_due": "2026-12-27T18:59:39+02:00",
+  "fingerprint": "54de713ef2289574",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
@@ -651,12 +651,12 @@
    "agent": "manager",
    "type": "executed",
    "ts": "2026-12-23T21:05:00+02:00",
-   "text": "اللي اتنفّذ: السوق للأطفال | الحلقة ٣٨ | الكتكوت بيشتري بالسلة | Lise World · يوتيوب · Lise world.",
+   "text": "اللي اتنفّذ: ريل أطفال — Lise world · يوتيوب · Lise world.",
    "reply_to": "m023",
    "src": [
     {
-     "label": "السوق للأطفال | الحلقة ٣٨ | الكتكوت بيشتري بالسلة | Lise World",
-     "url": "https://youtube.com/shorts/GoVdZXtaTDM"
+     "label": "ريل أطفال — Lise world",
+     "url": "https://youtube.com/shorts/FtCHdzBZ7dU"
     }
    ],
    "reactions": [
@@ -1701,7 +1701,7 @@
    "agent": "manager",
    "type": "opening",
    "ts": "2026-12-27T08:00:00+02:00",
-   "text": "دورة 2026-12-27 بدأت. 18 بند على 8 صفحة · 1 مجدول، 11 واقف، 8 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
+   "text": "دورة 2026-12-27 بدأت. 19 بند على 8 صفحة · 1 مجدول، 11 واقف، 9 نزل. هوزّع على المستشارين على قد إمكانيات كل واحد.",
    "reply_to": null,
    "src": [],
    "reactions": []

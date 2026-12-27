@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T13:56:28+00:00",
+  "updated_at": "2026-12-27T16:39:49+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1192,6 +1192,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — واحد اتنين تلاتة | Counting for kids",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-0bd2da4672",
+          "id": "auto-yt-lise-0bd2da4672",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1578,6 +1591,13 @@
   ],
   "published": [
     {
+      "title": "واحد اتنين تلاتة | Counting for kids",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/hfjYmvoEedk",
+      "content_id": null,
+      "date": "2026-12-27"
+    },
+    {
       "title": "الدكتور للأطفال | الحلقة ٥٧ | Doctor for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/cE6fl8ebb0A",
@@ -1849,13 +1869,6 @@
       "url": "https://youtube.com/shorts/gJsi32stg6s",
       "content_id": null,
       "date": "2026-12-24"
-    },
-    {
-      "title": "السوق للأطفال | الحلقة ٣٨ | الكتكوت بيشتري بالسلة | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/GoVdZXtaTDM",
-      "content_id": null,
-      "date": "2026-12-23"
     }
   ],
   "prev": {
