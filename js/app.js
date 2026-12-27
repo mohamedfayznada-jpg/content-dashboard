@@ -293,10 +293,12 @@
     const byAcc = new Map();
     const loose = [];
     items.forEach(it => {
-      const acc = CD.accountOfItem(it, accounts);
-      if (!acc) { loose.push(it); return; }
-      if (!byAcc.has(acc.id)) byAcc.set(acc.id, []);
-      byAcc.get(acc.id).push(it);
+      const accs = CD.accountsOfItem ? CD.accountsOfItem(it, accounts) : [CD.accountOfItem(it, accounts)].filter(Boolean);
+      if (!accs.length) { loose.push(it); return; }
+      accs.forEach(acc => {
+        if (!byAcc.has(acc.id)) byAcc.set(acc.id, []);
+        byAcc.get(acc.id).push(it);
+      });
     });
 
     const cards = accounts.map(a => {

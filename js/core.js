@@ -444,6 +444,20 @@
     return null;
   }
 
+  function accountsOfItem(item, accounts) {
+    /* البند الواحد ممكن يخص أكتر من حساب (فيسبوك + يوتيوب مثلًا) */
+    const list = accounts || (S.matrix && S.matrix.accounts) || [];
+    if (!item) return [];
+    const out = [];
+    const push = a => { if (a && out.indexOf(a) < 0) out.push(a); };
+    const ids = Array.isArray(item.accounts) ? item.accounts.map(String) : [];
+    if (item.account_id != null) ids.unshift(String(item.account_id));
+    ids.forEach(id => push(list.find(x => String(x.id) === id)));
+    const segs = String(item.platform || '').split('·').map(u.norm).filter(Boolean);
+    if (segs.length) list.forEach(a => { const n = u.norm(a.name); if (n && segs.indexOf(n) >= 0) push(a); });
+    return out;
+  }
+
   function itemKey(it) {
     const a = (Array.isArray(it.accounts) && it.accounts[0]) || it.platform || '';
     const s = String(a) + '|' + String(it.at || it.time || '') + '|' + String(it.title || '');
@@ -632,7 +646,7 @@
   global.CD = {
     CFG, u, sb, file, S, loadMatrix, loadCells, loadContent, loadFlow, loadViews, loadAll,
     saveCell, ensureDay, cellOf, realState, allTasks, viewsFor, matrixCounts, dayStats,
-    publishedToday, taskForItem, accountOfItem, itemKey, registerItem, itemOfId, itemTime,
+    publishedToday, taskForItem, accountOfItem, accountsOfItem, itemKey, registerItem, itemOfId, itemTime,
     statusMeta, ROUTES, router, views: {}
   };
 })(window);
