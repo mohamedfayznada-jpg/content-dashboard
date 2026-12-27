@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T18:44:12+00:00",
+  "updated_at": "2026-12-27T19:43:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -937,6 +937,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع | الحلقة 1: قبل ما تصلّح الور…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-70dd552a11",
+          "id": "auto-yt-datum-70dd552a11",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1591,6 +1604,13 @@
   ],
   "published": [
     {
+      "title": "قاعدة المصنع | الحلقة 1: قبل ما تصلّح الورق… صلّح الحديد",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/cBsBf93sL84",
+      "content_id": null,
+      "date": "2026-12-27"
+    },
+    {
       "title": "المدرسة للأطفال | الحلقة ٥٨ | School for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/yB9wnalgnS8",
@@ -1860,13 +1880,6 @@
       "title": "لعنة الفراعنة | الحكاية اللي اتصنعت | حكايات رعب مصرية",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/WE4W1_1H4dg",
-      "content_id": null,
-      "date": "2026-12-24"
-    },
-    {
-      "title": "الأرقام من ٦ لـ ١٠ للأطفال | الحلقة ٣٩ | الكتكوت بيعد التفاح والبالونات | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/kVkalV6gO3M",
       "content_id": null,
       "date": "2026-12-24"
     }
