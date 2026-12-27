@@ -1904,7 +1904,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-27T22:03:55+02:00",
+    "generated_at": "2026-12-27T22:24:14+02:00",
     "days": [
       {
         "date": "2026-12-27",
@@ -1926,9 +1926,9 @@
               "yt-lise",
               "tt-pixelbrain12"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
             "source": "plan",
             "note": null
           },
