@@ -86,6 +86,27 @@ sync_with_origin() {
     echo "merge: دمجت origin بدون تعارض"
     return 0
   fi
+  # تعارض: ملفات الداتا بتتولد من جديد كل دورة، فخد نسخة origin بدل أي دمج يدوي
+  local conflicted p
+  conflicted=$(git diff --name-only --diff-filter=U 2>/dev/null)
+  if [ -n "$conflicted" ]; then
+    while IFS= read -r p; do
+      [ -n "$p" ] || continue
+      if git cat-file -e "origin/main:$p" 2>/dev/null; then
+        git checkout origin/main -- "$p" 2>/dev/null || true
+      else
+        git rm -q -f -- "$p" 2>/dev/null || true
+      fi
+      git add -A -- "$p" 2>/dev/null || true
+    done <<EOF
+$conflicted
+EOF
+    if [ -z "$(git diff --name-only --diff-filter=U 2>/dev/null)" ] && \
+       git -c user.name="pipeline-bot" -c user.email="actions@users.noreply.github.com" commit -q --no-edit >/dev/null 2>&1; then
+      echo "merge: حليت التعارض بنسخة origin ($(echo "$conflicted" | tr '\n' ' '))"
+      return 0
+    fi
+  fi
   git merge --abort 2>/dev/null || true
   echo "merge: فيه تعارض — هوقّف الدفع بدل ما نمسح شغل جديد" >&2
   return 1
