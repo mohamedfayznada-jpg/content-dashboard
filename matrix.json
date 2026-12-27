@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-26T22:10:43+00:00",
+  "updated_at": "2026-12-27T07:08:05+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1188,6 +1188,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-5e153daece",
+          "id": "auto-yt-lise-5e153daece",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1574,6 +1587,13 @@
   ],
   "published": [
     {
+      "title": "الديناصورات للأطفال | الحلقة ٥٤ | Dinosaurs for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
+      "content_id": null,
+      "date": "2026-12-27"
+    },
+    {
       "title": "أصحابي للأطفال | الحلقة ٥٣ | My Friends for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/aAa9uS3rMZM",
@@ -1843,13 +1863,6 @@
       "title": "عيد ميلادي للأطفال | الحلقة ٣٦ | الكتكوت بيطفي الشمع ويفتح الهدية | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/nPhEC4FZ5-4",
-      "content_id": null,
-      "date": "2026-12-23"
-    },
-    {
-      "title": "تنضيف سناني للأطفال | الحلقة ٣٥ | الكتكوت بيفرش سنانه | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/mirxpiP3JC8",
       "content_id": null,
       "date": "2026-12-23"
     }
