@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T19:45:49+00:00",
+  "updated_at": "2026-12-27T20:03:55+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -932,6 +932,19 @@
           "url": null,
           "content_id": "auto-yt-datum-df11fc7f37",
           "id": "auto-yt-datum-df11fc7f37",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع | الحلقة 1: قبل ما تصلّح الور…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-70dd552a11",
+          "id": "auto-yt-datum-70dd552a11",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1891,7 +1904,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-27T13:54:01+02:00",
+    "generated_at": "2026-12-27T22:03:55+02:00",
     "days": [
       {
         "date": "2026-12-27",
@@ -1953,9 +1966,9 @@
               "fb-datum",
               "yt-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/cBsBf93sL84",
             "source": "plan",
             "note": null
           },
