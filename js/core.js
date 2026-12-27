@@ -587,9 +587,16 @@
   /* تفصيل الواقف: ناقص محتوى من المصدر ولا مشكلة حقيقية */
   function stopBreakdown() {
     const items = (dayStats().items || []).filter(x => x.status === 'blocked' || x.status === 'failed');
-    const noContent = /مفيش\s+(حلقة|محتوى|سلوت|نزول|بوست|قصة)/;
+    /* مشكلة الأولوية: لو السبب فيه إشارة لمشكلة تبقى مشكلة، وإلا لو «مفيش…» يبقى ناقص محتوى */
+    const isIssue = /سقف|مش معتمد|مش مسجل|مش عند|محتاج|محتاجة|مشكلة|مش جاهز|مش متاح|تعذر|فشل/;
+    const noContent = /مفيش/;
     let noc = 0, issue = 0;
-    items.forEach(x => { (noContent.test(String(x.reason || '')) ? noc++ : issue++); });
+    items.forEach(x => {
+      const r = String(x.reason || '');
+      if (isIssue.test(r)) issue++;
+      else if (noContent.test(r)) noc++;
+      else issue++;
+    });
     return { total: items.length, nocontent: noc, issue: issue };
   }
 
