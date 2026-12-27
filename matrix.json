@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T07:28:24+00:00",
+  "updated_at": "2026-12-27T08:50:06+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1201,6 +1201,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-6a88162d6e",
+          "id": "auto-yt-lise-6a88162d6e",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -1587,6 +1600,13 @@
   ],
   "published": [
     {
+      "title": "الحيوانات القطبية للأطفال | الحلقة ٥٥ | Polar Animals for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/2KNXeptpKqY",
+      "content_id": null,
+      "date": "2026-12-27"
+    },
+    {
       "title": "الديناصورات للأطفال | الحلقة ٥٤ | Dinosaurs for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
@@ -1856,13 +1876,6 @@
       "title": "أثر باقي — الحلقة 2: الستر في زمن الكاميرات والتريند",
       "platform": "يوتيوب · أثر باقي",
       "url": "https://youtube.com/shorts/n7y0anulJOs",
-      "content_id": null,
-      "date": "2026-12-23"
-    },
-    {
-      "title": "عيد ميلادي للأطفال | الحلقة ٣٦ | الكتكوت بيطفي الشمع ويفتح الهدية | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/nPhEC4FZ5-4",
       "content_id": null,
       "date": "2026-12-23"
     }
