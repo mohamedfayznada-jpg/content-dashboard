@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T08:58:20+00:00",
+  "updated_at": "2026-12-27T09:10:34+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1196,6 +1196,19 @@
           "url": null,
           "content_id": "auto-yt-lise-5e153daece",
           "id": "auto-yt-lise-5e153daece",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-6a88162d6e",
+          "id": "auto-yt-lise-6a88162d6e",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
