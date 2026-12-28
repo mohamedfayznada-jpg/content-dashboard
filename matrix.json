@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T09:40:35+00:00",
+  "updated_at": "2026-12-28T12:03:35+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -615,6 +615,32 @@
           "url": null,
           "content_id": "auto-yt-horror-e53ef167c5",
           "id": "auto-yt-horror-e53ef167c5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: عفريت المتولي | الباب اللي الناس لح…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-0b7325164e",
+          "id": "auto-yt-horror-0b7325164e",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — عفريت المتولي | الباب اللي الناس بتحط عنده…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-ffd0138335",
+          "id": "auto-yt-horror-ffd0138335",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1643,6 +1669,20 @@
   ],
   "published": [
     {
+      "title": "عفريت المتولي | الباب اللي الناس لحد دلوقتي بتحط عنده شعرها وأسنانها",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/4SB3eVGAThU",
+      "content_id": null,
+      "date": "2026-12-28"
+    },
+    {
+      "title": "عفريت المتولي | الباب اللي الناس بتحط عنده شعرها وأسنانها",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/FpFM3J13gec",
+      "content_id": null,
+      "date": "2026-12-28"
+    },
+    {
       "title": "النداهة | الست اللي بتنادي باسمك من على شط الترعة",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/IRKv0BlImTM",
@@ -1905,20 +1945,6 @@
       "title": "أول يوم مدرسة للأطفال | الحلقة ٤١ | الكتكوت بيروح المدرسة | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/1I44RGmf7Po",
-      "content_id": null,
-      "date": "2026-12-24"
-    },
-    {
-      "title": "عند الدكتور للأطفال | الحلقة ٤٠ | الكتكوت بيروح يكشف | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/lMqXCiH-Oyk",
-      "content_id": null,
-      "date": "2026-12-24"
-    },
-    {
-      "title": "الحلقة 11 | الصيانة الذاتية (Jishu Hozen) — سلسلة TPM",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtube.com/shorts/KSoDUqAjpBA",
       "content_id": null,
       "date": "2026-12-24"
     }

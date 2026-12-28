@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T11:40:35+02:00",
+ "generated_at": "2026-12-28T14:03:35+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 123,
+  "rows": 125,
   "with_plan": 47,
   "with_result": 5,
   "with_views": 4
@@ -1589,6 +1589,72 @@
    "task": {
     "id": "auto-yt-horror-e53ef167c5",
     "title": "نزل برّه الخطة — النداهة | الست اللي بتنادي باسمك من على شط…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-0b7325164e",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-28",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-0b7325164e",
+    "title": "نزل برّه الخطة — فيديو: عفريت المتولي | الباب اللي الناس لح…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-ffd0138335",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-28",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-ffd0138335",
+    "title": "نزل برّه الخطة — عفريت المتولي | الباب اللي الناس بتحط عنده…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
