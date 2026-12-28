@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T00:26:49+02:00",
+ "generated_at": "2026-12-28T10:18:52+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 120,
+  "rows": 121,
   "with_plan": 46,
   "with_result": 5,
   "with_views": 4
@@ -2419,6 +2419,39 @@
    "task": {
     "id": "auto-yt-datum-70dd552a11",
     "title": "نزل برّه الخطة — قاعدة المصنع | الحلقة 1: قبل ما تصلّح الور…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-c9dc435016",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-28",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-c9dc435016",
+    "title": "نزل برّه الخطة — الحلقة 27 | الصيانة الوقائية والتنبؤية — س…",
     "status": "pending",
     "type": "ep",
     "account": "yt-datum",

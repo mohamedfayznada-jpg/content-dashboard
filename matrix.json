@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T08:06:13+00:00",
+  "updated_at": "2026-12-28T08:18:52+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -945,6 +945,19 @@
           "url": null,
           "content_id": "auto-yt-datum-70dd552a11",
           "id": "auto-yt-datum-70dd552a11",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 27 | الصيانة الوقائية والتنبؤية — س…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-c9dc435016",
+          "id": "auto-yt-datum-c9dc435016",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
