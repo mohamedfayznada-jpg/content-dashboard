@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T00:16:04+02:00",
+ "generated_at": "2026-12-29T00:36:24+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 128,
@@ -112,7 +112,7 @@
    "task": {
     "id": "fb-story-3",
     "title": "فيديو عرضي ١ (مانوس)",
-    "status": "pending",
+    "status": "blocked",
     "type": "video",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
