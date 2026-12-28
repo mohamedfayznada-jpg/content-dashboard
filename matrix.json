@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T14:46:54+00:00",
+  "updated_at": "2026-12-28T14:47:14+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -641,32 +641,6 @@
           "url": null,
           "content_id": "auto-yt-horror-ffd0138335",
           "id": "auto-yt-horror-ffd0138335",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: عمارة رشدي | عمارة في قلب إسكندرية…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-8ab0041a7b",
-          "id": "auto-yt-horror-8ab0041a7b",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — عمارة رشدي | عمارة فاضية في قلب إسكندرية م…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-6ecda1757a",
-          "id": "auto-yt-horror-6ecda1757a",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1499,30 +1473,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
@@ -1547,12 +1497,36 @@
           "link": null
         },
         {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1575,20 +1549,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1619,6 +1581,30 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -1637,18 +1623,6 @@
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1695,16 +1669,16 @@
   ],
   "published": [
     {
-      "title": "عمارة رشدي | عمارة فاضية في قلب إسكندرية من خمسين سنة",
+      "title": "عمارة رشدي | عمارة في قلب إسكندرية فاضية من خمسين سنة ومحدش عارف ليه",
       "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/AbcAgWh8roY",
+      "url": "https://youtu.be/lxrILB8Ftyg",
       "content_id": null,
       "date": "2026-12-28"
     },
     {
-      "title": "عمارة رشدي | عمارة في قلب إسكندرية فاضية من خمسين سنة ومحدش عارف ليه",
+      "title": "عمارة رشدي | عمارة فاضية في قلب إسكندرية من خمسين سنة",
       "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/lxrILB8Ftyg",
+      "url": "https://youtube.com/shorts/AbcAgWh8roY",
       "content_id": null,
       "date": "2026-12-28"
     },
