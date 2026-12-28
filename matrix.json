@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T15:07:22+00:00",
+  "updated_at": "2026-12-28T15:18:23+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -646,32 +646,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: عمارة رشدي | عمارة في قلب إسكندرية…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-8ab0041a7b",
-          "id": "auto-yt-horror-8ab0041a7b",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — عمارة رشدي | عمارة فاضية في قلب إسكندرية م…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-6ecda1757a",
-          "id": "auto-yt-horror-6ecda1757a",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -1036,19 +1010,6 @@
           "url": null,
           "content_id": "auto-yt-datum-c9dc435016",
           "id": "auto-yt-datum-c9dc435016",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — الحلقة 28 | MTBF و MTTR — سلسلة TPM",
-          "type": "tpm",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-3d899b7045",
-          "id": "auto-yt-datum-3d899b7045",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1512,30 +1473,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
@@ -1560,12 +1497,36 @@
           "link": null
         },
         {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1588,20 +1549,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1632,6 +1581,30 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -1650,18 +1623,6 @@
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2008,7 +1969,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-28T17:07:22+02:00",
+    "generated_at": "2026-12-28T00:26:49+02:00",
     "days": [
       {
         "date": "2026-12-28",
@@ -2039,7 +2000,7 @@
           {
             "n": 2,
             "id": "prod-2026-12-28-2",
-            "title": "قصة رعب — النداهة",
+            "title": "قصة رعب — ٧:٠٠ص (الاسم لسه ما اتحددش)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2050,9 +2011,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtu.be/IRKv0BlImTM",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
@@ -2097,7 +2058,7 @@
           {
             "n": 5,
             "id": "prod-2026-12-28-5",
-            "title": "قصة رعب — عفريت المتولي",
+            "title": "قصة رعب — ٨:٠٠ص (الاسم لسه ما اتحددش)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2108,9 +2069,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtu.be/4SB3eVGAThU",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           }
@@ -2125,67 +2086,61 @@
           {
             "n": 1,
             "id": "prod-2026-12-29-1",
-            "title": "ريل أطفال — Lise world",
+            "title": "ريل ١",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
-              "يوتيوب · Lise world",
-              "تيك توك · @pixelbrain12"
+              "يوتيوب · Lise world"
             ],
             "accounts": [
-              "yt-lise",
-              "tt-pixelbrain12"
+              "yt-lise"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "plan",
+            "source": "queue",
             "note": null
           },
           {
             "n": 2,
             "id": "prod-2026-12-29-2",
-            "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+            "title": "فيديو عرضي ١ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
+              "فيسبوك · «الرواية الأخيرة»"
             ],
             "accounts": [
-              "fb-story",
-              "yt-horror"
+              "fb-story"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "plan",
+            "source": "queue",
             "note": null
           },
           {
             "n": 3,
             "id": "prod-2026-12-29-3",
-            "title": "TPM — تيك توك (خطة)",
+            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
-              "فيسبوك · المنتج الهندسي Datum",
-              "يوتيوب · Datum الهندسية"
+              "فيسبوك · المنتج الهندسي Datum"
             ],
             "accounts": [
-              "fb-datum",
-              "yt-datum"
+              "fb-datum"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "plan",
+            "source": "queue",
             "note": null
           },
           {
             "n": 4,
             "id": "prod-2026-12-29-4",
-            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2197,27 +2152,25 @@
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "plan",
+            "source": "queue",
             "note": null
           },
           {
             "n": 5,
             "id": "prod-2026-12-29-5",
-            "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
             "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
+              "يوتيوب · Lise world"
             ],
             "accounts": [
-              "fb-story",
-              "yt-horror"
+              "yt-lise"
             ],
             "status": "pending",
             "status_label": "لسه",
             "url": null,
-            "source": "plan",
+            "source": "queue",
             "note": null
           }
         ]
