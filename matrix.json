@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T14:26:26+00:00",
+  "updated_at": "2026-12-28T14:46:54+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -654,6 +654,19 @@
           "url": null,
           "content_id": "auto-yt-horror-8ab0041a7b",
           "id": "auto-yt-horror-8ab0041a7b",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — عمارة رشدي | عمارة فاضية في قلب إسكندرية م…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-6ecda1757a",
+          "id": "auto-yt-horror-6ecda1757a",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1682,6 +1695,13 @@
   ],
   "published": [
     {
+      "title": "عمارة رشدي | عمارة فاضية في قلب إسكندرية من خمسين سنة",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/AbcAgWh8roY",
+      "content_id": null,
+      "date": "2026-12-28"
+    },
+    {
       "title": "عمارة رشدي | عمارة في قلب إسكندرية فاضية من خمسين سنة ومحدش عارف ليه",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/lxrILB8Ftyg",
@@ -1951,13 +1971,6 @@
       "title": "الشاطئ للأطفال | الحلقة ٤٢ | الكتكوت بيبني قلعة رمل | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/cTEajxZiTyQ",
-      "content_id": null,
-      "date": "2026-12-24"
-    },
-    {
-      "title": "الحلقة 12 | الصيانة الذاتية (Jishu Hozen) — سلسلة TPM",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtube.com/shorts/MZGtD3MmYkQ",
       "content_id": null,
       "date": "2026-12-24"
     }
