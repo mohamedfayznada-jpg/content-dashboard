@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T08:18:52+00:00",
+  "updated_at": "2026-12-28T08:37:13+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -950,19 +950,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — الحلقة 27 | الصيانة الوقائية والتنبؤية — س…",
-          "type": "ep",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-c9dc435016",
-          "id": "auto-yt-datum-c9dc435016",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1617,6 +1604,13 @@
   ],
   "published": [
     {
+      "title": "الكتكوت والبالونة الطايرة 🎈 قصة للأطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/4tYvW1Ozvns",
+      "content_id": null,
+      "date": "2026-12-28"
+    },
+    {
       "title": "الحلقة 27 | الصيانة الوقائية والتنبؤية — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/n7xEV3ByO5U",
@@ -1886,13 +1880,6 @@
       "title": "حرائق الجن | البيوت اللي بتولّع لوحدها في صعيد مصر | حكايات رعب مصرية",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/_ZOmn-cCWUY",
-      "content_id": null,
-      "date": "2026-12-24"
-    },
-    {
-      "title": "ماري سيلست | سفينة لقوها فاضية و١٠ أشخاص اختفوا | حكايات رعب مصرية",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/vKZfPUIG7sU",
       "content_id": null,
       "date": "2026-12-24"
     }
