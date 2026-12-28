@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T19:32:31+00:00",
+  "updated_at": "2026-12-28T19:52:54+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-watch",
       "frozen": false
     }
@@ -59,16 +59,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2385,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "views_total": 2387,
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1943,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "views_total": 1924,
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,15 +76,15 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 12,
       "views_total": 5867,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 127,
-      "fetched_at": "2026-12-28T19:32:31+00:00",
+      "views_total": 138,
+      "fetched_at": "2026-12-28T19:52:54+00:00",
       "source": "youtube-rss"
     }
   },
