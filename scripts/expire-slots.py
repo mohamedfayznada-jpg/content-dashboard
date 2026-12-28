@@ -10,6 +10,7 @@ content_plan.json، عشان ما يلمسش خانة اتسجلت «تم» من
 """
 import datetime
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -73,6 +74,26 @@ def main():
         sb_request('app_settings', method='POST', key=key,
                    body=[{'key': 'content:' + day, 'value': val}],
                    prefer='resolution=merge-duplicates,return=minimal')
+        # نكتب الحالة راجعة للخطة كمان، عشان sync ما يرجّعهاش «خطة» في الدورة الجاية
+        try:
+            path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content_plan.json')
+            plan = json.load(open(path, encoding='utf-8'))
+            flip = {(i.get('time'), str(i.get('title') or '')): (i.get('status'), i.get('reason')) for i in items}
+            wrote = 0
+            for r in plan:
+                if r.get('date') != day or r.get('status') != 'pending':
+                    continue
+                hit = flip.get((r.get('time'), str(r.get('title') or '')))
+                if hit and hit[0] == 'blocked':
+                    r['status'] = 'blocked'
+                    if hit[1]:
+                        r['reason'] = hit[1]
+                    wrote += 1
+            if wrote:
+                json.dump(plan, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                print('plan-updated:', wrote)
+        except Exception as e:
+            print('plan write skipped:', type(e).__name__, e, file=sys.stderr)
     print('expired-slots:', changed)
     return 0
 
