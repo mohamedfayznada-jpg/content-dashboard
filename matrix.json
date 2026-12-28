@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T12:03:35+00:00",
+  "updated_at": "2026-12-28T12:12:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -615,32 +615,6 @@
           "url": null,
           "content_id": "auto-yt-horror-e53ef167c5",
           "id": "auto-yt-horror-e53ef167c5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: عفريت المتولي | الباب اللي الناس لح…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-0b7325164e",
-          "id": "auto-yt-horror-0b7325164e",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — عفريت المتولي | الباب اللي الناس بتحط عنده…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-ffd0138335",
-          "id": "auto-yt-horror-ffd0138335",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
