@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T14:35:50+00:00",
+  "updated_at": "2026-12-29T14:55:29+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2307,7 +2307,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-29T16:36:04+02:00",
+    "generated_at": "2026-12-29T15:34:45+02:00",
     "days": [
       {
         "date": "2026-12-29",
@@ -2378,7 +2378,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-29-4",
-            "title": "أثر باقي — اعترفت له… فخربتها؟!",
+            "title": "ريل أثر باقي (الحلقة مش متحددة)",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2387,9 +2387,9 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.youtube.com/shorts/Sn1Y_o6cno8",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
