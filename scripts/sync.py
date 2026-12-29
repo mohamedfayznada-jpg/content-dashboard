@@ -203,6 +203,7 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
     if isinstance(plan, dict):
         plan = plan.get("items") or []
     holds = set((load_json("plan_holds.json", {}) or {}).get("ids") or [])
+    labels = load_json("video_labels.json", {}) or {}
 
     published = {}
     for it in (views.get("items") or {}).values():
@@ -346,7 +347,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
         pv_id = _vid(pv["url"])
         if pv["url"] in used_urls or pv["url"] in urls_in_items or pv_id in vids_used or pv_id in vids_in_items or pv_id in holds:
             continue
-        pfx = "نزل برّه الخطة — " if _is_short(pv_id, _KINDS) else "نزل برّه الخطة — فيديو: "
+        lab = labels.get(pv_id) or {}
+        pfx = lab.get("prefix") or ("نزل برّه الخطة — " if _is_short(pv_id, _KINDS) else "نزل برّه الخطة — فيديو: ")
         title = pv["title"] or pv["url"]
         room = max(10, 60 - len(pfx))
         if len(title) > room:
@@ -361,6 +363,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             "at": pv["at"],
             "accounts": [pv["account"]] if pv.get("account") else [],
         })
+        if lab.get("note"):
+            items[-1]["note"] = lab["note"]
         urls_in_items.add(pv["url"])
         vids_in_items.add(pv_id)
 

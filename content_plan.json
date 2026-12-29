@@ -1992,16 +1992,16 @@
   "time": "—",
   "title": "واقف — Datum ح٢٦ (الملف مش عند الوكيل ومحتاج من محمد)",
   "platform": "المنتج الهندسي Datum",
-  "status": "blocked",
-  "reason": "واقف — كما هو"
+  "status": "canceled",
+  "reason": "اتنشرت ٢٨ ديسمبر ٣:٠٠م — متسجلة خلاص في خانة ٣:٠٠م بلينك الفيسبوك"
  },
  {
   "date": "2026-12-29",
   "time": "—",
   "title": "واقف — Datum ح٣١ (محتاجة إنتاج)",
   "platform": "المنتج الهندسي Datum",
-  "status": "blocked",
-  "reason": "واقف — كما هو"
+  "status": "canceled",
+  "reason": "مجدولة ٣٠ ديسمبر ١١:٠٠ص — مش واقفة"
  },
  {
   "date": "2026-12-29",
@@ -2010,5 +2010,16 @@
   "platform": "المنتج الهندسي Datum",
   "status": "blocked",
   "reason": "واقف — كما هو"
+ },
+ {
+  "date": "2026-12-30",
+  "time": "١١:٠٠ص",
+  "title": "Datum — ح٣١ (مجدولة)",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "pending",
+  "reason": "الخطة — مجدولة ١١:٠٠ص",
+  "accounts": [
+   "fb-datum"
+  ]
  }
 ]
