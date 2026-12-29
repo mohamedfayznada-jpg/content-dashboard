@@ -350,6 +350,29 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
         plan_pairs.append((p, item))
         items.append(item)
 
+    # بوستات فيسبوك اللي مالهاش خانة في الخطة = برّه الخطة
+    for i, f in enumerate(fb):
+        if i in fb_used or f.get("date") != today:
+            continue
+        fm = parse_time_minutes(f.get("time"))
+        ftime = "—"
+        if fm is not None:
+            h24 = fm // 60
+            h12 = h24 % 12 or 12
+            ftime = ("%d:%02d" % (h12, fm % 60)) + ("ص" if h24 < 12 else "م")
+            ftime = ftime.translate(AR_DIGITS)
+        items.append({
+            "time": ftime,
+            "title": "نزل برّه الخطة — " + str(f.get("title") or ""),
+            "group": "backfill",
+            "platform": "فيسبوك · " + str(f.get("account_name") or ""),
+            "status": "done",
+            "url": f.get("url"),
+            "at": _fb_at(f),
+            "note": f.get("note"),
+            "accounts": [f["account"]] if f.get("account") else [],
+        })
+
     urls_in_items = {i.get("url") for i in items if i.get("url")}
     vids_in_items = {_vid(u) for u in urls_in_items if u}
     vids_used = {_vid(u) for u in used_urls if u}
