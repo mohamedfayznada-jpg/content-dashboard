@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T12:31:05+02:00",
+ "generated_at": "2026-12-29T12:51:25+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 136,
-  "with_plan": 47,
+  "rows": 138,
+  "with_plan": 48,
   "with_result": 5,
   "with_views": 4
  },
@@ -1721,6 +1721,41 @@
    }
   },
   {
+   "id": "ch-auto-yt-horror-dc9fec56b6",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-29-قصهرعب١١٠٠صا",
+    "day": "2026-12-29",
+    "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-dc9fec56b6",
+    "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-datum-1",
    "decision": {
     "id": "مش متاح",
@@ -2947,6 +2982,39 @@
    }
   },
   {
+   "id": "ch-auto-yt-datum-c5e1c5a268",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-c5e1c5a268",
+    "title": "نزل برّه الخطة — فيديو: الذكاء الاصطناعي يتنبأ، وبحوث العمل…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-lise-1",
    "decision": {
     "id": "مش متاح",
@@ -4071,74 +4139,6 @@
    }
   },
   {
-   "id": "ch-tt-horror-1",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "plan-2026-12-24-ريلالاسطوره",
-    "day": "2026-12-24",
-    "title": "قصة رعب ١ — ريل الأسطورة",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-horror-1",
-    "title": "ريل الأسطورة",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-1",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-29",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-datum-1",
-    "title": "ريل ١",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-kids-1",
    "decision": {
     "id": "مش متاح",
@@ -4205,7 +4205,42 @@
    }
   },
   {
-   "id": "ch-tt-kids-2",
+   "id": "ch-tt-horror-1",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-24-ريلالاسطوره",
+    "day": "2026-12-24",
+    "title": "قصة رعب ١ — ريل الأسطورة",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-horror-1",
+    "title": "ريل الأسطورة",
+    "status": "pending",
+    "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-datum-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -4222,8 +4257,8 @@
     "type": "reel"
    },
    "task": {
-    "id": "tt-kids-2",
-    "title": "ريل ٢",
+    "id": "tt-datum-1",
+    "title": "ريل ١",
     "status": "pending",
     "type": "reel",
     "account": "tt-pixelbrain12",
@@ -4306,29 +4341,27 @@
    }
   },
   {
-   "id": "ch-tt-horror-3",
+   "id": "ch-tt-kids-2",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-24-فيديوعرضي١",
-    "day": "2026-12-24",
-    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-horror-3",
-    "title": "فيديو عرضي ١",
+    "id": "tt-kids-2",
+    "title": "ريل ٢",
     "status": "pending",
-    "type": "video",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -4407,6 +4440,41 @@
    }
   },
   {
+   "id": "ch-tt-horror-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-24-فيديوعرضي١",
+    "day": "2026-12-24",
+    "title": "قصة رعب ٣ — فيديو عرضي ١ (مانوس)",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 1000,
+    "type": "video"
+   },
+   "task": {
+    "id": "tt-horror-3",
+    "title": "فيديو عرضي ١",
+    "status": "pending",
+    "type": "video",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-datum-4",
    "decision": {
     "id": "مش متاح",
@@ -4428,6 +4496,39 @@
     "title": "TPM حلقة ٢",
     "status": "pending",
     "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-kids-4",
+    "title": "ريل ٤",
+    "status": "pending",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -4475,7 +4576,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-4",
+   "id": "ch-tt-datum-5",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -4488,14 +4589,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 2000,
+    "type": "episode"
    },
    "task": {
-    "id": "tt-kids-4",
-    "title": "ريل ٤",
+    "id": "tt-datum-5",
+    "title": "حلقة الكوتشينج",
     "status": "pending",
-    "type": "reel",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -4531,39 +4632,6 @@
     "title": "فيديو عرضي ١",
     "status": "pending",
     "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-29",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-5",
-    "title": "حلقة الكوتشينج",
-    "status": "pending",
-    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",

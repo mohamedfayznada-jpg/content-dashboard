@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T10:31:05+00:00",
+  "updated_at": "2026-12-29T10:51:25+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -672,6 +672,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-dc9fec56b6",
+          "id": "auto-yt-horror-dc9fec56b6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -1158,6 +1171,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: الذكاء الاصطناعي يتنبأ، وبحوث العمل…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-c5e1c5a268",
+          "id": "auto-yt-datum-c5e1c5a268",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1616,30 +1642,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -1664,12 +1666,24 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
+          "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1700,12 +1714,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
+          "title": "ريل ٢",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-3",
-          "id": "tt-horror-3",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1736,24 +1750,24 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
+          "title": "فيديو عرضي ١",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
+          "title": "TPM حلقة ٢",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1772,12 +1786,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
+          "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1790,6 +1804,18 @@
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1811,6 +1837,27 @@
     }
   ],
   "published": [
+    {
+      "title": "الذكاء الاصطناعي يتنبأ، وبحوث العمليات تبني الخطة… والخوارزميات الجينية | بحوث العمليات (٧)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/kn5yu7ymyo4",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "فيلا شيكوريل | جريمة ١٩٢٧ اللي سابت عجوز بيمشي في الفيلا لحد دلوقتي",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/MQnP9u1zd-k",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
     {
       "title": "نفس المصنع، نفس الموارد… ليه القرار يغيّر النتيجة؟ | بحوث العمليات (١)",
       "platform": "يوتيوب · Datum الهندسية",
@@ -2067,27 +2114,6 @@
       "title": "الألوان المختلطة للأطفال | الحلقة ٥١ | Mixing Colors for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/4CTqXAIfDTQ",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "الفضاء للأطفال | الحلقة ٥٠ | Space for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/iJjGMNS4djc",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "أثر باقي — الحلقة 10: عدّاد العمر (MTBF × MTTR)",
-      "platform": "يوتيوب · أثر باقي",
-      "url": "https://youtube.com/shorts/XU0tzqZLFQI",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "الأدوات الموسيقية للأطفال | الحلقة ٤٩ | Musical Instruments for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/vJKjCNn89VE",
       "content_id": null,
       "date": "2026-12-26"
     }
