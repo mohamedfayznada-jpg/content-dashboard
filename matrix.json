@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T15:22:37+00:00",
+  "updated_at": "2026-12-29T15:24:45+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2007,6 +2007,13 @@
   ],
   "published": [
     {
+      "title": "قاعدة المصنع ٢ — قبل ما الماكينة تقع… اسمعها",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/D5M31fKr2dI",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح الحديد",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/0pvHJl7c6_o",
@@ -2278,13 +2285,6 @@
       "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
       "content_id": null,
       "date": "2026-12-27"
-    },
-    {
-      "title": "أصحابي للأطفال | الحلقة ٥٣ | My Friends for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/aAa9uS3rMZM",
-      "content_id": null,
-      "date": "2026-12-26"
     }
   ],
   "prev": {
