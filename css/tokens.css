@@ -48,6 +48,8 @@
 
   /* الخطوط — خط واجهة عربي عصري واضح بدل Lemonada Bold الثقيل */
   --font-ui: 'IBM Plex Sans Arabic', 'Noto Kufi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* وجه العرض: Lemonada Bold لهوية محمد — للعناوين الكبيرة فقط، مش للنصوص */
+  --font-display: 'Lemonada', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* مقاسات ومسافات ناعمة */
@@ -59,6 +61,12 @@
   --nav-h: 66px;
   --rail-w: 248px;
   --ease: cubic-bezier(.22, .61, .36, 1);
+  /* حركة: منحنى خروج قوي للدخول والخروج، ومدد قصيرة للـ UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --d-fast: 160ms;
+  --d-med: 220ms;
+  --d-slow: 300ms;
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
   --shadow-gold: 0 6px 22px rgba(233, 178, 76, 0.18);
@@ -67,19 +75,19 @@
 /* وضع فاتح أنيق اختياري (Alabaster) */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F6F7F8;
-  --bg-glow-a: rgba(196, 146, 46, 0.08);
+  --bg: #FBF7EE;
+  --bg-glow-a: rgba(200, 147, 30, 0.10);
   --bg-glow-b: rgba(31, 145, 114, 0.05);
-  --surface: #FFFFFF;
-  --surface-2: #F2F4F6;
-  --surface-3: #E7EBEE;
-  --glass: rgba(255, 255, 255, 0.86);
-  --line: rgba(15, 23, 30, 0.08);
-  --line-strong: rgba(15, 23, 30, 0.14);
-  --ink: #11181C;
-  --ink-2: #3D4B54;
-  --ink-3: #56656F;
-  --ink-4: #70808A;
+  --surface: #FFFDF8;
+  --surface-2: #F5EFE2;
+  --surface-3: #EBE2D0;
+  --glass: rgba(255, 253, 248, 0.90);
+  --line: rgba(72, 54, 22, 0.10);
+  --line-strong: rgba(72, 54, 22, 0.19);
+  --ink: #1A1510;
+  --ink-2: #3E362C;
+  --ink-3: #5B5145;
+  --ink-4: #6B6154;
   --gold: #9E6F10;
   --gold-bright: #C8931E;
   --gold-tint: rgba(200, 147, 30, 0.10);
@@ -97,9 +105,9 @@
   --info: #225E96;
   --info-tint: rgba(34, 94, 150, 0.09);
   --info-line: rgba(34, 94, 150, 0.22);
-  --shadow-sm: 0 2px 10px rgba(15, 23, 30, 0.05);
-  --shadow-md: 0 12px 30px rgba(15, 23, 30, 0.10);
-  --shadow-gold: 0 6px 18px rgba(158, 111, 16, 0.16);
+  --shadow-sm: 0 2px 8px rgba(72, 54, 22, 0.06);
+  --shadow-md: 0 14px 34px rgba(72, 54, 22, 0.12);
+  --shadow-gold: 0 6px 18px rgba(150, 105, 15, 0.16);
 }
 
 *, *::before, *::after {

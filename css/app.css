@@ -712,7 +712,7 @@
   padding: 6px 13px;
   cursor: pointer;
   white-space: nowrap;
-  transition: all .15s var(--ease);
+  transition: background var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
 }
 
 .filter-btn:hover {
@@ -1454,4 +1454,121 @@
   }
 
   #toast { bottom: 26px; }
+}
+
+/* ==========================================================================
+   طبقة التصميم (٢٩ ديسمبر) — قواعد مأخوذة من مراجع التصميم الستة
+   مفيش تغيير في الوظائف أو الهيكل: خطوط، مسافات، ظلال، حركة، وحالات فقط.
+   ========================================================================== */
+
+/* 1) وجه عرض واضح: Lemonada Bold للعناوين الكبيرة فقط + توازن الأسطر */
+.hero-title-row h2,
+.sheet-head h2,
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* شريط العنوان: خط الواجهة مش وجه العرض، عشان العنوان يبان كامل على الموبايل */
+.topbar-title {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.hero-title-row h2 { font-size: 15.5px; }
+
+/* 2) قياس قراءة مريح للنصوص الطويلة (٦٥–٧٥ حرف) */
+.item-body,
+.empty-box,
+.hint,
+.note-line {
+  max-width: 68ch;
+  line-height: 1.7;
+}
+
+/* 3) الأرقام دايماً جدولية عشان الأعمدة ما ترقصش */
+.ring-center b,
+.kpi-box b,
+.acc-views,
+.item-row .num,
+.hero-metrics b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4) سلّم ظلال حقيقي: الكروت المسطّحة حدود بس، الظل للعناصر الطايرة فقط */
+.hero-card,
+.kpi-box,
+.acc-card,
+.item-row {
+  box-shadow: none;
+}
+
+.sheet,
+.nav-rail,
+.nav-inner,
+.toast {
+  box-shadow: var(--shadow-md);
+}
+
+/* 5) تغذية راجعة للضغط + الهوفر بس على الأجهزة اللي فيها ماوس */
+.btn,
+.filter-btn,
+.acc-card,
+.item-row {
+  transition:
+    background var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+
+.btn:active,
+.filter-btn:active { transform: scale(.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .item-row:hover { border-color: var(--line-strong); }
+}
+
+/* 6) حالات التركيز واضحة على كل عنصر قابل للضغط */
+.item-row:focus-visible,
+.acc-card:focus-visible,
+.btn:focus-visible,
+.filter-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 7) أسطح المتصفح من نفس اللوحة، مش الافتراضي */
+::selection { background: var(--gold-tint); color: var(--ink); }
+input, textarea { caret-color: var(--gold); }
+
+/* 8) إيقاع المسافات: مجموعات قريبة، فصل واضح بين الأقسام */
+.panel-list { display: grid; gap: 10px; }
+.acc-card + .acc-card { margin-top: 0; }
+
+/* 9) احترام تقليل الحركة: نقلّل الحركة المكانية ونسيب التغذية الراجعة */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .filter-btn:active { transform: none; }
+  .ring-fill { transition: none; }
+}
+
+/* 10) الأرقام تلتصق بعناوينها في الكروت الواسعة (ديسكتوب) */
+.kpi-box b,
+.stage-card b,
+.acc-views {
+  text-align: right;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.kpi-box b { font-feature-settings: "tnum" 1; }
+
+@media (min-width: 1024px) {
+  /* على الشاشات الواسعة نخلي صف الأرقام قريب من بعضه بدل ما يتفرّق */
+  .hero-metrics { grid-template-columns: repeat(4, minmax(0, 168px)); justify-content: end; }
+  .stage-track { grid-template-columns: repeat(5, minmax(0, 200px)); justify-content: end; }
 }
