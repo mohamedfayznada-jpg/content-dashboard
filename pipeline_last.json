@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-29T13:32:03+02:00",
- "fingerprint": "6f75ff46562aef5e",
+ "ran_at": "2026-12-29T13:52:29+02:00",
+ "fingerprint": "3ff5b167124fa925",
  "ok": [
   "sync",
   "metrics",
@@ -16,50 +16,50 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 2,
+   "secs": 3,
    "tail": "db: ok 128 cells, 0 new view rows content: 22 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 4,
+   "secs": 2,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: nothing-changed done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 2,
-   "tail": "done 4 عنصر === 2026-12-29T13:32:10+02:00 agents-feed agents_feed: nochange "
+   "tail": "done 4 عنصر === 2026-12-29T13:52:34+02:00 agents-feed wrote agents_feed.json 122 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2026-12-29T13:32:13+02:00 hr-github hr-github: skip (last scan 1.7h ago) "
+   "tail": "wrote agents_feed.json 122 messages === 2026-12-29T13:52:36+02:00 hr-github hr-github: skip (last scan 2.0h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 1,
-   "tail": "hr-github: skip (last scan 1.7h ago) === 2026-12-29T13:32:13+02:00 ensure-tasks بنود مربوطة 10 · صفوف جديدة 0 · updated=True "
+   "secs": 2,
+   "tail": "hr-github: skip (last scan 2.0h ago) === 2026-12-29T13:52:36+02:00 ensure-tasks بنود مربوطة 11 · صفوف جديدة 1 · updated=True "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 1,
-   "tail": "بنود مربوطة 10 · صفوف جديدة 0 · updated=True === 2026-12-29T13:32:14+02:00 refresh-matrix accounts 7 tasks 148 | wrote=True "
+   "tail": "بنود مربوطة 11 · صفوف جديدة 1 · updated=True === 2026-12-29T13:52:38+02:00 refresh-matrix accounts 7 tasks 149 | wrote=True "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "=== 2026-12-29T13:32:15+02:00 production production 2026-12-29 5 بنود production 2026-12-30 1 بنود "
+   "tail": "=== 2026-12-29T13:52:39+02:00 production production 2026-12-29 5 بنود production 2026-12-30 1 بنود "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production 2026-12-30 1 بنود === 2026-12-29T13:32:15+02:00 chain chain.json: {'rows': 148, 'with_plan': 48, 'with_result': 5, 'with_views': 4} | wrote: False | council: True "
+   "tail": "production 2026-12-30 1 بنود === 2026-12-29T13:52:39+02:00 chain chain.json: {'rows': 149, 'with_plan': 49, 'with_result': 5, 'with_views': 4} | wrote: True | council: True "
   }
  ],
  "state": "تمام",

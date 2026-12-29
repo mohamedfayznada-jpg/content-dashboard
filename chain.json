@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T13:11:56+02:00",
+ "generated_at": "2026-12-29T13:52:39+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 148,
-  "with_plan": 48,
+  "rows": 149,
+  "with_plan": 49,
   "with_result": 5,
   "with_views": 4
  },
@@ -1777,6 +1777,41 @@
     "title": "قصة رعب — فيلا شيكوريل",
     "status": "pending",
     "type": "reel",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-11619afb61",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-29-قصهرعبقطارال",
+    "day": "2026-12-29",
+    "title": "قصة رعب — قطار العياط ٢٠٠٢",
+    "time": "٢:٠٠م",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-11619afb61",
+    "title": "قصة رعب — قطار العياط ٢٠٠٢",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
