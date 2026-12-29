@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T19:02:21+00:00",
+  "updated_at": "2026-12-29T19:21:51+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -311,6 +311,32 @@
           "url": null,
           "content_id": "auto-fb-datum-e22db73c5c",
           "id": "auto-fb-datum-e22db73c5c",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum (الاسم مش متحددش)",
+          "type": "post",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-9ff024c8f5",
+          "id": "auto-fb-datum-9ff024c8f5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — ستيكمان ح٣",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-b402495790",
+          "id": "auto-fb-datum-b402495790",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1405,6 +1431,32 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-482cadde15",
+          "id": "auto-yt-datum-482cadde15",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-4ba46914b5",
+          "id": "auto-yt-datum-4ba46914b5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1863,18 +1915,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -1905,6 +1945,18 @@
           "url": null,
           "content_id": "tt-athar-1",
           "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1947,18 +1999,6 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
@@ -1983,12 +2023,12 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
+          "title": "TPM حلقة ١",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2007,6 +2047,18 @@
           "link": null
         },
         {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
@@ -2019,24 +2071,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
