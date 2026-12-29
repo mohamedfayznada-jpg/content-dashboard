@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T18:41:05+00:00",
+  "updated_at": "2026-12-29T19:01:39+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1444,6 +1444,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-4ba46914b5",
+          "id": "auto-yt-datum-4ba46914b5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2098,6 +2111,13 @@
   ],
   "published": [
     {
+      "title": "الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة TPM",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/NjGvbHf8ddw",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/p7lukVZLi3I",
@@ -2367,13 +2387,6 @@
       "title": "قصر البارون | القصر اللي بيقولوا إنه مسكون والحقيقة اللي محدش بيقولها",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/GgMc5f2CncI",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "الحيوانات القطبية للأطفال | الحلقة ٥٥ | Polar Animals for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/2KNXeptpKqY",
       "content_id": null,
       "date": "2026-12-27"
     }

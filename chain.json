@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T20:41:05+02:00",
+ "generated_at": "2026-12-29T21:01:39+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 158,
+  "rows": 159,
   "with_plan": 51,
   "with_result": 5,
   "with_views": 4
@@ -3669,6 +3669,39 @@
     "title": "نزل برّه الخطة — قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
     "status": "pending",
     "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-4ba46914b5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-4ba46914b5",
+    "title": "نزل برّه الخطة — الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة…",
+    "status": "pending",
+    "type": "ep",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
