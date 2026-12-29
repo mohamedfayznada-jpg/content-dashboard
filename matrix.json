@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T10:51:25+00:00",
+  "updated_at": "2026-12-29T10:48:55+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -672,19 +672,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-dc9fec56b6",
-          "id": "auto-yt-horror-dc9fec56b6",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -1062,123 +1049,6 @@
           "url": null,
           "content_id": "auto-yt-datum-3d899b7045",
           "id": "auto-yt-datum-3d899b7045",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: نفس المصنع، نفس الموارد… ليه القرار…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-e2c7db4848",
-          "id": "auto-yt-datum-e2c7db4848",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: من غرف الحرب لخطوط الإنتاج، هنا بدأ…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-21196b8a86",
-          "id": "auto-yt-datum-21196b8a86",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: إزاي نوصل لأفضل خطة إنتاج بدل ما نج…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-09d0371550",
-          "id": "auto-yt-datum-09d0371550",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: حل سريع يمشي الشغل… لكن هل هو الأفض…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-d4896cbfc0",
-          "id": "auto-yt-datum-d4896cbfc0",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: لو سعر الخامة زاد أو خط وقف، هل خطت…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-6935d2e458",
-          "id": "auto-yt-datum-6935d2e458",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: ربح الطن مش كل الحكاية. احسب ربح سا…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-dbcebc9c44",
-          "id": "auto-yt-datum-dbcebc9c44",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: التوأم الرقمي يختبر الخطط قبل التنف…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-34d2421a2d",
-          "id": "auto-yt-datum-34d2421a2d",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: مديران في المصنع نفسه… لماذا تختلف…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-92ad51fda8",
-          "id": "auto-yt-datum-92ad51fda8",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: الذكاء الاصطناعي يتنبأ، وبحوث العمل…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-c5e1c5a268",
-          "id": "auto-yt-datum-c5e1c5a268",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1694,8 +1564,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1718,20 +1588,8 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1756,6 +1614,18 @@
           "url": null,
           "content_id": "tt-horror-3",
           "id": "tt-horror-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1798,24 +1668,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1837,27 +1707,6 @@
     }
   ],
   "published": [
-    {
-      "title": "الذكاء الاصطناعي يتنبأ، وبحوث العمليات تبني الخطة… والخوارزميات الجينية | بحوث العمليات (٧)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/kn5yu7ymyo4",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "فيلا شيكوريل | جريمة ١٩٢٧ اللي سابت عجوز بيمشي في الفيلا لحد دلوقتي",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/MQnP9u1zd-k",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
     {
       "title": "نفس المصنع، نفس الموارد… ليه القرار يغيّر النتيجة؟ | بحوث العمليات (١)",
       "platform": "يوتيوب · Datum الهندسية",
@@ -1908,9 +1757,23 @@
       "date": "2026-12-29"
     },
     {
-      "title": "مديران في المصنع نفسه… لماذا تختلف نتيجة الإنتاج؟",
+      "title": "الذكاء الاصطناعي يتنبأ، وبحوث العمليات تبني الخطة… والخوارزميات الجينية | بحوث العمليات (٧)",
       "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/2zgyM0O8jIo",
+      "url": "https://youtu.be/kn5yu7ymyo4",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "فيلا شيكوريل | جريمة ١٩٢٧ اللي سابت عجوز بيمشي في الفيلا لحد دلوقتي",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/MQnP9u1zd-k",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
       "content_id": null,
       "date": "2026-12-29"
     },
@@ -2114,6 +1977,13 @@
       "title": "الألوان المختلطة للأطفال | الحلقة ٥١ | Mixing Colors for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/4CTqXAIfDTQ",
+      "content_id": null,
+      "date": "2026-12-26"
+    },
+    {
+      "title": "الفضاء للأطفال | الحلقة ٥٠ | Space for Kids | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/iJjGMNS4djc",
       "content_id": null,
       "date": "2026-12-26"
     }
