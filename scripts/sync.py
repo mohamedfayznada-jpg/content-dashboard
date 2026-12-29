@@ -301,6 +301,7 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
         return best if best_score >= 2 else None
 
     keep_fields = ("time", "title", "platform", "status", "url", "at", "reason", "accounts", "note", "group", "fb_url", "fb_post", "task_id")
+    plan_pairs = []
     for p in plan:
         if p.get("date") and p["date"] != today:
             continue
@@ -341,6 +342,7 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
                 if f.get("note"):
                     item["note"] = f["note"]
                 item.pop("reason", None)
+        plan_pairs.append((p, item))
         items.append(item)
 
     urls_in_items = {i.get("url") for i in items if i.get("url")}
@@ -370,6 +372,26 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             items[-1]["note"] = lab["note"]
         urls_in_items.add(pv["url"])
         vids_in_items.add(pv_id)
+
+    # نكتب «تم» راجعة للخطة، عشان الملف مايفضلش يقول خطة/لم يتم على بند اتنشر فعلًا
+    touched = 0
+    for p, item in plan_pairs:
+        if item.get("status") == "done" and p.get("status") != "done":
+            p["status"] = "done"
+            if item.get("url"):
+                p["url"] = item["url"]
+            if item.get("at"):
+                p["at"] = item["at"]
+            if item.get("note"):
+                p["note"] = item["note"]
+            p.pop("reason", None)
+            touched += 1
+    if touched:
+        try:
+            save_json_if_changed("content_plan.json", plan)
+            print("plan-writeback:", touched)
+        except Exception as e:
+            print("plan writeback skipped:", type(e).__name__, e, file=sys.stderr)
 
     dead = ("deliveries.html", "production.html")
     items = [
