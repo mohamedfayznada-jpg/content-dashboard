@@ -281,8 +281,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
 
     def _match_slot(item):
         plat = item.get("platform") or ""
-        # قاعدة main: يوتيوب مايوفيش خانة فيسبوك، وفيسبوك مايوفيش خانة يوتيوب
-        if "فيسبوك" in plat:
+        # قاعدة main: يوتيوب مايوفيش خانة فيسبوك (الخانة اللي على فيسبوك بس)، والعكس
+        if "فيسبوك" in plat and "يوتيوب" not in plat:
             return None
         mine = _words(item.get("title"))
         slot_min = parse_time_minutes(item.get("time"))
