@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T10:18:00+00:00",
+  "updated_at": "2026-12-29T10:31:05+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1054,6 +1054,110 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: نفس المصنع، نفس الموارد… ليه القرار…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-e2c7db4848",
+          "id": "auto-yt-datum-e2c7db4848",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: من غرف الحرب لخطوط الإنتاج، هنا بدأ…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-21196b8a86",
+          "id": "auto-yt-datum-21196b8a86",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: إزاي نوصل لأفضل خطة إنتاج بدل ما نج…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-09d0371550",
+          "id": "auto-yt-datum-09d0371550",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: حل سريع يمشي الشغل… لكن هل هو الأفض…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-d4896cbfc0",
+          "id": "auto-yt-datum-d4896cbfc0",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: لو سعر الخامة زاد أو خط وقف، هل خطت…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-6935d2e458",
+          "id": "auto-yt-datum-6935d2e458",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: ربح الطن مش كل الحكاية. احسب ربح سا…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-dbcebc9c44",
+          "id": "auto-yt-datum-dbcebc9c44",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: التوأم الرقمي يختبر الخطط قبل التنف…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-34d2421a2d",
+          "id": "auto-yt-datum-34d2421a2d",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: مديران في المصنع نفسه… لماذا تختلف…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-92ad51fda8",
+          "id": "auto-yt-datum-92ad51fda8",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1512,30 +1616,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
@@ -1560,24 +1640,36 @@
           "link": null
         },
         {
-          "title": "ريل ٢",
+          "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-2",
-          "id": "tt-kids-2",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
           "link": null
         },
         {
-          "title": "ريل القصة الحقيقية",
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-2",
-          "id": "tt-horror-2",
+          "content_id": "tt-kids-2",
+          "id": "tt-kids-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1596,12 +1688,12 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1632,6 +1724,18 @@
           "link": null
         },
         {
+          "title": "TPM حلقة ١",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -1644,24 +1748,24 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-horror-4",
           "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1707,6 +1811,62 @@
     }
   ],
   "published": [
+    {
+      "title": "نفس المصنع، نفس الموارد… ليه القرار يغيّر النتيجة؟ | بحوث العمليات (١)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/3YzIi6SbD1Y",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "من غرف الحرب لخطوط الإنتاج، هنا بدأت بحوث العمليات. | بحوث العمليات (٢)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/F0bDp74cuqg",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "إزاي نوصل لأفضل خطة إنتاج بدل ما نجرب كل الاحتمالات؟ طريقة السمبلكس بتشرح. | بحوث العمليات (٣)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/v0GSimlQ4OE",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "حل سريع يمشي الشغل… لكن هل هو الأفضل فعلًا؟ الفرق بين التخمين والتحسين الرياضي. | بحوث العمليات (٤)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/dx0NY1UOFP8",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "لو سعر الخامة زاد أو خط وقف، هل خطتك تفضل الأفضل؟ تحليل الحساسية يختبرها. | بحوث العمليات (٥)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/3u1A2Ecf6Sc",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "ربح الطن مش كل الحكاية. احسب ربح ساعة الماكينة قبل ما تختار. | بحوث العمليات (٦)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/5LpEK_QLE_c",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "التوأم الرقمي يختبر الخطط قبل التنفيذ، والحوسبة الكمومية تفتح أفقًا جديدًا. | بحوث العمليات (٨)",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/SPAvJYHqbY4",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "مديران في المصنع نفسه… لماذا تختلف نتيجة الإنتاج؟",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtu.be/2zgyM0O8jIo",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
     {
       "title": "مين قال كوكوكو؟ 🐓 قصة الصبح للأطفال",
       "platform": "يوتيوب · Lise world",
@@ -1930,62 +2090,6 @@
       "url": "https://youtube.com/shorts/vJKjCNn89VE",
       "content_id": null,
       "date": "2026-12-26"
-    },
-    {
-      "title": "السما للأطفال | الحلقة ٤٨ | The Sky for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/jbOTdXUI988",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "الأشكال مع الكتكوت | Shapes for kids",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/RybcKbW1bio",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "عالي وواطي للأطفال | الحلقة ٤٧ | Up and Down for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/MNRfd1GpMqA",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "الأكل الصحي للأطفال | الحلقة ٤٦ | Healthy Food for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/oGHnWhDtTys",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "رحلة ١٩ | خمس طيارات دخلت المية البيضا ومحدش رجع",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/jNRLL_6spzk",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "الحلقة 19 | الظواهر السبعة غير الطبيعية (7 Abnormalities) — سلسلة TPM",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtube.com/shorts/qdydYXKXk8Q",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "صغار الحيوانات للأطفال | الحلقة ٤٥ | Baby Animals for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/OINdG3R29_o",
-      "content_id": null,
-      "date": "2026-12-25"
-    },
-    {
-      "title": "الطيور للأطفال | الحلقة ٤٤ | Birds for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/N9fT6feotQA",
-      "content_id": null,
-      "date": "2026-12-25"
     }
   ],
   "prev": {
