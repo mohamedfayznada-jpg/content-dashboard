@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-29T22:07:02+00:00",
+  "updated_at": "2026-12-29T22:25:39+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -350,6 +350,19 @@
           "url": null,
           "content_id": "auto-fb-datum-f4208d259a",
           "id": "auto-fb-datum-f4208d259a",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "واقف — Datum ح٣٢ (دورها بعد ٢٧–٣٠ و٣١)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-123d339230",
+          "id": "auto-fb-datum-123d339230",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2424,67 +2437,25 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-29T17:37:13+02:00",
+    "generated_at": "2026-12-30T00:25:39+02:00",
     "days": [
       {
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "count": 5,
         "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
-            "id": "prod-2026-12-29-1",
+            "id": "prod-2026-12-30-1",
             "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
-              "يوتيوب · Lise world",
-              "تيك توك · @pixelbrain12"
+              "يوتيوب · Lise world"
             ],
             "accounts": [
-              "yt-lise",
-              "tt-pixelbrain12"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/1LBXEibtWb0",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 2,
-            "id": "prod-2026-12-29-2",
-            "title": "قصة رعب — فيلا شيكوريل",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
-            "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
-            ],
-            "accounts": [
-              "fb-story",
-              "yt-horror"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/-ib-sfWLfkM",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 3,
-            "id": "prod-2026-12-29-3",
-            "title": "TPM — تيك توك (خطة)",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum",
-              "يوتيوب · Datum الهندسية"
-            ],
-            "accounts": [
-              "fb-datum",
-              "yt-datum"
+              "yt-lise"
             ],
             "status": "pending",
             "status_label": "لسه",
@@ -2493,27 +2464,9 @@
             "note": null
           },
           {
-            "n": 4,
-            "id": "prod-2026-12-29-4",
-            "title": "أثر باقي — اعترفت له… فخربتها؟!",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
-            "platforms": [
-              "يوتيوب · أثر باقي"
-            ],
-            "accounts": [
-              "yt-athar"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.youtube.com/shorts/Sn1Y_o6cno8",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2026-12-29-5",
-            "title": "قصة رعب — قطار العياط ٢٠٠٢",
+            "n": 2,
+            "id": "prod-2026-12-30-2",
+            "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2524,23 +2477,15 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtu.be/WaLagvRL_A4",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
-          }
-        ]
-      },
-      {
-        "date": "2026-12-30",
-        "count": 1,
-        "enough": false,
-        "note": null,
-        "items": [
+          },
           {
-            "n": 1,
-            "id": "prod-2026-12-30-1",
+            "n": 3,
+            "id": "prod-2026-12-30-3",
             "title": "Datum — ح٣١ (مجدولة)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
@@ -2554,6 +2499,140 @@
             "status_label": "لسه",
             "url": null,
             "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-30-4",
+            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "kind": "athar",
+            "kind_label": "أثر باقي",
+            "platforms": [
+              "يوتيوب · أثر باقي"
+            ],
+            "accounts": [
+              "yt-athar"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-30-5",
+            "title": "TPM — تيك توك (خطة)",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "تيك توك · @pixelbrain12"
+            ],
+            "accounts": [
+              "tt-pixelbrain12"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "plan",
+            "note": null
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2026-12-31-1",
+            "title": "ريل ١",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2026-12-31-2",
+            "title": "فيديو عرضي ١ (مانوس)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»"
+            ],
+            "accounts": [
+              "fb-story"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2026-12-31-3",
+            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2026-12-31-4",
+            "title": "فيديو أثر باقي",
+            "kind": "athar",
+            "kind_label": "أثر باقي",
+            "platforms": [
+              "يوتيوب · أثر باقي"
+            ],
+            "accounts": [
+              "yt-athar"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2026-12-31-5",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
             "note": null
           }
         ]
