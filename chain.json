@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T14:13:14+02:00",
+ "generated_at": "2026-12-29T17:16:57+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 151,
+  "rows": 152,
   "with_plan": 49,
   "with_result": 5,
   "with_views": 4
@@ -3434,6 +3434,39 @@
     "title": "نزل برّه الخطة — الحلقة 15 | الخطوة صفر: التحضير (Step 0) —…",
     "status": "pending",
     "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-a7886d1a1e",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-a7886d1a1e",
+    "title": "نزل برّه الخطة — قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح…",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",

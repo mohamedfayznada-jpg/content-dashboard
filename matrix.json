@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T14:55:29+00:00",
+  "updated_at": "2026-12-29T15:16:57+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1353,6 +1353,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-a7886d1a1e",
+          "id": "auto-yt-datum-a7886d1a1e",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2007,6 +2020,13 @@
   ],
   "published": [
     {
+      "title": "قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح الحديد",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/0pvHJl7c6_o",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "أثر باقي — اعترفت له… فخربتها؟! ⚖️💔",
       "platform": "يوتيوب · أثر باقي",
       "url": "https://youtube.com/shorts/Sn1Y_o6cno8",
@@ -2276,13 +2296,6 @@
       "title": "أصحابي للأطفال | الحلقة ٥٣ | My Friends for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/aAa9uS3rMZM",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "الألوان وقوس قزح | Colors for kids",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/KkmVHocn23g",
       "content_id": null,
       "date": "2026-12-26"
     }
