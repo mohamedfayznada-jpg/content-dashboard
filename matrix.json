@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T18:20:43+00:00",
+  "updated_at": "2026-12-29T18:31:35+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1400,19 +1400,6 @@
           "url": null,
           "content_id": "auto-yt-datum-13e32c0491",
           "id": "auto-yt-datum-13e32c0491",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-482cadde15",
-          "id": "auto-yt-datum-482cadde15",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
