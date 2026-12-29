@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T15:37:13+00:00",
+  "updated_at": "2026-12-29T18:20:43+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1405,6 +1405,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-482cadde15",
+          "id": "auto-yt-datum-482cadde15",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2059,6 +2072,13 @@
   ],
   "published": [
     {
+      "title": "قاعدة المصنع ٣ — غيّره بدري… وهو لسه سليم",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/p7lukVZLi3I",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "قاعدة المصنع ٢ — قبل ما الماكينة تقع… اسمعها",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/D5M31fKr2dI",
@@ -2328,13 +2348,6 @@
       "title": "الحيوانات القطبية للأطفال | الحلقة ٥٥ | Polar Animals for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/2KNXeptpKqY",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "الديناصورات للأطفال | الحلقة ٥٤ | Dinosaurs for Kids | Lise World",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/j3HHvwqeXyQ",
       "content_id": null,
       "date": "2026-12-27"
     }
