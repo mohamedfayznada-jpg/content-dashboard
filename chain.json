@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T13:52:39+02:00",
+ "generated_at": "2026-12-29T14:13:14+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 149,
+  "rows": 151,
   "with_plan": 49,
   "with_result": 5,
   "with_views": 4
@@ -1810,6 +1810,72 @@
    "task": {
     "id": "auto-yt-horror-11619afb61",
     "title": "قصة رعب — قطار العياط ٢٠٠٢",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-63de71e9a5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-63de71e9a5",
+    "title": "نزل برّه الخطة — فيديو: مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نز…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-37e50ca081",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-29",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-37e50ca081",
+    "title": "نزل برّه الخطة — مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نزلت في ا…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T11:52:39+00:00",
+  "updated_at": "2026-12-29T12:13:14+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -706,6 +706,32 @@
           "url": null,
           "content_id": "auto-yt-horror-11619afb61",
           "id": "auto-yt-horror-11619afb61",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نز…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-63de71e9a5",
+          "id": "auto-yt-horror-63de71e9a5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نزلت في ا…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-37e50ca081",
+          "id": "auto-yt-horror-37e50ca081",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1981,6 +2007,20 @@
   ],
   "published": [
     {
+      "title": "مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نزلت في المحيط من غير سبب",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/_ZJNLO1korw",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
+      "title": "مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نزلت في المحيط من غير سبب",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/DAR5lR9DYYg",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "قطار العياط | ٣٧٥ نفس اتحرقوا والقطر مشي ٨ كيلومتر والنار شغالة",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/wtaXGTLglOw",
@@ -2243,20 +2283,6 @@
       "title": "البئر المسحور | العين اللي في الصحرا اللي بيسموها حمام العرسان",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/ePMDzd627UQ",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "مذبحة القلعة | ٤٧٠ مملوك دخلوا القلعة ومحدش طلع",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/rTx2H4cjQHo",
-      "content_id": null,
-      "date": "2026-12-26"
-    },
-    {
-      "title": "أطفال سودر | خمس عيال اختفوا من بيت محروق ومحدش لقى لهم عظمة",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/lqe39KX8kI8",
       "content_id": null,
       "date": "2026-12-26"
     }
