@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-28T22:28:51+00:00",
+  "updated_at": "2026-12-29T08:45:38+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1708,6 +1708,13 @@
   ],
   "published": [
     {
+      "title": "مين قال كوكوكو؟ 🐓 قصة الصبح للأطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/1LBXEibtWb0",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "حشرة النور اللي جوه الشجرة ✨ قصة للأطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/P8WlqN5NMMQ",
@@ -1979,13 +1986,6 @@
       "url": "https://youtube.com/shorts/N9fT6feotQA",
       "content_id": null,
       "date": "2026-12-25"
-    },
-    {
-      "title": "حصاد القصب | حكايات رعب صعيدية",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/Bc-vUbmtg5g",
-      "content_id": null,
-      "date": "2026-12-24"
     }
   ],
   "prev": {
