@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T15:16:57+00:00",
+  "updated_at": "2026-12-29T15:22:37+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1353,19 +1353,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-a7886d1a1e",
-          "id": "auto-yt-datum-a7886d1a1e",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2320,7 +2307,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-29T16:56:28+02:00",
+    "generated_at": "2026-12-29T15:34:45+02:00",
     "days": [
       {
         "date": "2026-12-29",
@@ -2391,7 +2378,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-29-4",
-            "title": "أثر باقي — اعترفت له… فخربتها؟!",
+            "title": "ريل أثر باقي (الحلقة مش متحددة)",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2400,9 +2387,9 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.youtube.com/shorts/Sn1Y_o6cno8",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
