@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T12:33:32+00:00",
+  "updated_at": "2026-12-29T14:35:50+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2007,6 +2007,13 @@
   ],
   "published": [
     {
+      "title": "أثر باقي — اعترفت له… فخربتها؟! ⚖️💔",
+      "platform": "يوتيوب · أثر باقي",
+      "url": "https://youtube.com/shorts/Sn1Y_o6cno8",
+      "content_id": null,
+      "date": "2026-12-29"
+    },
+    {
       "title": "مصر للطيران ٩٩٠ | ٢١٧ نفس وطيارة نزلت في المحيط من غير سبب",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/_ZJNLO1korw",
@@ -2278,13 +2285,6 @@
       "url": "https://youtube.com/shorts/KkmVHocn23g",
       "content_id": null,
       "date": "2026-12-26"
-    },
-    {
-      "title": "البئر المسحور | العين اللي في الصحرا اللي بيسموها حمام العرسان",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/ePMDzd627UQ",
-      "content_id": null,
-      "date": "2026-12-26"
     }
   ],
   "prev": {
@@ -2307,7 +2307,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-29T15:34:45+02:00",
+    "generated_at": "2026-12-29T16:36:04+02:00",
     "days": [
       {
         "date": "2026-12-29",
@@ -2378,7 +2378,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-29-4",
-            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "title": "أثر باقي — اعترفت له… فخربتها؟!",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2387,9 +2387,9 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.youtube.com/shorts/Sn1Y_o6cno8",
             "source": "plan",
             "note": null
           },
