@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T15:24:45+00:00",
+  "updated_at": "2026-12-29T15:37:13+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -285,6 +285,32 @@
           "url": null,
           "content_id": "auto-fb-datum-fc8b82d1c0",
           "id": "auto-fb-datum-fc8b82d1c0",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — نفس المصنع، نفس الموارد…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-d4831a3f01",
+          "id": "auto-fb-datum-d4831a3f01",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — ريل «قاعدة المصنع ١»",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-e22db73c5c",
+          "id": "auto-fb-datum-e22db73c5c",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1353,6 +1379,32 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ١ — قبل ما تصلّح الورق… صلّح…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-a7886d1a1e",
+          "id": "auto-yt-datum-a7886d1a1e",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ٢ — قبل ما الماكينة تقع… اسمع…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-13e32c0491",
+          "id": "auto-yt-datum-13e32c0491",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1811,18 +1863,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل الأسطورة",
           "type": "reel",
           "done": false,
@@ -1853,6 +1893,18 @@
           "url": null,
           "content_id": "tt-kids-1",
           "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1931,24 +1983,24 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٤",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "TPM حلقة ٢",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1967,24 +2019,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "حلقة الكوتشينج",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2307,7 +2359,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-29T15:34:45+02:00",
+    "generated_at": "2026-12-29T17:37:13+02:00",
     "days": [
       {
         "date": "2026-12-29",
@@ -2378,7 +2430,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-29-4",
-            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "title": "أثر باقي — اعترفت له… فخربتها؟!",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2387,9 +2439,9 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.youtube.com/shorts/Sn1Y_o6cno8",
             "source": "plan",
             "note": null
           },
