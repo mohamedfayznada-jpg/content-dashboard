@@ -253,6 +253,11 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             datetime.time(fm // 60, fm % 60), tzinfo=cairo)
         return local.astimezone(datetime.timezone.utc).isoformat()
 
+    # أي بوست مسجل عليه لينك في الخطة خلاص يتحسب مستعمل
+    for i, f in enumerate(fb):
+        if f.get("url") and any(str(p.get("url") or "") == f["url"] for p in plan):
+            fb_used.add(i)
+
     def _fb_match(item):
         plat = str(item.get("platform") or "")
         if "فيسبوك" not in plat:
@@ -268,7 +273,7 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             if fm is None:
                 continue
             d = abs(slot_min - fm)
-            if d > 120 or d >= best_delta:
+            if d > 90 or d >= best_delta:
                 continue
             an = str(f.get("account_name") or "")
             if an and an not in plat:
