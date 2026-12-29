@@ -237,6 +237,44 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
 
     used_urls = set()
 
+    # فيسبوك مش مقروء عندنا: الوكيل هو اللي بيأكد النشر، وبنسجله في fb_publishes.json
+    fb = [f for f in (load_json("fb_publishes.json", []) or []) if isinstance(f, dict)]
+    fb_used = set()
+
+    def _fb_at(f):
+        if f.get("at"):
+            return f["at"]
+        fm = parse_time_minutes(f.get("time"))
+        if fm is None:
+            return None
+        local = datetime.datetime.combine(
+            datetime.date.fromisoformat(f.get("date") or today),
+            datetime.time(fm // 60, fm % 60), tzinfo=cairo)
+        return local.astimezone(datetime.timezone.utc).isoformat()
+
+    def _fb_match(item):
+        plat = str(item.get("platform") or "")
+        if "فيسبوك" not in plat:
+            return None
+        slot_min = parse_time_minutes(item.get("time"))
+        if slot_min is None:
+            return None
+        best, best_delta = None, 9999
+        for i, f in enumerate(fb):
+            if i in fb_used or f.get("date") != today:
+                continue
+            fm = parse_time_minutes(f.get("time"))
+            if fm is None:
+                continue
+            d = abs(slot_min - fm)
+            if d > 120 or d >= best_delta:
+                continue
+            an = str(f.get("account_name") or "")
+            if an and an not in plat:
+                continue
+            best, best_delta = (i, f), d
+        return best
+
     def _words(t):
         return {w for w in re.split(r"[\s،,|\-–—:()«»\"']+", str(t or "")) if len(w) >= 3}
 
@@ -282,6 +320,23 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
                 item.pop("reason", None)
                 if not item.get("accounts") and pv.get("account"):
                     item["accounts"] = [pv["account"]]
+        if item.get("status") not in ("done", "canceled"):
+            hit = _fb_match(item)
+            if hit:
+                idx, f = hit
+                fb_used.add(idx)
+                item["status"] = "done"
+                at = _fb_at(f)
+                if at:
+                    item["at"] = at
+                if f.get("url"):
+                    item["url"] = f["url"]
+                if f.get("title"):
+                    an = str(f.get("account_name") or "")
+                    item["title"] = (an + " — " + f["title"]) if an else f["title"]
+                if f.get("note"):
+                    item["note"] = f["note"]
+                item.pop("reason", None)
         items.append(item)
 
     urls_in_items = {i.get("url") for i in items if i.get("url")}
