@@ -2054,5 +2054,129 @@
   "url": "https://www.facebook.com/reel/1491255426516417/",
   "at": "2026-12-29T18:00:00+00:00",
   "note": "بوست صفحة Datum ٨:٠٠م — مدة ٢:٤٢ · علامة AI ظاهرة · تأكيد وكيل Datum"
+ },
+ {
+  "date": "2026-12-30",
+  "time": "١٠:٣٠ص",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "١١:٠٠ص",
+  "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٢:٠٠م",
+  "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٢:٣٠م",
+  "title": "TPM — تيك توك (خطة)",
+  "platform": "تيك توك · @pixelbrain12",
+  "status": "pending",
+  "reason": "الخطة",
+  "accounts": [
+   "tt-pixelbrain12"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٣:٠٠م",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٤:٠٠م",
+  "title": "ريل أثر باقي (الحلقة مش متحددة)",
+  "platform": "يوتيوب · أثر باقي",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة",
+  "accounts": [
+   "yt-athar"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٤:٣٠م",
+  "title": "قصة رعب — ٤:٣٠م (الاسم لسه ما اتحددش)",
+  "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري",
+  "status": "pending",
+  "reason": "الخطة — القصة لسه ما اتحددتش",
+  "accounts": [
+   "fb-story",
+   "yt-horror"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٥:٠٠م",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٨:٠٠م",
+  "title": "بوست Datum (الاسم مش متحددش)",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٨:٣٠م",
+  "title": "ريل أطفال — Lise world",
+  "platform": "يوتيوب · Lise world",
+  "status": "pending",
+  "reason": "الخطة — الحلقة مش متحددة",
+  "accounts": [
+   "yt-lise"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "—",
+  "title": "واقف — Datum ح٣٢ (دورها بعد ٢٧–٣٠ و٣١)",
+  "platform": "المنتج الهندسي Datum",
+  "status": "blocked",
+  "reason": "واقف — كما هو",
+  "accounts": [
+   "fb-datum"
+  ]
  }
 ]
