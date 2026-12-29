@@ -299,6 +299,14 @@
     const st = CD.dayStats();
     const items = (st.items || []).filter(x => x.status !== 'canceled');
     const byAcc = new Map();
+    const bfAcc = new Map();
+    ((st.backfill) || []).forEach(it => {
+      const accs = CD.accountsOfItem ? CD.accountsOfItem(it, accounts) : [CD.accountOfItem(it, accounts)].filter(Boolean);
+      accs.forEach(acc => {
+        if (!bfAcc.has(acc.id)) bfAcc.set(acc.id, []);
+        bfAcc.get(acc.id).push(it);
+      });
+    });
     const loose = [];
     items.forEach(it => {
       const accs = CD.accountsOfItem ? CD.accountsOfItem(it, accounts) : [CD.accountOfItem(it, accounts)].filter(Boolean);
@@ -313,6 +321,7 @@
       const list = byAcc.get(a.id) || [];
       const done = list.filter(x => x.status === 'done').length;
       const bad = list.filter(x => stageOf(x) === 'stop').length;
+      const bf = (bfAcc.get(a.id) || []).length;
       const pct = list.length ? Math.round(done / list.length * 100) : 0;
       const vs = (a.tasks || []).map(t => CD.viewsFor(t)).filter(v => v && v.views != null);
       const tv = vs.reduce((sum, v) => sum + Number(v.views || 0), 0);
@@ -323,7 +332,11 @@
       return '<article class="acc-card">' +
         '<span class="acc-avatar" aria-hidden="true">' + glyph + '</span>' +
         '<div class="acc-info"><b>' + nameHtml + '</b>' +
-        '<small>' + esc(plat) + ' · ' + (list.length ? list.length + ' بند · ' + done + ' تم' + (bad ? ' · ' + bad + ' واقف' : '') : 'مفيش بنود النهاردة') + '</small>' +
+        '<small>' + esc(plat) + ' · ' + (
+          list.length
+            ? list.length + ' بند · ' + done + ' تم' + (bad ? ' · ' + bad + ' واقف' : '') + (bf ? ' · ' + bf + ' برّه الخطة' : '')
+            : (bf ? bf + ' نزلوا برّه الخطة' : 'مفيش بنود النهاردة')
+        ) + '</small>' +
         (list.length ? '<div class="acc-bar"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
         '<div class="acc-views">' + (tv ? u.num(tv) : '—') + '<small>مشاهدة</small></div>' +
       '</article>';
