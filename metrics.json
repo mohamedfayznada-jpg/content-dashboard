@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:11:15+00:00",
+  "updated_at": "2026-12-29T06:25:50+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -60,36 +60,34 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-29T06:11:15+00:00",
+      "fetched_at": "2026-12-29T06:25:50+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 15,
-      "views_total": 2166,
-      "fetched_at": "2026-12-29T06:11:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-29T06:25:50+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 12,
-      "views_total": 5869,
-      "fetched_at": "2026-12-29T06:11:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-29T06:25:50+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 15,
-      "views_total": 159,
-      "fetched_at": "2026-12-29T06:11:15+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-29T06:25:50+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [
-    "yt-athar-1"
-  ],
+  "fresh": [],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية."
 }
