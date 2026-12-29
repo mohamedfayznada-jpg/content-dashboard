@@ -38,6 +38,21 @@ def slot_minutes(t):
     return h * 60 + mi
 
 
+CAUSES = (
+    ('القصة لسه ما اتحددتش', 'مفيش قصة جديدة من المصدر'),
+    ('المحتوى لسه ما اتحددش', 'مفيش محتوى متجدول من المصدر'),
+    ('الحلقة مش متحددة', 'مفيش حلقة جديدة من المصدر'),
+)
+
+
+def cause_of(base):
+    """السبب الحقيقي واضح: مفيش محتوى من المصدر، مش «مشكلة»."""
+    for needle, text in CAUSES:
+        if needle in base:
+            return text
+    return 'مفيش محتوى من المصدر'
+
+
 def main():
     key = get_service_key()
     if not key:
@@ -64,7 +79,7 @@ def main():
             continue
         old = str(it.get('reason') or '').strip()
         base = re.sub(r'^لم يتم\s*—\s*', '', old)
-        it['reason'] = 'لم يتم — الميعاد عدّى' + (' · ' + base if base and base != 'الخطة' else '')
+        it['reason'] = 'لم يتم — ' + cause_of(base)
         it['status'] = 'blocked'
         changed += 1
         print('expired:', it.get('time'), str(it.get('title'))[:45])
