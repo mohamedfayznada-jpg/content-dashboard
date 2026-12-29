@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T21:01:39+02:00",
+ "generated_at": "2026-12-29T22:23:09+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 159,
-  "with_plan": 51,
+  "rows": 160,
+  "with_plan": 52,
   "with_result": 5,
   "with_views": 4
  },
@@ -825,7 +825,7 @@
     "id": "plan-2026-12-29-بوستdatumالا",
     "day": "2026-12-29",
     "title": "بوست Datum (الاسم مش متحددش)",
-    "time": "٨:٠٠م",
+    "time": "١:٣٠م",
     "platform": "فيسبوك · المنتج الهندسي Datum"
    },
    "goal": {
@@ -869,6 +869,41 @@
    "task": {
     "id": "auto-fb-datum-b402495790",
     "title": "نزل برّه الخطة — ستيكمان ح٣",
+    "status": "pending",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-f4208d259a",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-29-datumمنغرفال",
+    "day": "2026-12-29",
+    "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
+    "time": "٨:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-f4208d259a",
+    "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
     "status": "pending",
     "type": "misc",
     "account": "fb-datum",

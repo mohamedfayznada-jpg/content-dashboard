@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T19:21:51+00:00",
+  "updated_at": "2026-12-29T20:23:09+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -337,6 +337,19 @@
           "url": null,
           "content_id": "auto-fb-datum-b402495790",
           "id": "auto-fb-datum-b402495790",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-f4208d259a",
+          "id": "auto-fb-datum-f4208d259a",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
