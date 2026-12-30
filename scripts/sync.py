@@ -317,7 +317,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
         item = {k: p.get(k) for k in keep_fields if p.get(k) is not None}
         if u and u in published:
             item["status"] = "done"
-            item["at"] = published[u]
+            if published[u]:
+                item["at"] = published[u]
             item.pop("reason", None)
             used_urls.add(u)
         if item.get("status") not in ("done", "canceled") and (not u or u not in used_urls):
