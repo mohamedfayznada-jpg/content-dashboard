@@ -2161,8 +2161,8 @@
   "time": "٨:٠٠م",
   "title": "بوست Datum (الاسم مش متحددش)",
   "platform": "فيسبوك · المنتج الهندسي Datum",
-  "status": "pending",
-  "reason": "الخطة — المحتوى لسه ما اتحددش",
+  "status": "blocked",
+  "reason": "لم يتم — مفيش محتوى متجدول من المصدر",
   "accounts": [
    "fb-datum"
   ]
