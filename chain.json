@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T13:21:39+02:00",
+ "generated_at": "2026-12-30T15:03:44+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 171,
+  "rows": 172,
   "with_plan": 57,
   "with_result": 5,
   "with_views": 4
@@ -2357,6 +2357,39 @@
    "task": {
     "id": "auto-yt-horror-c2f72b1518",
     "title": "نزل برّه الخطة — لعنة منزل الإسماعيلية | نار بتمشي على الأر…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-acd07cfce8",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-30",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-acd07cfce8",
+    "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
