@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-30T23:54:25+02:00",
- "fingerprint": "2ba5c73a0d0ef586",
+ "ran_at": "2026-12-31T00:14:48+02:00",
+ "fingerprint": "962f98ba9a73f653",
  "ok": [
   "sync",
   "metrics",
@@ -16,8 +16,8 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 4,
-   "tail": "db: ok 181 cells, 0 new view rows content: 17 items · 0 slot matches nochange "
+   "secs": 3,
+   "tail": "feed yt-athar 13 content: 0 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
@@ -29,37 +29,37 @@
    "name": "agents-feed",
    "code": 0,
    "secs": 4,
-   "tail": "done 4 عنصر === 2026-12-30T23:54:33+02:00 agents-feed agents_feed: nochange "
+   "tail": "done 4 عنصر === 2026-12-31T00:14:56+02:00 agents-feed wrote agents_feed.json 104 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2026-12-30T23:54:37+02:00 hr-github hr-github: skip (last scan 5.4h ago) "
+   "tail": "wrote agents_feed.json 104 messages === 2026-12-31T00:15:00+02:00 hr-github hr-github: skip (last scan 5.8h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 2,
-   "tail": "hr-github: skip (last scan 5.4h ago) === 2026-12-30T23:54:37+02:00 ensure-tasks بنود مربوطة 17 · صفوف جديدة 0 · updated=True "
+   "secs": 1,
+   "tail": "hr-github: skip (last scan 5.8h ago) === 2026-12-31T00:15:00+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 · updated=False "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 17 · صفوف جديدة 0 · updated=True === 2026-12-30T23:54:39+02:00 refresh-matrix accounts 7 tasks 181 | wrote=False "
+   "tail": "بنود مربوطة 0 · صفوف جديدة 0 · updated=False === 2026-12-31T00:15:01+02:00 refresh-matrix accounts 7 tasks 181 | wrote=True "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 181 | wrote=False === 2026-12-30T23:54:41+02:00 production production: nochange "
+   "tail": "=== 2026-12-31T00:15:03+02:00 production production 2026-12-31 5 بنود production 2027-01-01 5 بنود "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2026-12-30T23:54:41+02:00 chain chain.json: {'rows': 181, 'with_plan': 65, 'with_result': 5, 'with_views': 4} | wrote: False | council: True "
+   "tail": "production 2027-01-01 5 بنود === 2026-12-31T00:15:03+02:00 chain chain.json: {'rows': 181, 'with_plan': 65, 'with_result': 5, 'with_views': 4} | wrote: True | council: True "
   }
  ],
  "state": "تمام",
