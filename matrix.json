@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T01:43:03+00:00",
+  "updated_at": "2026-12-30T01:49:44+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -73,6 +73,45 @@
           "url": null,
           "content_id": "auto-fb-story-6f37a39dff",
           "id": "auto-fb-story-6f37a39dff",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — حريق الجيزة",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-ce5857d51d",
+          "id": "auto-fb-story-ce5857d51d",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — لعنة منزل الإسماعيلية",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-ab9da2ba9a",
+          "id": "auto-fb-story-ab9da2ba9a",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — لعنة الفراعنة (متوقفة)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-ce079cb8ed",
+          "id": "auto-fb-story-ce079cb8ed",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -810,6 +849,58 @@
           "url": null,
           "content_id": "auto-yt-horror-37e50ca081",
           "id": "auto-yt-horror-37e50ca081",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: حريق الجيزة | بيت بيولع لوحده في نف…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-316ee35626",
+          "id": "auto-yt-horror-316ee35626",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — حريق الجيزة | بيت بيولع لوحده في نفس الليل…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-266df9dfed",
+          "id": "auto-yt-horror-266df9dfed",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: لعنة منزل الإسماعيلية | نار بتمشي ع…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-5298d68712",
+          "id": "auto-yt-horror-5298d68712",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — لعنة منزل الإسماعيلية | نار بتمشي على الأر…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-c2f72b1518",
+          "id": "auto-yt-horror-c2f72b1518",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2025,24 +2116,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-3",
-          "id": "tt-horror-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٣",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-3",
           "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2073,24 +2164,24 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-horror-4",
           "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2437,7 +2528,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-30T00:25:39+02:00",
+    "generated_at": "2026-12-30T03:49:44+02:00",
     "days": [
       {
         "date": "2026-12-30",
@@ -2466,7 +2557,7 @@
           {
             "n": 2,
             "id": "prod-2026-12-30-2",
-            "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+            "title": "قصة رعب — حريق الجيزة",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2477,9 +2568,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/DXzAWdCf8e4",
             "source": "plan",
             "note": null
           },
