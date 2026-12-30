@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T11:21:39+00:00",
+  "updated_at": "2026-12-30T11:25:40+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1587,19 +1587,6 @@
           "blocker": null,
           "link": null,
           "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — الحلقة 30 | تحليل الأعطال الجذري (RCA) — س…",
-          "type": "ep",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-datum-df0fd8ee1b",
-          "id": "auto-yt-datum-df0fd8ee1b",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -1863,19 +1850,6 @@
           "url": null,
           "content_id": "auto-yt-lise-0bd2da4672",
           "id": "auto-yt-lise-0bd2da4672",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — أغنية النجوم ⭐ كتكوت وأصحابه | أغاني أطفال",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-lise-a749964864",
-          "id": "auto-yt-lise-a749964864",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2155,12 +2129,12 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
-          "type": "episode",
+          "title": "ريل ٣",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-3",
-          "id": "tt-datum-3",
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2179,24 +2153,12 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
+          "title": "TPM حلقة ١",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
+          "content_id": "tt-datum-3",
+          "id": "tt-datum-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2227,12 +2189,12 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
+          "title": "ريل ٤",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2245,6 +2207,18 @@
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
