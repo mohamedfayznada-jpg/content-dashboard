@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T11:59:48+02:00",
+ "generated_at": "2026-12-30T12:40:39+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 169,
+  "rows": 170,
   "with_plan": 57,
   "with_result": 5,
   "with_views": 4
@@ -4742,6 +4742,39 @@
    }
   },
   {
+   "id": "ch-auto-yt-lise-a749964864",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-30",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-a749964864",
+    "title": "نزل برّه الخطة — أغنية النجوم ⭐ كتكوت وأصحابه | أغاني أطفال",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-athar-1",
    "decision": {
     "id": "مش متاح",
@@ -5417,7 +5450,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-3",
+   "id": "ch-tt-datum-3",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -5430,14 +5463,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 2000,
+    "type": "episode"
    },
    "task": {
-    "id": "tt-kids-3",
-    "title": "ريل ٣",
+    "id": "tt-datum-3",
+    "title": "TPM حلقة ١",
     "status": "pending",
-    "type": "reel",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -5485,7 +5518,7 @@
    }
   },
   {
-   "id": "ch-tt-datum-3",
+   "id": "ch-tt-kids-3",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -5498,14 +5531,47 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-datum-3",
-    "title": "TPM حلقة ١",
+    "id": "tt-kids-3",
+    "title": "ريل ٣",
     "status": "pending",
-    "type": "episode",
+    "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-kids-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-30",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-kids-4",
+    "title": "ريل ٤",
+    "status": "pending",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -5586,7 +5652,7 @@
    }
   },
   {
-   "id": "ch-tt-kids-4",
+   "id": "ch-tt-datum-5",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -5599,14 +5665,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 2000,
+    "type": "episode"
    },
    "task": {
-    "id": "tt-kids-4",
-    "title": "ريل ٤",
+    "id": "tt-datum-5",
+    "title": "حلقة الكوتشينج",
     "status": "pending",
-    "type": "reel",
+    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -5642,39 +5708,6 @@
     "title": "فيديو عرضي ١",
     "status": "pending",
     "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-5",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-30",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-5",
-    "title": "حلقة الكوتشينج",
-    "status": "pending",
-    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
