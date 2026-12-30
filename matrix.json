@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T19:31:49+00:00",
+  "updated_at": "2026-12-30T20:33:04+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -467,6 +467,19 @@
           "url": null,
           "content_id": "auto-fb-datum-2a548265e3",
           "id": "auto-fb-datum-2a548265e3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-bb94fa42ae",
+          "id": "auto-fb-datum-bb94fa42ae",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,

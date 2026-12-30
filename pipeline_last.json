@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-30T22:12:22+02:00",
- "fingerprint": "7dd2969e64c27c7a",
+ "ran_at": "2026-12-30T22:32:45+02:00",
+ "fingerprint": "0a2acd801c73ff3d",
  "ok": [
   "sync",
   "metrics",
@@ -16,50 +16,50 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 4,
+   "secs": 5,
    "tail": "db: ok 179 cells, 0 new view rows content: 17 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 5,
+   "secs": 7,
    "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: nothing-changed done 4 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 3,
-   "tail": "done 4 عنصر === 2026-12-30T22:12:31+02:00 agents-feed agents_feed: nochange "
+   "tail": "done 4 عنصر === 2026-12-30T22:32:57+02:00 agents-feed wrote agents_feed.json 122 messages "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2026-12-30T22:12:34+02:00 hr-github hr-github: skip (last scan 3.7h ago) "
+   "tail": "wrote agents_feed.json 122 messages === 2026-12-30T22:33:00+02:00 hr-github hr-github: skip (last scan 4.1h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 2,
-   "tail": "hr-github: skip (last scan 3.7h ago) === 2026-12-30T22:12:34+02:00 ensure-tasks بنود مربوطة 16 · صفوف جديدة 0 · updated=True "
+   "secs": 3,
+   "tail": "hr-github: skip (last scan 4.1h ago) === 2026-12-30T22:33:00+02:00 ensure-tasks بنود مربوطة 17 · صفوف جديدة 1 · updated=True "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 2,
-   "tail": "بنود مربوطة 16 · صفوف جديدة 0 · updated=True === 2026-12-30T22:12:36+02:00 refresh-matrix accounts 7 tasks 179 | wrote=False "
+   "secs": 1,
+   "tail": "بنود مربوطة 17 · صفوف جديدة 1 · updated=True === 2026-12-30T22:33:03+02:00 refresh-matrix accounts 7 tasks 180 | wrote=True "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 179 | wrote=False === 2026-12-30T22:12:38+02:00 production production: nochange "
+   "tail": "accounts 7 tasks 180 | wrote=True === 2026-12-30T22:33:04+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2026-12-30T22:12:38+02:00 chain chain.json: {'rows': 179, 'with_plan': 63, 'with_result': 5, 'with_views': 4} | wrote: False | council: True "
+   "tail": "production: nochange === 2026-12-30T22:33:05+02:00 chain chain.json: {'rows': 180, 'with_plan': 64, 'with_result': 5, 'with_views': 4} | wrote: True | council: True "
   }
  ],
  "state": "تمام",
