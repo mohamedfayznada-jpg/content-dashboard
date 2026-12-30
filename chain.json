@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T20:51:01+02:00",
+ "generated_at": "2026-12-30T21:11:21+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 178,
+  "rows": 179,
   "with_plan": 63,
   "with_result": 5,
   "with_views": 4
@@ -4251,6 +4251,39 @@
    "task": {
     "id": "auto-yt-datum-df0fd8ee1b",
     "title": "نزل برّه الخطة — الحلقة 30 | تحليل الأعطال الجذري (RCA) — س…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-39a2746adf",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-30",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-39a2746adf",
+    "title": "نزل برّه الخطة — الحلقة 32 | التحسين المركّز (Kobetsu Kaize…",
     "status": "pending",
     "type": "ep",
     "account": "yt-datum",
