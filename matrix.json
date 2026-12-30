@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T13:24:10+00:00",
+  "updated_at": "2026-12-30T13:44:35+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -428,6 +428,19 @@
           "url": null,
           "content_id": "auto-fb-datum-83fd3afa4d",
           "id": "auto-fb-datum-83fd3afa4d",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "بوست Datum (الاسم مش متحددش)",
+          "type": "post",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-2c1e70547e",
+          "id": "auto-fb-datum-2c1e70547e",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
