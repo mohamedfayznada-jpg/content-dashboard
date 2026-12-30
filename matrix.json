@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T13:13:30+00:00",
+  "updated_at": "2026-12-30T13:24:10+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -112,6 +112,19 @@
           "url": null,
           "content_id": "auto-fb-story-ce079cb8ed",
           "id": "auto-fb-story-ce079cb8ed",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — لعنة الفراعنة",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-4dc5f10ced",
+          "id": "auto-fb-story-4dc5f10ced",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -914,6 +927,19 @@
           "url": null,
           "content_id": "auto-yt-horror-c2f72b1518",
           "id": "auto-yt-horror-c2f72b1518",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-acd07cfce8",
+          "id": "auto-yt-horror-acd07cfce8",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2075,18 +2101,6 @@
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
           "content_id": "tt-kids-1",
           "id": "tt-kids-1",
           "status": "pending",
@@ -2113,6 +2127,18 @@
           "url": null,
           "content_id": "tt-horror-1",
           "id": "tt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2155,6 +2181,18 @@
           "link": null
         },
         {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ١",
           "type": "episode",
           "done": false,
@@ -2179,12 +2217,12 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
+          "title": "TPM حلقة ٢",
+          "type": "episode",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-datum-4",
+          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2197,18 +2235,6 @@
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "TPM حلقة ٢",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-4",
-          "id": "tt-datum-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2261,6 +2287,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": null
+        },
+        {
+          "title": "TPM — تيك توك (خطة)",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-tt-pixelbrain12-9f74de2fc6",
+          "id": "auto-tt-pixelbrain12-9f74de2fc6",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ]
     }
