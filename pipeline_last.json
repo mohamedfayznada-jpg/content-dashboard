@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-30T19:49:23+02:00",
- "fingerprint": "ffb0ad102323aa3a",
+ "ran_at": "2026-12-30T20:09:52+02:00",
+ "fingerprint": "51590d9fbff448a3",
  "ok": [
   "sync",
   "metrics",
@@ -16,7 +16,7 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 4,
+   "secs": 3,
    "tail": "db: ok 177 cells, 0 new view rows content: 16 items · 0 slot matches nochange "
   },
   {
@@ -29,37 +29,37 @@
    "name": "agents-feed",
    "code": 0,
    "secs": 3,
-   "tail": "done 4 عنصر === 2026-12-30T19:49:31+02:00 agents-feed agents_feed: nochange "
+   "tail": "done 4 عنصر === 2026-12-30T20:09:59+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2026-12-30T19:49:34+02:00 hr-github hr-github: skip (last scan 1.4h ago) "
+   "tail": "agents_feed: nochange === 2026-12-30T20:10:02+02:00 hr-github hr-github: skip (last scan 1.7h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 2,
-   "tail": "hr-github: skip (last scan 1.4h ago) === 2026-12-30T19:49:34+02:00 ensure-tasks بنود مربوطة 13 · صفوف جديدة 0 · updated=True "
+   "secs": 3,
+   "tail": "hr-github: skip (last scan 1.7h ago) === 2026-12-30T20:10:02+02:00 ensure-tasks بنود مربوطة 13 · صفوف جديدة 0 · updated=True "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "بنود مربوطة 13 · صفوف جديدة 0 · updated=True === 2026-12-30T19:49:36+02:00 refresh-matrix accounts 7 tasks 177 | wrote=False "
+   "tail": "بنود مربوطة 13 · صفوف جديدة 0 · updated=True === 2026-12-30T20:10:05+02:00 refresh-matrix accounts 7 tasks 177 | wrote=False "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 177 | wrote=False === 2026-12-30T19:49:38+02:00 production production: nochange "
+   "tail": "accounts 7 tasks 177 | wrote=False === 2026-12-30T20:10:07+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2026-12-30T19:49:38+02:00 chain chain.json: {'rows': 177, 'with_plan': 62, 'with_result': 5, 'with_views': 4} | wrote: False | council: True "
+   "tail": "production: nochange === 2026-12-30T20:10:07+02:00 chain chain.json: {'rows': 177, 'with_plan': 62, 'with_result': 5, 'with_views': 4} | wrote: False | council: True "
   }
  ],
  "state": "تمام",
