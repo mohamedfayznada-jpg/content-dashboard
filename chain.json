@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T12:40:39+02:00",
+ "generated_at": "2026-12-30T13:21:39+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 170,
+  "rows": 171,
   "with_plan": 57,
   "with_result": 5,
   "with_views": 4
@@ -4045,6 +4045,39 @@
    "task": {
     "id": "auto-yt-datum-4ba46914b5",
     "title": "نزل برّه الخطة — الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-df0fd8ee1b",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-30",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-df0fd8ee1b",
+    "title": "نزل برّه الخطة — الحلقة 30 | تحليل الأعطال الجذري (RCA) — س…",
     "status": "pending",
     "type": "ep",
     "account": "yt-datum",
