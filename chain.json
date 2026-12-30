@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-30T16:45:54+02:00",
+ "generated_at": "2026-12-30T17:47:11+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 176,
-  "with_plan": 61,
+  "rows": 177,
+  "with_plan": 62,
   "with_result": 5,
   "with_views": 4
  },
@@ -1153,6 +1153,41 @@
     "title": "بوست Datum (الاسم مش متحددش)",
     "status": "pending",
     "type": "post",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-2181f14f08",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-30-datumازاينوص",
+    "day": "2026-12-30",
+    "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
+    "time": "٥:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-2181f14f08",
+    "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
+    "status": "pending",
+    "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
