@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T03:15:14+00:00",
+  "updated_at": "2026-12-30T03:31:40+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -11,7 +11,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2026-12-30T03:15:14+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-lise-2": {
@@ -24,7 +24,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2026-12-30T03:15:14+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-athar-1": {
@@ -50,7 +50,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2026-12-30T03:15:14+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     }
   },
@@ -58,9 +58,9 @@
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 15,
-      "views_total": 3579,
-      "fetched_at": "2026-12-30T03:15:14+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-30T03:31:40+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -68,15 +68,15 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-30T03:15:14+00:00",
+      "fetched_at": "2026-12-30T03:31:40+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 13,
-      "views_total": 6812,
-      "fetched_at": "2026-12-30T03:15:14+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2026-12-30T03:31:40+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,15 +84,10 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 0,
       "views_total": 0,
-      "fetched_at": "2026-12-30T03:15:14+00:00",
+      "fetched_at": "2026-12-30T03:31:40+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [
-    "yt-athar-1",
-    "yt-datum-3",
-    "yt-horror-2",
-    "yt-lise-2"
-  ],
+  "fresh": [],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية."
 }
