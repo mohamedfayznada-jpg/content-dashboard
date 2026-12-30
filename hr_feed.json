@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-30T00:05:12+02:00",
- "scan_no": 391,
- "scans_total": 391,
+ "generated_at": "2026-12-30T06:12:39+02:00",
+ "scan_no": 392,
+ "scans_total": 392,
  "query": {
-  "q": "blender addon",
-  "why": "إضافات بلندر — تحسين شكل المحتوى",
+  "q": "video automation",
+  "why": "أتمتة المونتاج والفيديو",
   "since": "2026-11-15",
-  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-15%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=video%20automation%20pushed%3A%3E2026-11-15%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 12,
+ "found_new": 7,
  "error": null,
  "candidates": [
   {
@@ -41,7 +41,7 @@
   {
    "full_name": "kangarooking/cangjie-skill",
    "url": "https://github.com/kangarooking/cangjie-skill",
-   "stars": 13994,
+   "stars": 14034,
    "lang": "Python",
    "license": "MIT",
    "desc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
@@ -54,7 +54,7 @@
   {
    "full_name": "YILS-LIN/short-video-factory",
    "url": "https://github.com/YILS-LIN/short-video-factory",
-   "stars": 6573,
+   "stars": 6574,
    "lang": "TypeScript",
    "license": "AGPL-3.0",
    "desc": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool",
@@ -67,11 +67,11 @@
   {
    "full_name": "koush/scrypted",
    "url": "https://github.com/koush/scrypted",
-   "stars": 6381,
+   "stars": 6385,
    "lang": "TypeScript",
    "license": "NOASSERTION",
    "desc": "Scrypted is a high performance video integration and automation platform",
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-29",
    "found_at": "2026-12-22T09:24:17+02:00",
    "found_by": "video automation",
    "added": false,
@@ -80,7 +80,7 @@
   {
    "full_name": "darkzOGx/youtube-automation-agent",
    "url": "https://github.com/darkzOGx/youtube-automation-agent",
-   "stars": 5872,
+   "stars": 5904,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
@@ -93,7 +93,7 @@
   {
    "full_name": "HaveAGitGat/Tdarr",
    "url": "https://github.com/HaveAGitGat/Tdarr",
-   "stars": 4453,
+   "stars": 4460,
    "lang": "Makefile",
    "license": "NOASSERTION",
    "desc": "Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking (Windows, macOS, Linux & Docker)",
@@ -184,11 +184,11 @@
   {
    "full_name": "Nezreka/SoulSync",
    "url": "https://github.com/Nezreka/SoulSync",
-   "stars": 2484,
+   "stars": 2485,
    "lang": "Python",
    "license": "NOASSERTION",
    "desc": "Intelligent Music & Video Automation Platform",
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:24:17+02:00",
    "found_by": "video automation",
    "added": false,
@@ -260,6 +260,19 @@
    "added_where": null
   },
   {
+   "full_name": "gitcoffee-os/postbot",
+   "url": "https://github.com/gitcoffee-os/postbot",
+   "stars": 1927,
+   "lang": "TypeScript",
+   "license": "Apache-2.0",
+   "desc": "PostBot 内容同步助手 一款开源的多平台内容同步分发生产力工具。 支持将文章、笔记、动态、图片、视频、音频等内容，一键同步发布至主流媒体平台。覆盖微信/微博/今日头条/小红书/知乎/百家号/企鹅号/视频号/抖音/快手/哔哩哔哩（B站）等国内主流媒体平台，可轻松扩展兼容 X（Twitter）、Facebook、Instagram、TikTok、YouTube、LinkedIn 等国际媒体平台。",
+   "pushed": "2026-12-26",
+   "found_at": "2026-12-22T09:24:17+02:00",
+   "found_by": "video automation",
+   "added": false,
+   "added_where": null
+  },
+  {
    "full_name": "pmh1314520/WebRPA",
    "url": "https://github.com/pmh1314520/WebRPA",
    "stars": 1926,
@@ -273,22 +286,9 @@
    "added_where": null
   },
   {
-   "full_name": "gitcoffee-os/postbot",
-   "url": "https://github.com/gitcoffee-os/postbot",
-   "stars": 1918,
-   "lang": "TypeScript",
-   "license": "Apache-2.0",
-   "desc": "PostBot 内容同步助手 一款开源的多平台内容同步分发生产力工具。 支持将文章、笔记、动态、图片、视频、音频等内容，一键同步发布至主流媒体平台。覆盖微信/微博/今日头条/小红书/知乎/百家号/企鹅号/视频号/抖音/快手/哔哩哔哩（B站）等国内主流媒体平台，可轻松扩展兼容 X（Twitter）、Facebook、Instagram、TikTok、YouTube、LinkedIn 等国际媒体平台。",
-   "pushed": "2026-12-26",
-   "found_at": "2026-12-22T09:24:17+02:00",
-   "found_by": "video automation",
-   "added": false,
-   "added_where": null
-  },
-  {
    "full_name": "Stonewuu/ai-fusion-video",
    "url": "https://github.com/Stonewuu/ai-fusion-video",
-   "stars": 1908,
+   "stars": 1912,
    "lang": "Java",
    "license": "MIT",
    "desc": "【融光】 - 基于 Agent 的全流程AI短剧/漫剧/视频创作平台 - Java & agentscope2.0 | Agent-based end-to-end AI creation platform for short dramas, motion comics, and videos – built on Java & & agentscope 2.0.",
@@ -327,7 +327,7 @@
   {
    "full_name": "inlife/nexrender",
    "url": "https://github.com/inlife/nexrender",
-   "stars": 1868,
+   "stars": 1869,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "📹  Data-driven render automation for After Effects",
@@ -360,6 +360,19 @@
    "pushed": "2026-12-28",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
+   "added": false,
+   "added_where": null
+  },
+  {
+   "full_name": "blotato/contentskills",
+   "url": "https://github.com/blotato/contentskills",
+   "stars": 1331,
+   "lang": "JavaScript",
+   "license": "MIT",
+   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
+   "pushed": "2026-12-30",
+   "found_at": "2026-12-22T09:24:17+02:00",
+   "found_by": "video automation",
    "added": false,
    "added_where": null
   },
@@ -403,19 +416,6 @@
    "added_where": null
   },
   {
-   "full_name": "blotato/contentskills",
-   "url": "https://github.com/blotato/contentskills",
-   "stars": 1269,
-   "lang": "JavaScript",
-   "license": "MIT",
-   "desc": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.",
-   "pushed": "2026-12-26",
-   "found_at": "2026-12-22T09:24:17+02:00",
-   "found_by": "video automation",
-   "added": false,
-   "added_where": null
-  },
-  {
    "full_name": "ALwrity/ALwrity",
    "url": "https://github.com/ALwrity/ALwrity",
    "stars": 1251,
@@ -431,7 +431,7 @@
   {
    "full_name": "jackwener/bilibili-cli",
    "url": "https://github.com/jackwener/bilibili-cli",
-   "stars": 1228,
+   "stars": 1231,
    "lang": "Python",
    "license": "Apache-2.0",
    "desc": "A CLI for Bilibili — browse videos, users, search, and feeds from the terminal",
@@ -444,7 +444,7 @@
   {
    "full_name": "zcbacxc/movie-narrator",
    "url": "https://github.com/zcbacxc/movie-narrator",
-   "stars": 1173,
+   "stars": 1174,
    "lang": "Python",
    "license": "AGPL-3.0",
    "desc": "🎬 Generate narrated movie recap videos from a single prompt.",
@@ -470,7 +470,7 @@
   {
    "full_name": "naqashafzal/AI-Content-Studio",
    "url": "https://github.com/naqashafzal/AI-Content-Studio",
-   "stars": 1100,
+   "stars": 1105,
    "lang": "Python",
    "license": "MIT",
    "desc": "A 100% free & open-source AI Content Automation Tool that writes scripts, generates voiceovers, creates videos, and uploads them automatically — hands-free YouTube growth powered by AI.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (12 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (7 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
