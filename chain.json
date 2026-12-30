@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-30T15:44:35+02:00",
+ "generated_at": "2026-12-30T16:45:54+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 175,
-  "with_plan": 60,
+  "rows": 176,
+  "with_plan": 61,
   "with_result": 5,
   "with_views": 4
  },
@@ -5339,6 +5339,41 @@
     "title": "نزل برّه الخطة — أثر باقي — الحلقة 10: عدّاد العمر (MTBF ×…",
     "status": "pending",
     "type": "ep",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-athar-ed612554cc",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-30-ريلاثرباقيال",
+    "day": "2026-12-30",
+    "title": "ريل أثر باقي (الحلقة مش متحددة)",
+    "time": "٤:٠٠م",
+    "platform": "يوتيوب · أثر باقي"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-athar-ed612554cc",
+    "title": "ريل أثر باقي (الحلقة مش متحددة)",
+    "status": "pending",
+    "type": "reel",
     "account": "yt-athar",
     "account_name": "أثر باقي",
     "platform": "يوتيوب",

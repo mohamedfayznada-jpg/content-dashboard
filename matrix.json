@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T13:44:35+00:00",
+  "updated_at": "2026-12-30T14:45:53+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2093,6 +2093,19 @@
           "url": null,
           "content_id": "auto-yt-athar-e75800a26b",
           "id": "auto-yt-athar-e75800a26b",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أثر باقي (الحلقة مش متحددة)",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-ed612554cc",
+          "id": "auto-yt-athar-ed612554cc",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
