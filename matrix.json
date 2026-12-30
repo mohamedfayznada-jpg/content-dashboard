@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T20:33:04+00:00",
+  "updated_at": "2026-12-30T20:53:27+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -480,6 +480,19 @@
           "url": null,
           "content_id": "auto-fb-datum-bb94fa42ae",
           "id": "auto-fb-datum-bb94fa42ae",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — المكنة شغّالة ومفيش أعطال… بس خط الإنتاج لسه خسران ت",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-1ad7d65510",
+          "id": "auto-fb-datum-1ad7d65510",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
