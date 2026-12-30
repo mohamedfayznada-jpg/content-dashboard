@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-29T22:25:39+00:00",
+  "updated_at": "2026-12-30T01:29:20+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -810,6 +810,58 @@
           "url": null,
           "content_id": "auto-yt-horror-37e50ca081",
           "id": "auto-yt-horror-37e50ca081",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: حريق الجيزة | بيت بيولع لوحده في نف…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-316ee35626",
+          "id": "auto-yt-horror-316ee35626",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — حريق الجيزة | بيت بيولع لوحده في نفس الليل…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-266df9dfed",
+          "id": "auto-yt-horror-266df9dfed",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: لعنة منزل الإسماعيلية | نار بتمشي ع…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-5298d68712",
+          "id": "auto-yt-horror-5298d68712",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — لعنة منزل الإسماعيلية | نار بتمشي على الأر…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-c2f72b1518",
+          "id": "auto-yt-horror-c2f72b1518",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1941,6 +1993,18 @@
       "url": null,
       "tasks": [
         {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -1971,18 +2035,6 @@
           "url": null,
           "content_id": "tt-athar-1",
           "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2025,24 +2077,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-3",
-          "id": "tt-horror-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ٣",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-3",
           "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-3",
+          "id": "tt-horror-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2073,18 +2125,6 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ٢",
           "type": "video",
           "done": false,
@@ -2097,12 +2137,12 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ١",
-          "type": "video",
+          "title": "ريل ٤",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-5",
-          "id": "tt-kids-5",
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2115,6 +2155,18 @@
           "url": null,
           "content_id": "tt-datum-5",
           "id": "tt-datum-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ١",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-5",
+          "id": "tt-kids-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2136,6 +2188,34 @@
     }
   ],
   "published": [
+    {
+      "title": "حريق الجيزة | بيت بيولع لوحده في نفس الليلة من كل شهر",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/wDKvYdw5wNc",
+      "content_id": null,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "حريق الجيزة | بيت بيولع لوحده في نفس الليلة من كل شهر",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/DXzAWdCf8e4",
+      "content_id": null,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "لعنة منزل الإسماعيلية | نار بتمشي على الأرض وكتابة على الزجاج بمستحضرات التجميل",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/x390enInXXI",
+      "content_id": null,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "لعنة منزل الإسماعيلية | نار بتمشي على الأرض وكتابة على الزجاج بمستحضرات التجميل",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/x5fbh150tU4",
+      "content_id": null,
+      "date": "2026-12-30"
+    },
     {
       "title": "الحلقة 29 | إدارة مخزن قطع الغيار — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
@@ -2385,34 +2465,6 @@
       "title": "الكورة للأطفال | الحلقة ٥٦ | Football for Kids | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/94hqeEm08Rc",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "عبارة السلام ٩٨ | ألف راكب غرقوا والسفينة كانت على ٥٧ ميل من الساحل",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/TdWxnEJLRu8",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "عبارة السلام ٩٨ | ألف راكب غرقوا والسفينة كانت على ٥٧ ميل من الساحل",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/CY2MwSf4KdA",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "قصر البارون | القصر اللي بيقولوا إنه مسكون والحقيقة اللي محدش بيقولها",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/DKZztfZKeoM",
-      "content_id": null,
-      "date": "2026-12-27"
-    },
-    {
-      "title": "قصر البارون | القصر اللي بيقولوا إنه مسكون والحقيقة اللي محدش بيقولها",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/GgMc5f2CncI",
       "content_id": null,
       "date": "2026-12-27"
     }
