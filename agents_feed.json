@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-30T13:21:33+02:00",
+ "generated_at": "2026-12-30T14:02:24+02:00",
  "day": "2026-12-30",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2026-12-30T13:21:33+02:00",
-  "next_due": "2026-12-30T13:41:33+02:00",
-  "fingerprint": "acffa8ed2f47df32",
+  "last_at": "2026-12-30T14:02:24+02:00",
+  "next_due": "2026-12-30T14:22:24+02:00",
+  "fingerprint": "4158440aa8d7aee5",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
