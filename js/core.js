@@ -600,7 +600,20 @@
     return { total: items.length, nocontent: noc, issue: issue };
   }
 
+  /* سجل النشر: من بورد اليوم نفسه (خطة + برّه الخطة) — بيشيل التكرار ويشمل فيسبوك */
   function publishedToday() {
+    const st = dayStats();
+    const items = [].concat(st.items || [], st.backfill || []);
+    const out = [];
+    const seen = new Set();
+    items.forEach(it => {
+      if (it.status !== 'done') return;
+      const key = u.norm(it.title || '') + '|' + (it.url || it.at || '');
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ title: it.title || '', platform: it.platform || '', url: it.url || '', at: it.at || '', note: it.note || '' });
+    });
+    if (out.length) return out;
     const pubs = (S.matrix && S.matrix.published) || [];
     return pubs.filter(p => !p.date || p.date === S.day);
   }

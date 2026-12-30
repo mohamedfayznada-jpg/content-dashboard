@@ -270,13 +270,16 @@
       '<div id="contentList">' + drawList() + '</div>' +
       '<div class="sec-head" style="margin-top:26px"><h3>نزل النهاردة <span class="count-pill">' + pubs.length + '</span></h3></div>' +
       (pubs.length
-        ? '<div class="panel-list">' + pubs.map(p =>
-            '<a class="item-row" href="' + esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener">' +
-              '<span class="status-dot ok" aria-hidden="true"></span>' +
-              '<span class="item-body"><b>' + esc(p.title || '') + '</b><small>' + esc(p.platform || '') + '</small></span>' +
-              '<span class="mono" style="color:var(--gold)">↗</span>' +
-            '</a>'
-          ).join('') + '</div>'
+        ? '<div class="panel-list">' + pubs.map(p => {
+            const when = p.at ? u.hm(p.at) : '';
+            const meta = [p.platform, when].filter(Boolean).join(' · ');
+            const inner = '<span class="status-dot ok" aria-hidden="true"></span>' +
+              '<span class="item-body"><b>' + esc(p.title || '') + '</b><small>' + esc(meta) + '</small></span>' +
+              '<span class="mono" style="color:var(--gold)">' + (p.url ? '↗' : '') + '</span>';
+            return p.url
+              ? '<a class="item-row" href="' + esc(u.safeUrl(p.url)) + '" target="_blank" rel="noopener">' + inner + '</a>'
+              : '<div class="item-row">' + inner + '</div>';
+          }).join('') + '</div>'
         : '<div class="empty-box">مفيش نشر النهاردة — اللينكات بتظهر أول ما تتنشر.</div>');
 
     ui.paintNav('content');
