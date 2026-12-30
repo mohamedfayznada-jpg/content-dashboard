@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-30T12:20:08+02:00",
- "scan_no": 393,
- "scans_total": 393,
+ "generated_at": "2026-12-30T18:27:57+02:00",
+ "scan_no": 394,
+ "scans_total": 394,
  "query": {
-  "q": "arabic text to speech",
-  "why": "صوت عربي للمحتوى",
+  "q": "ffmpeg tool",
+  "why": "أدوات معالجة فيديو",
   "since": "2026-11-15",
-  "url": "https://api.github.com/search/repositories?q=arabic%20text%20to%20speech%20pushed%3A%3E2026-11-15%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-15%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 2,
- "found_new": 2,
+ "found_now": 20,
+ "found_new": 9,
  "error": null,
  "candidates": [
   {
@@ -106,11 +106,11 @@
   {
    "full_name": "snapotter-hq/SnapOtter",
    "url": "https://github.com/snapotter-hq/SnapOtter",
-   "stars": 3128,
+   "stars": 3132,
    "lang": "TypeScript",
    "license": "AGPL-3.0",
    "desc": "Free, open-source file toolkit for PDFs, images, video and audio. Compress, convert, OCR, remove backgrounds and transcribe on your own server with one Docker command. 200+ tools, local AI, REST API. An alternative to iL",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -119,11 +119,11 @@
   {
    "full_name": "paulpacifico/shutter-encoder",
    "url": "https://github.com/paulpacifico/shutter-encoder",
-   "stars": 3031,
+   "stars": 3037,
    "lang": "Java",
    "license": "GPL-3.0",
    "desc": "A professional video compression tool accessible to all, mostly based on FFmpeg.",
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -249,11 +249,11 @@
   {
    "full_name": "krzemienski/awesome-video",
    "url": "https://github.com/krzemienski/awesome-video",
-   "stars": 1976,
+   "stars": 1977,
    "lang": "HTML",
    "license": "CC0-1.0",
    "desc": "A curated list of awesome streaming video tools, frameworks, libraries, and learning resources.",
-   "pushed": "2026-12-27",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-27T16:57:38+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -275,7 +275,7 @@
   {
    "full_name": "pmh1314520/WebRPA",
    "url": "https://github.com/pmh1314520/WebRPA",
-   "stars": 1926,
+   "stars": 1922,
    "lang": "Python",
    "license": "NOASSERTION",
    "desc": "A powerful no-code automation tool. Build workflows via drag-and-drop modules for web scraping, form filling and automated testing. | 一款功能强大的自动化工具，通过拖拽模块的方式快速构建自动化工作流，无需编写任何代码即可实现网页数据采集、表单填写、自动化测试等任务。【QQ交流群：115069513】",
@@ -305,7 +305,7 @@
    "lang": "Java",
    "license": "BSD-2-Clause",
    "desc": "Java wrapper around the FFmpeg command line tool",
-   "pushed": "2026-12-27",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -314,11 +314,11 @@
   {
    "full_name": "pixop/video-compare",
    "url": "https://github.com/pixop/video-compare",
-   "stars": 1870,
+   "stars": 1871,
    "lang": "C++",
    "license": "GPL-2.0",
    "desc": "Split-screen video comparison tool using FFmpeg and SDL2",
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-29",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -409,7 +409,7 @@
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "Automatic subtitle synchronization tool.",
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:42:34+02:00",
    "found_by": "ffmpeg tool",
    "added": false,
@@ -496,7 +496,7 @@
   {
    "full_name": "quietvoid/dovi_tool",
    "url": "https://github.com/quietvoid/dovi_tool",
-   "stars": 1065,
+   "stars": 1067,
    "lang": "Rust",
    "license": "MIT",
    "desc": "dovi_tool is a CLI tool combining multiple utilities for working with Dolby Vision.",
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 2 مشروع (2 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (9 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
