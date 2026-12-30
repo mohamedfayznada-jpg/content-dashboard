@@ -2146,13 +2146,15 @@
  {
   "date": "2026-12-30",
   "time": "٥:٠٠م",
-  "title": "بوست Datum (الاسم مش متحددش)",
+  "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
   "platform": "فيسبوك · المنتج الهندسي Datum",
-  "status": "blocked",
-  "reason": "لم يتم — مفيش محتوى متجدول من المصدر",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "url": "https://www.facebook.com/reel/30448329028186445",
+  "at": "2026-12-30T15:00:00+00:00",
+  "note": "نزلت ٥:٠٠م — تأكيد وكيل Datum"
  },
  {
   "date": "2026-12-30",
@@ -2183,6 +2185,17 @@
   "platform": "المنتج الهندسي Datum",
   "status": "blocked",
   "reason": "واقف — كما هو",
+  "accounts": [
+   "fb-datum"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "time": "٩:٣٠م",
+  "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "pending",
+  "reason": "الخطة — المحتوى لسه ما اتحددش",
   "accounts": [
    "fb-datum"
   ]
