@@ -2023,8 +2023,8 @@
   "time": "١١:٠٠ص",
   "title": "Datum — ح٣١ (مجدولة)",
   "platform": "فيسبوك · المنتج الهندسي Datum",
-  "status": "pending",
-  "reason": "الخطة — مجدولة ١١:٠٠ص",
+  "status": "blocked",
+  "reason": "لم يتم — مفيش محتوى من المصدر",
   "accounts": [
    "fb-datum"
   ]
