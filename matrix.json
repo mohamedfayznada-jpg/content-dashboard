@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-30T22:15:56+00:00",
+  "updated_at": "2026-12-30T22:35:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -493,6 +493,19 @@
           "url": null,
           "content_id": "auto-fb-datum-1ad7d65510",
           "id": "auto-fb-datum-1ad7d65510",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "واقف — Datum ح٣٢",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-18ec8f6873",
+          "id": "auto-fb-datum-18ec8f6873",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2200,12 +2213,12 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
+          "title": "ريل ١",
+          "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
+          "content_id": "tt-datum-1",
+          "id": "tt-datum-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2224,12 +2237,12 @@
           "link": null
         },
         {
-          "title": "ريل ١",
-          "type": "reel",
+          "title": "فيديو اليوم",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-datum-1",
-          "id": "tt-datum-1",
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2272,18 +2285,6 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "TPM حلقة ١",
           "type": "episode",
           "done": false,
@@ -2308,6 +2309,30 @@
           "link": null
         },
         {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -2326,18 +2351,6 @@
           "url": null,
           "content_id": "tt-kids-4",
           "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2697,17 +2710,17 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-30T11:59:48+02:00",
+    "generated_at": "2026-12-31T00:35:31+02:00",
     "days": [
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "count": 5,
         "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
-            "id": "prod-2026-12-30-1",
+            "id": "prod-2026-12-31-1",
             "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -2725,8 +2738,8 @@
           },
           {
             "n": 2,
-            "id": "prod-2026-12-30-2",
-            "title": "قصة رعب — حريق الجيزة",
+            "id": "prod-2026-12-31-2",
+            "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2737,16 +2750,16 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/DXzAWdCf8e4",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
             "n": 3,
-            "id": "prod-2026-12-30-3",
-            "title": "Datum — ح٣١",
+            "id": "prod-2026-12-31-3",
+            "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -2755,15 +2768,15 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/2402871300545052",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
             "n": 4,
-            "id": "prod-2026-12-30-4",
+            "id": "prod-2026-12-31-4",
             "title": "ريل أثر باقي (الحلقة مش متحددة)",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -2781,7 +2794,7 @@
           },
           {
             "n": 5,
-            "id": "prod-2026-12-30-5",
+            "id": "prod-2026-12-31-5",
             "title": "TPM — تيك توك (خطة)",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -2800,14 +2813,14 @@
         ]
       },
       {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "count": 5,
         "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
-            "id": "prod-2026-12-31-1",
+            "id": "prod-2027-01-01-1",
             "title": "ريل ١",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -2825,7 +2838,7 @@
           },
           {
             "n": 2,
-            "id": "prod-2026-12-31-2",
+            "id": "prod-2027-01-01-2",
             "title": "فيديو عرضي ١ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
@@ -2843,7 +2856,7 @@
           },
           {
             "n": 3,
-            "id": "prod-2026-12-31-3",
+            "id": "prod-2027-01-01-3",
             "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
@@ -2861,7 +2874,7 @@
           },
           {
             "n": 4,
-            "id": "prod-2026-12-31-4",
+            "id": "prod-2027-01-01-4",
             "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -2879,7 +2892,7 @@
           },
           {
             "n": 5,
-            "id": "prod-2026-12-31-5",
+            "id": "prod-2027-01-01-5",
             "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",

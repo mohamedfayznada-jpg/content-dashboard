@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-30T18:27:57+02:00",
- "scan_no": 394,
- "scans_total": 394,
+ "generated_at": "2026-12-31T00:35:25+02:00",
+ "scan_no": 395,
+ "scans_total": 395,
  "query": {
-  "q": "ffmpeg tool",
-  "why": "أدوات معالجة فيديو",
-  "since": "2026-11-15",
-  "url": "https://api.github.com/search/repositories?q=ffmpeg%20tool%20pushed%3A%3E2026-11-15%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "q": "subtitle generator",
+  "why": "ترجمة وتوقيت الحوار",
+  "since": "2026-11-16",
+  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-16%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 20,
- "found_new": 9,
+ "found_now": 9,
+ "found_new": 8,
  "error": null,
  "candidates": [
   {
@@ -171,11 +171,11 @@
   {
    "full_name": "meizhong986/WhisperJAV",
    "url": "https://github.com/meizhong986/WhisperJAV",
-   "stars": 2616,
+   "stars": 2624,
    "lang": "Python",
    "license": "MIT",
    "desc": "ASR/STT subtitle generator. Uses Qwen3-ASR, local LLM, Whisper, TEN-VAD. Noise-robust for JAV",
-   "pushed": "2026-12-22",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:43:19+02:00",
    "found_by": "subtitle generator",
    "added": false,
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (9 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 9 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }

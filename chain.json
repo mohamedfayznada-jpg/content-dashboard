@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-31T00:15:03+02:00",
+ "generated_at": "2026-12-31T00:35:31+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 181,
-  "with_plan": 65,
+  "rows": 182,
+  "with_plan": 67,
   "with_result": 5,
   "with_views": 4
  },
@@ -112,7 +112,7 @@
    "task": {
     "id": "fb-story-3",
     "title": "فيديو عرضي ١ (مانوس)",
-    "status": "pending",
+    "status": "blocked",
     "type": "video",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -1317,6 +1317,41 @@
    }
   },
   {
+   "id": "ch-auto-fb-datum-18ec8f6873",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-واقفdatumح٣٢",
+    "day": "2026-12-31",
+    "title": "واقف — Datum ح٣٢",
+    "time": "—",
+    "platform": "المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-18ec8f6873",
+    "title": "واقف — Datum ح٣٢",
+    "status": "pending",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-yt-horror-1",
    "decision": {
     "id": "مش متاح",
@@ -2297,9 +2332,11 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "مش متاح",
+    "id": "plan-2026-12-31-قصهرعب١١٠٠صا",
     "day": "2026-12-31",
-    "title": "مش متاح"
+    "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
    },
    "goal": {
     "metric": "مش متاح",
@@ -4449,14 +4486,13 @@
   {
    "id": "ch-auto-yt-lise-3030ae1b11",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4485,14 +4521,13 @@
   {
    "id": "ch-auto-yt-lise-23c7079511",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4521,14 +4556,13 @@
   {
    "id": "ch-auto-yt-lise-01dbb34601",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4557,14 +4591,13 @@
   {
    "id": "ch-auto-yt-lise-e45e300fcc",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4593,14 +4626,13 @@
   {
    "id": "ch-auto-yt-lise-f55ac9550c",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4862,14 +4894,13 @@
   {
    "id": "ch-auto-yt-lise-8d0d08b52e",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4898,14 +4929,13 @@
   {
    "id": "ch-auto-yt-lise-5e153daece",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4934,14 +4964,13 @@
   {
    "id": "ch-auto-yt-lise-6a88162d6e",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4970,14 +4999,13 @@
   {
    "id": "ch-auto-yt-lise-79f3bcad4d",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5006,14 +5034,13 @@
   {
    "id": "ch-auto-yt-lise-d87c396e9f",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاطفالlise",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاطفالlise",
+    "day": "2026-12-31",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5548,14 +5575,13 @@
   {
    "id": "ch-auto-yt-athar-ed612554cc",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-ريلاثرباقيال",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-ريلاثرباقيال",
+    "day": "2026-12-31",
     "title": "ريل أثر باقي (الحلقة مش متحددة)",
     "time": "٤:٠٠م",
     "platform": "يوتيوب · أثر باقي"
@@ -5615,7 +5641,7 @@
    }
   },
   {
-   "id": "ch-tt-athar-1",
+   "id": "ch-tt-datum-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -5628,14 +5654,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
+    "target": 500,
+    "type": "reel"
    },
    "task": {
-    "id": "tt-athar-1",
-    "title": "فيديو اليوم",
+    "id": "tt-datum-1",
+    "title": "ريل ١",
     "status": "pending",
-    "type": "video",
+    "type": "reel",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -5683,7 +5709,7 @@
    }
   },
   {
-   "id": "ch-tt-datum-1",
+   "id": "ch-tt-athar-1",
    "decision": {
     "id": "مش متاح",
     "text": "مش متاح",
@@ -5696,14 +5722,14 @@
    },
    "goal": {
     "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
+    "target": 1000,
+    "type": "video"
    },
    "task": {
-    "id": "tt-datum-1",
-    "title": "ريل ١",
+    "id": "tt-athar-1",
+    "title": "فيديو اليوم",
     "status": "pending",
-    "type": "reel",
+    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -5817,39 +5843,6 @@
    }
   },
   {
-   "id": "ch-tt-kids-3",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-31",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 500,
-    "type": "reel"
-   },
-   "task": {
-    "id": "tt-kids-3",
-    "title": "ريل ٣",
-    "status": "pending",
-    "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-datum-3",
    "decision": {
     "id": "مش متاح",
@@ -5918,6 +5911,74 @@
    }
   },
   {
+   "id": "ch-tt-kids-3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-31",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "tt-kids-3",
+    "title": "ريل ٣",
+    "status": "pending",
+    "type": "reel",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-tt-horror-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-24-فيديوعرضي٢",
+    "day": "2026-12-24",
+    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
+    "time": null,
+    "platform": "فيسبوك + يوتيوب · الرعب"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 1000,
+    "type": "video"
+   },
+   "task": {
+    "id": "tt-horror-4",
+    "title": "فيديو عرضي ٢",
+    "status": "pending",
+    "type": "video",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-datum-4",
    "decision": {
     "id": "مش متاح",
@@ -5972,41 +6033,6 @@
     "title": "ريل ٤",
     "status": "pending",
     "type": "reel",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-horror-4",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "plan-2026-12-24-فيديوعرضي٢",
-    "day": "2026-12-24",
-    "title": "قصة رعب ٤ — فيديو عرضي ٢ (مانوس)",
-    "time": null,
-    "platform": "فيسبوك + يوتيوب · الرعب"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 1000,
-    "type": "video"
-   },
-   "task": {
-    "id": "tt-horror-4",
-    "title": "فيديو عرضي ٢",
-    "status": "pending",
-    "type": "video",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
@@ -6124,14 +6150,13 @@
   {
    "id": "ch-auto-tt-pixelbrain12-9f74de2fc6",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-30T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-30-tpmتيكتوكخطه",
-    "day": "2026-12-30",
+    "id": "plan-2026-12-31-tpmتيكتوكخطه",
+    "day": "2026-12-31",
     "title": "TPM — تيك توك (خطة)",
     "time": "٢:٣٠م",
     "platform": "تيك توك · @pixelbrain12"
