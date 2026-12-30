@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T15:47:11+00:00",
+  "updated_at": "2026-12-30T18:51:01+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -454,6 +454,19 @@
           "url": null,
           "content_id": "auto-fb-datum-2181f14f08",
           "id": "auto-fb-datum-2181f14f08",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — التكلفة الحقيقية للتخمين (op 04)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-2a548265e3",
+          "id": "auto-fb-datum-2a548265e3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
