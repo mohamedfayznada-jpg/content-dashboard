@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T13:03:44+00:00",
+  "updated_at": "2026-12-30T13:13:30+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -914,19 +914,6 @@
           "url": null,
           "content_id": "auto-yt-horror-c2f72b1518",
           "id": "auto-yt-horror-c2f72b1518",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null,
-          "auto": true
-        },
-        {
-          "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…",
-          "type": "misc",
-          "done": false,
-          "url": null,
-          "content_id": "auto-yt-horror-acd07cfce8",
-          "id": "auto-yt-horror-acd07cfce8",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
