@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-30T03:49:44+02:00",
+ "generated_at": "2026-12-30T11:59:48+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 168,
-  "with_plan": 56,
+  "rows": 169,
+  "with_plan": 57,
   "with_result": 5,
   "with_views": 4
  },
@@ -1046,6 +1046,41 @@
    "task": {
     "id": "auto-fb-datum-123d339230",
     "title": "واقف — Datum ح٣٢ (دورها بعد ٢٧–٣٠ و٣١)",
+    "status": "pending",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-83fd3afa4d",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-30-datumح٣١",
+    "day": "2026-12-30",
+    "title": "Datum — ح٣١",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-83fd3afa4d",
+    "title": "Datum — ح٣١",
     "status": "pending",
     "type": "misc",
     "account": "fb-datum",

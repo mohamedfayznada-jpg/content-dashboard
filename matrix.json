@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T01:49:44+00:00",
+  "updated_at": "2026-12-30T09:59:48+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -402,6 +402,19 @@
           "url": null,
           "content_id": "auto-fb-datum-123d339230",
           "id": "auto-fb-datum-123d339230",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — ح٣١",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-83fd3afa4d",
+          "id": "auto-fb-datum-83fd3afa4d",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2528,7 +2541,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-30T03:49:44+02:00",
+    "generated_at": "2026-12-30T11:59:48+02:00",
     "days": [
       {
         "date": "2026-12-30",
@@ -2577,7 +2590,7 @@
           {
             "n": 3,
             "id": "prod-2026-12-30-3",
-            "title": "Datum — ح٣١ (مجدولة)",
+            "title": "Datum — ح٣١",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -2586,9 +2599,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/2402871300545052",
             "source": "plan",
             "note": null
           },
