@@ -45,6 +45,7 @@ def main():
 
     notes, notes_changed, wrote = {}, False, 0
     renewals = {}
+    cleared = []
     upsert_rows = []
     for r in (doc.get("readings") or []):
         email = str(r.get("email") or "").strip().lower()
@@ -78,6 +79,11 @@ def main():
             rn = _renew_entry(r.get("next_renewal"), at)
             if rn:
                 renewals[email.split("@")[0]] = rn
+            # الحساب اتقرأ فعلًا: نشيل أي ملاحظة "مش متاح" قديمة عليه
+            nm = email.split("@")[0]
+            if nm in notes:
+                del notes[nm]
+            cleared.append(nm)
             upsert_rows.append({
                 "email": email,
                 "balance": int(r["balance"]),
@@ -97,6 +103,21 @@ def main():
         wrote += len(upsert_rows)
 
     print(f"wrote {wrote} rows at {at}")
+    if cleared:
+        _, cur = sb_request("app_settings?select=value&key=eq.flow_notes", key=key, prefer="return=representation")
+        items = ((cur[0].get("value") or {}).get("items") or {}) if (isinstance(cur, list) and cur) else {}
+        removed = [nm for nm in cleared if nm in items]
+        for nm in removed:
+            items.pop(nm, None)
+        if removed:
+            sb_request(
+                "app_settings?on_conflict=key",
+                method="POST",
+                body=[{"key": "flow_notes", "value": {"items": items}}],
+                key=key,
+                prefer="resolution=merge-duplicates,return=minimal",
+            )
+            print("notes cleared:", ", ".join(sorted(removed)))
     if renewals:
         _, cur = sb_request("app_settings?select=value&key=eq.flow_renewals", key=key, prefer="return=representation")
         items = ((cur[0].get("value") or {}).get("items") or {}) if (isinstance(cur, list) and cur) else {}

@@ -373,7 +373,7 @@
       const t = r && r.renews_at ? new Date(u.iso(r.renews_at)).getTime() : NaN;
       return isNaN(t) ? null : t;
     };
-    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 120; };
+    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 720; };
 
     const accs = (f.accounts || []).slice().sort((a, b) => {
       const rank = x => {
@@ -449,11 +449,10 @@
         '<div class="meta"><b>إجمالي الكريدت المقروء</b>' + readable.length + ' من ' + accs.length + ' حساب مقروء' + (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) : '') + '</div>' +
         '<button type="button" class="btn gold" id="bReadNow">اطلب قراءة جديدة</button>' +
       '</div>' +
-      (S.flowErr || allStale || staleCount ? '<div class="notice stale">' +
+      (S.flowErr || allStale ? '<div class="notice stale">' +
         (S.flowErr ? 'مش قادر أقرا الأرصدة دلوقتي. ' : '') +
         '<b>البيانات قديمة</b> — ' +
         (f.updated_at ? 'آخر قراءة ' + u.dhm(f.updated_at) + ' · ' + u.age(f.updated_at) + '. ' : 'مفيش قراءة مسجّلة. ') +
-        (staleCount ? staleCount + ' حساب قراءته أقدم من ساعتين. ' : '') +
         'الأرقام دي آخر حاجة معروفة، مش لحظة بلحظة.' +
       '</div>' : '') +
       '<div id="bReadMsg" class="hint" style="margin:0 0 10px"></div>' +
