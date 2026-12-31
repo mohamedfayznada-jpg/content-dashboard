@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T15:17:43+00:00",
+  "updated_at": "2026-12-31T16:13:07+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -549,6 +549,45 @@
           "scheduled_at": "—",
           "blocker": "واقف — كما هو",
           "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — فاكر إن ماكدونالدز كسبت ملياراتها…",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/1862737388303317",
+          "content_id": "auto-fb-datum-c4e8ab33f9",
+          "id": "auto-fb-datum-c4e8ab33f9",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/1862737388303317",
+          "auto": true
+        },
+        {
+          "title": "Datum — ٧٠٪ من أعطال المصانع مش عيب تصنيع…",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/4603063716575448",
+          "content_id": "auto-fb-datum-387bd4d2ff",
+          "id": "auto-fb-datum-387bd4d2ff",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/4603063716575448",
+          "auto": true
+        },
+        {
+          "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/2298955557698004",
+          "content_id": "auto-fb-datum-241f1f4af3",
+          "id": "auto-fb-datum-241f1f4af3",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/2298955557698004",
           "auto": true
         }
       ]
@@ -2412,24 +2451,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-4",
           "id": "tt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2801,7 +2840,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T11:08:17+02:00",
+    "generated_at": "2026-12-31T18:13:07+02:00",
     "days": [
       {
         "date": "2026-12-31",
@@ -2859,9 +2898,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/2298955557698004",
             "source": "plan",
             "note": null
           },
