@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T22:01:31+02:00",
+ "generated_at": "2026-12-31T22:21:52+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 194,
@@ -4782,7 +4782,7 @@
    "result": {
     "url": "https://youtu.be/0rrH8weu0is",
     "published_at": "مش متاح",
-    "views": 3,
+    "views": 4,
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
@@ -5294,7 +5294,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": 0,
+    "views": 1,
     "title": "ريل أطفال — Lise world"
    }
   },
