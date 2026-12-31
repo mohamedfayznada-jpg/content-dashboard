@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T09:08:16+00:00",
+  "updated_at": "2026-12-31T11:10:50+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1743,6 +1743,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
+          "type": "ep",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-datum-5698c0ef00",
+          "id": "auto-yt-datum-5698c0ef00",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2462,6 +2475,13 @@
   ],
   "published": [
     {
+      "title": "الحلقة 33 | الفواقد الستة الكبار وحساب OEE — سلسلة TPM",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/x88H452jEx0",
+      "content_id": null,
+      "date": "2026-12-31"
+    },
+    {
       "title": "الشمس راحت فين بالليل؟ 🌙 قصة للأطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
@@ -2731,13 +2751,6 @@
       "title": "عفريت المتولي | الباب اللي الناس لحد دلوقتي بتحط عنده شعرها وأسنانها",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/4SB3eVGAThU",
-      "content_id": null,
-      "date": "2026-12-28"
-    },
-    {
-      "title": "عفريت المتولي | الباب اللي الناس بتحط عنده شعرها وأسنانها",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/FpFM3J13gec",
       "content_id": null,
       "date": "2026-12-28"
     }

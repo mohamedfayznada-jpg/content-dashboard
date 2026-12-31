@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T11:08:17+02:00",
+ "generated_at": "2026-12-31T13:10:50+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 186,
+  "rows": 187,
   "with_plan": 69,
   "with_result": 5,
   "with_views": 4
@@ -4469,6 +4469,39 @@
    "task": {
     "id": "auto-yt-datum-39a2746adf",
     "title": "نزل برّه الخطة — الحلقة 32 | التحسين المركّز (Kobetsu Kaize…",
+    "status": "pending",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-5698c0ef00",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-31",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-5698c0ef00",
+    "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
     "status": "pending",
     "type": "ep",
     "account": "yt-datum",
