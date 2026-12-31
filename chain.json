@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-31T00:35:31+02:00",
+ "generated_at": "2026-12-31T10:07:05+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 182,
-  "with_plan": 67,
+  "rows": 185,
+  "with_plan": 68,
   "with_result": 5,
   "with_views": 4
  },
@@ -326,6 +326,41 @@
    "task": {
     "id": "auto-fb-story-4dc5f10ced",
     "title": "قصة رعب — لعنة الفراعنة",
+    "status": "pending",
+    "type": "misc",
+    "account": "fb-story",
+    "account_name": "«الرواية الأخيرة»",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-story-1bd0748494",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-قصهرعبمدينها",
+    "day": "2026-12-31",
+    "title": "قصة رعب — مدينة الموتى",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-story-1bd0748494",
+    "title": "قصة رعب — مدينة الموتى",
     "status": "pending",
     "type": "misc",
     "account": "fb-story",
@@ -2332,11 +2367,9 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-قصهرعب١١٠٠صا",
+    "id": "مش متاح",
     "day": "2026-12-31",
-    "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
-    "time": "١١:٠٠ص",
-    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+    "title": "مش متاح"
    },
    "goal": {
     "metric": "مش متاح",
@@ -2649,6 +2682,39 @@
    "task": {
     "id": "auto-yt-horror-acd07cfce8",
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…",
+    "status": "pending",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-3d2e1e6b52",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-31",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-3d2e1e6b52",
+    "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
     "status": "pending",
     "type": "misc",
     "account": "yt-horror",
@@ -5575,13 +5641,14 @@
   {
    "id": "ch-auto-yt-athar-ed612554cc",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-30T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاثرباقيال",
-    "day": "2026-12-31",
+    "id": "plan-2026-12-30-ريلاثرباقيال",
+    "day": "2026-12-30",
     "title": "ريل أثر باقي (الحلقة مش متحددة)",
     "time": "٤:٠٠م",
     "platform": "يوتيوب · أثر باقي"
@@ -5596,6 +5663,41 @@
     "title": "ريل أثر باقي (الحلقة مش متحددة)",
     "status": "pending",
     "type": "reel",
+    "account": "yt-athar",
+    "account_name": "أثر باقي",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-athar-3342c894bf",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-اثرباقيرجعلك",
+    "day": "2026-12-31",
+    "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
+    "time": "٤:٠٠م",
+    "platform": "يوتيوب · أثر باقي"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-athar-3342c894bf",
+    "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
+    "status": "pending",
+    "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
     "platform": "يوتيوب",

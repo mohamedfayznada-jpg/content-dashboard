@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T08:01:30+00:00",
+  "updated_at": "2026-12-31T08:07:05+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -125,6 +125,19 @@
           "url": null,
           "content_id": "auto-fb-story-4dc5f10ced",
           "id": "auto-fb-story-4dc5f10ced",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — مدينة الموتى",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-1bd0748494",
+          "id": "auto-fb-story-1bd0748494",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -1018,6 +1031,19 @@
           "url": null,
           "content_id": "auto-yt-horror-acd07cfce8",
           "id": "auto-yt-horror-acd07cfce8",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-horror-3d2e1e6b52",
+          "id": "auto-yt-horror-3d2e1e6b52",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2189,6 +2215,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-athar-3342c894bf",
+          "id": "auto-yt-athar-3342c894bf",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ"
@@ -2710,7 +2749,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T00:35:31+02:00",
+    "generated_at": "2026-12-31T10:07:05+02:00",
     "days": [
       {
         "date": "2026-12-31",
@@ -2739,7 +2778,7 @@
           {
             "n": 2,
             "id": "prod-2026-12-31-2",
-            "title": "قصة رعب — ١١:٠٠ص (الاسم لسه ما اتحددش)",
+            "title": "قصة رعب — مدينة الموتى",
             "kind": "horror",
             "kind_label": "فيديو رعب",
             "platforms": [
@@ -2750,9 +2789,9 @@
               "fb-story",
               "yt-horror"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/FEgtRM3E2t4",
             "source": "plan",
             "note": null
           },
@@ -2777,7 +2816,7 @@
           {
             "n": 4,
             "id": "prod-2026-12-31-4",
-            "title": "ريل أثر باقي (الحلقة مش متحددة)",
+            "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
             "kind": "athar",
             "kind_label": "أثر باقي",
             "platforms": [
@@ -2786,9 +2825,9 @@
             "accounts": [
               "yt-athar"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/z350d2_ZHjI",
             "source": "plan",
             "note": null
           },
