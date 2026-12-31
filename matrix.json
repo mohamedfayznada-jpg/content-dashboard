@@ -2957,108 +2957,8 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T18:13:07+02:00",
+    "generated_at": "2027-01-01T01:05:06+02:00",
     "days": [
-      {
-        "date": "2026-12-31",
-        "count": 5,
-        "enough": true,
-        "note": null,
-        "items": [
-          {
-            "n": 1,
-            "id": "prod-2026-12-31-1",
-            "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 2,
-            "id": "prod-2026-12-31-2",
-            "title": "قصة رعب — مدينة الموتى",
-            "kind": "horror",
-            "kind_label": "فيديو رعب",
-            "platforms": [
-              "فيسبوك · «الرواية الأخيرة»",
-              "يوتيوب · رعب مصري"
-            ],
-            "accounts": [
-              "fb-story",
-              "yt-horror"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/FEgtRM3E2t4",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 3,
-            "id": "prod-2026-12-31-3",
-            "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/2298955557698004",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 4,
-            "id": "prod-2026-12-31-4",
-            "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
-            "kind": "athar",
-            "kind_label": "أثر باقي",
-            "platforms": [
-              "يوتيوب · أثر باقي"
-            ],
-            "accounts": [
-              "yt-athar"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/z350d2_ZHjI",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2026-12-31-5",
-            "title": "TPM — تيك توك (خطة)",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "تيك توك · @pixelbrain12"
-            ],
-            "accounts": [
-              "tt-pixelbrain12"
-            ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
-            "source": "plan",
-            "note": null
-          }
-        ]
-      },
       {
         "date": "2027-01-01",
         "count": 5,
@@ -3068,6 +2968,104 @@
           {
             "n": 1,
             "id": "prod-2027-01-01-1",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2027-01-01-2",
+            "title": "Datum — 5S التنظيف",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2027-01-01-3",
+            "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2027-01-01-4",
+            "title": "Datum — op 07",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2027-01-01-5",
+            "title": "Datum — op 08",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          }
+        ]
+      },
+      {
+        "date": "2027-01-02",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2027-01-02-1",
             "title": "ريل ١",
             "kind": "kids",
             "kind_label": "ريل أطفال",
@@ -3085,7 +3083,7 @@
           },
           {
             "n": 2,
-            "id": "prod-2027-01-01-2",
+            "id": "prod-2027-01-02-2",
             "title": "فيديو عرضي ١ (مانوس)",
             "kind": "horror",
             "kind_label": "فيديو رعب",
@@ -3103,7 +3101,7 @@
           },
           {
             "n": 3,
-            "id": "prod-2027-01-01-3",
+            "id": "prod-2027-01-02-3",
             "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
             "kind": "datum",
             "kind_label": "حلقة Datum",
@@ -3121,7 +3119,7 @@
           },
           {
             "n": 4,
-            "id": "prod-2027-01-01-4",
+            "id": "prod-2027-01-02-4",
             "title": "فيديو أثر باقي",
             "kind": "athar",
             "kind_label": "أثر باقي",
@@ -3139,7 +3137,7 @@
           },
           {
             "n": 5,
-            "id": "prod-2027-01-01-5",
+            "id": "prod-2027-01-02-5",
             "title": "ريل أطفال — Lise world",
             "kind": "kids",
             "kind_label": "ريل أطفال",
