@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T00:24:14+02:00",
+ "generated_at": "2027-01-01T00:44:41+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 194,
-  "with_plan": 75,
+  "rows": 201,
+  "with_plan": 82,
   "with_result": 39,
   "with_views": 16
  },
@@ -1624,6 +1624,181 @@
     "published_at": "مش متاح",
     "views": "مش متاح",
     "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-29ed7a4df7",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datum5sالتنظ",
+    "day": "2027-01-01",
+    "title": "Datum — 5S التنظيف",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-29ed7a4df7",
+    "title": "Datum — 5S التنظيف",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-5a5b613cd7",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumtpmح٣٤ص",
+    "day": "2027-01-01",
+    "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+    "time": "٣:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "tpm"
+   },
+   "task": {
+    "id": "auto-fb-datum-5a5b613cd7",
+    "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+    "status": "scheduled",
+    "type": "tpm",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-0ace667716",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumop07",
+    "day": "2027-01-01",
+    "title": "Datum — op 07",
+    "time": "٥:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-0ace667716",
+    "title": "Datum — op 07",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-54a6d8cbb6",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumop08",
+    "day": "2027-01-01",
+    "title": "Datum — op 08",
+    "time": "٨:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-54a6d8cbb6",
+    "title": "Datum — op 08",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-70c9dc197f",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datum5sالتوح",
+    "day": "2027-01-01",
+    "title": "Datum — 5S التوحيد",
+    "time": "٩:٣٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-70c9dc197f",
+    "title": "Datum — 5S التوحيد",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {
@@ -4864,14 +5039,13 @@
   {
    "id": "ch-auto-yt-lise-3030ae1b11",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4901,14 +5075,13 @@
   {
    "id": "ch-auto-yt-lise-23c7079511",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4937,14 +5110,13 @@
   {
    "id": "ch-auto-yt-lise-01dbb34601",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4973,14 +5145,13 @@
   {
    "id": "ch-auto-yt-lise-e45e300fcc",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5009,14 +5180,13 @@
   {
    "id": "ch-auto-yt-lise-f55ac9550c",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5278,14 +5448,13 @@
   {
    "id": "ch-auto-yt-lise-8d0d08b52e",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5298,7 +5467,7 @@
    "task": {
     "id": "auto-yt-lise-8d0d08b52e",
     "title": "ريل أطفال — Lise world",
-    "status": "blocked",
+    "status": "scheduled",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5315,14 +5484,13 @@
   {
    "id": "ch-auto-yt-lise-5e153daece",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5351,14 +5519,13 @@
   {
    "id": "ch-auto-yt-lise-6a88162d6e",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5371,7 +5538,7 @@
    "task": {
     "id": "auto-yt-lise-6a88162d6e",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "scheduled",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5387,14 +5554,13 @@
   {
    "id": "ch-auto-yt-lise-79f3bcad4d",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5423,14 +5589,13 @@
   {
    "id": "ch-auto-yt-lise-d87c396e9f",
    "decision": {
-    "id": "m095",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
-    "at": "2026-12-31T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5557,6 +5722,76 @@
     "published_at": "مش متاح",
     "views": 33,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-ef6555a326",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-ef6555a326",
+    "title": "ريل أطفال — Lise world",
+    "status": "scheduled",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-42582ae2c0",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-42582ae2c0",
+    "title": "ريل أطفال — Lise world",
+    "status": "scheduled",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {
@@ -6410,6 +6645,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-01",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-4",
+    "title": "TPM حلقة ٢",
+    "status": "pending",
+    "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-horror-4",
    "decision": {
     "id": "مش متاح",
@@ -6433,39 +6701,6 @@
     "title": "فيديو عرضي ٢",
     "status": "pending",
     "type": "video",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
-   "id": "ch-tt-datum-4",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2027-01-01",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-4",
-    "title": "TPM حلقة ٢",
-    "status": "pending",
-    "type": "episode",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
     "platform": "تيك توك",
