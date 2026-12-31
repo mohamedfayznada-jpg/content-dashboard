@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T19:58:54+02:00",
+ "generated_at": "2026-12-31T20:43:34+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 191,
-  "with_plan": 73,
-  "with_result": 13,
+  "rows": 192,
+  "with_plan": 74,
+  "with_result": 15,
   "with_views": 8
  },
  "council": {
@@ -1527,6 +1527,42 @@
     "published_at": "مش متاح",
     "views": "مش متاح",
     "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-52c023bd06",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-datumop06ربح",
+    "day": "2026-12-31",
+    "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
+    "time": "٨:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-52c023bd06",
+    "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
+    "status": "done",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": "https://www.facebook.com/reel/1047869007737287"
+   },
+   "result": {
+    "url": "https://www.facebook.com/reel/1047869007737287",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)"
    }
   },
   {
@@ -5157,17 +5193,18 @@
    "task": {
     "id": "auto-yt-lise-8d0d08b52e",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/Rjqrd037S_o"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "ريل أطفال — Lise world"
    }
   },
   {
@@ -5408,7 +5445,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 20,
+    "views": 31,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
@@ -5920,7 +5957,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1234,
+    "views": 1236,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },

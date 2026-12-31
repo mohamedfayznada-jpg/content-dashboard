@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T17:48:18+00:00",
+  "updated_at": "2026-12-31T18:43:34+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -575,6 +575,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": "https://www.facebook.com/reel/2298955557698004",
+          "auto": true
+        },
+        {
+          "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/1047869007737287",
+          "content_id": "auto-fb-datum-52c023bd06",
+          "id": "auto-fb-datum-52c023bd06",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/1047869007737287",
           "auto": true
         }
       ]
@@ -2002,14 +2015,14 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/Rjqrd037S_o",
           "content_id": "auto-yt-lise-8d0d08b52e",
           "id": "auto-yt-lise-8d0d08b52e",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/Rjqrd037S_o",
           "auto": true
         },
         {
@@ -2527,6 +2540,13 @@
   ],
   "published": [
     {
+      "title": "إيه ده اللي طار في السما؟ ⭐ قصة للأطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/Rjqrd037S_o",
+      "content_id": null,
+      "date": "2026-12-31"
+    },
+    {
       "title": "الحلقة 33 | الفواقد الستة الكبار وحساب OEE — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/x88H452jEx0",
@@ -2796,13 +2816,6 @@
       "title": "عمارة رشدي | عمارة فاضية في قلب إسكندرية من خمسين سنة",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/AbcAgWh8roY",
-      "content_id": null,
-      "date": "2026-12-28"
-    },
-    {
-      "title": "عفريت المتولي | الباب اللي الناس لحد دلوقتي بتحط عنده شعرها وأسنانها",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/4SB3eVGAThU",
       "content_id": null,
       "date": "2026-12-28"
     }
