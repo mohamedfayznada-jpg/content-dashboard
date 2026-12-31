@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T15:12:45+00:00",
+  "updated_at": "2026-12-31T15:17:43+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -135,13 +135,13 @@
           "title": "قصة رعب — مدينة الموتى",
           "type": "misc",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/FEgtRM3E2t4",
           "content_id": "auto-fb-story-1bd0748494",
           "id": "auto-fb-story-1bd0748494",
           "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/FEgtRM3E2t4",
           "auto": true
         },
         {
@@ -152,8 +152,21 @@
           "content_id": "auto-fb-story-b36514d66d",
           "id": "auto-fb-story-b36514d66d",
           "status": "blocked",
-          "scheduled_at": null,
-          "blocker": null,
+          "scheduled_at": "٢:٠٠م",
+          "blocker": "لم يتم — مفيش قصة جديدة من المصدر",
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "قصة رعب — ٤:٣٠م (الاسم لسه ما اتحددش)",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-story-0f3e1939b3",
+          "id": "auto-fb-story-0f3e1939b3",
+          "status": "blocked",
+          "scheduled_at": "٤:٣٠م",
+          "blocker": "لم يتم — مفيش قصة جديدة من المصدر",
           "link": null,
           "auto": true
         }
@@ -533,8 +546,8 @@
           "content_id": "auto-fb-datum-18ec8f6873",
           "id": "auto-fb-datum-18ec8f6873",
           "status": "blocked",
-          "scheduled_at": null,
-          "blocker": null,
+          "scheduled_at": "—",
+          "blocker": "واقف — كما هو",
           "link": null,
           "auto": true
         }
@@ -1054,13 +1067,13 @@
           "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
           "type": "misc",
           "done": true,
-          "url": null,
+          "url": "https://youtu.be/fVQSHnkGSTs",
           "content_id": "auto-yt-horror-3d2e1e6b52",
           "id": "auto-yt-horror-3d2e1e6b52",
           "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtu.be/fVQSHnkGSTs",
           "auto": true
         }
       ],
@@ -1761,13 +1774,13 @@
           "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
           "type": "ep",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/x88H452jEx0",
           "content_id": "auto-yt-datum-5698c0ef00",
           "id": "auto-yt-datum-5698c0ef00",
           "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/x88H452jEx0",
           "auto": true
         }
       ],
@@ -2055,13 +2068,13 @@
           "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
           "type": "misc",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
           "content_id": "auto-yt-lise-2dab255a38",
           "id": "auto-yt-lise-2dab255a38",
           "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/odg1yZ8Rr0A",
           "auto": true
         }
       ],
@@ -2259,13 +2272,13 @@
           "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
           "type": "misc",
           "done": true,
-          "url": null,
+          "url": "https://youtube.com/shorts/z350d2_ZHjI",
           "content_id": "auto-yt-athar-3342c894bf",
           "id": "auto-yt-athar-3342c894bf",
           "status": "done",
           "scheduled_at": null,
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/z350d2_ZHjI",
           "auto": true
         }
       ],
@@ -2478,8 +2491,8 @@
           "content_id": "auto-tt-pixelbrain12-9f74de2fc6",
           "id": "auto-tt-pixelbrain12-9f74de2fc6",
           "status": "blocked",
-          "scheduled_at": null,
-          "blocker": null,
+          "scheduled_at": "٢:٣٠م",
+          "blocker": "لم يتم — مفيش محتوى من المصدر",
           "link": null,
           "auto": true
         }

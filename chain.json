@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T14:52:49+02:00",
+ "generated_at": "2026-12-31T17:17:43+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 188,
-  "with_plan": 70,
-  "with_result": 5,
+  "rows": 189,
+  "with_plan": 71,
+  "with_result": 10,
   "with_views": 4
  },
  "council": {
@@ -361,17 +361,18 @@
    "task": {
     "id": "auto-fb-story-1bd0748494",
     "title": "قصة رعب — مدينة الموتى",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/FEgtRM3E2t4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/FEgtRM3E2t4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — مدينة الموتى"
    }
   },
   {
@@ -396,7 +397,42 @@
    "task": {
     "id": "auto-fb-story-b36514d66d",
     "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
-    "status": "pending",
+    "status": "blocked",
+    "type": "misc",
+    "account": "fb-story",
+    "account_name": "«الرواية الأخيرة»",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-story-0f3e1939b3",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-قصهرعب٤٣٠مال",
+    "day": "2026-12-31",
+    "title": "قصة رعب — ٤:٣٠م (الاسم لسه ما اتحددش)",
+    "time": "٤:٣٠م",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-story-0f3e1939b3",
+    "title": "قصة رعب — ٤:٣٠م (الاسم لسه ما اتحددش)",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -1408,7 +1444,7 @@
    "task": {
     "id": "auto-fb-datum-18ec8f6873",
     "title": "واقف — Datum ح٣٢",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -2750,17 +2786,18 @@
    "task": {
     "id": "auto-yt-horror-3d2e1e6b52",
     "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtu.be/fVQSHnkGSTs"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtu.be/fVQSHnkGSTs",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…"
    }
   },
   {
@@ -4537,17 +4574,18 @@
    "task": {
     "id": "auto-yt-datum-5698c0ef00",
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
-    "status": "pending",
+    "status": "done",
     "type": "ep",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/x88H452jEx0"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/x88H452jEx0",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…"
    }
   },
   {
@@ -5288,17 +5326,18 @@
    "task": {
     "id": "auto-yt-lise-2dab255a38",
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/odg1yZ8Rr0A"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
   {
@@ -5799,17 +5838,18 @@
    "task": {
     "id": "auto-yt-athar-3342c894bf",
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/z350d2_ZHjI"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },
   {
@@ -6374,7 +6414,7 @@
    "task": {
     "id": "auto-tt-pixelbrain12-9f74de2fc6",
     "title": "TPM — تيك توك (خطة)",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",
