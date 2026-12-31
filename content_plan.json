@@ -2286,11 +2286,13 @@
   "time": "٥:٠٠م",
   "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
   "platform": "فيسبوك · المنتج الهندسي Datum",
-  "status": "pending",
-  "reason": "الخطة — مؤكد من وكيل Datum (٣ بوستات بس)",
+  "status": "done",
   "accounts": [
    "fb-datum"
-  ]
+  ],
+  "url": "https://www.facebook.com/reel/2298955557698004",
+  "at": "2026-12-31T15:00:00+00:00",
+  "note": "نزلت ٥:٠٠م في ميعاد الخانة · علامة AI · تأكيد وكيل Datum"
  },
  {
   "date": "2026-12-31",
@@ -2335,5 +2337,31 @@
   "accounts": [
    "fb-datum"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "time": "١١:٠٠ص",
+  "title": "Datum — فاكر إن ماكدونالدز كسبت ملياراتها…",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "done",
+  "accounts": [
+   "fb-datum"
+  ],
+  "at": "2026-12-31T09:00:00+00:00",
+  "note": "نزلت في ميعاد الخانة · علامة AI · تأكيد وكيل Datum",
+  "url": "https://www.facebook.com/reel/1862737388303317"
+ },
+ {
+  "date": "2026-12-31",
+  "time": "٣:٠٠م",
+  "title": "Datum — ٧٠٪ من أعطال المصانع مش عيب تصنيع…",
+  "platform": "فيسبوك · المنتج الهندسي Datum",
+  "status": "done",
+  "accounts": [
+   "fb-datum"
+  ],
+  "at": "2026-12-31T13:00:00+00:00",
+  "note": "نزلت في ميعاد الخانة · علامة AI · تأكيد وكيل Datum",
+  "url": "https://www.facebook.com/reel/4603063716575448"
  }
 ]

@@ -79,7 +79,12 @@ def main():
             continue
         old = str(it.get('reason') or '').strip()
         base = re.sub(r'^لم يتم\s*—\s*', '', old)
-        it['reason'] = 'لم يتم — ' + cause_of(base)
+        plat = str(it.get('platform') or '')
+        if 'فيسبوك' in plat and 'يوتيوب' not in plat:
+            # خانة فيسبوك بس — إحنا مش بنقرا فيسبوك، فمش صح نقول «مفيش محتوى»
+            it['reason'] = 'لم يتم — مستنية تأكيد النشر (فيسبوك مش مقروء)'
+        else:
+            it['reason'] = 'لم يتم — ' + cause_of(base)
         it['status'] = 'blocked'
         changed += 1
         print('expired:', it.get('time'), str(it.get('title'))[:45])
