@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-31T17:17:27+02:00",
- "fingerprint": "c19986dcf6bc45f1",
+ "ran_at": "2026-12-31T17:43:22+02:00",
+ "fingerprint": "486333a084ff97e9",
  "ok": [
   "sync",
   "metrics",
@@ -18,55 +18,55 @@
    "name": "sync",
    "code": 0,
    "secs": 4,
-   "tail": "db: ok 188 cells, 0 new view rows content: 13 items · 0 slot matches nochange "
+   "tail": "db: ok 189 cells, 4 new view rows content: 13 items · 5 slot matches changed "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 4,
-   "tail": "  yt-athar-1 1308 مشاهدة | None تعليق | التثبت من الأخبار قبل ما تنشر | أثر باقي supabase: nothing-changed done 4 عنصر "
+   "secs": 8,
+   "tail": "  auto-yt-athar-3342c894bf 1231 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: ok 4 rows done 8 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 2,
-   "tail": "done 4 عنصر === 2026-12-31T17:17:35+02:00 agents-feed wrote agents_feed.json 126 messages "
+   "secs": 3,
+   "tail": "done 8 عنصر === 2026-12-31T17:43:34+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "wrote agents_feed.json 126 messages === 2026-12-31T17:17:37+02:00 hr-github hr-github: skip (last scan 4.5h ago) "
+   "tail": "agents_feed: nochange === 2026-12-31T17:43:37+02:00 hr-github hr-github: skip (last scan 4.9h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "hr-github: skip (last scan 4.5h ago) === 2026-12-31T17:17:37+02:00 ensure-tasks بنود مربوطة 9 · صفوف جديدة 1 · updated=True "
+   "secs": 2,
+   "tail": "hr-github: skip (last scan 4.9h ago) === 2026-12-31T17:43:37+02:00 ensure-tasks بنود مربوطة 9 · صفوف جديدة 0 · updated=True "
   },
   {
    "name": "sync-cells",
    "code": 0,
    "secs": 1,
-   "tail": " - pending: ريل أطفال — Lise world — من غير task_id  - pending: Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية) — من غير task_id ملخص 2026-12-31: بنود 13 · خلايا مكتوبة 9 · منها done 5 "
+   "tail": " - pending: Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية) — من غير task_id  - blocked: واقف — Datum ح٣٢ — من غير task_id ملخص 2026-12-31: بنود 13 · خلايا مكتوبة 0 · منها done 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "ملخص 2026-12-31: بنود 13 · خلايا مكتوبة 9 · منها done 5 === 2026-12-31T17:17:41+02:00 refresh-matrix accounts 7 tasks 189 | wrote=True "
+   "tail": "ملخص 2026-12-31: بنود 13 · خلايا مكتوبة 0 · منها done 0 === 2026-12-31T17:43:40+02:00 refresh-matrix accounts 7 tasks 189 | wrote=False "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 189 | wrote=True === 2026-12-31T17:17:43+02:00 production production: nochange "
+   "tail": "accounts 7 tasks 189 | wrote=False === 2026-12-31T17:43:42+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2026-12-31T17:17:43+02:00 chain chain.json: {'rows': 189, 'with_plan': 71, 'with_result': 10, 'with_views': 4} | wrote: True | council: True "
+   "tail": "production: nochange === 2026-12-31T17:43:42+02:00 chain chain.json: {'rows': 189, 'with_plan': 71, 'with_result': 10, 'with_views': 8} | wrote: True | council: True "
   }
  ],
  "state": "تمام",

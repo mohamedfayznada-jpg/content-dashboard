@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:17:31+00:00",
+  "updated_at": "2026-12-31T15:43:26+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,8 +49,60 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-watch",
+      "frozen": false
+    },
+    "auto-yt-horror-3d2e1e6b52": {
+      "account": "yt-horror",
+      "video_id": "fVQSHnkGSTs",
+      "url": "https://youtu.be/fVQSHnkGSTs",
+      "title": "مدينة الموتى | المكان اللي الناس بتعيش فيه فوق القبور",
+      "published": "2026-12-31T07:12:54+00:00",
+      "views": 0,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-5698c0ef00": {
+      "account": "yt-datum",
+      "video_id": "x88H452jEx0",
+      "url": "https://youtube.com/shorts/x88H452jEx0",
+      "title": "الحلقة 33 | الفواقد الستة الكبار وحساب OEE — سلسلة TPM",
+      "published": "2026-12-31T11:00:12+00:00",
+      "views": 12,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-lise-2dab255a38": {
+      "account": "yt-lise",
+      "video_id": "odg1yZ8Rr0A",
+      "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
+      "title": "الشمس راحت فين بالليل؟ 🌙 قصة للأطفال",
+      "published": "2026-12-31T08:30:05+00:00",
+      "views": 20,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-athar-3342c894bf": {
+      "account": "yt-athar",
+      "video_id": "z350d2_ZHjI",
+      "url": "https://youtube.com/shorts/z350d2_ZHjI",
+      "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟! ⚖️💸",
+      "published": "2026-12-31T06:59:02+00:00",
+      "views": 1231,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
+      "source": "youtube-rss",
       "frozen": false
     }
   },
@@ -59,16 +111,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2721,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "views_total": 2722,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 2582,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "views_total": 2612,
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -76,7 +128,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
       "views_total": 8281,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -84,11 +136,15 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 189,
-      "fetched_at": "2026-12-31T15:17:31+00:00",
+      "fetched_at": "2026-12-31T15:43:26+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
+    "auto-yt-athar-3342c894bf",
+    "auto-yt-datum-5698c0ef00",
+    "auto-yt-horror-3d2e1e6b52",
+    "auto-yt-lise-2dab255a38",
     "yt-athar-1",
     "yt-datum-3",
     "yt-horror-2",
