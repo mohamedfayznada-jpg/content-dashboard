@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T00:03:50+02:00",
+ "generated_at": "2027-01-01T00:24:14+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 194,
@@ -112,7 +112,7 @@
    "task": {
     "id": "fb-story-3",
     "title": "فيديو عرضي ١ (مانوس)",
-    "status": "pending",
+    "status": "blocked",
     "type": "video",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -182,7 +182,7 @@
    "task": {
     "id": "auto-fb-story-6f37a39dff",
     "title": "عروس النيل — فيسبوك (برّه الخطة)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -219,7 +219,7 @@
    "task": {
     "id": "auto-fb-story-ce5857d51d",
     "title": "قصة رعب — حريق الجيزة",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -256,7 +256,7 @@
    "task": {
     "id": "auto-fb-story-ab9da2ba9a",
     "title": "قصة رعب — لعنة منزل الإسماعيلية",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -293,7 +293,7 @@
    "task": {
     "id": "auto-fb-story-4dc5f10ced",
     "title": "قصة رعب — لعنة الفراعنة",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -330,7 +330,7 @@
    "task": {
     "id": "auto-fb-story-1bd0748494",
     "title": "قصة رعب — مدينة الموتى",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -367,7 +367,7 @@
    "task": {
     "id": "auto-fb-story-b36514d66d",
     "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -403,7 +403,7 @@
    "task": {
     "id": "auto-fb-story-0f3e1939b3",
     "title": "قصة رعب — ٤:٣٠م (الاسم لسه ما اتحددش)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -709,7 +709,7 @@
    "task": {
     "id": "auto-fb-datum-845d32f002",
     "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
-    "status": "pending",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -745,7 +745,7 @@
    "task": {
     "id": "auto-fb-datum-aa882c32c8",
     "title": "بوست Datum — TPM 12",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -781,7 +781,7 @@
    "task": {
     "id": "auto-fb-datum-a923a47f95",
     "title": "بوست Datum — TPM 13",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -817,7 +817,7 @@
    "task": {
     "id": "auto-fb-datum-b3a801d386",
     "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -852,7 +852,7 @@
    "task": {
     "id": "auto-fb-datum-d63f255f48",
     "title": "بوست Datum — TPM 11",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -888,7 +888,7 @@
    "task": {
     "id": "auto-fb-datum-baea590d00",
     "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -959,7 +959,7 @@
    "task": {
     "id": "auto-fb-datum-fc8b82d1c0",
     "title": "بوست Datum — كوتشينج EP5",
-    "status": "pending",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -996,7 +996,7 @@
    "task": {
     "id": "auto-fb-datum-d4831a3f01",
     "title": "Datum — نفس المصنع، نفس الموارد…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1030,7 +1030,7 @@
    "task": {
     "id": "auto-fb-datum-e22db73c5c",
     "title": "نزل برّه الخطة — ريل «قاعدة المصنع ١»",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1099,7 +1099,7 @@
    "task": {
     "id": "auto-fb-datum-b402495790",
     "title": "نزل برّه الخطة — ستيكمان ح٣",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1135,7 +1135,7 @@
    "task": {
     "id": "auto-fb-datum-f4208d259a",
     "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1208,7 +1208,7 @@
    "task": {
     "id": "auto-fb-datum-83fd3afa4d",
     "title": "Datum — ح٣١",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1281,7 +1281,7 @@
    "task": {
     "id": "auto-fb-datum-2181f14f08",
     "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1318,7 +1318,7 @@
    "task": {
     "id": "auto-fb-datum-2a548265e3",
     "title": "Datum — التكلفة الحقيقية للتخمين (op 04)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1355,7 +1355,7 @@
    "task": {
     "id": "auto-fb-datum-bb94fa42ae",
     "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1428,7 +1428,7 @@
    "task": {
     "id": "auto-fb-datum-18ec8f6873",
     "title": "واقف — Datum ح٣٢",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1464,7 +1464,7 @@
    "task": {
     "id": "auto-fb-datum-c4e8ab33f9",
     "title": "Datum — فاكر إن ماكدونالدز كسبت ملياراتها…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1501,7 +1501,7 @@
    "task": {
     "id": "auto-fb-datum-387bd4d2ff",
     "title": "Datum — ٧٠٪ من أعطال المصانع مش عيب تصنيع…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1538,7 +1538,7 @@
    "task": {
     "id": "auto-fb-datum-241f1f4af3",
     "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1575,7 +1575,7 @@
    "task": {
     "id": "auto-fb-datum-52c023bd06",
     "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1612,7 +1612,7 @@
    "task": {
     "id": "auto-fb-datum-2f05d69e65",
     "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1683,7 +1683,7 @@
    "task": {
     "id": "yt-horror-2",
     "title": "ريل القصة الحقيقية",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2654,7 +2654,7 @@
    "task": {
     "id": "auto-yt-horror-97779f81e8",
     "title": "قصة رعب — فيلا شيكوريل",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2691,7 +2691,7 @@
    "task": {
     "id": "auto-yt-horror-11619afb61",
     "title": "قصة رعب — قطار العياط ٢٠٠٢",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2956,7 +2956,7 @@
    "task": {
     "id": "auto-yt-horror-3d2e1e6b52",
     "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -3056,7 +3056,7 @@
    "task": {
     "id": "yt-datum-3",
     "title": "TPM حلقة ١",
-    "status": "pending",
+    "status": "blocked",
     "type": "episode",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3752,7 +3752,7 @@
    "task": {
     "id": "auto-yt-datum-ca60c3be3a",
     "title": "TPM 11 — يوتيوب",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3788,7 +3788,7 @@
    "task": {
     "id": "auto-yt-datum-9ab845714f",
     "title": "TPM 12 — يوتيوب",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -4746,7 +4746,7 @@
    "task": {
     "id": "auto-yt-datum-5698c0ef00",
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
-    "status": "pending",
+    "status": "blocked",
     "type": "ep",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -4780,7 +4780,7 @@
    "task": {
     "id": "auto-yt-datum-49abb1e41a",
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…",
-    "status": "pending",
+    "status": "blocked",
     "type": "ep",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -4847,7 +4847,7 @@
    "task": {
     "id": "yt-lise-2",
     "title": "ريل ٢",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -4884,7 +4884,7 @@
    "task": {
     "id": "auto-yt-lise-3030ae1b11",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5298,7 +5298,7 @@
    "task": {
     "id": "auto-yt-lise-8d0d08b52e",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5545,7 +5545,7 @@
    "task": {
     "id": "auto-yt-lise-2dab255a38",
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5579,7 +5579,7 @@
    "task": {
     "id": "yt-athar-1",
     "title": "فيديو اليوم",
-    "status": "pending",
+    "status": "blocked",
     "type": "video",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5615,7 +5615,7 @@
    "task": {
     "id": "auto-yt-athar-fd597c2087",
     "title": "فيديو أثر باقي",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -6059,7 +6059,7 @@
    "task": {
     "id": "auto-yt-athar-3342c894bf",
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -6636,7 +6636,7 @@
    "task": {
     "id": "auto-tt-pixelbrain12-9f74de2fc6",
     "title": "TPM — تيك توك (خطة)",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "tt-pixelbrain12",
     "account_name": "@pixelbrain12",

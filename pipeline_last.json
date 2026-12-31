@@ -1,6 +1,6 @@
 {
- "ran_at": "2027-01-01T00:03:27+02:00",
- "fingerprint": "19074538a93f042d",
+ "ran_at": "2027-01-01T00:23:51+02:00",
+ "fingerprint": "c1f63cafc406214a",
  "ok": [
   "sync",
   "metrics",
@@ -19,61 +19,61 @@
    "name": "sync",
    "code": 0,
    "secs": 3,
-   "tail": "feed yt-athar 14 content: 0 items · 0 slot matches changed "
+   "tail": "mirror: preview/matrix.json content: 0 items · 0 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 15,
-   "tail": "  auto-yt-athar-3342c894bf 1236 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: ok 1 rows done 16 عنصر "
+   "secs": 14,
+   "tail": "  auto-yt-athar-3342c894bf 1236 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: nothing-changed done 16 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 2,
-   "tail": "done 16 عنصر === 2027-01-01T00:03:45+02:00 agents-feed wrote agents_feed.json 104 messages "
+   "tail": "done 16 عنصر === 2027-01-01T00:24:08+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "wrote agents_feed.json 104 messages === 2027-01-01T00:03:47+02:00 hr-github hr-github: skip (last scan 5.2h ago) "
+   "tail": "agents_feed: nochange === 2027-01-01T00:24:10+02:00 hr-github hr-github: skip (last scan 5.5h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 2,
-   "tail": "hr-github: skip (last scan 5.2h ago) === 2027-01-01T00:03:47+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 · updated=False "
+   "tail": "hr-github: skip (last scan 5.5h ago) === 2027-01-01T00:24:10+02:00 ensure-tasks بنود مربوطة 0 · صفوف جديدة 0 · updated=False "
   },
   {
    "name": "sync-cells",
    "code": 0,
    "secs": 0,
-   "tail": "بنود مربوطة 0 · صفوف جديدة 0 · updated=False === 2027-01-01T00:03:49+02:00 sync-cells sync_cells: مفيش بنود لـ 2027-01-01 "
+   "tail": "بنود مربوطة 0 · صفوف جديدة 0 · updated=False === 2027-01-01T00:24:12+02:00 sync-cells sync_cells: مفيش بنود لـ 2027-01-01 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 1,
-   "tail": "sync_cells: مفيش بنود لـ 2027-01-01 === 2027-01-01T00:03:49+02:00 refresh-matrix accounts 7 tasks 194 | wrote=True "
+   "tail": "sync_cells: مفيش بنود لـ 2027-01-01 === 2027-01-01T00:24:12+02:00 refresh-matrix accounts 7 tasks 194 | wrote=True "
   },
   {
    "name": "production",
    "code": 0,
-   "secs": 0,
-   "tail": "=== 2027-01-01T00:03:50+02:00 production production 2027-01-01 5 بنود production 2027-01-02 5 بنود "
+   "secs": 1,
+   "tail": "accounts 7 tasks 194 | wrote=True === 2027-01-01T00:24:13+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production 2027-01-02 5 بنود === 2027-01-01T00:03:50+02:00 chain chain.json: {'rows': 194, 'with_plan': 75, 'with_result': 39, 'with_views': 16} | wrote: True | council: True "
+   "tail": "production: nochange === 2027-01-01T00:24:14+02:00 chain chain.json: {'rows': 194, 'with_plan': 75, 'with_result': 39, 'with_views': 16} | wrote: True | council: True "
   },
   {
    "name": "sync-results",
    "code": 0,
-   "secs": 1,
-   "tail": "=== 2027-01-01T00:03:50+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن sync_results: 38 منشور قديم ما دخلش خانة النهاردة → 201 "
+   "secs": 0,
+   "tail": "chain.json: {'rows': 194, 'with_plan': 75, 'with_result': 39, 'with_views': 16} | wrote: True | council: True === 2027-01-01T00:24:14+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن "
   }
  ],
  "state": "تمام",
