@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T23:04:45+00:00",
+  "updated_at": "2026-12-31T23:25:09+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 24,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 39,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,7 @@
       "views": 1236,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -114,7 +114,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -127,7 +127,7 @@
       "views": 15,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -140,7 +140,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -153,7 +153,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -166,7 +166,7 @@
       "views": 19,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -176,10 +176,10 @@
       "url": "https://youtu.be/0rrH8weu0is",
       "title": "الحلقة 34 | صيانة الجودة (Quality Maintenance) — سلسلة TPM",
       "published": "2026-12-31T19:00:35+00:00",
-      "views": 4,
+      "views": 13,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -192,7 +192,7 @@
       "views": 182,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -205,7 +205,7 @@
       "views": 1210,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -215,16 +215,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2753,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "views_total": 2762,
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1676,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "views_total": 1677,
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -232,15 +232,15 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
       "views_total": 8311,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 196,
-      "fetched_at": "2026-12-31T23:04:45+00:00",
+      "views_total": 197,
+      "fetched_at": "2026-12-31T23:25:09+00:00",
       "source": "youtube-rss"
     }
   },
