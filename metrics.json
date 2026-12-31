@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T18:48:18+00:00",
+  "updated_at": "2026-12-31T18:49:51+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 20,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 20,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,20 @@
       "views": 1236,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-lise-8d0d08b52e": {
+      "account": "yt-lise",
+      "video_id": "Rjqrd037S_o",
+      "url": "https://youtube.com/shorts/Rjqrd037S_o",
+      "title": "إيه ده اللي طار في السما؟ ⭐ قصة للأطفال",
+      "published": "2026-12-31T18:30:07+00:00",
+      "views": 0,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -111,16 +124,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2735,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "views_total": 2739,
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1604,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "views_total": 1617,
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -128,7 +141,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
       "views_total": 8313,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -136,7 +149,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 194,
-      "fetched_at": "2026-12-31T18:48:18+00:00",
+      "fetched_at": "2026-12-31T18:49:51+00:00",
       "source": "youtube-rss"
     }
   },
@@ -145,6 +158,7 @@
     "auto-yt-datum-5698c0ef00",
     "auto-yt-horror-3d2e1e6b52",
     "auto-yt-lise-2dab255a38",
+    "auto-yt-lise-8d0d08b52e",
     "yt-athar-1",
     "yt-datum-3",
     "yt-horror-2",
