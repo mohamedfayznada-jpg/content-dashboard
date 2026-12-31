@@ -67,6 +67,18 @@ def main():
         tid, url, at = t.get("id"), res.get("url"), res.get("published_at")
         if tid and real(url) and real(at):
             evidence.setdefault(tid, (url, at))
+    # ٤) خطة المحتوى: البند اللي نزل فعلًا (لينك نشر + تاريخ) — دليل منشور
+    plan = load_json("content_plan.json", []) or []
+    for p in plan:
+        if (p.get("status") or "") != "done":
+            continue
+        url = p.get("url") if real(p.get("url")) else (p.get("fb_url") if real(p.get("fb_url")) else None)
+        at = p.get("at") or p.get("date")
+        if not (real(url) and real(at)):
+            continue
+        t = by_url.get(url) or by_title.get(norm_text(p.get("title")))
+        if t and t.get("id"):
+            evidence.setdefault(t["id"], (url, at))
     _, cur = sb_request(f"task_cells?select=id,task_id,status&day=eq.{day}", key=key)
     have = {c["task_id"]: c for c in (cur or [])}
     now = utc_now_iso()
