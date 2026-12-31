@@ -373,7 +373,7 @@
       const t = r && r.renews_at ? new Date(u.iso(r.renews_at)).getTime() : NaN;
       return isNaN(t) ? null : t;
     };
-    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 720; };
+    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 120; };
 
     const accs = (f.accounts || []).slice().sort((a, b) => {
       const rank = x => {
@@ -388,17 +388,9 @@
       return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
     });
 
-    const newestMs = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
-    const inCurrent = a => {
-      const t = a.reading_at ? new Date(u.iso(a.reading_at)).getTime() : NaN;
-      return newestMs != null && !isNaN(t) && Math.abs(newestMs - t) < 30 * 60000;
-    };
-    const readable = accs.filter(a => !noteOf(a) && a.balance != null && inCurrent(a));
+    const readable = accs.filter(a => !noteOf(a) && a.reading_at && a.balance != null);
     const total = readable.reduce((sum, a) => sum + Number(a.balance || 0), 0);
     const staleCount = readable.filter(isStale).length;
-    const lastMs = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
-    const lastH = lastMs == null ? null : (Date.now() - lastMs) / 3600000;
-    const allStale = lastH == null || lastH > 12;
 
     function renewText(nm) {
       const t = renewMs(nm);
@@ -429,12 +421,10 @@
     const cards = accs.map(a => {
       const nm = u.alias(a.email);
       const why = noteOf(a);
-      const noBal = !a.reading_at || a.balance == null;
-      const cur = inCurrent(a);
-      const missing = !!why || noBal;
-      const stale = !missing && (isStale(a) || !cur);
+      const missing = why || !a.reading_at || a.balance == null;
+      const stale = !missing && isStale(a);
       const cls = missing ? 'bad' : stale ? 'warn' : 'ok';
-      const stateText = why ? why : noBal ? 'مفيش قراءة' : !cur ? ('مش مقروء في آخر قراءة · ' + u.age(a.reading_at)) : isStale(a) ? ('قديمة · ' + u.age(a.reading_at)) : 'مقروء';
+      const stateText = why ? why : !a.reading_at ? 'مفيش قراءة' : a.balance == null ? 'قراءة فاضية' : stale ? ('قديمة · ' + u.age(a.reading_at)) : 'مقروء';
       return '<article class="bal-card ' + cls + '">' +
         '<div class="bal-top"><span class="bal-name ltr">' + esc(nm) + '</span><span class="bal-pill ' + cls + '">' + esc(stateText) + '</span></div>' +
         '<div class="bal-val">' + (missing ? '<b class="na">مش متاح</b>' : '<b>' + u.num(a.balance) + '</b><span>كريدت</span>') + '</div>' +
@@ -449,12 +439,7 @@
         '<div class="meta"><b>إجمالي الكريدت المقروء</b>' + readable.length + ' من ' + accs.length + ' حساب مقروء' + (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) : '') + '</div>' +
         '<button type="button" class="btn gold" id="bReadNow">اطلب قراءة جديدة</button>' +
       '</div>' +
-      (S.flowErr || allStale ? '<div class="notice stale">' +
-        (S.flowErr ? 'مش قادر أقرا الأرصدة دلوقتي. ' : '') +
-        '<b>البيانات قديمة</b> — ' +
-        (f.updated_at ? 'آخر قراءة ' + u.dhm(f.updated_at) + ' · ' + u.age(f.updated_at) + '. ' : 'مفيش قراءة مسجّلة. ') +
-        'الأرقام دي آخر حاجة معروفة، مش لحظة بلحظة.' +
-      '</div>' : '') +
+      (S.flowErr || f.stale || staleCount ? '<div class="notice">الأرقام مش لايف — ' + (staleCount ? staleCount + ' حساب قراءته أقدم من ساعتين. ' : '') + 'آخر تحديث ' + (f.updated_at ? u.dhm(f.updated_at) : 'غير متاح') + '.</div>' : '') +
       '<div id="bReadMsg" class="hint" style="margin:0 0 10px"></div>' +
       (accs.length ? '<div class="bal-grid">' + cards + '</div>' : '<div class="empty-box">مفيش حسابات أرصدة مسجّلة.</div>');
 
@@ -471,14 +456,10 @@
           headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify([{ key: 'flow_read_request', value: { at, by: 'محمد', source: 'زر اطلب قراءة جديدة' } }])
         });
-        msg.innerHTML = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + '. القراءة بتوصل في دورة العشرين دقيقة.';
+        msg.textContent = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + '.';
         ui.toast('تم تسجيل طلب القراءة');
       } catch (e) {
-        msg.innerHTML = '<span style="color:var(--bad)">الطلب مش بيتسجل حاليًا (الكتابة على الداتا مقفولة للزائر).</span> ' +
-          '<button type="button" class="btn" id="bReadAlt" style="margin-inline-start:6px">ابعتها من شات بقلاوة</button>';
-        const alt = page.querySelector('#bReadAlt');
-        if (alt) alt.addEventListener('click', () => ui.askInstinct('محتاج قراءة جديدة لأرصدة Flow — الزر جوه التطبيق مش بيسجّل الطلب.'));
-        ui.toast('الطلب مش بيتسجل حاليًا');
+        msg.textContent = 'مش قادر أسجّل طلب القراءة دلوقتي.';
       }
       rnBtn.disabled = false;
     });
