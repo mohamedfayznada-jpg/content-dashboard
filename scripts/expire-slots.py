@@ -53,6 +53,52 @@ def cause_of(base):
     return 'مفيش محتوى من المصدر'
 
 
+AR_MONTH = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو',
+            7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
+AR_D = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def demote_old_done(key, day):
+    """قاعدة main: خانة اليوم تبقى «تم» بس لو تاريخ النشر = تاريخ الخانة (بتوقيت القاهرة).
+
+    أي خانة اتعلمت «تم» بتاريخ نشر قديم (أو من غير تاريخ) بترجع «لم يتم» وسببها
+    «نُشر قبل كده — <اليوم>». اللينك بيفضل على الخانة، والعدّاد ما بيكدبش على محمد.
+    """
+    try:
+        _, cells = sb_request(
+            f'task_cells?select=task_id,status,done_at&day=eq.{day}&status=eq.done', key=key)
+    except Exception as e:
+        print('demote skip:', type(e).__name__, e, file=sys.stderr)
+        return 0
+    demote = []
+    for c in cells or []:
+        d = c.get('done_at')
+        if not d:
+            demote.append((c['task_id'], 'نُشر قبل كده — التاريخ مش متسجل'))
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(str(d).replace('Z', '+00:00')).astimezone(CAIRO)
+        except Exception:
+            demote.append((c['task_id'], 'نُشر قبل كده — التاريخ مش متسجل'))
+            continue
+        if dt.date().isoformat() != day:
+            reason = 'نُشر قبل كده — ' + str(dt.day).translate(AR_D) + ' ' + AR_MONTH.get(dt.month, '')
+            demote.append((c['task_id'], reason.strip()))
+    ok = 0
+    for tid, reason in demote:
+        try:
+            sb_request(
+                f'task_cells?day=eq.{day}&task_id=eq.{urllib.parse.quote(tid, safe="")}',
+                method='PATCH', body={'status': 'blocked', 'blocker': reason, 'done_at': None},
+                key=key, prefer='return=minimal')
+            ok += 1
+            print('demoted:', tid[:34], reason)
+        except Exception as e:
+            print('demote fail:', tid[:34], type(e).__name__, e, file=sys.stderr)
+    print('demoted-old-done:', ok)
+    return ok
+
+
 def main():
     key = get_service_key()
     if not key:
@@ -115,6 +161,7 @@ def main():
         except Exception as e:
             print('plan write skipped:', type(e).__name__, e, file=sys.stderr)
     print('expired-slots:', changed)
+    demote_old_done(key, day)
     return 0
 
 
