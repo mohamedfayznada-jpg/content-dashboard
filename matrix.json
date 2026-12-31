@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T17:31:15+00:00",
+  "updated_at": "2026-12-31T17:39:04+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -204,7 +204,7 @@
           "link": null
         },
         {
-          "title": "TPM حلقة ١",
+          "title": "ريل هندسي ٣",
           "type": "episode",
           "done": false,
           "url": "https://www.facebook.com/reel/1557526916231634",
@@ -2331,6 +2331,18 @@
       "url": null,
       "tasks": [
         {
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -2367,30 +2379,6 @@
           "link": null
         },
         {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٢",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-2",
-          "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل القصة الحقيقية",
           "type": "reel",
           "done": false,
@@ -2409,6 +2397,30 @@
           "url": null,
           "content_id": "tt-kids-2",
           "id": "tt-kids-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٢",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-2",
+          "id": "tt-datum-2",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2439,12 +2451,12 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
-          "type": "reel",
+          "title": "فيديو عرضي ٢",
+          "type": "video",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2457,18 +2469,6 @@
           "url": null,
           "content_id": "tt-datum-4",
           "id": "tt-datum-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
