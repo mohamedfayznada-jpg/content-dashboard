@@ -1,159 +1,169 @@
 [
- {
-  "date": "2026-12-29",
-  "time": "11:00",
-  "account_name": "Datum",
-  "title": "ريل «مش ذنبي يا هندسة»",
-  "url": "https://www.facebook.com/reel/1908135177051554/",
-  "at": "2026-12-29T09:00:00+00:00",
-  "note": "ريل ٠:٥١ — تأكيد وكيل Datum: ظاهر في Published ١١:٠٠ص"
- },
- {
-  "date": "2026-12-28",
-  "time": "15:00",
-  "account_name": "Datum",
-  "title": "الحلقة 26 — بداية العمود التاني من أعمدة الـTPM: الصيانة المخططة",
-  "url": "https://www.facebook.com/reel/1662081111620912/",
-  "at": "2026-12-28T13:00:00+00:00",
-  "note": "نشر فعلًا ٣:٠٠م — صف Scheduled كان Failed to publish (محاولة قديمة) والمحتوى منشور في Published، بتأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-29",
-  "time": "15:00",
-  "account_name": "Datum",
-  "title": "المكنة واقفة بقالها ٣ أيام…",
-  "at": "2026-12-29T13:00:00+00:00",
-  "note": "بوست صفحة Datum ٣:٠٠م — تأكيد وكيل Datum (الجدول الحقيقي ١١ص · ٣م · ٥م · ٨م)",
-  "url": "https://www.facebook.com/reel/4575962185880432/"
- },
- {
-  "date": "2026-12-29",
-  "time": "17:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "نفس المصنع، نفس الموارد…",
-  "at": "2026-12-29T15:00:00+00:00",
-  "note": "بوست صفحة Datum ٥:٠٠م — تأكيد وكيل Datum",
-  "url": "https://www.facebook.com/reel/1730639781739098/"
- },
- {
-  "date": "2026-12-29",
-  "time": "17:13",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "ريل «قاعدة المصنع ١»",
-  "url": "https://www.facebook.com/reel/1003805745905242/",
-  "at": "2026-12-29T15:13:00+00:00",
-  "note": "ريل فيسبوك ٥:١٣م — غير شورت يوتيوب اللي نزل ٥:٠١م"
- },
- {
-  "date": "2026-12-29",
-  "time": "20:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "من غرف الحرب لخطوط الإنتاج (op 02 — بحوث العمليات)",
-  "url": "https://www.facebook.com/reel/1491255426516417/",
-  "at": "2026-12-29T18:00:00+00:00",
-  "note": "بوست صفحة Datum ٨:٠٠م — مدة ٢:٤٢ · علامة AI ظاهرة · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-29",
-  "time": "20:18",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "ستيكمان ح٣",
-  "url": "https://www.facebook.com/reel/1459227342861167/",
-  "at": "2026-12-29T18:18:00+00:00",
-  "note": "ريل فيسبوك ٨:١٨م — والشورت على يوتيوب ٨:١٦م https://youtube.com/shorts/p7lukVZLi3I"
- },
- {
-  "date": "2026-12-30",
-  "time": "11:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "ح٣١",
-  "url": "https://www.facebook.com/reel/2402871300545052",
-  "at": "2026-12-30T09:00:00+00:00",
-  "note": "بوست صفحة Datum ١١:٠٠ص (ح٣١) — تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-30",
-  "time": "17:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "إزاي نوصل لأفضل خطة إنتاج بدل ما نجرب كل الاحتمالات؟ طريقة السمبلكس بتشرح (op 03)",
-  "url": "https://www.facebook.com/reel/30448329028186445",
-  "at": "2026-12-30T15:00:00+00:00",
-  "note": "بوست صفحة Datum ٥:٠٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-30",
-  "time": "20:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "التكلفة الحقيقية للتخمين (op 04)",
-  "url": "https://www.facebook.com/reel/1468789421633342",
-  "at": "2026-12-30T18:00:00+00:00",
-  "note": "بوست صفحة Datum ٨:٠٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-30",
-  "time": "21:30",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "من أكتر الجمل اللي بتكلّف المصانع ملايين مجمدة في المخازن",
-  "url": "https://www.facebook.com/reel/1542702951085144",
-  "at": "2026-12-30T19:30:00+00:00",
-  "note": "بوست صفحة Datum ٩:٣٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-30",
-  "time": "15:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "المكنة شغّالة ومفيش أعطال... بس خط الإنتاج لسه خسران تلت طاقته!",
-  "url": "https://www.facebook.com/reel/1716952573473683",
-  "at": "2026-12-30T13:00:00+00:00",
-  "note": "بوست صفحة Datum ٣:٠٠م (TPM ح٣٢) — 0:51 · 153 مشاهدة · علامة AI · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-31",
-  "time": "17:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "لو سعر الخامة زاد أو خط وقف، هل خطتك تفضل الأفضل؟ تحليل الحساسية يختبرها (op 05)",
-  "url": "https://www.facebook.com/reel/2298955557698004",
-  "at": "2026-12-31T15:00:00+00:00",
-  "note": "بوست صفحة Datum ٥:٠٠م — علامة AI · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-31",
-  "time": "11:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "فاكر إن ماكدونالدز كسبت ملياراتها…",
-  "url": "https://www.facebook.com/reel/1862737388303317",
-  "at": "2026-12-31T09:00:00+00:00",
-  "note": "بوست صفحة Datum ١١:٠٠ص — علامة AI · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-31",
-  "time": "15:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "٧٠٪ من أعطال المصانع مش عيب تصنيع…",
-  "url": "https://www.facebook.com/reel/4603063716575448",
-  "at": "2026-12-31T13:00:00+00:00",
-  "note": "بوست صفحة Datum ٣:٠٠م — علامة AI · تأكيد وكيل Datum"
- },
- {
-  "date": "2026-12-31",
-  "time": "20:00",
-  "account_name": "Datum",
-  "account": "fb-datum",
-  "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
-  "url": "https://www.facebook.com/reel/1047869007737287",
-  "at": "2026-12-31T18:00:00+00:00",
-  "note": "نزلت ٨:٠٠م في ميعاد الخانة · تأكيد وكيل Datum بلينك البوست"
- }
+  {
+    "date": "2026-12-29",
+    "time": "11:00",
+    "account_name": "Datum",
+    "title": "ريل «مش ذنبي يا هندسة»",
+    "url": "https://www.facebook.com/reel/1908135177051554/",
+    "at": "2026-12-29T09:00:00+00:00",
+    "note": "ريل ٠:٥١ — تأكيد وكيل Datum: ظاهر في Published ١١:٠٠ص"
+  },
+  {
+    "date": "2026-12-28",
+    "time": "15:00",
+    "account_name": "Datum",
+    "title": "الحلقة 26 — بداية العمود التاني من أعمدة الـTPM: الصيانة المخططة",
+    "url": "https://www.facebook.com/reel/1662081111620912/",
+    "at": "2026-12-28T13:00:00+00:00",
+    "note": "نشر فعلًا ٣:٠٠م — صف Scheduled كان Failed to publish (محاولة قديمة) والمحتوى منشور في Published، بتأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "15:00",
+    "account_name": "Datum",
+    "title": "المكنة واقفة بقالها ٣ أيام…",
+    "at": "2026-12-29T13:00:00+00:00",
+    "note": "بوست صفحة Datum ٣:٠٠م — تأكيد وكيل Datum (الجدول الحقيقي ١١ص · ٣م · ٥م · ٨م)",
+    "url": "https://www.facebook.com/reel/4575962185880432/"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "17:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "نفس المصنع، نفس الموارد…",
+    "at": "2026-12-29T15:00:00+00:00",
+    "note": "بوست صفحة Datum ٥:٠٠م — تأكيد وكيل Datum",
+    "url": "https://www.facebook.com/reel/1730639781739098/"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "17:13",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "ريل «قاعدة المصنع ١»",
+    "url": "https://www.facebook.com/reel/1003805745905242/",
+    "at": "2026-12-29T15:13:00+00:00",
+    "note": "ريل فيسبوك ٥:١٣م — غير شورت يوتيوب اللي نزل ٥:٠١م"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "20:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "من غرف الحرب لخطوط الإنتاج (op 02 — بحوث العمليات)",
+    "url": "https://www.facebook.com/reel/1491255426516417/",
+    "at": "2026-12-29T18:00:00+00:00",
+    "note": "بوست صفحة Datum ٨:٠٠م — مدة ٢:٤٢ · علامة AI ظاهرة · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "20:18",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "ستيكمان ح٣",
+    "url": "https://www.facebook.com/reel/1459227342861167/",
+    "at": "2026-12-29T18:18:00+00:00",
+    "note": "ريل فيسبوك ٨:١٨م — والشورت على يوتيوب ٨:١٦م https://youtube.com/shorts/p7lukVZLi3I"
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "ح٣١",
+    "url": "https://www.facebook.com/reel/2402871300545052",
+    "at": "2026-12-30T09:00:00+00:00",
+    "note": "بوست صفحة Datum ١١:٠٠ص (ح٣١) — تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-30",
+    "time": "17:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "إزاي نوصل لأفضل خطة إنتاج بدل ما نجرب كل الاحتمالات؟ طريقة السمبلكس بتشرح (op 03)",
+    "url": "https://www.facebook.com/reel/30448329028186445",
+    "at": "2026-12-30T15:00:00+00:00",
+    "note": "بوست صفحة Datum ٥:٠٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-30",
+    "time": "20:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "التكلفة الحقيقية للتخمين (op 04)",
+    "url": "https://www.facebook.com/reel/1468789421633342",
+    "at": "2026-12-30T18:00:00+00:00",
+    "note": "بوست صفحة Datum ٨:٠٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-30",
+    "time": "21:30",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "من أكتر الجمل اللي بتكلّف المصانع ملايين مجمدة في المخازن",
+    "url": "https://www.facebook.com/reel/1542702951085144",
+    "at": "2026-12-30T19:30:00+00:00",
+    "note": "بوست صفحة Datum ٩:٣٠م — علامة AI ظاهرة · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-30",
+    "time": "15:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "المكنة شغّالة ومفيش أعطال... بس خط الإنتاج لسه خسران تلت طاقته!",
+    "url": "https://www.facebook.com/reel/1716952573473683",
+    "at": "2026-12-30T13:00:00+00:00",
+    "note": "بوست صفحة Datum ٣:٠٠م (TPM ح٣٢) — 0:51 · 153 مشاهدة · علامة AI · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "17:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "لو سعر الخامة زاد أو خط وقف، هل خطتك تفضل الأفضل؟ تحليل الحساسية يختبرها (op 05)",
+    "url": "https://www.facebook.com/reel/2298955557698004",
+    "at": "2026-12-31T15:00:00+00:00",
+    "note": "بوست صفحة Datum ٥:٠٠م — علامة AI · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "11:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "فاكر إن ماكدونالدز كسبت ملياراتها…",
+    "url": "https://www.facebook.com/reel/1862737388303317",
+    "at": "2026-12-31T09:00:00+00:00",
+    "note": "بوست صفحة Datum ١١:٠٠ص — علامة AI · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "15:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "٧٠٪ من أعطال المصانع مش عيب تصنيع…",
+    "url": "https://www.facebook.com/reel/4603063716575448",
+    "at": "2026-12-31T13:00:00+00:00",
+    "note": "بوست صفحة Datum ٣:٠٠م — علامة AI · تأكيد وكيل Datum"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "20:00",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
+    "url": "https://www.facebook.com/reel/1047869007737287",
+    "at": "2026-12-31T18:00:00+00:00",
+    "note": "نزلت ٨:٠٠م في ميعاد الخانة · تأكيد وكيل Datum بلينك البوست"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "21:30",
+    "account_name": "Datum",
+    "account": "fb-datum",
+    "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
+    "url": "https://www.facebook.com/reel/1690366909212370",
+    "at": "2026-12-31T19:30:00+00:00",
+    "note": "نزلت ٩:٣٠م في ميعاد الخانة · تأكيد وكيل Datum بلينك البوست"
+  }
 ]
