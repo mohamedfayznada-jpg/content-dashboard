@@ -69,11 +69,11 @@
       var target = parseFloat(fill.getAttribute('stroke-dashoffset') || '0');
       if (!dash || !isFinite(target)) return;
       fill.style.transition = 'none';
-      fill.setAttribute('stroke-dashoffset', dash.toFixed(1));
+      fill.style.strokeDashoffset = dash.toFixed(1) + 'px';
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          fill.style.transition = '';
-          fill.setAttribute('stroke-dashoffset', target.toFixed(1));
+          fill.style.transition = 'stroke-dashoffset .7s cubic-bezier(.22, 1, .36, 1)';
+          fill.style.strokeDashoffset = target.toFixed(1) + 'px';
         });
       });
     } catch (e) {}
