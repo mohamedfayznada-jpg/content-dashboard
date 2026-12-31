@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-31T18:12:44+02:00",
- "fingerprint": "3e520f68e53dcc5e",
+ "ran_at": "2026-12-31T18:33:45+02:00",
+ "fingerprint": "0e74ed9644859c02",
  "ok": [
   "sync",
   "metrics",
@@ -17,56 +17,56 @@
   {
    "name": "sync",
    "code": 0,
-   "secs": 4,
-   "tail": "db: ok 189 cells, 0 new view rows content: 15 items · 5 slot matches nochange "
+   "secs": 3,
+   "tail": "db: ok 192 cells, 0 new view rows content: 15 items · 8 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 9,
-   "tail": "  auto-yt-athar-3342c894bf 1231 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: ok 1 rows done 8 عنصر "
+   "secs": 7,
+   "tail": "  auto-yt-athar-3342c894bf 1231 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: nothing-changed done 8 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
    "secs": 3,
-   "tail": "done 8 عنصر === 2026-12-31T18:12:57+02:00 agents-feed wrote agents_feed.json 126 messages "
+   "tail": "done 8 عنصر === 2026-12-31T18:33:56+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "wrote agents_feed.json 126 messages === 2026-12-31T18:13:00+02:00 hr-github hr-github: skip (last scan 5.4h ago) "
+   "tail": "agents_feed: nochange === 2026-12-31T18:33:59+02:00 hr-github hr-github: skip (last scan 5.7h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 3,
-   "tail": "hr-github: skip (last scan 5.4h ago) === 2026-12-31T18:13:00+02:00 ensure-tasks بنود مربوطة 12 · صفوف جديدة 3 · updated=True "
+   "tail": "hr-github: skip (last scan 5.7h ago) === 2026-12-31T18:33:59+02:00 ensure-tasks بنود مربوطة 12 · صفوف جديدة 0 · updated=True "
   },
   {
    "name": "sync-cells",
    "code": 0,
-   "secs": 2,
+   "secs": 0,
    "tail": " - pending: ريل أطفال — Lise world — من غير task_id  - pending: Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية) — من غير task_id ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 === 2026-12-31T18:13:05+02:00 refresh-matrix accounts 7 tasks 192 | wrote=True "
+   "tail": "ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 === 2026-12-31T18:34:02+02:00 refresh-matrix accounts 7 tasks 192 | wrote=False "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "=== 2026-12-31T18:13:07+02:00 production production 2026-12-31 5 بنود production 2027-01-01 5 بنود "
+   "tail": "accounts 7 tasks 192 | wrote=False === 2026-12-31T18:34:04+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production 2027-01-01 5 بنود === 2026-12-31T18:13:07+02:00 chain chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: True | council: True "
+   "tail": "production: nochange === 2026-12-31T18:34:04+02:00 chain chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: False | council: True "
   }
  ],
  "state": "تمام",
