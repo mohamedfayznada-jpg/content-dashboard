@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اتجاه ب — Kinetic Editorial</title>
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{--gold:#E9B24C;--gold-2:#FFD87A;--ink:#F7F4EC;--ink-2:#B9B2A4;--ink-3:#7E7869;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#050505;color:var(--ink);
+    font-family:'IBM Plex Sans Arabic','Noto Kufi',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:420px;margin:0 auto;padding:18px 18px 44px}
+
+  /* ترويسة تحريرية: سطر رفيع + تسمية صغيرة مباعدة */
+  .kicker{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;letter-spacing:3px;color:var(--ink-3);text-transform:uppercase}
+  .rule{height:1px;margin:12px 0 22px;
+    background:linear-gradient(90deg,transparent,rgba(233,178,76,.85),transparent)}
+  h1{font-family:'Lemonada',system-ui;font-weight:700;font-size:26px;line-height:1.25;margin:0 0 4px}
+  .dek{font-size:12px;color:var(--ink-2);margin:0 0 20px}
+
+  /* الرقم البطل */
+  .hero{padding:6px 0 18px}
+  .big{font-family:'Lemonada',system-ui;font-weight:700;font-size:112px;line-height:.92;letter-spacing:-4px;
+    background:linear-gradient(180deg,#FFF0CE 0%,#E9B24C 62%,#9C6B14 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+  .big sup{font-size:16px;letter-spacing:0;vertical-align:super;
+    -webkit-text-fill-color:var(--gold);font-family:'IBM Plex Sans Arabic';font-weight:700;margin-inline-start:8px}
+  .bigline{display:block}
+  .caption{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--ink-2);letter-spacing:.3px}
+  .caption span{border:1px solid rgba(233,178,76,.28);padding:5px 10px}
+  .caption b{color:var(--ink);font-weight:700}
+
+  .flag{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    border:1px solid rgba(239,107,82,.45);color:#FFC9BC;font-size:11px;padding:7px 12px;letter-spacing:.3px}
+  .flag i{width:5px;height:5px;background:#EF6B52;display:block}
+
+  /* كروت أفقية بحدود متدرجة متحركة ولمعة تمر */
+  .card{position:relative;margin-top:12px;padding:16px 18px;background:#0B0B0B;overflow:hidden;
+    display:flex;align-items:center;gap:16px}
+  .card::before{content:'';position:absolute;inset:0;padding:1px;border-radius:2px;
+    background:conic-gradient(from var(--a,0deg),rgba(233,178,76,.05),rgba(233,178,76,.9),rgba(233,178,76,.05) 40%,rgba(233,178,76,.05));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}
+  @keyframes spin{to{--a:360deg}}
+  .card::after{content:'';position:absolute;top:0;bottom:0;width:42%;transform:skewX(-18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,236,190,.10),transparent);
+    animation:sheen 5.5s ease-in-out infinite;inset-inline-start:-60%}
+  @keyframes sheen{0%{inset-inline-start:-60%}55%,100%{inset-inline-start:130%}}
+  .card .idx{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);width:22px}
+  .card .who{flex:1;min-width:0}
+  .card .name{font-family:'IBM Plex Mono',monospace;font-size:13px;direction:ltr;text-align:right;color:#EFEADF;letter-spacing:.4px}
+  .card .meta{margin-top:6px;font-size:10px;color:var(--ink-3);letter-spacing:.2px;display:flex;gap:12px;flex-wrap:wrap}
+  .card .val{font-family:'Lemonada',system-ui;font-weight:700;font-size:30px;color:var(--gold-2);letter-spacing:-1px}
+  .card .val small{display:block;font-family:'IBM Plex Sans Arabic';font-size:9px;color:var(--ink-3);font-weight:400;letter-spacing:0}
+  .card.zero .val{color:#8C8577}
+  .card.off .val{font-size:12px;color:#FFB4A3;letter-spacing:0}
+  .foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid rgba(233,178,76,.25);padding-top:14px;font-size:10px;color:var(--ink-3);letter-spacing:1px}
+  .foot b{color:var(--gold);letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker"><span>FLOW · BALANCES</span><span id="stamp">—</span></div>
+  <div class="rule"></div>
+
+  <h1>الأرصدة</h1>
+  <p class="dek">إجمالي الكريدت المقروء من لوحة Flow، حساب بحساب.</p>
+
+  <section class="hero">
+    <div class="bigline">
+      <div class="big"><span id="total">—</span><sup>كريدت</sup></div>
+    </div>
+    <div class="caption" id="cap">…</div>
+    <div class="bigline" style="display:none">
+    </div>
+    <div class="flag" id="flag" style="display:none"><i></i><span id="flagTxt"></span></div>
+  </section>
+
+  <div id="list"></div>
+
+  <div class="foot"><span>آخر قراءة <b id="lastRead">—</b></span><span>مفيش صرف تلقائي</span></div>
+</div>
+
+<script>
+const SB='https://vfxuclytapxjgxgbnprp.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+const ar=n=>new Intl.NumberFormat('en-US').format(n);
+const hm=iso=>{try{const d=new Date(iso);const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:true}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});return String(Number(p.hour)).padStart(2,'0')+':'+p.minute+' '+(p.dayPeriod==='AM'?'ص':'م')}catch(e){return '—'}};
+const dhm=iso=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit'}).format(new Date(iso))+' · '+hm(iso)}catch(e){return '—'}};
+const age=iso=>{const m=(Date.now()-new Date(iso).getTime())/60000;if(!isFinite(m))return '—';if(m<60)return 'من '+Math.round(m)+' دقيقة';const h=m/60;if(h<24)return 'من '+Math.round(h)+' ساعة';return 'من '+Math.round(h/24)+' يوم';};
+
+async function go(){
+  let rows=[],ren={};
+  try{
+    rows=await (await fetch(SB+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:H})).json();
+    const j2=await (await fetch(SB+'/rest/v1/app_settings?select=key,value&key=eq.flow_renewals',{headers:H})).json();
+    ren=(j2[0]&&j2[0].value&&j2[0].value.items)||{};
+  }catch(e){}
+  const newest=rows.reduce((m,r)=>Math.max(m,new Date(r.read_at).getTime()),0);
+  const cur=rows.filter(r=>Math.abs(new Date(r.read_at).getTime()-newest)<30*60000&&r.balance!=null);
+  const total=cur.reduce((s,r)=>s+(r.balance||0),0);
+  document.getElementById('total').textContent=ar(total);
+  document.getElementById('cap').innerHTML='<span><b>'+cur.length+' من '+rows.length+'</b> حساب مقروء</span><span>آخر قراءة '+dhm(new Date(newest).toISOString())+'</span>';
+  document.getElementById('lastRead').textContent=dhm(new Date(newest).toISOString());
+  document.getElementById('stamp').textContent=hm(new Date().toISOString());
+  if((Date.now()-newest)/3600000>12){const f=document.getElementById('flag');f.style.display='inline-flex';document.getElementById('flagTxt').textContent='البيانات قديمة · '+age(new Date(newest).toISOString());}
+
+  document.getElementById('list').innerHTML=rows.map((r,i)=>{
+    const nm=r.alias, rr=ren[nm], isCur=Math.abs(new Date(r.read_at).getTime()-newest)<30*60000;
+    const renew=rr&&rr.renews_at?('التجديد '+hm(rr.renews_at)):'التجديد غير معروف';
+    return '<article class="card '+(isCur?'':'off')+(r.balance===0?' zero':'')+'">'+
+      '<div class="idx">'+String(i+1).padStart(2,'0')+'</div>'+
+      '<div class="who"><div class="name">'+nm+'</div>'+
+      '<div class="meta"><span>'+renew+'</span><span>آخر قراءة '+hm(r.read_at)+'</span></div></div>'+
+      '<div class="val">'+(isCur?ar(r.balance)+'<small>كريدت</small>':'مش مقروء')+'</div>'+
+    '</article>';
+  }).join('');
+}
+go();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اتجاه أ — Liquid Glass</title>
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{
+    --gold:#E9B24C; --gold-2:#F5C542; --ink:#F3F6F8; --ink-2:#A9B7C0; --ink-3:#7C8A94;
+    --glass: rgba(255,255,255,.055);
+    --glass-2: rgba(255,255,255,.085);
+    --edge: rgba(255,255,255,.16);
+    --edge-soft: rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'IBM Plex Sans Arabic','Noto Kufi',system-ui,sans-serif;
+    color:var(--ink); background:#070A0C; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* خلفية ضبابية: كتل لون + نويز خفيف = إحساس الزجاج */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+    radial-gradient(120% 90% at 80% -10%, #16303a 0%, #0a1216 55%, #070a0c 100%);}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+  .b1{width:280px;height:280px;background:#1f6f7a;top:-60px;inset-inline-start:-70px}
+  .b2{width:240px;height:240px;background:#8a6a1f;top:220px;inset-inline-end:-90px;opacity:.45}
+  .b3{width:300px;height:300px;background:#123a4a;bottom:-120px;inset-inline-start:20px;opacity:.5}
+  .wrap{position:relative;z-index:1;padding:14px 14px 40px;max-width:420px;margin:0 auto}
+
+  .top{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
+  .top h1{font-family:'Lemonada',system-ui;font-weight:700;font-size:17px;margin:0;letter-spacing:.2px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(233,178,76,.9)}
+  .stamp{font-size:11px;color:var(--ink-3)}
+
+  .glass{
+    position:relative; border-radius:26px; padding:18px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.035) 42%, rgba(255,255,255,.06));
+    border:1px solid var(--edge);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 18px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  .glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.10), transparent 35%);}
+
+  .hero{padding:22px 18px 18px;text-align:center;overflow:hidden}
+  .hero .halo{position:absolute;width:230px;height:230px;border-radius:50%;top:-30px;left:50%;transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(233,178,76,.30), rgba(233,178,76,0) 68%);filter:blur(6px)}
+  .hero .lbl{position:relative;font-size:12px;color:var(--ink-2);letter-spacing:.4px}
+  .hero .num{position:relative;font-family:'Lemonada',system-ui;font-weight:700;font-size:74px;line-height:1.05;
+    color:#FFF6E4;text-shadow:0 0 26px rgba(233,178,76,.55), 0 2px 0 rgba(0,0,0,.35);margin:2px 0 0}
+  .hero .num small{font-size:15px;color:var(--gold);font-family:'IBM Plex Sans Arabic';font-weight:600;margin-inline-start:6px}
+  .hero .sub{position:relative;font-size:12px;color:var(--ink-2);margin-top:6px}
+  .hero .stale{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    font-size:11px;color:#FFD9CF;background:rgba(239,107,82,.14);border:1px solid rgba(239,107,82,.34);
+    padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+  .hero .stale i{width:6px;height:6px;border-radius:50%;background:#EF6B52;box-shadow:0 0 10px #EF6B52}
+  .cta{position:relative;display:flex;gap:8px;margin-top:14px}
+  .btn{flex:1;border-radius:16px;padding:12px;font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--edge);
+    background:rgba(255,255,255,.07);color:var(--ink);backdrop-filter:blur(10px)}
+  .btn.gold{background:linear-gradient(180deg,#F3C05A,#D89B2E);color:#1a1204;border-color:rgba(255,255,255,.45);
+    box-shadow:0 10px 24px rgba(233,178,76,.30), inset 0 1px 0 rgba(255,255,255,.6)}
+
+  .list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px}
+  .row .who{flex:1;min-width:0}
+  .row .name{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#DCE7EC;letter-spacing:.2px;direction:ltr;text-align:right}
+  .row .meta{font-size:10.5px;color:var(--ink-3);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+  .row .bal{font-family:'Lemonada',system-ui;font-weight:700;font-size:22px;color:#FFF3DD;min-width:58px;text-align:center}
+  .row .bal span{display:block;font-family:'IBM Plex Sans Arabic';font-size:9px;color:var(--ink-3);font-weight:400;margin-top:1px}
+  .row.zero .bal{color:var(--ink-2)}
+  .row.off{opacity:.72}
+  .row.off .bal{font-size:13px;color:#F0B3A6}
+  .pill{font-size:9.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--edge-soft);color:var(--ink-2)}
+  .pill.ok{color:#8FE3C8;border-color:rgba(53,208,165,.35);background:rgba(53,208,165,.10)}
+  .pill.old{color:#FFC2B4;border-color:rgba(239,107,82,.35);background:rgba(239,107,82,.10)}
+  .foot{margin-top:16px;text-align:center;font-size:10.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:8px"><span class="dot"></span><h1>الأرصدة</h1></div>
+    <span class="stamp" id="stamp">…</span>
+  </div>
+
+  <section class="glass hero">
+    <div class="halo"></div>
+    <div class="lbl">إجمالي الكريدت المقروء</div>
+    <div class="num"><span id="total">—</span><small>كريدت</small></div>
+    <div class="sub" id="sub">…</div>
+    <div class="stale" id="stale"><i></i><span id="staleTxt">…</span></div>
+    <div class="cta">
+      <button class="btn gold">اطلب قراءة جديدة</button>
+      <button class="btn">كلّم بقلاوة</button>
+    </div>
+  </section>
+
+  <div class="list" id="list"></div>
+  <div class="foot">القراءة من لوحة Flow · الأرقام آخر حاجة معروفة</div>
+</div>
+
+<script>
+const SB='https://vfxuclytapxjgxgbnprp.supabase.co';
+const K=document.currentScript.src.match(/eyJ/)?null:null;
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+const ar=n=>new Intl.NumberFormat('en-US').format(n);
+const hm=iso=>{try{const d=new Date(iso);const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:true}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});return String(Number(p.hour)).padStart(2,'0')+':'+p.minute+' '+(p.dayPeriod==='AM'?'ص':'م')}catch(e){return '—'}};
+const dhm=iso=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit'}).format(new Date(iso))+' '+hm(iso)}catch(e){return '—'}};
+const age=iso=>{const m=(Date.now()-new Date(iso).getTime())/60000; if(!isFinite(m))return '—'; if(m<60)return 'من '+Math.round(m)+' دقيقة'; const h=m/60; if(h<24)return 'من '+Math.round(h)+' ساعة'; return 'من '+Math.round(h/24)+' يوم';};
+
+async function go(){
+  let rows=[],ren={};
+  try{
+    const r1=await fetch(SB+'/rest/v1/flow_public?select=alias,balance,read_at&order=alias',{headers:H});
+    rows=await r1.json();
+    const r2=await fetch(SB+'/rest/v1/app_settings?select=key,value&key=eq.flow_renewals',{headers:H});
+    const j2=await r2.json(); ren=(j2[0]&&j2[0].value&&j2[0].value.items)||{};
+  }catch(e){}
+  const newest=rows.reduce((m,r)=>Math.max(m,new Date(r.read_at).getTime()),0);
+  const cur=rows.filter(r=>Math.abs(new Date(r.read_at).getTime()-newest)<30*60000 && r.balance!=null);
+  const total=cur.reduce((s,r)=>s+(r.balance||0),0);
+  document.getElementById('total').textContent=ar(total);
+  document.getElementById('sub').textContent=cur.length+' من '+rows.length+' حساب مقروء · آخر قراءة '+dhm(new Date(newest).toISOString());
+  const hours=(Date.now()-newest)/3600000;
+  const stale=document.getElementById('stale');
+  if(hours>12){stale.style.display='inline-flex';document.getElementById('staleTxt').textContent='البيانات قديمة · '+age(new Date(newest).toISOString());}
+  else {stale.style.display='none';}
+  document.getElementById('stamp').textContent=hm(new Date().toISOString());
+
+  const list=document.getElementById('list');
+  list.innerHTML=rows.map(r=>{
+    const nm=r.alias, rr=ren[nm], isCur=Math.abs(new Date(r.read_at).getTime()-newest)<30*60000;
+    const renew=rr&&rr.renews_at?('التجديد '+hm(rr.renews_at)):'التجديد غير معروف';
+    const off=!isCur;
+    return '<article class="glass row '+(off?'off':'')+(r.balance===0?' zero':'')+'">'+
+      '<div class="who"><div class="name">'+nm+'</div>'+
+      '<div class="meta"><span>'+renew+'</span><span>آخر قراءة '+hm(r.read_at)+'</span></div></div>'+
+      '<div class="bal">'+(off?'<span class="pill old">مش مقروء</span>':ar(r.balance)+'<span>كريدت</span>')+'</div>'+
+      '</article>';
+  }).join('');
+}
+go();
+</script>
+</body>
+</html>
