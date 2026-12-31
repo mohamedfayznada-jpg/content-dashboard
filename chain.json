@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-31T21:20:34+02:00",
+ "generated_at": "2026-12-31T21:41:07+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 193,
   "with_plan": 74,
   "with_result": 35,
-  "with_views": 9
+  "with_views": 16
  },
  "council": {
   "id": "c-m7",
@@ -182,7 +182,7 @@
    "task": {
     "id": "auto-fb-story-6f37a39dff",
     "title": "عروس النيل — فيسبوك (برّه الخطة)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -219,7 +219,7 @@
    "task": {
     "id": "auto-fb-story-ce5857d51d",
     "title": "قصة رعب — حريق الجيزة",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -255,7 +255,7 @@
    "task": {
     "id": "auto-fb-story-ab9da2ba9a",
     "title": "قصة رعب — لعنة منزل الإسماعيلية",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -291,7 +291,7 @@
    "task": {
     "id": "auto-fb-story-4dc5f10ced",
     "title": "قصة رعب — لعنة الفراعنة",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -703,7 +703,7 @@
    "task": {
     "id": "auto-fb-datum-845d32f002",
     "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
-    "status": "done",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -739,7 +739,7 @@
    "task": {
     "id": "auto-fb-datum-aa882c32c8",
     "title": "بوست Datum — TPM 12",
-    "status": "done",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -775,7 +775,7 @@
    "task": {
     "id": "auto-fb-datum-a923a47f95",
     "title": "بوست Datum — TPM 13",
-    "status": "done",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -811,7 +811,7 @@
    "task": {
     "id": "auto-fb-datum-b3a801d386",
     "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -846,7 +846,7 @@
    "task": {
     "id": "auto-fb-datum-d63f255f48",
     "title": "بوست Datum — TPM 11",
-    "status": "done",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -882,7 +882,7 @@
    "task": {
     "id": "auto-fb-datum-baea590d00",
     "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -953,7 +953,7 @@
    "task": {
     "id": "auto-fb-datum-fc8b82d1c0",
     "title": "بوست Datum — كوتشينج EP5",
-    "status": "done",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -990,7 +990,7 @@
    "task": {
     "id": "auto-fb-datum-d4831a3f01",
     "title": "Datum — نفس المصنع، نفس الموارد…",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1024,7 +1024,7 @@
    "task": {
     "id": "auto-fb-datum-e22db73c5c",
     "title": "نزل برّه الخطة — ريل «قاعدة المصنع ١»",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1093,7 +1093,7 @@
    "task": {
     "id": "auto-fb-datum-b402495790",
     "title": "نزل برّه الخطة — ستيكمان ح٣",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1129,7 +1129,7 @@
    "task": {
     "id": "auto-fb-datum-f4208d259a",
     "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1202,7 +1202,7 @@
    "task": {
     "id": "auto-fb-datum-83fd3afa4d",
     "title": "Datum — ح٣١",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1275,7 +1275,7 @@
    "task": {
     "id": "auto-fb-datum-2181f14f08",
     "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1312,7 +1312,7 @@
    "task": {
     "id": "auto-fb-datum-2a548265e3",
     "title": "Datum — التكلفة الحقيقية للتخمين (op 04)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1349,7 +1349,7 @@
    "task": {
     "id": "auto-fb-datum-bb94fa42ae",
     "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1635,7 +1635,7 @@
    "task": {
     "id": "yt-horror-2",
     "title": "ريل القصة الحقيقية",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2607,7 +2607,7 @@
    "task": {
     "id": "auto-yt-horror-97779f81e8",
     "title": "قصة رعب — فيلا شيكوريل",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2617,7 +2617,7 @@
    "result": {
     "url": "https://youtube.com/shorts/-ib-sfWLfkM",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 15,
     "title": "قصة رعب — فيلا شيكوريل"
    }
   },
@@ -2644,7 +2644,7 @@
    "task": {
     "id": "auto-yt-horror-11619afb61",
     "title": "قصة رعب — قطار العياط ٢٠٠٢",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2654,7 +2654,7 @@
    "result": {
     "url": "https://youtu.be/WaLagvRL_A4",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 7,
     "title": "قصة رعب — قطار العياط ٢٠٠٢"
    }
   },
@@ -3009,7 +3009,7 @@
    "task": {
     "id": "yt-datum-3",
     "title": "TPM حلقة ١",
-    "status": "done",
+    "status": "blocked",
     "type": "episode",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3705,7 +3705,7 @@
    "task": {
     "id": "auto-yt-datum-ca60c3be3a",
     "title": "TPM 11 — يوتيوب",
-    "status": "done",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3715,7 +3715,7 @@
    "result": {
     "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 2,
     "title": "TPM 11 — يوتيوب"
    }
   },
@@ -3741,7 +3741,7 @@
    "task": {
     "id": "auto-yt-datum-9ab845714f",
     "title": "TPM 12 — يوتيوب",
-    "status": "done",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3751,7 +3751,7 @@
    "result": {
     "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 19,
     "title": "TPM 12 — يوتيوب"
    }
   },
@@ -4743,7 +4743,7 @@
    "result": {
     "url": "https://youtu.be/0rrH8weu0is",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 1,
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
@@ -4800,7 +4800,7 @@
    "task": {
     "id": "yt-lise-2",
     "title": "ريل ٢",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -4836,7 +4836,7 @@
    "task": {
     "id": "auto-yt-lise-3030ae1b11",
     "title": "ريل أطفال — Lise world",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -4846,7 +4846,7 @@
    "result": {
     "url": "https://youtube.com/shorts/tNqibBmkXq8",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 182,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5255,7 +5255,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": 0,
+    "views": 1,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5521,7 +5521,7 @@
    "task": {
     "id": "yt-athar-1",
     "title": "فيديو اليوم",
-    "status": "done",
+    "status": "blocked",
     "type": "video",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5557,7 +5557,7 @@
    "task": {
     "id": "auto-yt-athar-fd597c2087",
     "title": "فيديو أثر باقي",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5567,7 +5567,7 @@
    "result": {
     "url": "https://youtube.com/shorts/n7y0anulJOs",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 1210,
     "title": "فيديو أثر باقي"
    }
   },

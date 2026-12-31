@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:20:17+00:00",
+  "updated_at": "2026-12-31T19:40:42+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 23,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 32,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,7 @@
       "views": 1236,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -111,10 +111,101 @@
       "url": "https://youtube.com/shorts/Rjqrd037S_o",
       "title": "إيه ده اللي طار في السما؟ ⭐ قصة للأطفال",
       "published": "2026-12-31T18:30:07+00:00",
-      "views": 0,
+      "views": 1,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-horror-97779f81e8": {
+      "account": "yt-horror",
+      "video_id": "-ib-sfWLfkM",
+      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
+      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
+      "published": "2026-12-29T10:22:19+00:00",
+      "views": 15,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-horror-11619afb61": {
+      "account": "yt-horror",
+      "video_id": "WaLagvRL_A4",
+      "url": "https://youtu.be/WaLagvRL_A4",
+      "title": "قطار العياط ٢٠٠٢ | ٣٧٥ نفس اتحرقوا والنار شغالة والقطر مشي ٨ كيلومتر",
+      "published": "2026-12-29T11:32:26+00:00",
+      "views": 7,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-ca60c3be3a": {
+      "account": "yt-datum",
+      "video_id": "KSoDUqAjpBA",
+      "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
+      "title": null,
+      "published": null,
+      "views": 2,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    },
+    "auto-yt-datum-9ab845714f": {
+      "account": "yt-datum",
+      "video_id": "MZGtD3MmYkQ",
+      "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
+      "title": null,
+      "published": null,
+      "views": 19,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    },
+    "auto-yt-datum-49abb1e41a": {
+      "account": "yt-datum",
+      "video_id": "0rrH8weu0is",
+      "url": "https://youtu.be/0rrH8weu0is",
+      "title": "الحلقة 34 | صيانة الجودة (Quality Maintenance) — سلسلة TPM",
+      "published": "2026-12-31T19:00:35+00:00",
+      "views": 1,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-lise-3030ae1b11": {
+      "account": "yt-lise",
+      "video_id": "tNqibBmkXq8",
+      "url": "https://youtube.com/shorts/tNqibBmkXq8",
+      "title": null,
+      "published": null,
+      "views": 182,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
+      "source": "youtube-watch",
+      "frozen": false
+    },
+    "auto-yt-athar-fd597c2087": {
+      "account": "yt-athar",
+      "video_id": "n7y0anulJOs",
+      "url": "https://youtube.com/shorts/n7y0anulJOs",
+      "title": "أثر باقي — الحلقة 2: الستر في زمن الكاميرات والتريند",
+      "published": "2026-12-23T11:50:03+00:00",
+      "views": 1210,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -124,40 +215,47 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2741,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "views_total": 2742,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1632,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "views_total": 1612,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
-      "views_total": 8313,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "views_total": 8311,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 192,
-      "fetched_at": "2026-12-31T19:20:17+00:00",
+      "views_total": 194,
+      "fetched_at": "2026-12-31T19:40:42+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
     "auto-yt-athar-3342c894bf",
+    "auto-yt-athar-fd597c2087",
+    "auto-yt-datum-49abb1e41a",
     "auto-yt-datum-5698c0ef00",
+    "auto-yt-datum-9ab845714f",
+    "auto-yt-datum-ca60c3be3a",
+    "auto-yt-horror-11619afb61",
     "auto-yt-horror-3d2e1e6b52",
+    "auto-yt-horror-97779f81e8",
     "auto-yt-lise-2dab255a38",
+    "auto-yt-lise-3030ae1b11",
     "auto-yt-lise-8d0d08b52e",
     "yt-athar-1",
     "yt-datum-3",
