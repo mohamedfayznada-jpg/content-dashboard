@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T16:13:07+00:00",
+  "updated_at": "2026-12-31T17:31:15+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -614,11 +614,11 @@
         {
           "title": "ريل القصة الحقيقية",
           "type": "reel",
-          "done": false,
+          "done": true,
           "url": "https://youtube.com/shorts/WtFFz-x9ef4",
           "content_id": "yt-horror-2",
           "id": "yt-horror-2",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/WtFFz-x9ef4"
@@ -1152,11 +1152,11 @@
         {
           "title": "TPM حلقة ١",
           "type": "episode",
-          "done": false,
+          "done": true,
           "url": "https://youtube.com/shorts/7M5i7tw6u_I",
           "content_id": "yt-datum-3",
           "id": "yt-datum-3",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/7M5i7tw6u_I"
@@ -1847,11 +1847,11 @@
         {
           "title": "ريل ٢",
           "type": "reel",
-          "done": false,
+          "done": true,
           "url": "https://youtube.com/shorts/Heb1zbg3g6I",
           "content_id": "yt-lise-2",
           "id": "yt-lise-2",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/Heb1zbg3g6I"
@@ -2129,11 +2129,11 @@
         {
           "title": "فيديو اليوم",
           "type": "video",
-          "done": false,
+          "done": true,
           "url": "https://youtube.com/shorts/87HkjQ5oLj0",
           "content_id": "yt-athar-1",
           "id": "yt-athar-1",
-          "status": "pending",
+          "status": "done",
           "scheduled_at": null,
           "blocker": null,
           "link": "https://youtube.com/shorts/87HkjQ5oLj0"

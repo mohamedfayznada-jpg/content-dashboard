@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T18:13:07+02:00",
+ "generated_at": "2026-12-31T19:31:15+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 192,
@@ -1622,7 +1622,7 @@
    "task": {
     "id": "yt-horror-2",
     "title": "ريل القصة الحقيقية",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2994,7 +2994,7 @@
    "task": {
     "id": "yt-datum-3",
     "title": "TPM حلقة ١",
-    "status": "pending",
+    "status": "done",
     "type": "episode",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -4749,7 +4749,7 @@
    "task": {
     "id": "yt-lise-2",
     "title": "ريل ٢",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5468,7 +5468,7 @@
    "task": {
     "id": "yt-athar-1",
     "title": "فيديو اليوم",
-    "status": "pending",
+    "status": "done",
     "type": "video",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5956,7 +5956,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1231,
+    "views": 1234,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },
