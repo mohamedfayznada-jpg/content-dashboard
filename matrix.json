@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T08:47:39+00:00",
+  "updated_at": "2026-12-31T09:03:08+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2749,7 +2749,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T10:47:53+02:00",
+    "generated_at": "2026-12-31T10:07:05+02:00",
     "days": [
       {
         "date": "2026-12-31",
@@ -2769,9 +2769,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
             "source": "plan",
             "note": null
           },
