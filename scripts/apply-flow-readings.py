@@ -5,8 +5,22 @@ import json
 import os
 import sys
 import urllib.parse
+from datetime import datetime
 
 from common import get_service_key, load_json, sb_request
+
+
+def _renew_entry(next_renewal, at):
+    """يبني مدخل التجديد بنفس شكل app_settings.flow_renewals اللي الواجهة بتقراه."""
+    if not next_renewal:
+        return None
+    clock = None
+    try:
+        dt = datetime.fromisoformat(str(next_renewal).replace("Z", "+00:00"))
+        clock = dt.strftime("%H:%M")
+    except Exception:
+        clock = None
+    return {"note": None, "clock": clock, "read_at": at, "renews_at": next_renewal}
 
 
 def main():
@@ -30,12 +44,16 @@ def main():
         return 1
 
     notes, notes_changed, wrote = {}, False, 0
+    renewals = {}
     upsert_rows = []
     for r in (doc.get("readings") or []):
         email = str(r.get("email") or "").strip().lower()
         if not email:
             continue
         if r.get("unavailable"):
+            rn = _renew_entry(r.get("next_renewal"), at)
+            if rn:
+                renewals[email.split("@")[0]] = rn
             # لا نكتب 0 فوق آخر رصيد معروف عند تعذّر القراءة!
             patch = {"reading_at": None, "read_at": at, "next_renewal": r.get("next_renewal")}
             if r.get("balance") is not None:
@@ -57,6 +75,9 @@ def main():
         else:
             if r.get("balance") is None:
                 continue
+            rn = _renew_entry(r.get("next_renewal"), at)
+            if rn:
+                renewals[email.split("@")[0]] = rn
             upsert_rows.append({
                 "email": email,
                 "balance": int(r["balance"]),
@@ -76,6 +97,18 @@ def main():
         wrote += len(upsert_rows)
 
     print(f"wrote {wrote} rows at {at}")
+    if renewals:
+        _, cur = sb_request("app_settings?select=value&key=eq.flow_renewals", key=key, prefer="return=representation")
+        items = ((cur[0].get("value") or {}).get("items") or {}) if (isinstance(cur, list) and cur) else {}
+        items.update(renewals)
+        sb_request(
+            "app_settings?on_conflict=key",
+            method="POST",
+            body=[{"key": "flow_renewals", "value": {"items": items, "updated_at": at, "source": "قراءة أرصدة " + str(at)}}],
+            key=key,
+            prefer="resolution=merge-duplicates,return=minimal",
+        )
+        print("renewals updated:", ", ".join(sorted(renewals)))
     if notes_changed:
         _, cur = sb_request("app_settings?select=value&key=eq.flow_notes", key=key, prefer="return=representation")
         items = ((cur[0].get("value") or {}).get("items") or {}) if (isinstance(cur, list) and cur) else {}

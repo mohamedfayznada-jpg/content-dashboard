@@ -1,0 +1,197 @@
+/* ==========================================================================
+   tokens.css — نظام تصميم Obsidian Studio الموحّد (يتطابق مع شاشة البداية ومقر الشركة 3D)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  /* خلفيات وأسطح متدرجة بدون حدود سميكة */
+  --bg: #080C0F;
+  --bg-glow-a: rgba(233, 178, 76, 0.08);
+  --bg-glow-b: rgba(53, 208, 165, 0.05);
+  --surface: #0F151A;
+  --surface-2: #151D24;
+  --surface-3: #1B252E;
+  --glass: rgba(12, 17, 21, 0.82);
+
+  /* حدود شعرية ناعمة */
+  --line: rgba(230, 238, 242, 0.08);
+  --line-strong: rgba(230, 238, 242, 0.14);
+
+  /* تدرج النصوص */
+  --ink: #F2F6F8;
+  --ink-2: #BAC8D0;
+  --ink-3: #8FA0AA;
+  --ink-4: #6E808A;
+
+  /* الهوية الذهبية (مطابقة للسبلاش ومقر الشركة) */
+  --gold: #E9B24C;
+  --gold-bright: #F5C542;
+  --gold-tint: rgba(233, 178, 76, 0.12);
+  --gold-line: rgba(233, 178, 76, 0.30);
+  --on-gold: #151107;
+
+  /* الحالات */
+  --ok: #35D0A5;
+  --ok-tint: rgba(53, 208, 165, 0.12);
+  --ok-line: rgba(53, 208, 165, 0.28);
+
+  --bad: #EF6B52;
+  --bad-tint: rgba(239, 107, 82, 0.12);
+  --bad-line: rgba(239, 107, 82, 0.30);
+
+  --warn: #F0B94C;
+  --warn-tint: rgba(240, 185, 76, 0.12);
+  --warn-line: rgba(240, 185, 76, 0.28);
+
+  --info: #6CA8E0;
+  --info-tint: rgba(108, 168, 224, 0.12);
+  --info-line: rgba(108, 168, 224, 0.28);
+
+  /* الخطوط — خط واجهة عربي عصري واضح بدل Lemonada Bold الثقيل */
+  --font-ui: 'IBM Plex Sans Arabic', 'Noto Kufi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* وجه العرض: Lemonada Bold لهوية محمد — للعناوين الكبيرة فقط، مش للنصوص */
+  --font-display: 'Lemonada', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* مقاسات ومسافات ناعمة */
+  --r-xl: 18px;
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 7px;
+  --r-pill: 999px;
+  --nav-h: 66px;
+  --rail-w: 248px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  /* حركة: منحنى خروج قوي للدخول والخروج، ومدد قصيرة للـ UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --d-fast: 160ms;
+  --d-med: 220ms;
+  --d-slow: 300ms;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-gold: 0 6px 22px rgba(233, 178, 76, 0.18);
+}
+
+/* وضع فاتح أنيق اختياري (Alabaster) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FBF7EE;
+  --bg-glow-a: rgba(200, 147, 30, 0.10);
+  --bg-glow-b: rgba(31, 145, 114, 0.05);
+  --surface: #FFFDF8;
+  --surface-2: #F5EFE2;
+  --surface-3: #EBE2D0;
+  --glass: rgba(255, 253, 248, 0.90);
+  --line: rgba(72, 54, 22, 0.10);
+  --line-strong: rgba(72, 54, 22, 0.19);
+  --ink: #1A1510;
+  --ink-2: #3E362C;
+  --ink-3: #5B5145;
+  --ink-4: #6B6154;
+  --gold: #9E6F10;
+  --gold-bright: #C8931E;
+  --gold-tint: rgba(200, 147, 30, 0.10);
+  --gold-line: rgba(200, 147, 30, 0.28);
+  --on-gold: #FFFFFF;
+  --ok: #137A5E;
+  --ok-tint: rgba(19, 122, 94, 0.09);
+  --ok-line: rgba(19, 122, 94, 0.24);
+  --bad: #C43D28;
+  --bad-tint: rgba(196, 61, 40, 0.09);
+  --bad-line: rgba(196, 61, 40, 0.24);
+  --warn: #A66500;
+  --warn-tint: rgba(166, 101, 0, 0.09);
+  --warn-line: rgba(166, 101, 0, 0.22);
+  --info: #225E96;
+  --info-tint: rgba(34, 94, 150, 0.09);
+  --info-line: rgba(34, 94, 150, 0.22);
+  --shadow-sm: 0 2px 8px rgba(72, 54, 22, 0.06);
+  --shadow-md: 0 14px 34px rgba(72, 54, 22, 0.12);
+  --shadow-gold: 0 6px 18px rgba(150, 105, 15, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, var(--bg-glow-a), transparent 65%),
+    radial-gradient(50% 40% at 10% 95%, var(--bg-glow-b), transparent 65%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-weight: 500;
+  color: inherit;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+bdi, .mono, .ltr {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* سكرول بار أنيق */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

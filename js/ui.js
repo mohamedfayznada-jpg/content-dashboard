@@ -217,15 +217,106 @@
           '<button type="button" class="icon-btn" id="btnRefresh" aria-label="تحديث البيانات" title="تحديث">⟳</button>' +
         '</div>' +
       '</header>' +
-      '<main class="main-area" id="page" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>';
+      '<div class="freshbar" id="freshBar" role="status" aria-live="polite"></div>' +
+      '<main class="main-area" id="page" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>' +
+      '<button type="button" class="fab" id="fabChat" aria-label="كلّم بقلاوة"><span>كلّم بقلاوة</span></button>';
 
     document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+    document.getElementById('fabChat').addEventListener('click', () => ui.askInstinct());
     document.getElementById('btnRefresh').addEventListener('click', async ev => {
       const btn = ev.currentTarget;
       btn.classList.add('spin');
-      try { await CD.loadAll({ force: true }); await CD.router.render(); ui.toast('تم التحديث'); }
-      catch (e) { ui.toast('تعذّر التحديث'); }
-      finally { btn.classList.remove('spin'); }
+      ui.paintFresh('busy');
+      try {
+        await CD.loadAll({ force: true });
+        await CD.router.render();
+        ui.paintFresh();
+        ui.toast('تم التحديث');
+      } catch (e) {
+        ui.paintFresh('err');
+        ui.toast('تعذّر التحديث');
+      } finally { btn.classList.remove('spin'); }
+    });
+  };
+
+  /* ---------- شريط آخر تحديث (ثابت في كل الصفحات) ---------- */
+  ui.paintFresh = function (mode) {
+    const el = document.getElementById('freshBar');
+    if (!el) return;
+    if (mode === 'busy') { el.className = 'freshbar busy'; el.textContent = 'بيحدّث…'; return; }
+    if (mode === 'err') { el.className = 'freshbar err'; el.textContent = 'تعذّر التحديث — جرّب تاني بعد شوية.'; return; }
+    const f = S.flow || {};
+    const last = f.updated_at || null;
+    const mins = last ? u.mins(last) : null;
+    const stale = mins == null || mins > 720;
+    const contentUp = (S.contentMeta && S.contentMeta.updated_at) || (S.matrix && S.matrix.updated_at);
+    const bits = [];
+    if (contentUp) bits.push('آخر تحديث ' + u.hm(contentUp));
+    bits.push(last ? 'الأرصدة ' + u.dhm(last) : 'الأرصدة: مفيش قراءة');
+    if (stale) {
+      el.className = 'freshbar stale';
+      el.innerHTML = '<b>البيانات قديمة</b> · ' + u.esc(bits.join(' · ')) + (last ? ' · ' + u.esc(u.age(last)) : '');
+    } else {
+      el.className = 'freshbar ok';
+      el.textContent = bits.join(' · ');
+    }
+  };
+
+  /* ---------- كلّم بقلاوة: رسالة من التطبيق ---------- */
+  ui.instinctContext = function () {
+    const f = S.flow || {};
+    const accs = f.accounts || [];
+    const total = accs.reduce((s, a) => s + (a.balance == null ? 0 : Number(a.balance)), 0);
+    return 'من التطبيق · الصفحة ' + (location.hash || '#/home') +
+      ' · الأرصدة ' + u.num(total) + ' من ' + accs.length + ' حساب' +
+      (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) + ' (' + u.age(f.updated_at) + ')' : ' · مفيش قراءة');
+  };
+
+  ui.askInstinct = function (prefill) {
+    ui.sheet({
+      title: 'كلّم بقلاوة',
+      body: '<div class="msgbox">' +
+        '<p class="hint">اكتب رسالتك، وهتتبعت ومعاها سياق الصفحة.</p>' +
+        '<textarea id="msgText" rows="4" class="msg-input" placeholder="اكتب هنا…">' + u.esc(prefill || '') + '</textarea>' +
+        '<div class="msg-actions">' +
+          '<button type="button" class="btn gold" id="msgSend">انسخ وافتح الشات</button>' +
+          '<button type="button" class="btn" id="msgCopy">انسخ بس</button>' +
+        '</div>' +
+        '<div class="hint" id="msgState"></div>' +
+        '<div class="msg-ctx">' + u.esc(ui.instinctContext()) + '</div>' +
+      '</div>'
+    });
+    const body = document.getElementById('sheetBody');
+    if (!body) return;
+    const ta = body.querySelector('#msgText');
+    const state = body.querySelector('#msgState');
+    const compose = () => {
+      const txt = (ta.value || '').trim();
+      if (!txt) { state.textContent = 'اكتب حاجة الأول.'; return null; }
+      return txt + '\n\n— ' + ui.instinctContext();
+    };
+    const copy = async text => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+      } catch (e) {}
+      try {
+        ta.value = text; ta.select(); document.execCommand('copy'); return true;
+      } catch (e) { return false; }
+    };
+    const sendBtn = body.querySelector('#msgSend');
+    const copyBtn = body.querySelector('#msgCopy');
+    if (sendBtn) sendBtn.addEventListener('click', async () => {
+      const text = compose();
+      if (!text) return;
+      const ok = await copy(text);
+      state.textContent = ok ? 'اتنسخت. الشات فتح في تاب جديد، الصقها وابعت.' : 'مش قادر أنسخ تلقائيًا. انسخ النص بنفسك من الخانة.';
+      try { window.open('https://app.instinct.com/', '_blank', 'noopener'); } catch (e) {}
+    });
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const text = compose();
+      if (!text) return;
+      const ok = await copy(text);
+      state.textContent = ok ? 'اتنسخت. الصقها في شات بقلاوة.' : 'مش قادر أنسخ تلقائيًا. حدد النص وانسخه بنفسك.';
     });
   };
 
@@ -256,6 +347,7 @@
     const dot = document.getElementById('brandDot');
     if (chip && chipN) { chip.hidden = n <= 0; chipN.textContent = String(n); }
     if (dot) dot.classList.toggle('has-stop', n > 0);
+    ui.paintFresh();
   };
 
   CD.ui = ui;
