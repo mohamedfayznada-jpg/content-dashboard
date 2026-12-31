@@ -512,6 +512,28 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
     _save_kinds()
 
 
+def mirror_matrix():
+    """نسخة واحدة من matrix.json: أي تطبيق بيقرا نسخة محلية (preview2/preview) بياخد نفس الملف.
+
+    الملف الأصلي matrix.json هو المصدر الوحيد (بيتبني من Supabase في refresh_matrix.py)،
+    والنسخ المحلية دي بتتكتب منه بدل ما كل build يعمل snapshot خاص بيه.
+    """
+    src = ROOT / "matrix.json"
+    if not src.exists():
+        return
+    raw = src.read_bytes()
+    for rel in ("preview2/matrix.json", "preview/matrix.json"):
+        dst = ROOT / rel
+        try:
+            if dst.exists() and dst.read_bytes() == raw:
+                continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(raw)
+            print("mirror:", rel)
+        except Exception as e:
+            print("mirror failed:", rel, type(e).__name__, e, file=sys.stderr)
+
+
 def main():
     matrix = load_json("matrix.json", {"accounts": [], "published": []})
     views = load_json("views.json", {"items": {}})
@@ -598,6 +620,7 @@ def main():
 
     save_json_if_changed("views.json", views, ignore_keys=("checked_at", "updated_at"))
     save_json_if_changed("matrix.json", matrix, ignore_keys=("updated_at",))
+    mirror_matrix()
     _save_kinds()
 
     push_db(matrix, views, prev_views_items)
