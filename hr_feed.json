@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-31T00:35:25+02:00",
- "scan_no": 395,
- "scans_total": 395,
+ "generated_at": "2026-12-31T06:42:52+02:00",
+ "scan_no": 396,
+ "scans_total": 396,
  "query": {
-  "q": "subtitle generator",
-  "why": "ترجمة وتوقيت الحوار",
+  "q": "content generation",
+  "why": "توليد محتوى",
   "since": "2026-11-16",
-  "url": "https://api.github.com/search/repositories?q=subtitle%20generator%20pushed%3A%3E2026-11-16%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-16%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
- "found_now": 9,
- "found_new": 8,
+ "found_now": 20,
+ "found_new": 15,
  "error": null,
  "candidates": [
   {
    "full_name": "Anil-matcha/Open-Generative-AI",
    "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-   "stars": 40601,
+   "stars": 40836,
    "lang": "JavaScript",
    "license": "MIT",
    "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T12:05:30+02:00",
    "found_by": "content generation",
    "added": false,
@@ -54,7 +54,7 @@
   {
    "full_name": "YILS-LIN/short-video-factory",
    "url": "https://github.com/YILS-LIN/short-video-factory",
-   "stars": 6574,
+   "stars": 6585,
    "lang": "TypeScript",
    "license": "AGPL-3.0",
    "desc": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool",
@@ -418,7 +418,7 @@
   {
    "full_name": "ALwrity/ALwrity",
    "url": "https://github.com/ALwrity/ALwrity",
-   "stars": 1251,
+   "stars": 1253,
    "lang": "Python",
    "license": "—",
    "desc": "ALwrity - AI-first Digital Marketing Platform. AI Content Strategy and Planning, Multimodal content generation, Publishing, Analytics, AI SEO, Connect & Manage Social Accounts. Marketing OS - WIP",
@@ -522,11 +522,11 @@
   {
    "full_name": "himovo/movo",
    "url": "https://github.com/himovo/movo",
-   "stars": 932,
+   "stars": 943,
    "lang": "Python",
    "license": "NOASSERTION",
    "desc": "Turn DeepSeek Harness into a self-hosted enterprise Agent platform with knowledge, deep research, content generation, vibe coding, browser automation, governance, and admin controls.",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T12:05:30+02:00",
    "found_by": "content generation",
    "added": false,
@@ -536,17 +536,17 @@
  "last": {
   "full_name": "Anil-matcha/Open-Generative-AI",
   "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-  "stars": 40601,
+  "stars": 40836,
   "lang": "JavaScript",
   "license": "MIT",
   "desc": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
-  "pushed": "2026-12-29",
+  "pushed": "2026-12-30",
   "found_at": "2026-12-22T12:05:30+02:00",
   "found_by": "content generation",
   "added": false,
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 9 مشروع (8 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
