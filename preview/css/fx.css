@@ -1,0 +1,18 @@
+/* fx.css — حركات فقط (preview). مفيش أي تغيير في لون أو خط أو مسافة. */
+
+/* ٥) الشيت: يطلع من تحت بحركة مرنة ويقفل أسرع */
+.sheet { transition: transform .34s cubic-bezier(.22, 1, .36, 1); }
+.sheet-ovl { transition: opacity .22s cubic-bezier(.22, 1, .36, 1); }
+
+/* ٤) تنبيه «البيانات قديمة»: نبض مرتين بس على الكلمة، مش على الشريط كله */
+@keyframes fxFade { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.freshbar.stale b { animation: fxFade 680ms cubic-bezier(.22, 1, .36, 1) 2; }
+
+/* التوست: يدخل من تحت بسرعة */
+@keyframes fxToastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.toast { animation: fxToastIn .22s cubic-bezier(.22, 1, .36, 1); }
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet-ovl, .toast, .freshbar.stale b, .ring-fill { transition: none !important; animation: none !important; }
+}
