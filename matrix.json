@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T08:07:05+00:00",
+  "updated_at": "2026-12-31T08:47:39+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2449,6 +2449,13 @@
   ],
   "published": [
     {
+      "title": "الشمس راحت فين بالليل؟ 🌙 قصة للأطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
+      "content_id": null,
+      "date": "2026-12-31"
+    },
+    {
       "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟! ⚖️💸",
       "platform": "يوتيوب · أثر باقي",
       "url": "https://youtube.com/shorts/z350d2_ZHjI",
@@ -2720,13 +2727,6 @@
       "url": "https://youtube.com/shorts/FpFM3J13gec",
       "content_id": null,
       "date": "2026-12-28"
-    },
-    {
-      "title": "النداهة | الست اللي بتنادي باسمك من على شط الترعة",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/IRKv0BlImTM",
-      "content_id": null,
-      "date": "2026-12-28"
     }
   ],
   "prev": {
@@ -2749,7 +2749,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T10:07:05+02:00",
+    "generated_at": "2026-12-31T10:47:53+02:00",
     "days": [
       {
         "date": "2026-12-31",
@@ -2769,9 +2769,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
             "source": "plan",
             "note": null
           },
