@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T21:41:07+02:00",
+ "generated_at": "2026-12-31T21:51:50+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 193,
   "with_plan": 74,
-  "with_result": 35,
+  "with_result": 38,
   "with_views": 16
  },
  "council": {
@@ -224,12 +224,13 @@
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — حريق الجيزة"
    }
   },
   {
@@ -260,12 +261,13 @@
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/x5fbh150tU4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/x5fbh150tU4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — لعنة منزل الإسماعيلية"
    }
   },
   {
@@ -296,12 +298,13 @@
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — لعنة الفراعنة"
    }
   },
   {
@@ -4743,7 +4746,7 @@
    "result": {
     "url": "https://youtu.be/0rrH8weu0is",
     "published_at": "مش متاح",
-    "views": 1,
+    "views": 3,
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
@@ -5255,7 +5258,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": 1,
+    "views": 0,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5497,7 +5500,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 32,
+    "views": 33,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
