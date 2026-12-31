@@ -1572,3 +1572,36 @@ input, textarea { caret-color: var(--gold); }
   .hero-metrics { grid-template-columns: repeat(4, minmax(0, 168px)); justify-content: end; }
   .stage-track { grid-template-columns: repeat(5, minmax(0, 200px)); justify-content: end; }
 }
+
+/* ===== شريط آخر تحديث + زر «كلّم بقلاوة» (٣١ ديسمبر) ===== */
+.freshbar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 7px 14px; font-size: 12px; line-height: 1.5;
+  background: var(--card-2, rgba(255,255,255,0.03));
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+}
+.freshbar.ok { color: var(--ink-3); }
+.freshbar.busy { color: var(--gold); }
+.freshbar.err { color: var(--bad); background: var(--bad-tint); }
+.freshbar.stale { color: var(--bad); background: var(--bad-tint); border-bottom-color: var(--bad-line); font-weight: 600; }
+.freshbar.stale b { color: var(--bad); }
+
+.fab {
+  position: fixed; inset-inline-start: 12px; inset-block-end: calc(78px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  border: 1px solid var(--gold-line); background: var(--gold-tint); color: var(--gold);
+  border-radius: 999px; padding: 9px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+}
+.fab:hover { background: var(--gold); color: #1b1408; }
+
+.msgbox { display: flex; flex-direction: column; gap: 10px; }
+.msg-input {
+  width: 100%; min-height: 96px; resize: vertical; font-family: inherit; font-size: 14px;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong);
+  background: var(--card-2, rgba(255,255,255,0.04)); color: var(--ink); line-height: 1.6;
+}
+.msg-input:focus { outline: 2px solid var(--gold-line); }
+.msg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.msg-ctx { font-size: 11px; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 8px; word-break: break-word; }
+.notice.stale { border-color: var(--bad-line); background: var(--bad-tint); color: var(--ink); }

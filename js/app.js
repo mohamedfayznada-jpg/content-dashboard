@@ -373,7 +373,7 @@
       const t = r && r.renews_at ? new Date(u.iso(r.renews_at)).getTime() : NaN;
       return isNaN(t) ? null : t;
     };
-    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 120; };
+    const isStale = a => { const m = a.reading_at ? u.mins(a.reading_at) : null; return m == null || m > 720; };
 
     const accs = (f.accounts || []).slice().sort((a, b) => {
       const rank = x => {
@@ -388,9 +388,17 @@
       return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
     });
 
-    const readable = accs.filter(a => !noteOf(a) && a.reading_at && a.balance != null);
+    const newestMs = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
+    const inCurrent = a => {
+      const t = a.reading_at ? new Date(u.iso(a.reading_at)).getTime() : NaN;
+      return newestMs != null && !isNaN(t) && Math.abs(newestMs - t) < 30 * 60000;
+    };
+    const readable = accs.filter(a => !noteOf(a) && a.balance != null && inCurrent(a));
     const total = readable.reduce((sum, a) => sum + Number(a.balance || 0), 0);
     const staleCount = readable.filter(isStale).length;
+    const lastMs = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
+    const lastH = lastMs == null ? null : (Date.now() - lastMs) / 3600000;
+    const allStale = lastH == null || lastH > 12;
 
     function renewText(nm) {
       const t = renewMs(nm);
@@ -413,18 +421,20 @@
       if (r && r.status === 'requested') return '<div class="spend-row"><span style="color:var(--gold)">مطلوب · مستني المكتب يستلم</span></div>';
       if (!a.reading_at || noteOf(a) || bal <= 0) return '';
       return '<div class="spend-row">' +
-        '<button type="button" class="btn gold" data-spend="' + esc(nm) + '" data-pts="' + bal + '">استغل ' + u.num(bal) + ' نقطة</button>' +
-        '<span style="color:var(--ink-3);font-size:11px">طلب للمكتب — مش صرف تلقائي</span>' +
+        '<button type="button" class="btn" data-spend-ask="' + esc(nm) + '" data-pts="' + bal + '">اطلب صرف ' + u.num(bal) + ' نقطة</button>' +
+        '<span style="color:var(--ink-3);font-size:11px">معلومة بس — مفيش صرف تلقائي</span>' +
       '</div>';
     }
 
     const cards = accs.map(a => {
       const nm = u.alias(a.email);
       const why = noteOf(a);
-      const missing = why || !a.reading_at || a.balance == null;
-      const stale = !missing && isStale(a);
+      const noBal = !a.reading_at || a.balance == null;
+      const cur = inCurrent(a);
+      const missing = !!why || noBal;
+      const stale = !missing && (isStale(a) || !cur);
       const cls = missing ? 'bad' : stale ? 'warn' : 'ok';
-      const stateText = why ? why : !a.reading_at ? 'مفيش قراءة' : a.balance == null ? 'قراءة فاضية' : stale ? ('قديمة · ' + u.age(a.reading_at)) : 'مقروء';
+      const stateText = why ? why : noBal ? 'مفيش قراءة' : !cur ? ('مش مقروء في آخر قراءة · ' + u.age(a.reading_at)) : isStale(a) ? ('قديمة · ' + u.age(a.reading_at)) : 'مقروء';
       return '<article class="bal-card ' + cls + '">' +
         '<div class="bal-top"><span class="bal-name ltr">' + esc(nm) + '</span><span class="bal-pill ' + cls + '">' + esc(stateText) + '</span></div>' +
         '<div class="bal-val">' + (missing ? '<b class="na">مش متاح</b>' : '<b>' + u.num(a.balance) + '</b><span>كريدت</span>') + '</div>' +
@@ -439,7 +449,12 @@
         '<div class="meta"><b>إجمالي الكريدت المقروء</b>' + readable.length + ' من ' + accs.length + ' حساب مقروء' + (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) : '') + '</div>' +
         '<button type="button" class="btn gold" id="bReadNow">اطلب قراءة جديدة</button>' +
       '</div>' +
-      (S.flowErr || f.stale || staleCount ? '<div class="notice">الأرقام مش لايف — ' + (staleCount ? staleCount + ' حساب قراءته أقدم من ساعتين. ' : '') + 'آخر تحديث ' + (f.updated_at ? u.dhm(f.updated_at) : 'غير متاح') + '.</div>' : '') +
+      (S.flowErr || allStale ? '<div class="notice stale">' +
+        (S.flowErr ? 'مش قادر أقرا الأرصدة دلوقتي. ' : '') +
+        '<b>البيانات قديمة</b> — ' +
+        (f.updated_at ? 'آخر قراءة ' + u.dhm(f.updated_at) + ' · ' + u.age(f.updated_at) + '. ' : 'مفيش قراءة مسجّلة. ') +
+        'الأرقام دي آخر حاجة معروفة، مش لحظة بلحظة.' +
+      '</div>' : '') +
       '<div id="bReadMsg" class="hint" style="margin:0 0 10px"></div>' +
       (accs.length ? '<div class="bal-grid">' + cards + '</div>' : '<div class="empty-box">مفيش حسابات أرصدة مسجّلة.</div>');
 
@@ -456,33 +471,24 @@
           headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify([{ key: 'flow_read_request', value: { at, by: 'محمد', source: 'زر اطلب قراءة جديدة' } }])
         });
-        msg.textContent = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + '.';
+        msg.innerHTML = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + '. القراءة بتوصل في دورة العشرين دقيقة.';
         ui.toast('تم تسجيل طلب القراءة');
       } catch (e) {
-        msg.textContent = 'مش قادر أسجّل طلب القراءة دلوقتي.';
+        msg.innerHTML = '<span style="color:var(--bad)">الطلب مش بيتسجل حاليًا (الكتابة على الداتا مقفولة للزائر).</span> ' +
+          '<button type="button" class="btn" id="bReadAlt" style="margin-inline-start:6px">ابعتها من شات بقلاوة</button>';
+        const alt = page.querySelector('#bReadAlt');
+        if (alt) alt.addEventListener('click', () => ui.askInstinct('محتاج قراءة جديدة لأرصدة Flow — الزر جوه التطبيق مش بيسجّل الطلب.'));
+        ui.toast('الطلب مش بيتسجل حاليًا');
       }
       rnBtn.disabled = false;
     });
 
-    page.querySelectorAll('[data-spend]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const nm = btn.getAttribute('data-spend');
+    // صرف الكريدت: ممنوع أي إجراء تلقائي. الزرار بيفتح رسالة لبقلاوة بس، ومحمد هو اللي يبعتها ويوافق.
+    page.querySelectorAll('[data-spend-ask]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nm = btn.getAttribute('data-spend-ask');
         const pts = Number(btn.getAttribute('data-pts') || 0);
-        if (!confirm('هيتسجّل طلب صرف ' + pts + ' نقطة من حساب ' + nm + '. متأكد؟')) return;
-        btn.disabled = true; btn.textContent = 'بيسجّل…';
-        try {
-          await CD.sb('rpc/request_points', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ a: nm, n: pts })
-          });
-          S.pointReqs[nm] = { account: nm, points: pts, at: new Date().toISOString(), status: 'requested', balance_before: pts };
-          ui.toast('تم تسجيل طلب الصرف');
-          CD.router.render('balances');
-        } catch (e) {
-          btn.disabled = false; btn.textContent = 'جرّب تاني';
-          ui.toast('تعذّر تسجيل الطلب');
-        }
+        ui.askInstinct('عايز أستغل ' + pts + ' نقطة من حساب ' + nm + ' في Flow. مش موافق على أي صرف غير بعد ما أقولك تمام.');
       });
     });
   };
