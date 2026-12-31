@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31",
-  "updated_at": "2026-12-31T20:01:31+00:00",
+  "date": "2027-01-01",
+  "updated_at": "2026-12-31T22:24:15+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -75,7 +75,7 @@
           "id": "auto-fb-story-6f37a39dff",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.facebook.com/reel/2223498758252804",
           "auto": true
         },
@@ -88,7 +88,7 @@
           "id": "auto-fb-story-ce5857d51d",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://youtube.com/shorts/DXzAWdCf8e4",
           "auto": true
         },
@@ -101,7 +101,7 @@
           "id": "auto-fb-story-ab9da2ba9a",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://youtube.com/shorts/x5fbh150tU4",
           "auto": true
         },
@@ -114,20 +114,20 @@
           "id": "auto-fb-story-4dc5f10ced",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://youtube.com/shorts/6VpN8xNXU0c",
           "auto": true
         },
         {
           "title": "قصة رعب — مدينة الموتى",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://youtube.com/shorts/FEgtRM3E2t4",
           "content_id": "auto-fb-story-1bd0748494",
           "id": "auto-fb-story-1bd0748494",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/FEgtRM3E2t4",
           "auto": true
         },
@@ -274,7 +274,7 @@
           "id": "auto-fb-datum-845d32f002",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٣ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-23",
           "link": "https://www.facebook.com/reel/1744608903865679/",
           "auto": true
         },
@@ -287,7 +287,7 @@
           "id": "auto-fb-datum-aa882c32c8",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٣ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-23",
           "link": "https://www.facebook.com/reel/1174937155397763/",
           "auto": true
         },
@@ -300,7 +300,7 @@
           "id": "auto-fb-datum-a923a47f95",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٣ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-23",
           "link": "https://www.facebook.com/reel/1913603969878941/",
           "auto": true
         },
@@ -326,7 +326,7 @@
           "id": "auto-fb-datum-d63f255f48",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.facebook.com/reel/2277719166175409",
           "auto": true
         },
@@ -339,7 +339,7 @@
           "id": "auto-fb-datum-baea590d00",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.facebook.com/reel/1975385583834248",
           "auto": true
         },
@@ -365,7 +365,7 @@
           "id": "auto-fb-datum-fc8b82d1c0",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.facebook.com/reel/1543398050996738",
           "auto": true
         },
@@ -378,7 +378,7 @@
           "id": "auto-fb-datum-d4831a3f01",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٩ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-29",
           "link": "https://www.facebook.com/reel/1730639781739098/",
           "auto": true
         },
@@ -430,7 +430,7 @@
           "id": "auto-fb-datum-f4208d259a",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٩ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-29",
           "link": "https://www.facebook.com/reel/1491255426516417/",
           "auto": true
         },
@@ -456,7 +456,7 @@
           "id": "auto-fb-datum-83fd3afa4d",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://www.facebook.com/reel/2402871300545052",
           "auto": true
         },
@@ -482,7 +482,7 @@
           "id": "auto-fb-datum-2181f14f08",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://www.facebook.com/reel/30448329028186445",
           "auto": true
         },
@@ -495,7 +495,7 @@
           "id": "auto-fb-datum-2a548265e3",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://www.facebook.com/reel/1468789421633342",
           "auto": true
         },
@@ -508,7 +508,7 @@
           "id": "auto-fb-datum-bb94fa42ae",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٣٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-30",
           "link": "https://www.facebook.com/reel/1542702951085144",
           "auto": true
         },
@@ -541,65 +541,65 @@
         {
           "title": "Datum — فاكر إن ماكدونالدز كسبت ملياراتها…",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://www.facebook.com/reel/1862737388303317",
           "content_id": "auto-fb-datum-c4e8ab33f9",
           "id": "auto-fb-datum-c4e8ab33f9",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/1862737388303317",
           "auto": true
         },
         {
           "title": "Datum — ٧٠٪ من أعطال المصانع مش عيب تصنيع…",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://www.facebook.com/reel/4603063716575448",
           "content_id": "auto-fb-datum-387bd4d2ff",
           "id": "auto-fb-datum-387bd4d2ff",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/4603063716575448",
           "auto": true
         },
         {
           "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://www.facebook.com/reel/2298955557698004",
           "content_id": "auto-fb-datum-241f1f4af3",
           "id": "auto-fb-datum-241f1f4af3",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/2298955557698004",
           "auto": true
         },
         {
           "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://www.facebook.com/reel/1047869007737287",
           "content_id": "auto-fb-datum-52c023bd06",
           "id": "auto-fb-datum-52c023bd06",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/1047869007737287",
           "auto": true
         },
         {
           "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
           "type": "tpm",
-          "done": true,
+          "done": false,
           "url": "https://www.facebook.com/reel/1690366909212370",
           "content_id": "auto-fb-datum-2f05d69e65",
           "id": "auto-fb-datum-2f05d69e65",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/1690366909212370",
           "auto": true
         }
@@ -633,7 +633,7 @@
           "id": "yt-horror-2",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ١٥ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-15",
           "link": "https://youtube.com/shorts/WtFFz-x9ef4"
         },
         {
@@ -1007,7 +1007,7 @@
           "id": "auto-yt-horror-97779f81e8",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٩ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-29",
           "link": "https://youtube.com/shorts/-ib-sfWLfkM",
           "auto": true
         },
@@ -1020,7 +1020,7 @@
           "id": "auto-yt-horror-11619afb61",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٩ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-29",
           "link": "https://youtu.be/WaLagvRL_A4",
           "auto": true
         },
@@ -1118,13 +1118,13 @@
         {
           "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://youtu.be/fVQSHnkGSTs",
           "content_id": "auto-yt-horror-3d2e1e6b52",
           "id": "auto-yt-horror-3d2e1e6b52",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtu.be/fVQSHnkGSTs",
           "auto": true
         }
@@ -1171,7 +1171,7 @@
           "id": "yt-datum-3",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ١٥ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-15",
           "link": "https://youtube.com/shorts/7M5i7tw6u_I"
         },
         {
@@ -1441,7 +1441,7 @@
           "id": "auto-yt-datum-ca60c3be3a",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.youtube.com/shorts/KSoDUqAjpBA",
           "auto": true
         },
@@ -1454,7 +1454,7 @@
           "id": "auto-yt-datum-9ab845714f",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٤ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-24",
           "link": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
           "auto": true
         },
@@ -1825,26 +1825,26 @@
         {
           "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
           "type": "ep",
-          "done": true,
+          "done": false,
           "url": "https://youtube.com/shorts/x88H452jEx0",
           "content_id": "auto-yt-datum-5698c0ef00",
           "id": "auto-yt-datum-5698c0ef00",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/x88H452jEx0",
           "auto": true
         },
         {
           "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…",
           "type": "ep",
-          "done": true,
+          "done": false,
           "url": "https://youtu.be/0rrH8weu0is",
           "content_id": "auto-yt-datum-49abb1e41a",
           "id": "auto-yt-datum-49abb1e41a",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtu.be/0rrH8weu0is",
           "auto": true
         }
@@ -1879,7 +1879,7 @@
           "id": "yt-lise-2",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ١٥ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-15",
           "link": "https://youtube.com/shorts/Heb1zbg3g6I"
         },
         {
@@ -1891,7 +1891,7 @@
           "id": "auto-yt-lise-3030ae1b11",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٠ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-20",
           "link": "https://youtube.com/shorts/tNqibBmkXq8",
           "auto": true
         },
@@ -2041,13 +2041,13 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": true,
+          "done": false,
           "url": "https://youtube.com/shorts/Rjqrd037S_o",
           "content_id": "auto-yt-lise-8d0d08b52e",
           "id": "auto-yt-lise-8d0d08b52e",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/Rjqrd037S_o",
           "auto": true
         },
@@ -2132,13 +2132,13 @@
         {
           "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
           "content_id": "auto-yt-lise-2dab255a38",
           "id": "auto-yt-lise-2dab255a38",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/odg1yZ8Rr0A",
           "auto": true
         }
@@ -2161,7 +2161,7 @@
           "id": "yt-athar-1",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ١٥ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-15",
           "link": "https://youtube.com/shorts/87HkjQ5oLj0"
         },
         {
@@ -2173,7 +2173,7 @@
           "id": "auto-yt-athar-fd597c2087",
           "status": "blocked",
           "scheduled_at": null,
-          "blocker": "نُشر قبل كده — ٢٣ ديسمبر",
+          "blocker": "نُشر قبل كده — 2026-12-23",
           "link": "https://youtube.com/shorts/n7y0anulJOs",
           "auto": true
         },
@@ -2336,13 +2336,13 @@
         {
           "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
           "type": "misc",
-          "done": true,
+          "done": false,
           "url": "https://youtube.com/shorts/z350d2_ZHjI",
           "content_id": "auto-yt-athar-3342c894bf",
           "id": "auto-yt-athar-3342c894bf",
-          "status": "done",
+          "status": "blocked",
           "scheduled_at": null,
-          "blocker": null,
+          "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/z350d2_ZHjI",
           "auto": true
         }
@@ -2847,8 +2847,8 @@
     }
   ],
   "prev": {
-    "date": "2026-12-30",
-    "total": 17,
+    "date": "2026-12-31",
+    "total": 16,
     "done": 12
   },
   "production": {
