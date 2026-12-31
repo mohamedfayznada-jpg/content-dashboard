@@ -266,9 +266,15 @@
   ui.instinctContext = function () {
     const f = S.flow || {};
     const accs = f.accounts || [];
-    const total = accs.reduce((s, a) => s + (a.balance == null ? 0 : Number(a.balance)), 0);
+    const newest = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
+    const inCur = a => {
+      const t = a.reading_at ? new Date(u.iso(a.reading_at)).getTime() : NaN;
+      return newest != null && !isNaN(t) && Math.abs(newest - t) < 30 * 60000;
+    };
+    const cur = accs.filter(a => a.balance != null && inCur(a));
+    const total = cur.reduce((s, a) => s + Number(a.balance || 0), 0);
     return 'من التطبيق · الصفحة ' + (location.hash || '#/home') +
-      ' · الأرصدة ' + u.num(total) + ' من ' + accs.length + ' حساب' +
+      ' · الأرصدة ' + u.num(total) + ' كريدت (' + cur.length + ' من ' + accs.length + ' حساب مقروء)' +
       (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) + ' (' + u.age(f.updated_at) + ')' : ' · مفيش قراءة');
   };
 
@@ -276,7 +282,7 @@
     ui.sheet({
       title: 'كلّم بقلاوة',
       body: '<div class="msgbox">' +
-        '<p class="hint">اكتب رسالتك، وهتتبعت ومعاها سياق الصفحة.</p>' +
+        '<p class="hint">اكتب رسالتك، وهن نسخها لك مع سياق الصفحة، وتلصقها في شات بقلاوة.</p>' +
         '<textarea id="msgText" rows="4" class="msg-input" placeholder="اكتب هنا…">' + u.esc(prefill || '') + '</textarea>' +
         '<div class="msg-actions">' +
           '<button type="button" class="btn gold" id="msgSend">انسخ وافتح الشات</button>' +
