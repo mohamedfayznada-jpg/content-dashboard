@@ -479,6 +479,23 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
     except Exception as e:
         print("content: keep agent items skipped", type(e).__name__, file=sys.stderr)
 
+    # نحافظ على ربط المهمة (task_id) اللي ensure_tasks حطّه — من غيره المصفوفة بتفقد مواعيد اليوم
+    try:
+        ck = urllib.parse.quote('content:' + today, safe='')
+        _, prev_rows = sb_request(f'app_settings?select=value&key=eq.{ck}', key=key)
+        prev_items = ((prev_rows or [{}])[0].get('value') or {}).get('items') or []
+        prev_map = {}
+        for p in prev_items:
+            if p.get('task_id'):
+                prev_map[(str(p.get('time') or ''), str(p.get('title') or ''))] = p['task_id']
+        for it in items:
+            if not it.get('task_id'):
+                tid = prev_map.get((str(it.get('time') or ''), str(it.get('title') or '')))
+                if tid:
+                    it['task_id'] = tid
+    except Exception as e:
+        print('content: task_id carry skipped', type(e).__name__, e, file=sys.stderr)
+
     items.sort(key=lambda x: _tmin_sort(x.get("time")))
     payload = {"items": items, "updated_at": now_local.isoformat()}
     sb_request(
@@ -495,7 +512,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
     rows = []
     now_iso = now_local.isoformat()
     for it in items:
-        tid = slots.get(it.get("url"))
+        # المهمة بتيجي من اللينك (بعد النشر) أو من task_id اللي ensure_tasks بيربطه بالبند
+        tid = slots.get(it.get("url")) or it.get("task_id")
         if not tid:
             continue
         cid = f"{tid}@{today}"
@@ -504,10 +522,14 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             row["status"] = "done"
             if it.get("at"):
                 row["done_at"] = it["at"]
+        elif it["status"] == "scheduled":
+            # الموعد لازم يتحط في الخانة حتى لو الخانة موجودة من الـroll —
+            # من غيره المصفوفة بتعرض المهمة من غير وقت.
+            row["status"] = "scheduled"
+            if it.get("time"):
+                row["scheduled_label"] = it.get("time")
         elif cid not in have_ids:
             row["status"] = it["status"]
-            if it["status"] == "scheduled":
-                row["scheduled_label"] = it.get("time")
         else:
             continue
         rows.append(row)

@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2026-12-31T22:24:15+00:00",
+  "updated_at": "2026-12-31T22:27:52+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -601,6 +601,71 @@
           "scheduled_at": null,
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://www.facebook.com/reel/1690366909212370",
+          "auto": true
+        },
+        {
+          "title": "Datum — 5S التنظيف",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-29ed7a4df7",
+          "id": "auto-fb-datum-29ed7a4df7",
+          "status": "scheduled",
+          "scheduled_at": "١١:٠٠ص",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-5a5b613cd7",
+          "id": "auto-fb-datum-5a5b613cd7",
+          "status": "scheduled",
+          "scheduled_at": "٣:٠٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — op 07",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-0ace667716",
+          "id": "auto-fb-datum-0ace667716",
+          "status": "scheduled",
+          "scheduled_at": "٥:٠٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — op 08",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-54a6d8cbb6",
+          "id": "auto-fb-datum-54a6d8cbb6",
+          "status": "scheduled",
+          "scheduled_at": "٨:٠٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — 5S التوحيد",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-70c9dc197f",
+          "id": "auto-fb-datum-70c9dc197f",
+          "status": "scheduled",
+          "scheduled_at": "٩:٣٠م",
+          "blocker": null,
+          "link": null,
           "auto": true
         }
       ]
@@ -2045,8 +2110,8 @@
           "url": "https://youtube.com/shorts/Rjqrd037S_o",
           "content_id": "auto-yt-lise-8d0d08b52e",
           "id": "auto-yt-lise-8d0d08b52e",
-          "status": "blocked",
-          "scheduled_at": null,
+          "status": "scheduled",
+          "scheduled_at": "٨:٣٠م",
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/Rjqrd037S_o",
           "auto": true
@@ -2071,8 +2136,8 @@
           "url": null,
           "content_id": "auto-yt-lise-6a88162d6e",
           "id": "auto-yt-lise-6a88162d6e",
-          "status": "pending",
-          "scheduled_at": null,
+          "status": "scheduled",
+          "scheduled_at": "١٠:٣٠ص",
           "blocker": null,
           "link": null,
           "auto": true
@@ -2140,6 +2205,32 @@
           "scheduled_at": null,
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtube.com/shorts/odg1yZ8Rr0A",
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-ef6555a326",
+          "id": "auto-yt-lise-ef6555a326",
+          "status": "scheduled",
+          "scheduled_at": "١٢:٣٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "ريل أطفال — Lise world",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-42582ae2c0",
+          "id": "auto-yt-lise-42582ae2c0",
+          "status": "scheduled",
+          "scheduled_at": "٤:٣٠م",
+          "blocker": null,
+          "link": null,
           "auto": true
         }
       ],
@@ -2477,24 +2568,24 @@
           "link": null
         },
         {
-          "title": "فيديو عرضي ٢",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-4",
-          "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-4",
           "id": "tt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "فيديو عرضي ٢",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-4",
+          "id": "tt-horror-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
