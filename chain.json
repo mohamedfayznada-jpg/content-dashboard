@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T20:50:07+02:00",
+ "generated_at": "2026-12-31T21:00:07+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 192,
   "with_plan": 74,
-  "with_result": 15,
+  "with_result": 34,
   "with_views": 9
  },
  "council": {
@@ -182,17 +182,18 @@
    "task": {
     "id": "auto-fb-story-6f37a39dff",
     "title": "عروس النيل — فيسبوك (برّه الخطة)",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2223498758252804"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2223498758252804",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "عروس النيل — فيسبوك (برّه الخطة)"
    }
   },
   {
@@ -702,17 +703,18 @@
    "task": {
     "id": "auto-fb-datum-845d32f002",
     "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
-    "status": "pending",
+    "status": "done",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1744608903865679/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1744608903865679/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»"
    }
   },
   {
@@ -737,17 +739,18 @@
    "task": {
     "id": "auto-fb-datum-aa882c32c8",
     "title": "بوست Datum — TPM 12",
-    "status": "pending",
+    "status": "done",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1174937155397763/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1174937155397763/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 12"
    }
   },
   {
@@ -772,17 +775,18 @@
    "task": {
     "id": "auto-fb-datum-a923a47f95",
     "title": "بوست Datum — TPM 13",
-    "status": "pending",
+    "status": "done",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1913603969878941/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1913603969878941/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 13"
    }
   },
   {
@@ -842,17 +846,18 @@
    "task": {
     "id": "auto-fb-datum-d63f255f48",
     "title": "بوست Datum — TPM 11",
-    "status": "pending",
+    "status": "done",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2277719166175409"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2277719166175409",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 11"
    }
   },
   {
@@ -877,17 +882,18 @@
    "task": {
     "id": "auto-fb-datum-baea590d00",
     "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1975385583834248"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1975385583834248",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "ريل هندسي — بنك المحتوى (1789172782367239)"
    }
   },
   {
@@ -947,17 +953,18 @@
    "task": {
     "id": "auto-fb-datum-fc8b82d1c0",
     "title": "بوست Datum — كوتشينج EP5",
-    "status": "pending",
+    "status": "done",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1543398050996738"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1543398050996738",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — كوتشينج EP5"
    }
   },
   {
@@ -983,17 +990,18 @@
    "task": {
     "id": "auto-fb-datum-d4831a3f01",
     "title": "Datum — نفس المصنع، نفس الموارد…",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1730639781739098/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1730639781739098/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — نفس المصنع، نفس الموارد…"
    }
   },
   {
@@ -1121,17 +1129,18 @@
    "task": {
     "id": "auto-fb-datum-f4208d259a",
     "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1491255426516417/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1491255426516417/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)"
    }
   },
   {
@@ -1193,17 +1202,18 @@
    "task": {
     "id": "auto-fb-datum-83fd3afa4d",
     "title": "Datum — ح٣١",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2402871300545052"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2402871300545052",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — ح٣١"
    }
   },
   {
@@ -1265,17 +1275,18 @@
    "task": {
     "id": "auto-fb-datum-2181f14f08",
     "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/30448329028186445"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/30448329028186445",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)"
    }
   },
   {
@@ -1301,17 +1312,18 @@
    "task": {
     "id": "auto-fb-datum-2a548265e3",
     "title": "Datum — التكلفة الحقيقية للتخمين (op 04)",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1468789421633342"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1468789421633342",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — التكلفة الحقيقية للتخمين (op 04)"
    }
   },
   {
@@ -1337,17 +1349,18 @@
    "task": {
     "id": "auto-fb-datum-bb94fa42ae",
     "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1542702951085144"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1542702951085144",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين"
    }
   },
   {
@@ -2594,17 +2607,18 @@
    "task": {
     "id": "auto-yt-horror-97779f81e8",
     "title": "قصة رعب — فيلا شيكوريل",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/-ib-sfWLfkM"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/-ib-sfWLfkM",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — فيلا شيكوريل"
    }
   },
   {
@@ -2630,17 +2644,18 @@
    "task": {
     "id": "auto-yt-horror-11619afb61",
     "title": "قصة رعب — قطار العياط ٢٠٠٢",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtu.be/WaLagvRL_A4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtu.be/WaLagvRL_A4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — قطار العياط ٢٠٠٢"
    }
   },
   {
@@ -3690,17 +3705,18 @@
    "task": {
     "id": "auto-yt-datum-ca60c3be3a",
     "title": "TPM 11 — يوتيوب",
-    "status": "pending",
+    "status": "done",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://www.youtube.com/shorts/KSoDUqAjpBA"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "TPM 11 — يوتيوب"
    }
   },
   {
@@ -3725,17 +3741,18 @@
    "task": {
     "id": "auto-yt-datum-9ab845714f",
     "title": "TPM 12 — يوتيوب",
-    "status": "pending",
+    "status": "done",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "TPM 12 — يوتيوب"
    }
   },
   {
@@ -4785,17 +4802,18 @@
    "task": {
     "id": "auto-yt-lise-3030ae1b11",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "done",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/tNqibBmkXq8"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/tNqibBmkXq8",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "ريل أطفال — Lise world"
    }
   },
   {
@@ -5445,7 +5463,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 20,
+    "views": 32,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
@@ -5505,17 +5523,18 @@
    "task": {
     "id": "auto-yt-athar-fd597c2087",
     "title": "فيديو أثر باقي",
-    "status": "pending",
+    "status": "done",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/n7y0anulJOs"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/n7y0anulJOs",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "فيديو أثر باقي"
    }
   },
   {
