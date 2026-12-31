@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-31T13:10:50+02:00",
+ "generated_at": "2026-12-31T14:52:49+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 187,
-  "with_plan": 69,
+  "rows": 188,
+  "with_plan": 70,
   "with_result": 5,
   "with_views": 4
  },
@@ -361,6 +361,41 @@
    "task": {
     "id": "auto-fb-story-1bd0748494",
     "title": "قصة رعب — مدينة الموتى",
+    "status": "pending",
+    "type": "misc",
+    "account": "fb-story",
+    "account_name": "«الرواية الأخيرة»",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-story-b36514d66d",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-قصهرعب٢٠٠مال",
+    "day": "2026-12-31",
+    "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
+    "time": "٢:٠٠م",
+    "platform": "فيسبوك · الرواية الأخيرة · يوتيوب · رعب مصري"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-story-b36514d66d",
+    "title": "قصة رعب — ٢:٠٠م (الاسم لسه ما اتحددش)",
     "status": "pending",
     "type": "misc",
     "account": "fb-story",
