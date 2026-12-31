@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T19:50:34+00:00",
+  "updated_at": "2026-12-31T20:01:31+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -588,6 +588,19 @@
           "scheduled_at": null,
           "blocker": null,
           "link": "https://www.facebook.com/reel/1047869007737287",
+          "auto": true
+        },
+        {
+          "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
+          "type": "tpm",
+          "done": true,
+          "url": "https://www.facebook.com/reel/1690366909212370",
+          "content_id": "auto-fb-datum-2f05d69e65",
+          "id": "auto-fb-datum-2f05d69e65",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/1690366909212370",
           "auto": true
         }
       ]
