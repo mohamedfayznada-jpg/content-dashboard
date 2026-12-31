@@ -170,6 +170,7 @@ run sync-cells python3 scripts/sync_cells.py
 run refresh-matrix python3 scripts/refresh_matrix.py
 run production python3 scripts/production.py
 run chain python3 scripts/chain.py
+run sync-results python3 scripts/sync_results.py
 
 # بصمة تشمل كل ملفات الداتا المولّدة
 FP=$(python3 - <<'PY'
