@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-31T06:42:52+02:00",
- "scan_no": 396,
- "scans_total": 396,
+ "generated_at": "2026-12-31T12:50:16+02:00",
+ "scan_no": 397,
+ "scans_total": 397,
  "query": {
-  "q": "content generation",
-  "why": "توليد محتوى",
+  "q": "blender addon",
+  "why": "إضافات بلندر — تحسين شكل المحتوى",
   "since": "2026-11-16",
-  "url": "https://api.github.com/search/repositories?q=content%20generation%20pushed%3A%3E2026-11-16%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
+  "url": "https://api.github.com/search/repositories?q=blender%20addon%20pushed%3A%3E2026-11-16%20fork%3Afalse%20archived%3Afalse&sort=stars&order=desc&per_page=20"
  },
  "found_now": 20,
- "found_new": 15,
+ "found_new": 13,
  "error": null,
  "candidates": [
   {
@@ -145,7 +145,7 @@
   {
    "full_name": "xavier150/Blender-For-UnrealEngine-Addons",
    "url": "https://github.com/xavier150/Blender-For-UnrealEngine-Addons",
-   "stars": 2772,
+   "stars": 2773,
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "I have created this addons for export asset from Blender to Unreal Engine",
@@ -158,11 +158,11 @@
   {
    "full_name": "sixtysevenlf/dsh-blender-plugin",
    "url": "https://github.com/sixtysevenlf/dsh-blender-plugin",
-   "stars": 2649,
+   "stars": 2666,
    "lang": "Python",
    "license": "BSD-3-Clause",
    "desc": "DSH × Blender 直连插件 v3.0.6：15 个模型工具让 AI 驱动 GUI Blender（视口 / 自定义视角 / 无头 worker / 作业层 / 事务回滚 / 配方库），34 family / 228 op 契约层；npm 安装 + addon zip，GUI 优先、无头备用；dsh-TUI 选中 chip / @ 提及 / /blender，随包建模 skill，支持 WSL / Windows / macOS",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -210,11 +210,11 @@
   {
    "full_name": "ucupumar/ucupaint",
    "url": "https://github.com/ucupumar/ucupaint",
-   "stars": 2393,
+   "stars": 2401,
    "lang": "Python",
    "license": "GPL-3.0",
    "desc": "Ucupaint is Blender addon to manage texture layers for Eevee and Cycles renderer.",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -223,11 +223,11 @@
   {
    "full_name": "vvoovv/blosm",
    "url": "https://github.com/vvoovv/blosm",
-   "stars": 2291,
+   "stars": 2383,
    "lang": "—",
    "license": "—",
    "desc": "Blosm addon for Blender. A few clicks import of Google 3D cities, OpenStreetMap, terrain. Global coverage. Source code is in the branch 'release'.",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -236,7 +236,7 @@
   {
    "full_name": "rlguy/Blender-FLIP-Fluids",
    "url": "https://github.com/rlguy/Blender-FLIP-Fluids",
-   "stars": 2016,
+   "stars": 2018,
    "lang": "C++",
    "license": "GPL-3.0",
    "desc": "The FLIP Fluids addon is a tool that helps you set up, run, and render high quality liquid fluid effects all within Blender, the free and open source 3D creation suite.",
@@ -353,7 +353,7 @@
   {
    "full_name": "saturday06/VRM-Addon-for-Blender",
    "url": "https://github.com/saturday06/VRM-Addon-for-Blender",
-   "stars": 1810,
+   "stars": 1814,
    "lang": "Python",
    "license": "MIT",
    "desc": "VRM Importer, Exporter and Utilities for Blender 2.93 to 5.3",
@@ -509,11 +509,11 @@
   {
    "full_name": "REDxEYE/SourceIO",
    "url": "https://github.com/REDxEYE/SourceIO",
-   "stars": 1024,
+   "stars": 1025,
    "lang": "Python",
    "license": "MIT",
    "desc": "SourceIO is an Blender(4.0+) addon for importing source engine textures/models/maps",
-   "pushed": "2026-12-27",
+   "pushed": "2026-12-30",
    "found_at": "2026-12-22T09:19:01+02:00",
    "found_by": "blender addon",
    "added": false,
@@ -547,6 +547,6 @@
   "added_where": null
  },
  "added_count": 0,
- "note": "آخر مسح جاب 20 مشروع (15 جديد). اللي اتضاف فعلًا: 0.",
+ "note": "آخر مسح جاب 20 مشروع (13 جديد). اللي اتضاف فعلًا: 0.",
  "source": "GitHub search API"
 }
