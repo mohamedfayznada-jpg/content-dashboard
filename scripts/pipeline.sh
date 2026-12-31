@@ -166,6 +166,7 @@ run metrics python3 scripts/metrics.py
 run agents-feed python3 scripts/agents-feed.py
 run hr-github python3 scripts/hr-github.py
 run ensure-tasks python3 scripts/ensure_tasks.py
+run sync-cells python3 scripts/sync_cells.py
 run refresh-matrix python3 scripts/refresh_matrix.py
 run production python3 scripts/production.py
 run chain python3 scripts/chain.py
