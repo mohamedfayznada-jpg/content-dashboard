@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T21:00:07+02:00",
+ "generated_at": "2026-12-31T21:20:34+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 192,
+  "rows": 193,
   "with_plan": 74,
-  "with_result": 34,
+  "with_result": 35,
   "with_views": 9
  },
  "council": {
@@ -4709,8 +4709,42 @@
    "result": {
     "url": "https://youtube.com/shorts/x88H452jEx0",
     "published_at": "مش متاح",
-    "views": 20,
+    "views": 23,
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-49abb1e41a",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2026-12-31",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-49abb1e41a",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…",
+    "status": "done",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": "https://youtu.be/0rrH8weu0is"
+   },
+   "result": {
+    "url": "https://youtu.be/0rrH8weu0is",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
   {
