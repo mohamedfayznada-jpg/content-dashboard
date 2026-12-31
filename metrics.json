@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:45:01+00:00",
+  "updated_at": "2026-12-31T16:51:01+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,7 +10,7 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -23,7 +23,7 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,7 +49,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-watch",
       "frozen": false
     },
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 20,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 20,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,7 @@
       "views": 1231,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -112,7 +112,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 2733,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -120,23 +120,23 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
       "views_total": 2616,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
-      "views_total": 8281,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "views_total": 8185,
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
-      "views_total": 189,
-      "fetched_at": "2026-12-31T16:45:01+00:00",
+      "views_total": 192,
+      "fetched_at": "2026-12-31T16:51:01+00:00",
       "source": "youtube-rss"
     }
   },
