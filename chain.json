@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T22:21:52+02:00",
+ "generated_at": "2026-12-31T23:02:40+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 194,
@@ -4748,7 +4748,7 @@
    "result": {
     "url": "https://youtube.com/shorts/x88H452jEx0",
     "published_at": "مش متاح",
-    "views": 23,
+    "views": 24,
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…"
    }
   },
