@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T09:03:08+00:00",
+  "updated_at": "2026-12-31T09:08:16+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2024,6 +2024,19 @@
           "blocker": null,
           "link": null,
           "auto": true
+        },
+        {
+          "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-2dab255a38",
+          "id": "auto-yt-lise-2dab255a38",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null,
+          "auto": true
         }
       ],
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ"
@@ -2749,7 +2762,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2026-12-31T10:07:05+02:00",
+    "generated_at": "2026-12-31T11:08:17+02:00",
     "days": [
       {
         "date": "2026-12-31",
@@ -2760,7 +2773,7 @@
           {
             "n": 1,
             "id": "prod-2026-12-31-1",
-            "title": "ريل أطفال — Lise world",
+            "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
             "kind": "kids",
             "kind_label": "ريل أطفال",
             "platforms": [
@@ -2769,9 +2782,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "pending",
-            "status_label": "لسه",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
             "source": "plan",
             "note": null
           },
