@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-31T19:30:55+02:00",
- "fingerprint": "bd95a5df7f39769a",
+ "ran_at": "2026-12-31T19:38:11+02:00",
+ "fingerprint": "1c8b68e0424fa3d3",
  "ok": [
   "sync",
   "metrics",
@@ -19,7 +19,7 @@
    "name": "sync",
    "code": 0,
    "secs": 4,
-   "tail": "db: ok 192 cells, 1 new view rows content: 15 items · 8 slot matches changed "
+   "tail": "db: ok 192 cells, 0 new view rows content: 15 items · 8 slot matches nochange "
   },
   {
    "name": "metrics",
@@ -30,50 +30,50 @@
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 3,
-   "tail": "done 8 عنصر === 2026-12-31T19:31:06+02:00 agents-feed agents_feed: nochange "
+   "secs": 2,
+   "tail": "done 8 عنصر === 2026-12-31T19:38:22+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2026-12-31T19:31:09+02:00 hr-github hr-github: skip (last scan 0.7h ago) "
+   "tail": "agents_feed: nochange === 2026-12-31T19:38:24+02:00 hr-github hr-github: skip (last scan 0.8h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
-   "secs": 3,
-   "tail": "hr-github: skip (last scan 0.7h ago) === 2026-12-31T19:31:09+02:00 ensure-tasks بنود مربوطة 12 · صفوف جديدة 0 · updated=True "
+   "secs": 2,
+   "tail": "hr-github: skip (last scan 0.8h ago) === 2026-12-31T19:38:24+02:00 ensure-tasks بنود مربوطة 12 · صفوف جديدة 0 · updated=True "
   },
   {
    "name": "sync-cells",
    "code": 0,
-   "secs": 1,
+   "secs": 2,
    "tail": " - pending: ريل أطفال — Lise world — من غير task_id  - pending: Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية) — من غير task_id ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
    "secs": 2,
-   "tail": "ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 === 2026-12-31T19:31:13+02:00 refresh-matrix accounts 7 tasks 192 | wrote=True "
+   "tail": "ملخص 2026-12-31: بنود 15 · خلايا مكتوبة 12 · منها done 8 === 2026-12-31T19:38:28+02:00 refresh-matrix accounts 7 tasks 192 | wrote=False "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 192 | wrote=True === 2026-12-31T19:31:15+02:00 production production: nochange "
+   "tail": "accounts 7 tasks 192 | wrote=False === 2026-12-31T19:38:30+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2026-12-31T19:31:15+02:00 chain chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: True | council: True "
+   "tail": "production: nochange === 2026-12-31T19:38:30+02:00 chain chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: False | council: True "
   },
   {
    "name": "sync-results",
    "code": 0,
-   "secs": 1,
-   "tail": "chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: True | council: True === 2026-12-31T19:31:15+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن "
+   "secs": 0,
+   "tail": "chain.json: {'rows': 192, 'with_plan': 74, 'with_result': 13, 'with_views': 8} | wrote: False | council: True === 2026-12-31T19:38:30+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن "
   }
  ],
  "state": "تمام",
