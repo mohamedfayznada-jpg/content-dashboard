@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 
 from common import (
+    cairo_day,
     AR_DIGITS,
     ROOT,
     cairo_now,
@@ -402,6 +403,16 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
         urls_in_items.add(pv["url"])
         vids_in_items.add(pv_id)
 
+    # قاعدة واحدة: «تم» في خانات النهاردة بس لو النشر النهاردة (بتوقيت القاهرة).
+    # المنشور القديم يتسجل «نُشر قبل كده» — عشان العدّاد ما يكدبش على محمد.
+    for it in items:
+        if it.get("status") != "done":
+            continue
+        pub_day = cairo_day(it.get("at"))
+        if pub_day != today:
+            it["status"] = "blocked"
+            it["reason"] = "نُشر قبل كده — " + (pub_day or "التاريخ مش متسجل")
+            it.pop("at", None)
     # نكتب «تم» راجعة للخطة، عشان الملف مايفضلش يقول خطة/لم يتم على بند اتنشر فعلًا
     touched = 0
     for p, item in plan_pairs:

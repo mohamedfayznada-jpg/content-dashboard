@@ -13,7 +13,7 @@ import json
 import sys
 import urllib.parse
 
-from common import cairo_today, get_service_key, sb_request, utc_now_iso
+from common import cairo_day, cairo_today, get_service_key, sb_request, utc_now_iso
 
 DONE = "done"
 
@@ -39,6 +39,18 @@ def cell_for(item, day, known_ids):
     if st == DONE:
         if not url or not at:
             return None, "done من غير لينك/وقت نشر"
+        pub_day = cairo_day(at)
+        if pub_day != day:
+            # قاعدة واحدة: الخانة «تم» بس لو النشر في نفس يوم الخانة
+            return {
+                "task_id": tid,
+                "status": "blocked",
+                "url": url,
+                "done_at": None,
+                "scheduled_at": None,
+                "scheduled_label": None,
+                "blocker": "نُشر قبل كده — " + (pub_day or "التاريخ مش متسجل"),
+            }, None
         return {
             "task_id": tid,
             "status": "done",

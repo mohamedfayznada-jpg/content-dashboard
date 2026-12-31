@@ -8,16 +8,31 @@
 
 الاستخدام: python3 scripts/sync_results.py [--day YYYY-MM-DD] [--dry]
 """
+import datetime
 import json
 import sys
 
-from common import cairo_today, get_service_key, load_json, norm_text, sb_request, utc_now_iso
+from common import cairo_today, cairo_tz, get_service_key, load_json, norm_text, sb_request, utc_now_iso
 
 NA = "مش متاح"
 
 
 def real(v):
     return bool(v) and v != NA
+
+
+def cairo_day(iso):
+    """يوم النشر بتوقيت القاهرة — القاعدة: الخانة «تم» بس لو النشر في نفس يوم الخانة."""
+    if not real(iso):
+        return None
+    raw = str(iso).strip()
+    try:
+        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except Exception:
+        return raw[:10] if len(raw) >= 10 else None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=cairo_tz())
+    return dt.astimezone(cairo_tz()).date().isoformat()
 
 
 def main():
@@ -82,12 +97,29 @@ def main():
     _, cur = sb_request(f"task_cells?select=id,task_id,status&day=eq.{day}", key=key)
     have = {c["task_id"]: c for c in (cur or [])}
     now = utc_now_iso()
-    body, kept = [], []
+    body, kept, old_done = [], [], []
     for tid, (url, at) in evidence.items():
         t = tasks.get(tid) or {}
         old = have.get(tid) or {}
         if (old.get("status") or t.get("status")) == "canceled":
             kept.append((tid, "ملغي يدوي"))
+            continue
+        pub_day = cairo_day(at)
+        if pub_day != day:
+            # منشور قديم: ما يدخلش خانة النهاردة كـ«تم» — يتسجل «لم يتم — نُشر قبل كده»
+            if old.get("status") == "done" or not old:
+                old_done.append({
+                    "id": f"{tid}@{day}",
+                    "task_id": tid,
+                    "day": day,
+                    "status": "blocked",
+                    "url": url,
+                    "done_at": None,
+                    "scheduled_at": None,
+                    "scheduled_label": None,
+                    "blocker": "نُشر قبل كده — " + (pub_day or "التاريخ مش متسجل"),
+                    "updated_at": now,
+                })
             continue
         if old.get("status") == "done":
             continue
@@ -104,7 +136,7 @@ def main():
             "updated_at": now,
         })
     if dry:
-        print(json.dumps(body, ensure_ascii=False, indent=1))
+        print(json.dumps(body + old_done, ensure_ascii=False, indent=1))
         return 0
     if body:
         status, _ = sb_request(
@@ -119,6 +151,15 @@ def main():
             print(f" - {b['task_id']} · {b['done_at']}")
     else:
         print("sync_results: مفيش مهام محتاجة تزامن")
+    if old_done and not dry:
+        status, _ = sb_request(
+            "task_cells?on_conflict=id",
+            method="POST",
+            body=old_done,
+            key=key,
+            prefer="resolution=merge-duplicates,return=minimal",
+        )
+        print(f"sync_results: {len(old_done)} منشور قديم ما دخلش خانة النهاردة → {status}")
     for tid, why in kept[:5]:
         print(f" - سايب {tid}: {why}")
     return 0

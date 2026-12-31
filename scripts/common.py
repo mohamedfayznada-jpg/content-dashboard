@@ -57,6 +57,22 @@ def cairo_today():
     return cairo_now().date().isoformat()
 
 
+def cairo_day(iso):
+    """يوم التاريخ بتوقيت القاهرة (YYYY-MM-DD) — أساس قاعدة «تم» = النشر في نفس اليوم."""
+    if iso is None:
+        return None
+    raw = str(iso).strip()
+    if not raw or raw in ("مش متاح", "—"):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except Exception:
+        return raw[:10] if len(raw) >= 10 else None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=cairo_tz())
+    return dt.astimezone(cairo_tz()).date().isoformat()
+
+
 def utc_now_iso():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
