@@ -2970,7 +2970,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-01T16:03:09+02:00",
+    "generated_at": "2027-01-01T18:05:28+02:00",
     "days": [
       {
         "date": "2027-01-01",
@@ -3044,9 +3044,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/2185262515420390",
             "source": "plan",
             "note": null
           },
