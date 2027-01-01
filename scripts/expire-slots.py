@@ -118,7 +118,7 @@ def main():
     for it in items:
         if (it.get('group') or 'plan') == 'backfill':
             continue
-        if it.get('status') != 'pending' or it.get('url'):
+        if it.get('status') not in ('pending', 'scheduled') or it.get('url'):
             continue
         sm = slot_minutes(it.get('time'))
         if sm is None or now_min - sm < GRACE_MIN:
@@ -147,7 +147,7 @@ def main():
             flip = {(i.get('time'), str(i.get('title') or '')): (i.get('status'), i.get('reason')) for i in items}
             wrote = 0
             for r in plan:
-                if r.get('date') != day or r.get('status') != 'pending':
+                if r.get('date') != day or r.get('status') not in ('pending', 'scheduled'):
                     continue
                 hit = flip.get((r.get('time'), str(r.get('title') or '')))
                 if hit and hit[0] == 'blocked':
