@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T20:49:01+02:00",
+ "generated_at": "2027-01-01T21:09:25+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 203,
   "with_plan": 83,
-  "with_result": 54,
+  "with_result": 55,
   "with_views": 27
  },
  "council": {
@@ -1756,17 +1756,18 @@
    "task": {
     "id": "auto-fb-datum-54a6d8cbb6",
     "title": "Datum — op 08",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/4549974568602137"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/4549974568602137",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — op 08"
    }
   },
   {
@@ -4977,7 +4978,7 @@
    "result": {
     "url": "https://youtube.com/shorts/x88H452jEx0",
     "published_at": "مش متاح",
-    "views": 25,
+    "views": 26,
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…"
    }
   },
@@ -5045,7 +5046,7 @@
    "result": {
     "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
     "published_at": "مش متاح",
-    "views": 298,
+    "views": 304,
     "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد"
    }
   },
@@ -5557,7 +5558,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 29,
+    "views": 32,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5837,7 +5838,7 @@
    "result": {
     "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
     "published_at": "مش متاح",
-    "views": 13,
+    "views": 16,
     "title": "ريل أطفال — Lise world"
    }
   },
