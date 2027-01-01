@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T13:51:15+00:00",
+  "updated_at": "2027-01-01T14:44:01+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2236,14 +2236,14 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/4f66oOmChMQ",
           "content_id": "auto-yt-lise-42582ae2c0",
           "id": "auto-yt-lise-42582ae2c0",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٤:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/4f66oOmChMQ",
           "auto": true
         }
       ],
@@ -2670,6 +2670,13 @@
   ],
   "published": [
     {
+      "title": "صباح الخير يا كتكوت ☀️ كتكوت وحكاية | أغاني أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/4f66oOmChMQ",
+      "content_id": null,
+      "date": "2027-01-01"
+    },
+    {
       "title": "الشجرة الكبيرة 🍎 كتكوت وحكاية | أغاني أطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
@@ -2941,13 +2948,6 @@
       "url": "https://youtube.com/shorts/1LBXEibtWb0",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "حشرة النور اللي جوه الشجرة ✨ قصة للأطفال",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/P8WlqN5NMMQ",
-      "content_id": null,
-      "date": "2026-12-28"
     }
   ],
   "prev": {

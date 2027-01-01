@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T16:03:09+02:00",
+ "generated_at": "2027-01-01T16:44:01+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 202,
   "with_plan": 83,
-  "with_result": 51,
+  "with_result": 52,
   "with_views": 25
  },
  "council": {
@@ -5828,17 +5828,18 @@
    "task": {
     "id": "auto-yt-lise-42582ae2c0",
     "title": "ريل أطفال — Lise world",
-    "status": "scheduled",
+    "status": "done",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/4f66oOmChMQ"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "ريل أطفال — Lise world"
    }
   },
   {
