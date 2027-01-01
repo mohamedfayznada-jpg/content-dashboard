@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T11:16:37+00:00",
+  "updated_at": "2027-01-01T13:51:15+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -619,14 +619,14 @@
         {
           "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
           "type": "tpm",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/1405794794831702",
           "content_id": "auto-fb-datum-5a5b613cd7",
           "id": "auto-fb-datum-5a5b613cd7",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٣:٠٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/1405794794831702",
           "auto": true
         },
         {
