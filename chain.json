@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:27:24+02:00",
+ "generated_at": "2027-01-01T19:47:47+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 203,
@@ -5045,7 +5045,7 @@
    "result": {
     "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
     "published_at": "مش متاح",
-    "views": 224,
+    "views": 270,
     "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد"
    }
   },
