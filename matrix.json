@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-01T22:01:40+00:00",
+  "updated_at": "2027-01-01T22:13:01+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -662,7 +662,7 @@
           "url": null,
           "content_id": "auto-fb-datum-70c9dc197f",
           "id": "auto-fb-datum-70c9dc197f",
-          "status": "pending",
+          "status": "scheduled",
           "scheduled_at": "٩:٣٠م",
           "blocker": null,
           "link": null,
@@ -2983,106 +2983,8 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-01T21:09:25+02:00",
+    "generated_at": "2027-01-02T00:13:01+02:00",
     "days": [
-      {
-        "date": "2027-01-01",
-        "count": 5,
-        "enough": true,
-        "note": null,
-        "items": [
-          {
-            "n": 1,
-            "id": "prod-2027-01-01-1",
-            "title": "ريل أطفال — Lise world",
-            "kind": "kids",
-            "kind_label": "ريل أطفال",
-            "platforms": [
-              "يوتيوب · Lise world"
-            ],
-            "accounts": [
-              "yt-lise"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 2,
-            "id": "prod-2027-01-01-2",
-            "title": "Datum — 5S التنظيف",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/3791588247657991",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 3,
-            "id": "prod-2027-01-01-3",
-            "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/1405794794831702",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 4,
-            "id": "prod-2027-01-01-4",
-            "title": "Datum — op 07",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/2185262515420390",
-            "source": "plan",
-            "note": null
-          },
-          {
-            "n": 5,
-            "id": "prod-2027-01-01-5",
-            "title": "Datum — op 08",
-            "kind": "datum",
-            "kind_label": "حلقة Datum",
-            "platforms": [
-              "فيسبوك · المنتج الهندسي Datum"
-            ],
-            "accounts": [
-              "fb-datum"
-            ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/4549974568602137",
-            "source": "plan",
-            "note": null
-          }
-        ]
-      },
       {
         "date": "2027-01-02",
         "count": 1,
@@ -3105,6 +3007,104 @@
             "status_label": "مجدول",
             "url": null,
             "source": "plan",
+            "note": null
+          }
+        ]
+      },
+      {
+        "date": "2027-01-03",
+        "count": 5,
+        "enough": true,
+        "note": null,
+        "items": [
+          {
+            "n": 1,
+            "id": "prod-2027-01-03-1",
+            "title": "ريل ١",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2027-01-03-2",
+            "title": "فيديو عرضي ١ (مانوس)",
+            "kind": "horror",
+            "kind_label": "فيديو رعب",
+            "platforms": [
+              "فيسبوك · «الرواية الأخيرة»"
+            ],
+            "accounts": [
+              "fb-story"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2027-01-03-3",
+            "title": "بوست Datum — (الحلقة لسه ما اتحددتش)",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2027-01-03-4",
+            "title": "فيديو أثر باقي",
+            "kind": "athar",
+            "kind_label": "أثر باقي",
+            "platforms": [
+              "يوتيوب · أثر باقي"
+            ],
+            "accounts": [
+              "yt-athar"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2027-01-03-5",
+            "title": "ريل أطفال — Lise world",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "pending",
+            "status_label": "لسه",
+            "url": null,
+            "source": "queue",
             "note": null
           }
         ]
