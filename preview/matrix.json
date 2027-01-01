@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T18:56:48+00:00",
+  "updated_at": "2027-01-01T18:57:21+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -645,14 +645,14 @@
         {
           "title": "Datum — op 08",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/4549974568602137",
           "content_id": "auto-fb-datum-54a6d8cbb6",
           "id": "auto-fb-datum-54a6d8cbb6",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٨:٠٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/4549974568602137",
           "auto": true
         },
         {
