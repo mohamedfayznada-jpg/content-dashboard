@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T15:53:07+00:00",
+  "updated_at": "2027-01-01T16:53:29+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1925,6 +1925,19 @@
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtu.be/0rrH8weu0is",
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
+          "content_id": "auto-yt-datum-0089bc8fef",
+          "id": "auto-yt-datum-0089bc8fef",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/nkU5ZBc3mrk",
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2461,30 +2474,6 @@
       "url": null,
       "tasks": [
         {
-          "title": "فيديو اليوم",
-          "type": "video",
-          "done": false,
-          "url": null,
-          "content_id": "tt-athar-1",
-          "id": "tt-athar-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ١",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-1",
-          "id": "tt-kids-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
@@ -2509,12 +2498,24 @@
           "link": null
         },
         {
-          "title": "ريل القصة الحقيقية",
+          "title": "فيديو اليوم",
+          "type": "video",
+          "done": false,
+          "url": null,
+          "content_id": "tt-athar-1",
+          "id": "tt-athar-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-horror-2",
-          "id": "tt-horror-2",
+          "content_id": "tt-kids-1",
+          "id": "tt-kids-1",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2545,12 +2546,12 @@
           "link": null
         },
         {
-          "title": "ريل ٣",
+          "title": "ريل القصة الحقيقية",
           "type": "reel",
           "done": false,
           "url": null,
-          "content_id": "tt-kids-3",
-          "id": "tt-kids-3",
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2581,6 +2582,30 @@
           "link": null
         },
         {
+          "title": "ريل ٣",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-3",
+          "id": "tt-kids-3",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
@@ -2599,18 +2624,6 @@
           "url": null,
           "content_id": "tt-horror-4",
           "id": "tt-horror-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2669,6 +2682,13 @@
     }
   ],
   "published": [
+    {
+      "title": "قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
+      "content_id": null,
+      "date": "2027-01-01"
+    },
     {
       "title": "صباح الخير يا كتكوت ☀️ كتكوت وحكاية | أغاني أطفال",
       "platform": "يوتيوب · Lise world",
@@ -2941,13 +2961,6 @@
       "url": "https://youtube.com/shorts/-ib-sfWLfkM",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "مين قال كوكوكو؟ 🐓 قصة الصبح للأطفال",
-      "platform": "يوتيوب · Lise world",
-      "url": "https://youtube.com/shorts/1LBXEibtWb0",
-      "content_id": null,
-      "date": "2026-12-29"
     }
   ],
   "prev": {
@@ -2970,7 +2983,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-01T16:03:09+02:00",
+    "generated_at": "2027-01-01T18:05:28+02:00",
     "days": [
       {
         "date": "2027-01-01",
@@ -3044,9 +3057,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/2185262515420390",
             "source": "plan",
             "note": null
           },
