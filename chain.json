@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T06:52:01+02:00",
+ "generated_at": "2027-01-01T09:14:50+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 201,
@@ -4965,7 +4965,7 @@
    "result": {
     "url": "https://youtu.be/0rrH8weu0is",
     "published_at": "مش متاح",
-    "views": 25,
+    "views": 26,
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
