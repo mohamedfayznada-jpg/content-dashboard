@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2026-12-31T22:54:58+00:00",
+  "updated_at": "2027-01-01T08:36:27+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2132,14 +2132,14 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
           "content_id": "auto-yt-lise-6a88162d6e",
           "id": "auto-yt-lise-6a88162d6e",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١٠:٣٠ص",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/Gsn0cMg4RBw",
           "auto": true
         },
         {
@@ -2657,6 +2657,13 @@
   ],
   "published": [
     {
+      "title": "البالونة الطايرة 🎈 كتكوت وحكاية | أغاني أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
+      "content_id": null,
+      "date": "2027-01-01"
+    },
+    {
       "title": "الحلقة 34 | صيانة الجودة (Quality Maintenance) — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/0rrH8weu0is",
@@ -2928,13 +2935,6 @@
       "url": "https://youtube.com/shorts/OFfiluTD15s",
       "content_id": null,
       "date": "2026-12-28"
-    },
-    {
-      "title": "عمارة رشدي | عمارة في قلب إسكندرية فاضية من خمسين سنة ومحدش عارف ليه",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/lxrILB8Ftyg",
-      "content_id": null,
-      "date": "2026-12-28"
     }
   ],
   "prev": {
@@ -2957,7 +2957,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-01T01:05:06+02:00",
+    "generated_at": "2027-01-01T10:36:27+02:00",
     "days": [
       {
         "date": "2027-01-01",
@@ -2977,9 +2977,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
             "source": "plan",
             "note": null
           },
