@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T16:56:59+00:00",
+  "updated_at": "2027-01-01T18:49:01+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2132,14 +2132,14 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": false,
-          "url": "https://youtube.com/shorts/Rjqrd037S_o",
+          "done": true,
+          "url": "https://youtube.com/shorts/_gy1v8ED78o",
           "content_id": "auto-yt-lise-8d0d08b52e",
           "id": "auto-yt-lise-8d0d08b52e",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٨:٣٠م",
           "blocker": null,
-          "link": "https://youtube.com/shorts/Rjqrd037S_o",
+          "link": "https://youtube.com/shorts/_gy1v8ED78o",
           "auto": true
         },
         {
@@ -2683,6 +2683,13 @@
   ],
   "published": [
     {
+      "title": "القمر صاحي بالليل 🌙 كتكوت وحكاية | أغاني أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/_gy1v8ED78o",
+      "content_id": null,
+      "date": "2027-01-01"
+    },
+    {
       "title": "قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
@@ -2952,13 +2959,6 @@
       "title": "فيلا شيكوريل | جريمة ١٩٢٧ اللي سابت عجوز بيمشي في الفيلا لحد دلوقتي",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/MQnP9u1zd-k",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
       "content_id": null,
       "date": "2026-12-29"
     }
