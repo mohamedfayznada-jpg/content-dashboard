@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-01T12:59:16+02:00",
+ "generated_at": "2027-01-01T13:19:35+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 202,
   "with_plan": 83,
-  "with_result": 43,
-  "with_views": 18
+  "with_result": 50,
+  "with_views": 25
  },
  "council": {
   "id": "c-m7",
@@ -181,7 +181,7 @@
    },
    "task": {
     "id": "auto-fb-story-6f37a39dff",
-    "title": "عروس النيل — فيسبوك (برّه الخطة)",
+    "title": "عروس النيل — فيسبوك",
     "status": "blocked",
     "type": "misc",
     "account": "fb-story",
@@ -193,7 +193,7 @@
     "url": "https://www.facebook.com/reel/2223498758252804",
     "published_at": "مش متاح",
     "views": "مش متاح",
-    "title": "عروس النيل — فيسبوك (برّه الخطة)"
+    "title": "عروس النيل — فيسبوك"
    }
   },
   {
@@ -2329,17 +2329,18 @@
    "task": {
     "id": "auto-yt-horror-a49b4dfa09",
     "title": "نزل برّه الخطة — لعنة الفراعنة | الحكاية اللي اتصنعت | حكاي…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 22,
+    "title": "نزل برّه الخطة — لعنة الفراعنة | الحكاية اللي اتصنعت | حكاي…"
    }
   },
   {
@@ -2494,17 +2495,18 @@
    "task": {
     "id": "auto-yt-horror-be98107a58",
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الحكاية اللي اتصنعت ",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 22,
+    "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الحكاية اللي اتصنعت "
    }
   },
   {
@@ -3003,17 +3005,18 @@
    "task": {
     "id": "auto-yt-horror-316ee35626",
     "title": "نزل برّه الخطة — فيديو: حريق الجيزة | بيت بيولع لوحده في نف…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 2,
+    "title": "نزل برّه الخطة — فيديو: حريق الجيزة | بيت بيولع لوحده في نف…"
    }
   },
   {
@@ -3036,17 +3039,18 @@
    "task": {
     "id": "auto-yt-horror-266df9dfed",
     "title": "نزل برّه الخطة — حريق الجيزة | بيت بيولع لوحده في نفس الليل…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 2,
+    "title": "نزل برّه الخطة — حريق الجيزة | بيت بيولع لوحده في نفس الليل…"
    }
   },
   {
@@ -3069,17 +3073,18 @@
    "task": {
     "id": "auto-yt-horror-5298d68712",
     "title": "نزل برّه الخطة — فيديو: لعنة منزل الإسماعيلية | نار بتمشي ع…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/x5fbh150tU4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/x5fbh150tU4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 7,
+    "title": "نزل برّه الخطة — فيديو: لعنة منزل الإسماعيلية | نار بتمشي ع…"
    }
   },
   {
@@ -3102,17 +3107,18 @@
    "task": {
     "id": "auto-yt-horror-c2f72b1518",
     "title": "نزل برّه الخطة — لعنة منزل الإسماعيلية | نار بتمشي على الأر…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/x5fbh150tU4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/x5fbh150tU4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 7,
+    "title": "نزل برّه الخطة — لعنة منزل الإسماعيلية | نار بتمشي على الأر…"
    }
   },
   {
@@ -3135,17 +3141,18 @@
    "task": {
     "id": "auto-yt-horror-acd07cfce8",
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 22,
+    "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…"
    }
   },
   {
