@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T00:53:51+02:00",
+ "generated_at": "2027-01-02T01:14:14+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 203,
@@ -5051,7 +5051,7 @@
    "result": {
     "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
     "published_at": "مش متاح",
-    "views": 455,
+    "views": 479,
     "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد"
    }
   },
@@ -5817,7 +5817,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 73,
+    "views": 76,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
