@@ -2422,17 +2422,6 @@
   },
   {
     "date": "2027-01-01",
-    "time": "٩:٣٠م",
-    "title": "Datum — 5S التوحيد",
-    "platform": "فيسبوك · المنتج الهندسي Datum",
-    "status": "scheduled",
-    "accounts": [
-      "fb-datum"
-    ],
-    "note": "من خطة main · نفس ميعاد Datum الثابت (٩:٣٠م)"
-  },
-  {
-    "date": "2027-01-01",
     "time": "١٠:٣٠ص",
     "title": "ريل أطفال — Lise world",
     "platform": "يوتيوب · Lise world",
@@ -2493,5 +2482,16 @@
     "at": "2027-01-01T08:00:00+00:00",
     "note": "نزل ١١:٠٠ص · تأكيد main بلينك البوست",
     "url": "https://www.facebook.com/reel/2055240538770329/"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٩:٣٠م",
+    "title": "Datum — 5S التوحيد",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "كان ١ يناير ٩:٣٠م — Datum نقله لبكرة السبت ٩:٣٠م (تأكيد main من تاب Scheduled)"
   }
 ]

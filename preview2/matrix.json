@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T16:53:29+00:00",
+  "updated_at": "2027-01-01T16:56:59+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -662,7 +662,7 @@
           "url": null,
           "content_id": "auto-fb-datum-70c9dc197f",
           "id": "auto-fb-datum-70c9dc197f",
-          "status": "scheduled",
+          "status": "pending",
           "scheduled_at": "٩:٣٠م",
           "blocker": null,
           "link": null,
@@ -1934,7 +1934,7 @@
           "content_id": "auto-yt-datum-0089bc8fef",
           "id": "auto-yt-datum-0089bc8fef",
           "status": "done",
-          "scheduled_at": null,
+          "scheduled_at": "٦:٣٧م",
           "blocker": null,
           "link": "https://youtube.com/shorts/nkU5ZBc3mrk",
           "auto": true
