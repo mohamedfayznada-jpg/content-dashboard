@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:02:47+00:00",
+  "updated_at": "2027-01-01T14:18:51+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,8 +10,8 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-lise-2": {
@@ -23,8 +23,8 @@
       "views": 545,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-athar-1": {
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,8 +49,8 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-horror-3d2e1e6b52": {
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 24,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,7 @@
       "views": 1247,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -114,7 +114,7 @@
       "views": 19,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -127,7 +127,7 @@
       "views": 15,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -140,7 +140,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -153,8 +153,8 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-datum-9ab845714f": {
@@ -166,8 +166,8 @@
       "views": 20,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-datum-49abb1e41a": {
@@ -179,7 +179,7 @@
       "views": 30,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -192,8 +192,8 @@
       "views": 184,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T13:48:03+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-athar-fd597c2087": {
@@ -205,7 +205,7 @@
       "views": 1210,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -218,7 +218,7 @@
       "views": 9,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -231,7 +231,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -244,7 +244,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -257,7 +257,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -270,7 +270,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -283,7 +283,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -296,7 +296,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -309,7 +309,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -322,7 +322,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -333,7 +333,7 @@
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
       "views_total": 2787,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
@@ -341,7 +341,7 @@
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
       "views_total": 1634,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -349,7 +349,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
       "views_total": 8322,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -357,7 +357,7 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 212,
-      "fetched_at": "2027-01-01T14:02:47+00:00",
+      "fetched_at": "2027-01-01T14:18:51+00:00",
       "source": "youtube-rss"
     }
   },
@@ -366,8 +366,6 @@
     "auto-yt-athar-fd597c2087",
     "auto-yt-datum-49abb1e41a",
     "auto-yt-datum-5698c0ef00",
-    "auto-yt-datum-9ab845714f",
-    "auto-yt-datum-ca60c3be3a",
     "auto-yt-horror-11619afb61",
     "auto-yt-horror-266df9dfed",
     "auto-yt-horror-316ee35626",
@@ -379,14 +377,10 @@
     "auto-yt-horror-be98107a58",
     "auto-yt-horror-c2f72b1518",
     "auto-yt-lise-2dab255a38",
-    "auto-yt-lise-3030ae1b11",
     "auto-yt-lise-6a88162d6e",
     "auto-yt-lise-8d0d08b52e",
     "auto-yt-lise-ef6555a326",
-    "yt-athar-1",
-    "yt-datum-3",
-    "yt-horror-2",
-    "yt-lise-2"
+    "yt-athar-1"
   ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية."
 }
