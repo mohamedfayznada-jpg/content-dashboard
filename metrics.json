@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T16:52:59+00:00",
+  "updated_at": "2027-01-01T17:06:32+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -11,7 +11,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-lise-2": {
@@ -24,7 +24,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-athar-1": {
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -50,7 +50,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-horror-3d2e1e6b52": {
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -75,7 +75,7 @@
       "views": 25,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -88,7 +88,7 @@
       "views": 67,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -101,7 +101,7 @@
       "views": 1247,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -111,10 +111,10 @@
       "url": "https://youtube.com/shorts/Rjqrd037S_o",
       "title": "إيه ده اللي طار في السما؟ ⭐ قصة للأطفال",
       "published": "2026-12-31T18:30:07+00:00",
-      "views": 27,
+      "views": 29,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -127,7 +127,7 @@
       "views": 15,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -140,7 +140,7 @@
       "views": 7,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -154,7 +154,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-datum-9ab845714f": {
@@ -167,7 +167,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-datum-49abb1e41a": {
@@ -176,10 +176,10 @@
       "url": "https://youtu.be/0rrH8weu0is",
       "title": "الحلقة 34 | صيانة الجودة (Quality Maintenance) — سلسلة TPM",
       "published": "2026-12-31T19:00:35+00:00",
-      "views": 30,
+      "views": 31,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -193,7 +193,7 @@
       "comments": null,
       "comments_at": null,
       "fetched_at": "2027-01-01T16:52:59+00:00",
-      "source": "youtube-watch",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-athar-fd597c2087": {
@@ -205,7 +205,7 @@
       "views": 1210,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -215,10 +215,10 @@
       "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
       "title": "البالونة الطايرة 🎈 كتكوت وحكاية | أغاني أطفال",
       "published": "2027-01-01T08:30:01+00:00",
-      "views": 9,
+      "views": 13,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -228,10 +228,10 @@
       "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
       "title": "الشجرة الكبيرة 🍎 كتكوت وحكاية | أغاني أطفال",
       "published": "2027-01-01T10:30:04+00:00",
-      "views": 12,
+      "views": 13,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -244,7 +244,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -257,7 +257,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -270,7 +270,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -283,7 +283,7 @@
       "views": 2,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -296,7 +296,7 @@
       "views": 8,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -309,7 +309,7 @@
       "views": 8,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -322,7 +322,7 @@
       "views": 22,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -332,10 +332,23 @@
       "url": "https://youtube.com/shorts/4f66oOmChMQ",
       "title": "صباح الخير يا كتكوت ☀️ كتكوت وحكاية | أغاني أطفال",
       "published": "2027-01-01T14:30:32+00:00",
-      "views": 2,
+      "views": 4,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-0089bc8fef": {
+      "account": "yt-datum",
+      "video_id": "nkU5ZBc3mrk",
+      "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
+      "title": "قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد",
+      "published": "2027-01-01T16:37:13+00:00",
+      "views": 197,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -345,16 +358,16 @@
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
       "videos": 15,
-      "views_total": 2955,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "views_total": 2977,
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
       "videos": 15,
-      "views_total": 1592,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "views_total": 1608,
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
@@ -362,7 +375,7 @@
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
       "videos": 14,
       "views_total": 8321,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
@@ -370,17 +383,16 @@
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
       "videos": 15,
       "views_total": 215,
-      "fetched_at": "2027-01-01T16:52:59+00:00",
+      "fetched_at": "2027-01-01T17:06:32+00:00",
       "source": "youtube-rss"
     }
   },
   "fresh": [
     "auto-yt-athar-3342c894bf",
     "auto-yt-athar-fd597c2087",
+    "auto-yt-datum-0089bc8fef",
     "auto-yt-datum-49abb1e41a",
     "auto-yt-datum-5698c0ef00",
-    "auto-yt-datum-9ab845714f",
-    "auto-yt-datum-ca60c3be3a",
     "auto-yt-horror-11619afb61",
     "auto-yt-horror-266df9dfed",
     "auto-yt-horror-316ee35626",
@@ -392,15 +404,11 @@
     "auto-yt-horror-be98107a58",
     "auto-yt-horror-c2f72b1518",
     "auto-yt-lise-2dab255a38",
-    "auto-yt-lise-3030ae1b11",
     "auto-yt-lise-42582ae2c0",
     "auto-yt-lise-6a88162d6e",
     "auto-yt-lise-8d0d08b52e",
     "auto-yt-lise-ef6555a326",
-    "yt-athar-1",
-    "yt-datum-3",
-    "yt-horror-2",
-    "yt-lise-2"
+    "yt-athar-1"
   ],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية."
 }
