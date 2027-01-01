@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-31T20:43:34+02:00",
+ "generated_at": "2027-01-01T06:52:01+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 192,
-  "with_plan": 74,
-  "with_result": 15,
-  "with_views": 8
+  "rows": 201,
+  "with_plan": 82,
+  "with_result": 39,
+  "with_views": 16
  },
  "council": {
   "id": "c-m7",
@@ -182,23 +182,24 @@
    "task": {
     "id": "auto-fb-story-6f37a39dff",
     "title": "عروس النيل — فيسبوك (برّه الخطة)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2223498758252804"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2223498758252804",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "عروس النيل — فيسبوك (برّه الخطة)"
    }
   },
   {
    "id": "ch-auto-fb-story-ce5857d51d",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -218,23 +219,24 @@
    "task": {
     "id": "auto-fb-story-ce5857d51d",
     "title": "قصة رعب — حريق الجيزة",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — حريق الجيزة"
    }
   },
   {
    "id": "ch-auto-fb-story-ab9da2ba9a",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -254,23 +256,24 @@
    "task": {
     "id": "auto-fb-story-ab9da2ba9a",
     "title": "قصة رعب — لعنة منزل الإسماعيلية",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/x5fbh150tU4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/x5fbh150tU4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — لعنة منزل الإسماعيلية"
    }
   },
   {
    "id": "ch-auto-fb-story-4dc5f10ced",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -290,25 +293,27 @@
    "task": {
     "id": "auto-fb-story-4dc5f10ced",
     "title": "قصة رعب — لعنة الفراعنة",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "قصة رعب — لعنة الفراعنة"
    }
   },
   {
    "id": "ch-auto-fb-story-1bd0748494",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-قصهرعبمدينها",
@@ -325,7 +330,7 @@
    "task": {
     "id": "auto-fb-story-1bd0748494",
     "title": "قصة رعب — مدينة الموتى",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-story",
     "account_name": "«الرواية الأخيرة»",
@@ -342,9 +347,10 @@
   {
    "id": "ch-auto-fb-story-b36514d66d",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-قصهرعب٢٠٠مال",
@@ -377,9 +383,10 @@
   {
    "id": "ch-auto-fb-story-0f3e1939b3",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-قصهرعب٤٣٠مال",
@@ -418,7 +425,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -451,7 +458,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -484,7 +491,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -518,7 +525,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -551,7 +558,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -702,17 +709,18 @@
    "task": {
     "id": "auto-fb-datum-845d32f002",
     "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»",
-    "status": "pending",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1744608903865679/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1744608903865679/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — كوتشينج EP3 «التشخيص المتسرّع»"
    }
   },
   {
@@ -737,17 +745,18 @@
    "task": {
     "id": "auto-fb-datum-aa882c32c8",
     "title": "بوست Datum — TPM 12",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1174937155397763/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1174937155397763/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 12"
    }
   },
   {
@@ -772,17 +781,18 @@
    "task": {
     "id": "auto-fb-datum-a923a47f95",
     "title": "بوست Datum — TPM 13",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1913603969878941/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1913603969878941/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 13"
    }
   },
   {
@@ -807,7 +817,7 @@
    "task": {
     "id": "auto-fb-datum-b3a801d386",
     "title": "ريل «بنت بيتها» — نزل بالغلط بدل ما يتجدول",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -842,17 +852,18 @@
    "task": {
     "id": "auto-fb-datum-d63f255f48",
     "title": "بوست Datum — TPM 11",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2277719166175409"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2277719166175409",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — TPM 11"
    }
   },
   {
@@ -877,17 +888,18 @@
    "task": {
     "id": "auto-fb-datum-baea590d00",
     "title": "ريل هندسي — بنك المحتوى (1789172782367239)",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1975385583834248"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1975385583834248",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "ريل هندسي — بنك المحتوى (1789172782367239)"
    }
   },
   {
@@ -947,23 +959,24 @@
    "task": {
     "id": "auto-fb-datum-fc8b82d1c0",
     "title": "بوست Datum — كوتشينج EP5",
-    "status": "pending",
+    "status": "blocked",
     "type": "post",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1543398050996738"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1543398050996738",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "بوست Datum — كوتشينج EP5"
    }
   },
   {
    "id": "ch-auto-fb-datum-d4831a3f01",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -983,17 +996,18 @@
    "task": {
     "id": "auto-fb-datum-d4831a3f01",
     "title": "Datum — نفس المصنع، نفس الموارد…",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1730639781739098/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1730639781739098/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — نفس المصنع، نفس الموارد…"
    }
   },
   {
@@ -1005,7 +1019,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1016,7 +1030,7 @@
    "task": {
     "id": "auto-fb-datum-e22db73c5c",
     "title": "نزل برّه الخطة — ريل «قاعدة المصنع ١»",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1032,7 +1046,7 @@
   {
    "id": "ch-auto-fb-datum-9ff024c8f5",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1074,7 +1088,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1085,7 +1099,7 @@
    "task": {
     "id": "auto-fb-datum-b402495790",
     "title": "نزل برّه الخطة — ستيكمان ح٣",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1101,7 +1115,7 @@
   {
    "id": "ch-auto-fb-datum-f4208d259a",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1121,23 +1135,24 @@
    "task": {
     "id": "auto-fb-datum-f4208d259a",
     "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1491255426516417/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1491255426516417/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — من غرف الحرب لخطوط الإنتاج (op 02)"
    }
   },
   {
    "id": "ch-auto-fb-datum-123d339230",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1173,7 +1188,7 @@
   {
    "id": "ch-auto-fb-datum-83fd3afa4d",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1193,23 +1208,24 @@
    "task": {
     "id": "auto-fb-datum-83fd3afa4d",
     "title": "Datum — ح٣١",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2402871300545052"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2402871300545052",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — ح٣١"
    }
   },
   {
    "id": "ch-auto-fb-datum-2c1e70547e",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1245,7 +1261,7 @@
   {
    "id": "ch-auto-fb-datum-2181f14f08",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1265,23 +1281,24 @@
    "task": {
     "id": "auto-fb-datum-2181f14f08",
     "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/30448329028186445"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/30448329028186445",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — إزاي نوصل لأفضل خطة إنتاج؟ (op 03 — السمبلكس)"
    }
   },
   {
    "id": "ch-auto-fb-datum-2a548265e3",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1301,23 +1318,24 @@
    "task": {
     "id": "auto-fb-datum-2a548265e3",
     "title": "Datum — التكلفة الحقيقية للتخمين (op 04)",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1468789421633342"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1468789421633342",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — التكلفة الحقيقية للتخمين (op 04)"
    }
   },
   {
    "id": "ch-auto-fb-datum-bb94fa42ae",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1337,23 +1355,24 @@
    "task": {
     "id": "auto-fb-datum-bb94fa42ae",
     "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1542702951085144"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1542702951085144",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — من أكتر الجمل اللي بتكلّف المصانع ملايين"
    }
   },
   {
    "id": "ch-auto-fb-datum-1ad7d65510",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -1389,9 +1408,10 @@
   {
    "id": "ch-auto-fb-datum-18ec8f6873",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-واقفdatumح٣٢",
@@ -1424,9 +1444,10 @@
   {
    "id": "ch-auto-fb-datum-c4e8ab33f9",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-datumفاكرانم",
@@ -1443,7 +1464,7 @@
    "task": {
     "id": "auto-fb-datum-c4e8ab33f9",
     "title": "Datum — فاكر إن ماكدونالدز كسبت ملياراتها…",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1460,9 +1481,10 @@
   {
    "id": "ch-auto-fb-datum-387bd4d2ff",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-datum٧٠٪مناع",
@@ -1479,7 +1501,7 @@
    "task": {
     "id": "auto-fb-datum-387bd4d2ff",
     "title": "Datum — ٧٠٪ من أعطال المصانع مش عيب تصنيع…",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1496,9 +1518,10 @@
   {
    "id": "ch-auto-fb-datum-241f1f4af3",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-datumop05تحل",
@@ -1515,7 +1538,7 @@
    "task": {
     "id": "auto-fb-datum-241f1f4af3",
     "title": "Datum — op 05: تحليل الحساسية (لو سعر الخامة زاد أو خط وقف…)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1532,9 +1555,10 @@
   {
    "id": "ch-auto-fb-datum-52c023bd06",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-datumop06ربح",
@@ -1551,7 +1575,7 @@
    "task": {
     "id": "auto-fb-datum-52c023bd06",
     "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
@@ -1563,6 +1587,218 @@
     "published_at": "مش متاح",
     "views": "مش متاح",
     "title": "Datum — op 06: ربح الطن مش كل الحكاية (ربح ساعة الماكينة)"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-2f05d69e65",
+   "decision": {
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
+   },
+   "plan": {
+    "id": "plan-2026-12-31-datumtpmح٣٣ا",
+    "day": "2026-12-31",
+    "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
+    "time": "٩:٣٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "tpm"
+   },
+   "task": {
+    "id": "auto-fb-datum-2f05d69e65",
+    "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
+    "status": "blocked",
+    "type": "tpm",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": "https://www.facebook.com/reel/1690366909212370"
+   },
+   "result": {
+    "url": "https://www.facebook.com/reel/1690366909212370",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-29ed7a4df7",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datum5sالتنظ",
+    "day": "2027-01-01",
+    "title": "Datum — 5S التنظيف",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-29ed7a4df7",
+    "title": "Datum — 5S التنظيف",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-5a5b613cd7",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumtpmح٣٤ص",
+    "day": "2027-01-01",
+    "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+    "time": "٣:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "tpm"
+   },
+   "task": {
+    "id": "auto-fb-datum-5a5b613cd7",
+    "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+    "status": "scheduled",
+    "type": "tpm",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-0ace667716",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumop07",
+    "day": "2027-01-01",
+    "title": "Datum — op 07",
+    "time": "٥:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-0ace667716",
+    "title": "Datum — op 07",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-54a6d8cbb6",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumop08",
+    "day": "2027-01-01",
+    "title": "Datum — op 08",
+    "time": "٨:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-54a6d8cbb6",
+    "title": "Datum — op 08",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-70c9dc197f",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datum5sالتوح",
+    "day": "2027-01-01",
+    "title": "Datum — 5S التوحيد",
+    "time": "٩:٣٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-70c9dc197f",
+    "title": "Datum — 5S التوحيد",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {
@@ -1622,7 +1858,7 @@
    "task": {
     "id": "yt-horror-2",
     "title": "ريل القصة الحقيقية",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -1715,7 +1951,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1748,7 +1984,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1781,7 +2017,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1814,7 +2050,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1847,7 +2083,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1880,7 +2116,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1913,7 +2149,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1946,7 +2182,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -1979,7 +2215,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2012,7 +2248,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2045,7 +2281,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2078,7 +2314,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2111,7 +2347,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2144,7 +2380,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2177,7 +2413,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2210,7 +2446,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2313,7 +2549,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2340,10 +2576,9 @@
   {
    "id": "ch-auto-yt-horror-937abd3bbb",
    "decision": {
-    "id": "m023",
-    "text": "القرار: نمشي على الـ0 المجدول، والـ9 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 13.",
-    "at": "2026-12-27T21:00:00+02:00",
-    "label": "قرار الدورة"
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
    },
    "plan": {
     "id": "plan-2026-12-27-قصهرعب١٠٠٠صا",
@@ -2382,7 +2617,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2415,7 +2650,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2448,7 +2683,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2481,7 +2716,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2514,7 +2749,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2547,7 +2782,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2574,7 +2809,7 @@
   {
    "id": "ch-auto-yt-horror-97779f81e8",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -2594,23 +2829,24 @@
    "task": {
     "id": "auto-yt-horror-97779f81e8",
     "title": "قصة رعب — فيلا شيكوريل",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/-ib-sfWLfkM"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/-ib-sfWLfkM",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 15,
+    "title": "قصة رعب — فيلا شيكوريل"
    }
   },
   {
    "id": "ch-auto-yt-horror-11619afb61",
    "decision": {
-    "id": "m071",
+    "id": "m047",
     "text": "القرار: نمشي على الـ0 المجدول، والـ6 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 24.",
     "at": "2026-12-29T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -2630,17 +2866,18 @@
    "task": {
     "id": "auto-yt-horror-11619afb61",
     "title": "قصة رعب — قطار العياط ٢٠٠٢",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtu.be/WaLagvRL_A4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtu.be/WaLagvRL_A4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 7,
+    "title": "قصة رعب — قطار العياط ٢٠٠٢"
    }
   },
   {
@@ -2652,7 +2889,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2685,7 +2922,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2718,7 +2955,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2751,7 +2988,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2784,7 +3021,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2817,7 +3054,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2850,7 +3087,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2883,7 +3120,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2894,7 +3131,7 @@
    "task": {
     "id": "auto-yt-horror-3d2e1e6b52",
     "title": "نزل برّه الخطة — فيديو: مدينة الموتى | المكان اللي الناس بت…",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-horror",
     "account_name": "رعب مصري",
@@ -2917,7 +3154,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2950,7 +3187,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2983,7 +3220,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -2994,7 +3231,7 @@
    "task": {
     "id": "yt-datum-3",
     "title": "TPM حلقة ١",
-    "status": "done",
+    "status": "blocked",
     "type": "episode",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -3017,7 +3254,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3050,7 +3287,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3083,7 +3320,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3116,7 +3353,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3149,7 +3386,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3182,7 +3419,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3215,7 +3452,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3248,7 +3485,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3281,7 +3518,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3314,7 +3551,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3347,7 +3584,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3380,7 +3617,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3413,7 +3650,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3446,7 +3683,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3479,7 +3716,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3512,7 +3749,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3545,7 +3782,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3578,7 +3815,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3611,7 +3848,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3644,7 +3881,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3690,17 +3927,18 @@
    "task": {
     "id": "auto-yt-datum-ca60c3be3a",
     "title": "TPM 11 — يوتيوب",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://www.youtube.com/shorts/KSoDUqAjpBA"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 2,
+    "title": "TPM 11 — يوتيوب"
    }
   },
   {
@@ -3725,17 +3963,18 @@
    "task": {
     "id": "auto-yt-datum-9ab845714f",
     "title": "TPM 12 — يوتيوب",
-    "status": "pending",
+    "status": "blocked",
     "type": "tpm",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 19,
+    "title": "TPM 12 — يوتيوب"
    }
   },
   {
@@ -3747,7 +3986,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3780,7 +4019,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3813,7 +4052,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3846,7 +4085,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3879,7 +4118,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3912,7 +4151,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3945,7 +4184,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -3978,7 +4217,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4011,7 +4250,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4044,7 +4283,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4077,7 +4316,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4110,7 +4349,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4143,7 +4382,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4176,7 +4415,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4209,7 +4448,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4242,7 +4481,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4275,7 +4514,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4308,7 +4547,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4341,7 +4580,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4374,7 +4613,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4407,7 +4646,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4440,7 +4679,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4473,7 +4712,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4506,7 +4745,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4539,7 +4778,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4572,7 +4811,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4605,7 +4844,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4638,7 +4877,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4671,7 +4910,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4682,7 +4921,7 @@
    "task": {
     "id": "auto-yt-datum-5698c0ef00",
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…",
-    "status": "done",
+    "status": "blocked",
     "type": "ep",
     "account": "yt-datum",
     "account_name": "Datum الهندسية",
@@ -4692,8 +4931,42 @@
    "result": {
     "url": "https://youtube.com/shorts/x88H452jEx0",
     "published_at": "مش متاح",
-    "views": 20,
+    "views": 24,
     "title": "نزل برّه الخطة — الحلقة 33 | الفواقد الستة الكبار وحساب OEE…"
+   }
+  },
+  {
+   "id": "ch-auto-yt-datum-49abb1e41a",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-01",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "ep"
+   },
+   "task": {
+    "id": "auto-yt-datum-49abb1e41a",
+    "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…",
+    "status": "blocked",
+    "type": "ep",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": "https://youtu.be/0rrH8weu0is"
+   },
+   "result": {
+    "url": "https://youtu.be/0rrH8weu0is",
+    "published_at": "مش متاح",
+    "views": 25,
+    "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
   {
@@ -4705,7 +4978,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4738,7 +5011,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4749,7 +5022,7 @@
    "task": {
     "id": "yt-lise-2",
     "title": "ريل ٢",
-    "status": "done",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -4771,8 +5044,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4785,17 +5058,18 @@
    "task": {
     "id": "auto-yt-lise-3030ae1b11",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "blocked",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/tNqibBmkXq8"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/tNqibBmkXq8",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 182,
+    "title": "ريل أطفال — Lise world"
    }
   },
   {
@@ -4806,8 +5080,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4841,8 +5115,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4876,8 +5150,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4911,8 +5185,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -4947,7 +5221,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -4980,7 +5254,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5013,7 +5287,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5046,7 +5320,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5114,7 +5388,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5147,7 +5421,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5179,8 +5453,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5193,7 +5467,7 @@
    "task": {
     "id": "auto-yt-lise-8d0d08b52e",
     "title": "ريل أطفال — Lise world",
-    "status": "done",
+    "status": "scheduled",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5203,7 +5477,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 9,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5215,8 +5489,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5250,8 +5524,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5264,7 +5538,7 @@
    "task": {
     "id": "auto-yt-lise-6a88162d6e",
     "title": "ريل أطفال — Lise world",
-    "status": "pending",
+    "status": "scheduled",
     "type": "reel",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5285,8 +5559,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5320,8 +5594,8 @@
     "at": "مش متاح"
    },
    "plan": {
-    "id": "plan-2026-12-31-ريلاطفالlise",
-    "day": "2026-12-31",
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
     "title": "ريل أطفال — Lise world",
     "time": "٨:٣٠م",
     "platform": "يوتيوب · Lise world"
@@ -5356,7 +5630,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5389,7 +5663,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5416,9 +5690,10 @@
   {
    "id": "ch-auto-yt-lise-2dab255a38",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-liseالشمسراح",
@@ -5435,7 +5710,7 @@
    "task": {
     "id": "auto-yt-lise-2dab255a38",
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
@@ -5445,8 +5720,78 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 31,
+    "views": 46,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-ef6555a326",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-ef6555a326",
+    "title": "ريل أطفال — Lise world",
+    "status": "scheduled",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-42582ae2c0",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-ريلاطفالlise",
+    "day": "2027-01-01",
+    "title": "ريل أطفال — Lise world",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 500,
+    "type": "reel"
+   },
+   "task": {
+    "id": "auto-yt-lise-42582ae2c0",
+    "title": "ريل أطفال — Lise world",
+    "status": "scheduled",
+    "type": "reel",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {
@@ -5458,7 +5803,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5469,7 +5814,7 @@
    "task": {
     "id": "yt-athar-1",
     "title": "فيديو اليوم",
-    "status": "done",
+    "status": "blocked",
     "type": "video",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5505,17 +5850,18 @@
    "task": {
     "id": "auto-yt-athar-fd597c2087",
     "title": "فيديو أثر باقي",
-    "status": "pending",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/n7y0anulJOs"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/n7y0anulJOs",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 1210,
+    "title": "فيديو أثر باقي"
    }
   },
   {
@@ -5562,7 +5908,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5630,7 +5976,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5663,7 +6009,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5731,7 +6077,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5764,7 +6110,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5797,7 +6143,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5865,7 +6211,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -5892,7 +6238,7 @@
   {
    "id": "ch-auto-yt-athar-ed612554cc",
    "decision": {
-    "id": "m095",
+    "id": "m071",
     "text": "القرار: نمشي على الـ0 المجدول، والـ5 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
     "at": "2026-12-30T21:00:00+02:00",
     "label": "قرار الدورة"
@@ -5928,9 +6274,10 @@
   {
    "id": "ch-auto-yt-athar-3342c894bf",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-اثرباقيرجعلك",
@@ -5947,7 +6294,7 @@
    "task": {
     "id": "auto-yt-athar-3342c894bf",
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!",
-    "status": "done",
+    "status": "blocked",
     "type": "misc",
     "account": "yt-athar",
     "account_name": "أثر باقي",
@@ -5957,7 +6304,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1236,
+    "views": 1246,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },
@@ -5970,7 +6317,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6003,7 +6350,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6036,7 +6383,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6139,7 +6486,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6172,7 +6519,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6205,7 +6552,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6238,7 +6585,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6298,6 +6645,39 @@
    }
   },
   {
+   "id": "ch-tt-datum-4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-01",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مشاهدات",
+    "target": 2000,
+    "type": "episode"
+   },
+   "task": {
+    "id": "tt-datum-4",
+    "title": "TPM حلقة ٢",
+    "status": "pending",
+    "type": "episode",
+    "account": "tt-pixelbrain12",
+    "account_name": "@pixelbrain12",
+    "platform": "تيك توك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
    "id": "ch-tt-horror-4",
    "decision": {
     "id": "مش متاح",
@@ -6333,39 +6713,6 @@
    }
   },
   {
-   "id": "ch-tt-datum-4",
-   "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
-   },
-   "plan": {
-    "id": "مش متاح",
-    "day": "2026-12-31",
-    "title": "مش متاح"
-   },
-   "goal": {
-    "metric": "مشاهدات",
-    "target": 2000,
-    "type": "episode"
-   },
-   "task": {
-    "id": "tt-datum-4",
-    "title": "TPM حلقة ٢",
-    "status": "pending",
-    "type": "episode",
-    "account": "tt-pixelbrain12",
-    "account_name": "@pixelbrain12",
-    "platform": "تيك توك",
-    "url": null
-   },
-   "result": {
-    "url": "مش متاح",
-    "published_at": "مش متاح",
-    "views": "مش متاح"
-   }
-  },
-  {
    "id": "ch-tt-kids-4",
    "decision": {
     "id": "مش متاح",
@@ -6374,7 +6721,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6407,7 +6754,7 @@
    },
    "plan": {
     "id": "مش متاح",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "title": "مش متاح"
    },
    "goal": {
@@ -6504,9 +6851,10 @@
   {
    "id": "ch-auto-tt-pixelbrain12-9f74de2fc6",
    "decision": {
-    "id": "مش متاح",
-    "text": "مش متاح",
-    "at": "مش متاح"
+    "id": "m095",
+    "text": "القرار: نمشي على الـ0 المجدول، والـ4 الواقف يتأجل لحد قرار محمد. اللي نزل النهاردة 12.",
+    "at": "2026-12-31T21:00:00+02:00",
+    "label": "قرار الدورة"
    },
    "plan": {
     "id": "plan-2026-12-31-tpmتيكتوكخطه",

@@ -2317,18 +2317,21 @@
       "yt-lise"
     ],
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
-    "at": "2026-12-31T18:30:07+00:00"
+    "at": "2026-12-31T18:30:07+00:00",
+    "note": "نزلت ٨:٣٠م في ميعاد الخانة · يوتيوب (Lise world) — «إيه ده اللي طار في السما؟ ⭐ قصة للأطفال»"
   },
   {
     "date": "2026-12-31",
     "time": "٩:٣٠م",
     "title": "Datum — TPM ح٣٣ (المصنع خسران ٣ ساعات كل وردية)",
     "platform": "فيسبوك · المنتج الهندسي Datum",
-    "status": "pending",
-    "reason": "الخطة — مؤكد من وكيل Datum (٣ بوستات بس)",
+    "status": "done",
     "accounts": [
       "fb-datum"
-    ]
+    ],
+    "url": "https://www.facebook.com/reel/1690366909212370",
+    "at": "2026-12-31T19:30:00+00:00",
+    "note": "نزلت ٩:٣٠م في ميعاد الخانة · تأكيد وكيل Datum بلينك البوست"
   },
   {
     "date": "2026-12-31",
@@ -2366,5 +2369,104 @@
     "at": "2026-12-31T13:00:00+00:00",
     "note": "نزلت في ميعاد الخانة · علامة AI · تأكيد وكيل Datum",
     "url": "https://www.facebook.com/reel/4603063716575448"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "١١:٠٠ص",
+    "title": "Datum — 5S التنظيف",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "من خطة main · نفس ميعاد Datum الثابت (١١ص) على البورد ٢٩–٣١ ديسمبر"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٣:٠٠م",
+    "title": "Datum — TPM ح٣٤ (صيانة الجودة)",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "نسخة فيسبوك · الحلقة نزلت يوتيوب ٣١ ديسمبر ٩م (youtu.be/0rrH8weu0is)"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٥:٠٠م",
+    "title": "Datum — op 07",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "من خطة main · نفس ميعاد Datum الثابت (٥م)"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٨:٠٠م",
+    "title": "Datum — op 08",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "من خطة main · نفس ميعاد Datum الثابت (٨م)"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٩:٣٠م",
+    "title": "Datum — 5S التوحيد",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "من خطة main · نفس ميعاد Datum الثابت (٩:٣٠م)"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "١٠:٣٠ص",
+    "title": "ريل أطفال — Lise world",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "من خطة main · المحتوى لسه ما اتأكدش من يوتيوب · الميعاد ده هو اللي البورد استخدمه كل يوم ٢٧–٣١ ديسمبر"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "١٢:٣٠م",
+    "title": "ريل أطفال — Lise world",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "من خطة main · المحتوى لسه ما اتأكدش من يوتيوب"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٤:٣٠م",
+    "title": "ريل أطفال — Lise world",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "من خطة main · المحتوى لسه ما اتأكدش من يوتيوب"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "٨:٣٠م",
+    "title": "ريل أطفال — Lise world",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "من خطة main · المحتوى لسه ما اتأكدش من يوتيوب · الميعاد ده هو اللي البورد استخدمه كل يوم ٢٧–٣١ ديسمبر"
   }
 ]

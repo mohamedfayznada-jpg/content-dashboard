@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T18:43:19+00:00",
+  "updated_at": "2027-01-01T06:54:01+00:00",
   "items": {
     "yt-datum-3": {
       "account": "yt-datum",
@@ -10,8 +10,8 @@
       "views": 28,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-lise-2": {
@@ -23,8 +23,8 @@
       "views": 544,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "yt-athar-1": {
@@ -36,7 +36,7 @@
       "views": 1308,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -49,8 +49,8 @@
       "views": 59,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
-      "source": "youtube-watch",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
       "frozen": false
     },
     "auto-yt-horror-3d2e1e6b52": {
@@ -62,7 +62,7 @@
       "views": 0,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -72,10 +72,10 @@
       "url": "https://youtube.com/shorts/x88H452jEx0",
       "title": "الحلقة 33 | الفواقد الستة الكبار وحساب OEE — سلسلة TPM",
       "published": "2026-12-31T11:00:12+00:00",
-      "views": 20,
+      "views": 24,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -85,10 +85,10 @@
       "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
       "title": "الشمس راحت فين بالليل؟ 🌙 قصة للأطفال",
       "published": "2026-12-31T08:30:05+00:00",
-      "views": 31,
+      "views": 46,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
       "source": "youtube-rss",
       "frozen": false
     },
@@ -98,10 +98,114 @@
       "url": "https://youtube.com/shorts/z350d2_ZHjI",
       "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟! ⚖️💸",
       "published": "2026-12-31T06:59:02+00:00",
-      "views": 1236,
+      "views": 1246,
       "comments": null,
       "comments_at": null,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-lise-8d0d08b52e": {
+      "account": "yt-lise",
+      "video_id": "Rjqrd037S_o",
+      "url": "https://youtube.com/shorts/Rjqrd037S_o",
+      "title": "إيه ده اللي طار في السما؟ ⭐ قصة للأطفال",
+      "published": "2026-12-31T18:30:07+00:00",
+      "views": 9,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-horror-97779f81e8": {
+      "account": "yt-horror",
+      "video_id": "-ib-sfWLfkM",
+      "url": "https://youtube.com/shorts/-ib-sfWLfkM",
+      "title": "فيلا شيكوريل | الراجل العجوز اللي بيمشي في الفيلا لحد دلوقتي",
+      "published": "2026-12-29T10:22:19+00:00",
+      "views": 15,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-horror-11619afb61": {
+      "account": "yt-horror",
+      "video_id": "WaLagvRL_A4",
+      "url": "https://youtu.be/WaLagvRL_A4",
+      "title": "قطار العياط ٢٠٠٢ | ٣٧٥ نفس اتحرقوا والنار شغالة والقطر مشي ٨ كيلومتر",
+      "published": "2026-12-29T11:32:26+00:00",
+      "views": 7,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-ca60c3be3a": {
+      "account": "yt-datum",
+      "video_id": "KSoDUqAjpBA",
+      "url": "https://www.youtube.com/shorts/KSoDUqAjpBA",
+      "title": null,
+      "published": null,
+      "views": 2,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-9ab845714f": {
+      "account": "yt-datum",
+      "video_id": "MZGtD3MmYkQ",
+      "url": "https://www.youtube.com/shorts/MZGtD3MmYkQ",
+      "title": null,
+      "published": null,
+      "views": 19,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-datum-49abb1e41a": {
+      "account": "yt-datum",
+      "video_id": "0rrH8weu0is",
+      "url": "https://youtu.be/0rrH8weu0is",
+      "title": "الحلقة 34 | صيانة الجودة (Quality Maintenance) — سلسلة TPM",
+      "published": "2026-12-31T19:00:35+00:00",
+      "views": 25,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-lise-3030ae1b11": {
+      "account": "yt-lise",
+      "video_id": "tNqibBmkXq8",
+      "url": "https://youtube.com/shorts/tNqibBmkXq8",
+      "title": null,
+      "published": null,
+      "views": 182,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
+      "source": "youtube-rss",
+      "frozen": false
+    },
+    "auto-yt-athar-fd597c2087": {
+      "account": "yt-athar",
+      "video_id": "n7y0anulJOs",
+      "url": "https://youtube.com/shorts/n7y0anulJOs",
+      "title": "أثر باقي — الحلقة 2: الستر في زمن الكاميرات والتريند",
+      "published": "2026-12-23T11:50:03+00:00",
+      "views": 1210,
+      "comments": null,
+      "comments_at": null,
+      "fetched_at": "2027-01-01T06:33:37+00:00",
       "source": "youtube-rss",
       "frozen": false
     }
@@ -110,45 +214,36 @@
     "yt-datum": {
       "name": "Datum الهندسية",
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ",
-      "videos": 15,
-      "views_total": 2738,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2027-01-01T06:54:01+00:00",
       "source": "youtube-rss"
     },
     "yt-lise": {
       "name": "Lise world",
       "channel_id": "UCbxqEgggjApD95FiRFpaPuQ",
-      "videos": 15,
-      "views_total": 1599,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2027-01-01T06:54:01+00:00",
       "source": "youtube-rss"
     },
     "yt-athar": {
       "name": "أثر باقي",
       "channel_id": "UCEaeviWXxBSZjKahhIwzjoQ",
-      "videos": 14,
-      "views_total": 8313,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2027-01-01T06:54:01+00:00",
       "source": "youtube-rss"
     },
     "yt-horror": {
       "name": "رعب مصري",
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ",
-      "videos": 15,
-      "views_total": 194,
-      "fetched_at": "2026-12-31T18:43:19+00:00",
+      "videos": 0,
+      "views_total": 0,
+      "fetched_at": "2027-01-01T06:54:01+00:00",
       "source": "youtube-rss"
     }
   },
-  "fresh": [
-    "auto-yt-athar-3342c894bf",
-    "auto-yt-datum-5698c0ef00",
-    "auto-yt-horror-3d2e1e6b52",
-    "auto-yt-lise-2dab255a38",
-    "yt-athar-1",
-    "yt-datum-3",
-    "yt-horror-2",
-    "yt-lise-2"
-  ],
+  "fresh": [],
   "notes": "المشاهدات والعنوان وتاريخ النشر من خلاصة يوتيوب الرسمية."
 }
