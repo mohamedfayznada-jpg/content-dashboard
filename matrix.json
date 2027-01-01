@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T09:45:34+00:00",
+  "updated_at": "2027-01-01T10:38:51+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2223,14 +2223,14 @@
         {
           "title": "ريل أطفال — Lise world",
           "type": "reel",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
           "content_id": "auto-yt-lise-ef6555a326",
           "id": "auto-yt-lise-ef6555a326",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١٢:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/KJJR8GGI0Qg",
           "auto": true
         },
         {
@@ -2670,6 +2670,13 @@
   ],
   "published": [
     {
+      "title": "الشجرة الكبيرة 🍎 كتكوت وحكاية | أغاني أطفال",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
+      "content_id": null,
+      "date": "2027-01-01"
+    },
+    {
       "title": "البالونة الطايرة 🎈 كتكوت وحكاية | أغاني أطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
@@ -2939,13 +2946,6 @@
       "title": "حشرة النور اللي جوه الشجرة ✨ قصة للأطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/P8WlqN5NMMQ",
-      "content_id": null,
-      "date": "2026-12-28"
-    },
-    {
-      "title": "الحلقة 28 | MTBF و MTTR — سلسلة TPM",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtube.com/shorts/OFfiluTD15s",
       "content_id": null,
       "date": "2026-12-28"
     }
