@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T11:37:37+02:00",
+ "generated_at": "2027-01-01T11:57:57+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 201,
-  "with_plan": 82,
-  "with_result": 40,
+  "rows": 202,
+  "with_plan": 83,
+  "with_result": 42,
   "with_views": 17
  },
  "council": {
@@ -1648,17 +1648,18 @@
    "task": {
     "id": "auto-fb-datum-29ed7a4df7",
     "title": "Datum — 5S التنظيف",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/3791588247657991"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/3791588247657991",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — 5S التنظيف"
    }
   },
   {
@@ -1799,6 +1800,42 @@
     "url": "مش متاح",
     "published_at": "مش متاح",
     "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-a9ddf85f19",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-01-datumكلماتصل",
+    "day": "2027-01-01",
+    "title": "Datum — كل ما تصلح مكنة… ترجع تعطل تاني",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-a9ddf85f19",
+    "title": "Datum — كل ما تصلح مكنة… ترجع تعطل تاني",
+    "status": "done",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": "https://www.facebook.com/reel/2055240538770329/"
+   },
+   "result": {
+    "url": "https://www.facebook.com/reel/2055240538770329/",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "Datum — كل ما تصلح مكنة… ترجع تعطل تاني"
    }
   },
   {
@@ -5477,7 +5514,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": 14,
+    "views": 15,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5721,7 +5758,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 52,
+    "views": 53,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
