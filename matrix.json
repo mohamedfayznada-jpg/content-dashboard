@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T08:40:19+00:00",
+  "updated_at": "2027-01-01T09:45:34+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -606,14 +606,14 @@
         {
           "title": "Datum — 5S التنظيف",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/3791588247657991",
           "content_id": "auto-fb-datum-29ed7a4df7",
           "id": "auto-fb-datum-29ed7a4df7",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١١:٠٠ص",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/3791588247657991",
           "auto": true
         },
         {
@@ -666,6 +666,19 @@
           "scheduled_at": "٩:٣٠م",
           "blocker": null,
           "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — كل ما تصلح مكنة… ترجع تعطل تاني",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/2055240538770329/",
+          "content_id": "auto-fb-datum-a9ddf85f19",
+          "id": "auto-fb-datum-a9ddf85f19",
+          "status": "done",
+          "scheduled_at": "١١:٠٠ص",
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/2055240538770329/",
           "auto": true
         }
       ]

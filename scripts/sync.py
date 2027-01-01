@@ -522,6 +522,8 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             row["status"] = "done"
             if it.get("at"):
                 row["done_at"] = it["at"]
+            if it.get("time"):
+                row["scheduled_label"] = it.get("time")
         elif it["status"] == "scheduled":
             # الموعد لازم يتحط في الخانة حتى لو الخانة موجودة من الـroll —
             # من غيره المصفوفة بتعرض المهمة من غير وقت.
@@ -532,6 +534,9 @@ def write_content(matrix, views, feeds=None, failed_acc_ids=None):
             row["status"] = it["status"]
         else:
             continue
+        # PostgREST بيرفض bulk upsert لو مفاتيح الصفوف مش متطابقة — فنوحّد المفاتيح
+        for k in ("status", "done_at", "scheduled_label"):
+            row.setdefault(k, None)
         rows.append(row)
     if rows:
         sb_request(
