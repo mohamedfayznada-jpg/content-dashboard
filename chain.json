@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-01T10:36:27+02:00",
+ "generated_at": "2027-01-01T10:56:54+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 201,
   "with_plan": 82,
   "with_result": 40,
-  "with_views": 16
+  "with_views": 17
  },
  "council": {
   "id": "c-m7",
@@ -5068,7 +5068,7 @@
    "result": {
     "url": "https://youtube.com/shorts/tNqibBmkXq8",
     "published_at": "مش متاح",
-    "views": 182,
+    "views": 183,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5477,7 +5477,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Rjqrd037S_o",
     "published_at": "مش متاح",
-    "views": 12,
+    "views": 14,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5548,7 +5548,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 0,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6305,7 +6305,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1246,
+    "views": 1247,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },
