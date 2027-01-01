@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-01T22:01:40+00:00",
+  "updated_at": "2027-01-01T22:32:18+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -662,7 +662,7 @@
           "url": null,
           "content_id": "auto-fb-datum-70c9dc197f",
           "id": "auto-fb-datum-70c9dc197f",
-          "status": "pending",
+          "status": "scheduled",
           "scheduled_at": "٩:٣٠م",
           "blocker": null,
           "link": null,
