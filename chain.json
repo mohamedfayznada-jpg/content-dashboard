@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T10:25:24+02:00",
+ "generated_at": "2027-01-02T10:45:33+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 212,
   "with_plan": 92,
-  "with_result": 55,
+  "with_result": 56,
   "with_views": 27
  },
  "council": {
@@ -6092,17 +6092,18 @@
    "task": {
     "id": "auto-yt-lise-6eead0aebf",
     "title": "Lise — يوم في البحر",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/RF3089tF_B4"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/RF3089tF_B4",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Lise — يوم في البحر"
    }
   },
   {

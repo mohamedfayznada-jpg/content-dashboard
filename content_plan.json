@@ -2558,11 +2558,13 @@
     "time": "١٠:٣٠ص",
     "title": "Lise — يوم في البحر",
     "platform": "يوتيوب · Lise world",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "yt-lise"
     ],
-    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/RF3089tF_B4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/RF3089tF_B4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م",
+    "url": "https://youtube.com/shorts/RF3089tF_B4",
+    "at": "2027-01-02T08:30:23+00:00"
   },
   {
     "date": "2027-01-02",
