@@ -127,11 +127,13 @@ def main():
         base = re.sub(r'^لم يتم\s*—\s*', '', old)
         plat = str(it.get('platform') or '')
         if 'فيسبوك' in plat and 'يوتيوب' not in plat:
-            # خانة فيسبوك بس — إحنا مش بنقرا فيسبوك، فمش صح نقول «مفيش محتوى»
-            it['reason'] = 'لم يتم — مستنية تأكيد النشر (فيسبوك مش مقروء)'
+            # خانة فيسبوك بس: إحنا مش بنقرا فيسبوك، و«مش مقروء» مش دليل إنها ما نزلتش.
+            # فبنسيبها «مستنية تأكيد» لحد ما main يجيب الوقت واللينك من اللي نشر.
+            it['reason'] = 'مستنية تأكيد النشر — محتاجين الوقت واللينك من اللي نشر'
+            it['status'] = 'confirm'
         else:
             it['reason'] = 'لم يتم — ' + cause_of(base)
-        it['status'] = 'blocked'
+            it['status'] = 'blocked'
         changed += 1
         print('expired:', it.get('time'), str(it.get('title'))[:45])
     if changed:

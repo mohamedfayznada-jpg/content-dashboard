@@ -426,6 +426,7 @@
     const st = String(c.status || '').toLowerCase();
     if (st === 'done') return { k: 'done', label: 'تم', sub: (c.done_at ? u.hm(c.done_at) + ' · ' : '') + (c.url ? 'اللينك موجود' : 'من غير لينك') };
     if (st === 'scheduled') return { k: 'scheduled', label: 'مجدولة', sub: 'هتنزل ' + (c.scheduled_label || u.hm(c.scheduled_at)) };
+    if (st === 'confirm') return { k: 'scheduled', label: 'مستنية تأكيد', sub: c.blocker || 'مستنية تأكيد النشر' };
     if (st === 'failed' || st === 'blocked') return { k: 'failed', label: 'واقفة', sub: c.blocker || 'السبب مش مكتوب' };
     return { k: 'pending', label: 'لسه', sub: c.blocker || (c.scheduled_label ? 'معاد ' + c.scheduled_label : 'لسه ما اتنشرتش') };
   }
@@ -565,7 +566,7 @@
       const canceled = items.filter(x => x.status === 'canceled').length;
       const activeN = Math.max(0, items.length - canceled);
       const done = items.filter(x => x.status === 'done').length;
-      const sch = items.filter(x => x.status === 'scheduled').length;
+      const sch = items.filter(x => x.status === 'scheduled' || x.status === 'confirm').length;
       const bad = items.filter(x => x.status === 'failed' || x.status === 'blocked').length;
       return {
         items, backfill, bfN: backfill.length, done, activeN, canceled, sch, bad,
