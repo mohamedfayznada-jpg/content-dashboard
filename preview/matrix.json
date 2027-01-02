@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T05:18:37+00:00",
+  "updated_at": "2027-01-02T08:48:22+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2327,14 +2327,14 @@
         {
           "title": "Lise — يوم في البحر",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/RF3089tF_B4",
           "content_id": "auto-yt-lise-6eead0aebf",
           "id": "auto-yt-lise-6eead0aebf",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١٠:٣٠ص",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/RF3089tF_B4",
           "auto": true
         },
         {
@@ -2800,6 +2800,13 @@
   ],
   "published": [
     {
+      "title": "يوم في البحر | الحلقة العاشرة | كتكوت وحكاية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/RF3089tF_B4",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "القمر صاحي بالليل 🌙 كتكوت وحكاية | أغاني أطفال",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/_gy1v8ED78o",
@@ -3069,13 +3076,6 @@
       "title": "الذكاء الاصطناعي يتنبأ، وبحوث العمليات تبني الخطة… والخوارزميات الجينية | بحوث العمليات (٧)",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/kn5yu7ymyo4",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "فيلا شيكوريل | جريمة ١٩٢٧ اللي سابت عجوز بيمشي في الفيلا لحد دلوقتي",
-      "platform": "يوتيوب · رعب مصري",
-      "url": "https://youtu.be/MQnP9u1zd-k",
       "content_id": null,
       "date": "2026-12-29"
     }
