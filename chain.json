@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T21:59:13+02:00",
+ "generated_at": "2027-01-02T22:19:35+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
@@ -5471,7 +5471,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 471,
+    "views": 492,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6383,7 +6383,7 @@
    "result": {
     "url": "https://youtube.com/shorts/pQVoSV5hTpM",
     "published_at": "مش متاح",
-    "views": 16,
+    "views": 18,
     "title": "Lise — الكورة"
    }
   },
@@ -6969,7 +6969,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1250,
+    "views": 1252,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },
