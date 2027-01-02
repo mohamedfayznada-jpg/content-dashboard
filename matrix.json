@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:27:43+00:00",
+  "updated_at": "2027-01-02T10:48:12+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2392,14 +2392,14 @@
         {
           "title": "Lise — الكورة",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/pQVoSV5hTpM",
           "content_id": "auto-yt-lise-173e0494af",
           "id": "auto-yt-lise-173e0494af",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١٢:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/pQVoSV5hTpM",
           "auto": true
         },
         {
@@ -2852,6 +2852,13 @@
   ],
   "published": [
     {
+      "title": "الكورة | الحلقة الحادية عشرة | كتكوت وحكاية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/pQVoSV5hTpM",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع #shorts",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtube.com/shorts/QjUXyiNVaDk",
@@ -3123,13 +3130,6 @@
       "url": "https://youtu.be/dx0NY1UOFP8",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "لو سعر الخامة زاد أو خط وقف، هل خطتك تفضل الأفضل؟ تحليل الحساسية يختبرها. | بحوث العمليات (٥)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/3u1A2Ecf6Sc",
-      "content_id": null,
-      "date": "2026-12-29"
     }
   ],
   "prev": {
@@ -3152,7 +3152,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T12:27:43+02:00",
+    "generated_at": "2027-01-02T12:48:12+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3208,9 +3208,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/pQVoSV5hTpM",
             "source": "plan",
             "note": null
           },

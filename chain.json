@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-02T12:27:43+02:00",
+ "generated_at": "2027-01-02T12:48:12+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 216,
   "with_plan": 93,
-  "with_result": 60,
-  "with_views": 29
+  "with_result": 61,
+  "with_views": 31
  },
  "council": {
   "id": "c-m7",
@@ -3438,7 +3438,7 @@
    "result": {
     "url": "https://youtu.be/B3dloh_ojEE",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 0,
     "title": "نزل برّه الخطة — فيديو: رحلة ٦٠٤ | طيارة نزلت في البحر بعد…"
    }
   },
@@ -3472,7 +3472,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 0,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -5882,7 +5882,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 100,
+    "views": 102,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6266,17 +6266,18 @@
    "task": {
     "id": "auto-yt-lise-173e0494af",
     "title": "Lise — الكورة",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/pQVoSV5hTpM"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/pQVoSV5hTpM",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Lise — الكورة"
    }
   },
   {
@@ -6859,7 +6860,7 @@
    "result": {
     "url": "https://youtube.com/shorts/z350d2_ZHjI",
     "published_at": "مش متاح",
-    "views": 1249,
+    "views": 1250,
     "title": "أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟!"
    }
   },

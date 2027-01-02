@@ -2573,11 +2573,13 @@
     "time": "١٢:٣٠م",
     "title": "Lise — الكورة",
     "platform": "يوتيوب · Lise world",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "yt-lise"
     ],
-    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/pQVoSV5hTpM · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/pQVoSV5hTpM · تأكيد وكيل Lise ١ يناير ٩:٣٦م",
+    "url": "https://youtube.com/shorts/pQVoSV5hTpM",
+    "at": "2027-01-02T10:30:01+00:00"
   },
   {
     "date": "2027-01-02",
