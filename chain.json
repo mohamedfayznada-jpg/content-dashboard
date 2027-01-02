@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T21:38:34+02:00",
+ "generated_at": "2027-01-02T21:59:13+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
   "with_plan": 93,
-  "with_result": 70,
+  "with_result": 71,
   "with_views": 37
  },
  "council": {
@@ -1796,17 +1796,18 @@
    "task": {
     "id": "auto-fb-datum-70c9dc197f",
     "title": "Datum — 5S التوحيد",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/2985149801863985"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/2985149801863985",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — 5S التوحيد"
    }
   },
   {
@@ -5402,7 +5403,7 @@
    "result": {
     "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
     "published_at": "مش متاح",
-    "views": 539,
+    "views": 540,
     "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد"
    }
   },
@@ -5470,7 +5471,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 364,
+    "views": 471,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },

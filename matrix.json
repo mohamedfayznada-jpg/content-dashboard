@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T18:34:15+00:00",
+  "updated_at": "2027-01-02T19:59:13+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -658,14 +658,14 @@
         {
           "title": "Datum — 5S التوحيد",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/2985149801863985",
           "content_id": "auto-fb-datum-70c9dc197f",
           "id": "auto-fb-datum-70c9dc197f",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٩:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/2985149801863985",
           "auto": true
         },
         {
