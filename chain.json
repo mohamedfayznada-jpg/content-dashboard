@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T04:58:48+02:00",
+ "generated_at": "2027-01-02T07:22:03+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 203,
-  "with_plan": 83,
+  "rows": 212,
+  "with_plan": 92,
   "with_result": 55,
   "with_views": 27
  },
@@ -1844,6 +1844,181 @@
     "published_at": "مش متاح",
     "views": "مش متاح",
     "title": "Datum — كل ما تصلح مكنة… ترجع تعطل تاني"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-940bedeaff",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datumستريم",
+    "day": "2027-01-02",
+    "title": "Datum — ستريم",
+    "time": "٣:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-940bedeaff",
+    "title": "Datum — ستريم",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-43c9ea81a2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datumستريم",
+    "day": "2027-01-02",
+    "title": "Datum — ستريم",
+    "time": "٣:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-43c9ea81a2",
+    "title": "Datum — ستريم",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-dde1e157d1",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datumكانبانا",
+    "day": "2027-01-02",
+    "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+    "time": "٥:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-dde1e157d1",
+    "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-b67b2a48a2",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datumtpmح٣٦",
+    "day": "2027-01-02",
+    "title": "Datum — TPM ح٣٦",
+    "time": "٦:٣٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "tpm"
+   },
+   "task": {
+    "id": "auto-fb-datum-b67b2a48a2",
+    "title": "Datum — TPM ح٣٦",
+    "status": "scheduled",
+    "type": "tpm",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-320d50988a",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datumالعيببي",
+    "day": "2027-01-02",
+    "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
+    "time": "٨:٠٠م",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-320d50988a",
+    "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {
@@ -5893,6 +6068,146 @@
     "published_at": "مش متاح",
     "views": 26,
     "title": "ريل أطفال — Lise world"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-6eead0aebf",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-liseيومفيالب",
+    "day": "2027-01-02",
+    "title": "Lise — يوم في البحر",
+    "time": "١٠:٣٠ص",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-6eead0aebf",
+    "title": "Lise — يوم في البحر",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-173e0494af",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-liseالكوره",
+    "day": "2027-01-02",
+    "title": "Lise — الكورة",
+    "time": "١٢:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-173e0494af",
+    "title": "Lise — الكورة",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-398539090e",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-liseالدكتور",
+    "day": "2027-01-02",
+    "title": "Lise — الدكتور",
+    "time": "٤:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-398539090e",
+    "title": "Lise — الدكتور",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-yt-lise-4a669558b4",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-liseشنطهالمد",
+    "day": "2027-01-02",
+    "title": "Lise — شنطة المدرسة",
+    "time": "٨:٣٠م",
+    "platform": "يوتيوب · Lise world"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-lise-4a669558b4",
+    "title": "Lise — شنطة المدرسة",
+    "status": "scheduled",
+    "type": "misc",
+    "account": "yt-lise",
+    "account_name": "Lise world",
+    "platform": "يوتيوب",
+    "url": null
+   },
+   "result": {
+    "url": "مش متاح",
+    "published_at": "مش متاح",
+    "views": "مش متاح"
    }
   },
   {

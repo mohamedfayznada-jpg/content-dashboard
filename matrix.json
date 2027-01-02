@@ -3100,18 +3100,36 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T00:33:25+02:00",
+    "generated_at": "2027-01-02T07:22:03+02:00",
     "days": [
       {
         "date": "2027-01-02",
-        "count": 1,
-        "enough": false,
+        "count": 5,
+        "enough": true,
         "note": null,
         "items": [
           {
             "n": 1,
             "id": "prod-2027-01-02-1",
-            "title": "Datum — 5S التوحيد",
+            "title": "Lise — يوم في البحر",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 2,
+            "id": "prod-2027-01-02-2",
+            "title": "Datum — ستريم",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -3119,6 +3137,60 @@
             ],
             "accounts": [
               "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 3,
+            "id": "prod-2027-01-02-3",
+            "title": "Lise — الكورة",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 4,
+            "id": "prod-2027-01-02-4",
+            "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+            "kind": "datum",
+            "kind_label": "حلقة Datum",
+            "platforms": [
+              "فيسبوك · المنتج الهندسي Datum"
+            ],
+            "accounts": [
+              "fb-datum"
+            ],
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
+            "source": "plan",
+            "note": null
+          },
+          {
+            "n": 5,
+            "id": "prod-2027-01-02-5",
+            "title": "Lise — الدكتور",
+            "kind": "kids",
+            "kind_label": "ريل أطفال",
+            "platforms": [
+              "يوتيوب · Lise world"
+            ],
+            "accounts": [
+              "yt-lise"
             ],
             "status": "scheduled",
             "status_label": "مجدول",
