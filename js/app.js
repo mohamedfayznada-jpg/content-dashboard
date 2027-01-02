@@ -465,20 +465,25 @@
       const msg = page.querySelector('#bReadMsg');
       rnBtn.disabled = true; msg.textContent = 'بيسجّل الطلب…';
       const at = new Date().toISOString();
+      let saved = false;
       try {
-        await CD.sb('app_settings?on_conflict=key', {
+        await CD.sb('read_requests', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify([{ key: 'flow_read_request', value: { at, by: 'محمد', source: 'زر اطلب قراءة جديدة' } }])
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify([{ kind: 'flow_read', at, by: 'محمد' }])
         });
+        saved = true;
+      } catch (e) { saved = false; }
+      if (saved) {
         msg.innerHTML = 'اتسجل طلب قراءة الساعة ' + u.hm(at) + '. القراءة بتوصل في دورة العشرين دقيقة.';
         ui.toast('تم تسجيل طلب القراءة');
-      } catch (e) {
-        msg.innerHTML = '<span style="color:var(--bad)">الطلب مش بيتسجل حاليًا (الكتابة على الداتا مقفولة للزائر).</span> ' +
-          '<button type="button" class="btn" id="bReadAlt" style="margin-inline-start:6px">ابعتها من شات بقلاوة</button>';
-        const alt = page.querySelector('#bReadAlt');
-        if (alt) alt.addEventListener('click', () => ui.askInstinct('محتاج قراءة جديدة لأرصدة Flow — الزر جوه التطبيق مش بيسجّل الطلب.'));
-        ui.toast('الطلب مش بيتسجل حاليًا');
+      } else {
+        // مفيش كتابة للزائر على الداتا — بننسخله رسالة جاهزة بدل رسالة خطأ
+        const ok = await ui.copyText('محتاج قراءة جديدة لأرصدة Flow دلوقتي (' + u.hm(at) + ') — زر «اطلب قراءة جديدة» جوه التطبيق مش بيسجّل الطلب من المتصفح.');
+        msg.innerHTML = ok
+          ? 'الطلب مش بيتسجل من المتصفح — <b>نسخت لك رسالة جاهزة</b>، الصقها في شات بقلاوة وابعتها.'
+          : 'الطلب مش بيتسجل من المتصفح. ابعت في شات بقلاوة: «محتاج قراءة جديدة لأرصدة Flow».';
+        ui.toast(ok ? 'اتنسخت رسالة الطلب' : 'الطلب مش بيتسجل');
       }
       rnBtn.disabled = false;
     });

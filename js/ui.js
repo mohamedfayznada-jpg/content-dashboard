@@ -282,10 +282,10 @@
     ui.sheet({
       title: 'كلّم بقلاوة',
       body: '<div class="msgbox">' +
-        '<p class="hint">اكتب رسالتك، وهن نسخها لك مع سياق الصفحة، وتلصقها في شات بقلاوة.</p>' +
+        '<p class="hint">دي بتنسخ رسالتك — مش بتبعتها لوحدها. الصقها في شات بقلاوة اللي بتكلمه منه.</p>' +
         '<textarea id="msgText" rows="4" class="msg-input" placeholder="اكتب هنا…">' + u.esc(prefill || '') + '</textarea>' +
         '<div class="msg-actions">' +
-          '<button type="button" class="btn gold" id="msgSend">انسخ وافتح الشات</button>' +
+          '<button type="button" class="btn gold" id="msgSend">انسخ الرسالة</button>' +
           '<button type="button" class="btn" id="msgCopy">انسخ بس</button>' +
         '</div>' +
         '<div class="hint" id="msgState"></div>' +
@@ -301,22 +301,14 @@
       if (!txt) { state.textContent = 'اكتب حاجة الأول.'; return null; }
       return txt + '\n\n— ' + ui.instinctContext();
     };
-    const copy = async text => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
-      } catch (e) {}
-      try {
-        ta.value = text; ta.select(); document.execCommand('copy'); return true;
-      } catch (e) { return false; }
-    };
+    const copy = async text => ui.copyText(text, ta);
     const sendBtn = body.querySelector('#msgSend');
     const copyBtn = body.querySelector('#msgCopy');
     if (sendBtn) sendBtn.addEventListener('click', async () => {
       const text = compose();
       if (!text) return;
       const ok = await copy(text);
-      state.textContent = ok ? 'اتنسخت. الشات فتح في تاب جديد، الصقها وابعت.' : 'مش قادر أنسخ تلقائيًا. انسخ النص بنفسك من الخانة.';
-      try { window.open('https://app.instinct.com/', '_blank', 'noopener'); } catch (e) {}
+      state.textContent = ok ? 'اتنسخت. الصقها في شات بقلاوة وابعت.' : 'مش قادر أنسخ تلقائيًا. انسخ النص بنفسك من الخانة.';
     });
     if (copyBtn) copyBtn.addEventListener('click', async () => {
       const text = compose();
@@ -324,6 +316,26 @@
       const ok = await copy(text);
       state.textContent = ok ? 'اتنسخت. الصقها في شات بقلاوة.' : 'مش قادر أنسخ تلقائيًا. حدد النص وانسخه بنفسك.';
     });
+  };
+
+  /* نسخ نص للحافظة — مشترك بين زرار القراءة وزرار الرسالة */
+  ui.copyText = async function (text, ta) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    try {
+      if (ta) { ta.value = text; ta.select(); }
+      else {
+        const tmp = document.createElement('textarea');
+        tmp.value = text; tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+        document.body.appendChild(tmp); tmp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tmp);
+        if (!ok) return false;
+        return true;
+      }
+      return document.execCommand('copy');
+    } catch (e) { return false; }
   };
 
   ui.paintNav = function (key, stopCount) {
