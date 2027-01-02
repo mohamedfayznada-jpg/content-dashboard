@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T09:24:15+02:00",
+ "generated_at": "2027-01-02T10:04:46+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 212,
@@ -5293,7 +5293,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Heb1zbg3g6I",
     "published_at": "مش متاح",
-    "views": 545,
+    "views": 547,
     "title": "ريل ٢"
    }
   },
@@ -5817,7 +5817,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
     "published_at": "مش متاح",
-    "views": 29,
+    "views": 30,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6066,7 +6066,7 @@
    "result": {
     "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": 26,
+    "views": 27,
     "title": "ريل أطفال — Lise world"
    }
   },
