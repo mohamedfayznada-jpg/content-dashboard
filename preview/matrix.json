@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T16:31:02+00:00",
+  "updated_at": "2027-01-02T17:01:52+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -723,14 +723,14 @@
         {
           "title": "Datum — TPM ح٣٦",
           "type": "tpm",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/1919992375550812",
           "content_id": "auto-fb-datum-b67b2a48a2",
           "id": "auto-fb-datum-b67b2a48a2",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٦:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/1919992375550812",
           "auto": true
         },
         {
@@ -2081,6 +2081,19 @@
           "blocker": null,
           "link": "https://youtube.com/shorts/rMsIgJj-hNY",
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…",
+          "type": "ep",
+          "done": true,
+          "url": "https://youtube.com/shorts/5G-Ifoklcy8",
+          "content_id": "auto-yt-datum-b256626b60",
+          "id": "auto-yt-datum-b256626b60",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/5G-Ifoklcy8",
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2681,18 +2694,6 @@
           "link": null
         },
         {
-          "title": "ريل الأسطورة",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-1",
-          "id": "tt-horror-1",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو اليوم",
           "type": "video",
           "done": false,
@@ -2705,12 +2706,36 @@
           "link": null
         },
         {
+          "title": "ريل الأسطورة",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-1",
+          "id": "tt-horror-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
           "title": "ريل ١",
           "type": "reel",
           "done": false,
           "url": null,
           "content_id": "tt-kids-1",
           "id": "tt-kids-1",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل القصة الحقيقية",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-horror-2",
+          "id": "tt-horror-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2735,18 +2760,6 @@
           "url": null,
           "content_id": "tt-datum-2",
           "id": "tt-datum-2",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
-          "title": "ريل القصة الحقيقية",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-horror-2",
-          "id": "tt-horror-2",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2789,24 +2802,24 @@
           "link": null
         },
         {
-          "title": "ريل ٤",
-          "type": "reel",
-          "done": false,
-          "url": null,
-          "content_id": "tt-kids-4",
-          "id": "tt-kids-4",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "TPM حلقة ٢",
           "type": "episode",
           "done": false,
           "url": null,
           "content_id": "tt-datum-4",
           "id": "tt-datum-4",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "ريل ٤",
+          "type": "reel",
+          "done": false,
+          "url": null,
+          "content_id": "tt-kids-4",
+          "id": "tt-kids-4",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
@@ -2825,24 +2838,24 @@
           "link": null
         },
         {
-          "title": "حلقة الكوتشينج",
-          "type": "episode",
-          "done": false,
-          "url": null,
-          "content_id": "tt-datum-5",
-          "id": "tt-datum-5",
-          "status": "pending",
-          "scheduled_at": null,
-          "blocker": null,
-          "link": null
-        },
-        {
           "title": "فيديو عرضي ١",
           "type": "video",
           "done": false,
           "url": null,
           "content_id": "tt-kids-5",
           "id": "tt-kids-5",
+          "status": "pending",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": null
+        },
+        {
+          "title": "حلقة الكوتشينج",
+          "type": "episode",
+          "done": false,
+          "url": null,
+          "content_id": "tt-datum-5",
+          "id": "tt-datum-5",
           "status": "pending",
           "scheduled_at": null,
           "blocker": null,
