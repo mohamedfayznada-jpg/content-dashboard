@@ -315,7 +315,7 @@
         readable: cur.length,
         accounts: accs.length,
         updated_at: f.updated_at || null,
-        items: cur.map(a => ({ alias: a.alias, balance: a.balance }))
+        items: cur.map(a => ({ account: a.email, balance: a.balance }))
       },
       text: ui.instinctContext(),
       client_at: new Date().toISOString()
