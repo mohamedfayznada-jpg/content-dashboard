@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-02T20:17:09+02:00",
+ "generated_at": "2027-01-02T20:37:35+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
   "with_plan": 93,
-  "with_result": 68,
-  "with_views": 36
+  "with_result": 70,
+  "with_views": 37
  },
  "council": {
   "id": "c-m7",
@@ -2011,17 +2011,18 @@
    "task": {
     "id": "auto-fb-datum-320d50988a",
     "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/61597160738003/posts/122115865455572024/"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/61597160738003/posts/122115865455572024/",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ"
    }
   },
   {
@@ -3543,7 +3544,7 @@
    "result": {
     "url": "https://youtube.com/shorts/9HzNowYxGZ8",
     "published_at": "مش متاح",
-    "views": 127,
+    "views": 136,
     "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…"
    }
   },
@@ -5435,7 +5436,7 @@
    "result": {
     "url": "https://youtube.com/shorts/rMsIgJj-hNY",
     "published_at": "مش متاح",
-    "views": 9,
+    "views": 10,
     "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…"
    }
   },
@@ -5469,7 +5470,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 269,
+    "views": 300,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6272,7 +6273,7 @@
    "result": {
     "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
     "published_at": "مش متاح",
-    "views": 48,
+    "views": 50,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6381,7 +6382,7 @@
    "result": {
     "url": "https://youtube.com/shorts/pQVoSV5hTpM",
     "published_at": "مش متاح",
-    "views": 15,
+    "views": 16,
     "title": "Lise — الكورة"
    }
   },
@@ -6443,17 +6444,18 @@
    "task": {
     "id": "auto-yt-lise-4a669558b4",
     "title": "Lise — شنطة المدرسة",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "yt-lise",
     "account_name": "Lise world",
     "platform": "يوتيوب",
-    "url": null
+    "url": "https://youtube.com/shorts/UHOgQKE41qo"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://youtube.com/shorts/UHOgQKE41qo",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": 1,
+    "title": "Lise — شنطة المدرسة"
    }
   },
   {
