@@ -84,11 +84,13 @@ def main():
             if nm in notes:
                 del notes[nm]
             cleared.append(nm)
+            # كل قراءة ممكن يكون ليها وقتها؛ لو مفيش، نستخدم وقت الدفعة
+            row_at = r.get("at") or at
             upsert_rows.append({
                 "email": email,
                 "balance": int(r["balance"]),
-                "reading_at": at,
-                "read_at": at,
+                "reading_at": row_at,
+                "read_at": row_at,
                 "next_renewal": r.get("next_renewal"),
             })
 
