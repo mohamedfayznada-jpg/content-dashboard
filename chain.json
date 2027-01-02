@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T22:19:35+02:00",
+ "generated_at": "2027-01-02T22:40:03+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
@@ -3239,7 +3239,7 @@
    "result": {
     "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": 2,
+    "views": 5,
     "title": "نزل برّه الخطة — فيديو: حريق الجيزة | بيت بيولع لوحده في نف…"
    }
   },
@@ -3273,7 +3273,7 @@
    "result": {
     "url": "https://youtube.com/shorts/DXzAWdCf8e4",
     "published_at": "مش متاح",
-    "views": 2,
+    "views": 5,
     "title": "نزل برّه الخطة — حريق الجيزة | بيت بيولع لوحده في نفس الليل…"
    }
   },
@@ -3477,7 +3477,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": 159,
+    "views": 179,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -3545,7 +3545,7 @@
    "result": {
     "url": "https://youtube.com/shorts/9HzNowYxGZ8",
     "published_at": "مش متاح",
-    "views": 140,
+    "views": 141,
     "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…"
    }
   },
@@ -5471,7 +5471,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 492,
+    "views": 503,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6311,7 +6311,7 @@
    "result": {
     "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": 50,
+    "views": 53,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6419,7 +6419,7 @@
    "result": {
     "url": "https://youtube.com/shorts/qbziaYG6le4",
     "published_at": "مش متاح",
-    "views": 48,
+    "views": 59,
     "title": "Lise — الدكتور"
    }
   },
