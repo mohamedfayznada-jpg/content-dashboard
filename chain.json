@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T14:50:40+02:00",
+ "generated_at": "2027-01-02T15:11:09+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 216,
+  "rows": 218,
   "with_plan": 93,
-  "with_result": 61,
+  "with_result": 63,
   "with_views": 32
  },
  "council": {
@@ -3477,6 +3477,74 @@
    }
   },
   {
+   "id": "ch-auto-yt-horror-0f262f7fd5",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-02",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-0f262f7fd5",
+    "title": "نزل برّه الخطة — فيديو: حريق القاهرة ١٩٥٢ | المدينة اللي ول…",
+    "status": "done",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": "https://youtu.be/a97xj6XY-JA"
+   },
+   "result": {
+    "url": "https://youtu.be/a97xj6XY-JA",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — فيديو: حريق القاهرة ١٩٥٢ | المدينة اللي ول…"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-5ff775ec3c",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-02",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-5ff775ec3c",
+    "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…",
+    "status": "done",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": "https://youtube.com/shorts/9HzNowYxGZ8"
+   },
+   "result": {
+    "url": "https://youtube.com/shorts/9HzNowYxGZ8",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…"
+   }
+  },
+  {
    "id": "ch-yt-datum-1",
    "decision": {
     "id": "مش متاح",
@@ -5330,7 +5398,7 @@
    "result": {
     "url": "https://youtube.com/shorts/nkU5ZBc3mrk",
     "published_at": "مش متاح",
-    "views": 537,
+    "views": 539,
     "title": "نزل برّه الخطة — قاعدة المصنع ٤ — زوّد الزيت… وهو لسه بارد"
    }
   },
@@ -5882,7 +5950,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 102,
+    "views": 107,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -5955,7 +6023,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
     "published_at": "مش متاح",
-    "views": 30,
+    "views": 35,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6240,7 +6308,7 @@
    "result": {
     "url": "https://youtube.com/shorts/RF3089tF_B4",
     "published_at": "مش متاح",
-    "views": 69,
+    "views": 87,
     "title": "Lise — يوم في البحر"
    }
   },
