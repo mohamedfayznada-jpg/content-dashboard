@@ -1,12 +1,12 @@
 {
- "generated_at": "2027-01-02T15:11:03+02:00",
+ "generated_at": "2027-01-02T15:31:32+02:00",
  "day": "2027-01-02",
  "cycle": {
   "state": "idle",
   "interval_minutes": 20,
-  "last_at": "2027-01-02T15:11:03+02:00",
-  "next_due": "2027-01-02T15:31:03+02:00",
-  "fingerprint": "7139fc06db239100",
+  "last_at": "2027-01-02T15:31:32+02:00",
+  "next_due": "2027-01-02T15:51:32+02:00",
+  "fingerprint": "4b0b9a200ce83ca1",
   "changed": true,
   "note": "فيه شغل جديد اتقرا في الدورة دي"
  },
