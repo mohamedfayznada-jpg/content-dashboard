@@ -3178,7 +3178,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T13:08:35+02:00",
+    "generated_at": "2027-01-02T17:13:22+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3252,9 +3252,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/1483589037228631",
             "source": "plan",
             "note": null
           },
@@ -3270,9 +3270,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/qbziaYG6le4",
             "source": "plan",
             "note": null
           }
