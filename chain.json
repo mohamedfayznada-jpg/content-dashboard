@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T11:46:46+02:00",
+ "generated_at": "2027-01-02T12:07:15+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 213,
-  "with_plan": 92,
-  "with_result": 57,
+  "rows": 214,
+  "with_plan": 93,
+  "with_result": 58,
   "with_views": 29
  },
  "council": {
@@ -2019,6 +2019,42 @@
     "url": "مش متاح",
     "published_at": "مش متاح",
     "views": "مش متاح"
+   }
+  },
+  {
+   "id": "ch-auto-fb-datum-19b0e02665",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "plan-2027-01-02-datum١٣شغلان",
+    "day": "2027-01-02",
+    "title": "Datum — «١٣ شغلانة في ٦ شهور»",
+    "time": "١١:٠٠ص",
+    "platform": "فيسبوك · المنتج الهندسي Datum"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-fb-datum-19b0e02665",
+    "title": "Datum — «١٣ شغلانة في ٦ شهور»",
+    "status": "done",
+    "type": "misc",
+    "account": "fb-datum",
+    "account_name": "المنتج الهندسي Datum",
+    "platform": "فيسبوك",
+    "url": "https://www.facebook.com/reel/1792083389378992"
+   },
+   "result": {
+    "url": "https://www.facebook.com/reel/1792083389378992",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "Datum — «١٣ شغلانة في ٦ شهور»"
    }
   },
   {
@@ -5260,7 +5296,7 @@
    "result": {
     "url": "https://youtube.com/shorts/rMsIgJj-hNY",
     "published_at": "مش متاح",
-    "views": 0,
+    "views": 1,
     "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…"
    }
   },
@@ -5778,7 +5814,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 100,
+    "views": 102,
     "title": "ريل أطفال — Lise world"
    }
   },
