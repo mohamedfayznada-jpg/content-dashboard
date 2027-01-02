@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:21:02+00:00",
+  "updated_at": "2027-01-02T10:27:43+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1282,6 +1282,32 @@
           "scheduled_at": null,
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtu.be/fVQSHnkGSTs",
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: رحلة ٦٠٤ | طيارة نزلت في البحر بعد…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtu.be/B3dloh_ojEE",
+          "content_id": "auto-yt-horror-8e07a47182",
+          "id": "auto-yt-horror-8e07a47182",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtu.be/B3dloh_ojEE",
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtube.com/shorts/QjUXyiNVaDk",
+          "content_id": "auto-yt-horror-4d7d8dfd0b",
+          "id": "auto-yt-horror-4d7d8dfd0b",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/QjUXyiNVaDk",
           "auto": true
         }
       ],
@@ -2826,6 +2852,13 @@
   ],
   "published": [
     {
+      "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع #shorts",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/QjUXyiNVaDk",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/B3dloh_ojEE",
@@ -3097,13 +3130,6 @@
       "url": "https://youtu.be/3u1A2Ecf6Sc",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "ربح الطن مش كل الحكاية. احسب ربح ساعة الماكينة قبل ما تختار. | بحوث العمليات (٦)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/5LpEK_QLE_c",
-      "content_id": null,
-      "date": "2026-12-29"
     }
   ],
   "prev": {
@@ -3126,7 +3152,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T11:26:30+02:00",
+    "generated_at": "2027-01-02T12:27:43+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3155,7 +3181,7 @@
           {
             "n": 2,
             "id": "prod-2027-01-02-2",
-            "title": "Datum — ستريم",
+            "title": "Datum — «١٣ شغلانة في ٦ شهور»",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -3164,9 +3190,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://www.facebook.com/reel/1792083389378992",
             "source": "plan",
             "note": null
           },
@@ -3191,7 +3217,7 @@
           {
             "n": 4,
             "id": "prod-2027-01-02-4",
-            "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+            "title": "Datum — ستريم",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [

@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T12:07:15+02:00",
+ "generated_at": "2027-01-02T12:27:43+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 214,
+  "rows": 216,
   "with_plan": 93,
-  "with_result": 58,
+  "with_result": 60,
   "with_views": 29
  },
  "council": {
@@ -3409,6 +3409,74 @@
    }
   },
   {
+   "id": "ch-auto-yt-horror-8e07a47182",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-02",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-8e07a47182",
+    "title": "نزل برّه الخطة — فيديو: رحلة ٦٠٤ | طيارة نزلت في البحر بعد…",
+    "status": "done",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": "https://youtu.be/B3dloh_ojEE"
+   },
+   "result": {
+    "url": "https://youtu.be/B3dloh_ojEE",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — فيديو: رحلة ٦٠٤ | طيارة نزلت في البحر بعد…"
+   }
+  },
+  {
+   "id": "ch-auto-yt-horror-4d7d8dfd0b",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-02",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-horror-4d7d8dfd0b",
+    "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…",
+    "status": "done",
+    "type": "misc",
+    "account": "yt-horror",
+    "account_name": "رعب مصري",
+    "platform": "يوتيوب",
+    "url": "https://youtube.com/shorts/QjUXyiNVaDk"
+   },
+   "result": {
+    "url": "https://youtube.com/shorts/QjUXyiNVaDk",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
+   }
+  },
+  {
    "id": "ch-yt-datum-1",
    "decision": {
     "id": "مش متاح",
@@ -5296,7 +5364,7 @@
    "result": {
     "url": "https://youtube.com/shorts/rMsIgJj-hNY",
     "published_at": "مش متاح",
-    "views": 1,
+    "views": 5,
     "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…"
    }
   },
@@ -5814,7 +5882,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 102,
+    "views": 100,
     "title": "ريل أطفال — Lise world"
    }
   },
