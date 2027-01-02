@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:51:45+00:00",
+  "updated_at": "2027-01-02T11:24:36+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -754,7 +754,7 @@
           "content_id": "auto-fb-datum-19b0e02665",
           "id": "auto-fb-datum-19b0e02665",
           "status": "done",
-          "scheduled_at": null,
+          "scheduled_at": "١١:٠٠ص",
           "blocker": null,
           "link": "https://www.facebook.com/reel/1792083389378992",
           "auto": true
@@ -1292,7 +1292,7 @@
           "content_id": "auto-yt-horror-8e07a47182",
           "id": "auto-yt-horror-8e07a47182",
           "status": "done",
-          "scheduled_at": null,
+          "scheduled_at": "١٢:٢٠م",
           "blocker": null,
           "link": "https://youtu.be/B3dloh_ojEE",
           "auto": true
@@ -1305,7 +1305,7 @@
           "content_id": "auto-yt-horror-4d7d8dfd0b",
           "id": "auto-yt-horror-4d7d8dfd0b",
           "status": "done",
-          "scheduled_at": null,
+          "scheduled_at": "١٢:٢١م",
           "blocker": null,
           "link": "https://youtube.com/shorts/QjUXyiNVaDk",
           "auto": true
