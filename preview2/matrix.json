@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T14:27:46+00:00",
+  "updated_at": "2027-01-02T14:58:37+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2431,14 +2431,14 @@
         {
           "title": "Lise — الدكتور",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/qbziaYG6le4",
           "content_id": "auto-yt-lise-398539090e",
           "id": "auto-yt-lise-398539090e",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٤:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/qbziaYG6le4",
           "auto": true
         },
         {
@@ -2878,6 +2878,13 @@
   ],
   "published": [
     {
+      "title": "الدكتور | الحلقة الثانية عشرة | كتكوت وحكاية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/qbziaYG6le4",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في عشر ساعات",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/a97xj6XY-JA",
@@ -3147,13 +3154,6 @@
       "title": "نفس المصنع، نفس الموارد… ليه القرار يغيّر النتيجة؟ | بحوث العمليات (١)",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/3YzIi6SbD1Y",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "من غرف الحرب لخطوط الإنتاج، هنا بدأت بحوث العمليات. | بحوث العمليات (٢)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/F0bDp74cuqg",
       "content_id": null,
       "date": "2026-12-29"
     }
