@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T17:32:40+00:00",
+  "updated_at": "2027-01-02T18:32:34+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2891,6 +2891,13 @@
   ],
   "published": [
     {
+      "title": "شنطة المدرسة | الحلقة الثالثة عشرة | كتكوت وحكاية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/UHOgQKE41qo",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسلة TPM",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/5G-Ifoklcy8",
@@ -3160,13 +3167,6 @@
       "title": "قطار العياط ٢٠٠٢ | ٣٧٥ نفس اتحرقوا والنار شغالة والقطر مشي ٨ كيلومتر",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/WaLagvRL_A4",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "الحلقة 15 | الخطوة صفر: التحضير (Step 0) — سلسلة TPM",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtube.com/shorts/4D6cGwZTOJI",
       "content_id": null,
       "date": "2026-12-29"
     }

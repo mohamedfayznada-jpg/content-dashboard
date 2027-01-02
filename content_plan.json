@@ -2545,11 +2545,14 @@
     "time": "٨:٠٠م",
     "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
     "platform": "فيسبوك · المنتج الهندسي Datum",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "fb-datum"
     ],
-    "note": "صورة · موضوع جديد متنشرش قبل كده (تأكيد وكيل Datum) · الصورة والكابشن في مجلد datum_2jan"
+    "note": "نزل ٨:٠٠م — تأكيد main بلينك البوست (بوست 122115865455572024)",
+    "url": "https://www.facebook.com/61597160738003/posts/122115865455572024/",
+    "at": "2027-01-02T18:00:00+00:00",
+    "fb_post": "122115865455572024"
   },
   {
     "date": "2027-01-02",
@@ -2606,10 +2609,12 @@
     "time": "٨:٣٠م",
     "title": "Lise — شنطة المدرسة",
     "platform": "يوتيوب · Lise world",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "yt-lise"
     ],
-    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/UHOgQKE41qo · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/UHOgQKE41qo · تأكيد وكيل Lise ١ يناير ٩:٣٦م",
+    "url": "https://youtube.com/shorts/UHOgQKE41qo",
+    "at": "2027-01-02T18:30:11+00:00"
   }
 ]
