@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T16:12:24+02:00",
+ "generated_at": "2027-01-02T16:32:48+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 218,
@@ -3473,7 +3473,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": 54,
+    "views": 56,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -5951,7 +5951,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 114,
+    "views": 113,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6236,7 +6236,7 @@
    "result": {
     "url": "https://youtube.com/shorts/KJJR8GGI0Qg",
     "published_at": "مش متاح",
-    "views": 45,
+    "views": 42,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6273,7 +6273,7 @@
    "result": {
     "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": 33,
+    "views": 42,
     "title": "ريل أطفال — Lise world"
    }
   },
