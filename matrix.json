@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:07:15+00:00",
+  "updated_at": "2027-01-02T10:21:02+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2826,6 +2826,13 @@
   ],
   "published": [
     {
+      "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/B3dloh_ojEE",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "فخ التفتيش النهائي: ليه الفحص في آخر الخط مش بيمنع العيب؟",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/rMsIgJj-hNY",
@@ -3097,13 +3104,6 @@
       "url": "https://youtu.be/5LpEK_QLE_c",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "التوأم الرقمي يختبر الخطط قبل التنفيذ، والحوسبة الكمومية تفتح أفقًا جديدًا. | بحوث العمليات (٨)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/SPAvJYHqbY4",
-      "content_id": null,
-      "date": "2026-12-29"
     }
   ],
   "prev": {
@@ -3126,7 +3126,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T12:07:15+02:00",
+    "generated_at": "2027-01-02T11:26:30+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3155,7 +3155,7 @@
           {
             "n": 2,
             "id": "prod-2027-01-02-2",
-            "title": "Datum — «١٣ شغلانة في ٦ شهور»",
+            "title": "Datum — ستريم",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -3164,9 +3164,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/1792083389378992",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
@@ -3191,7 +3191,7 @@
           {
             "n": 4,
             "id": "prod-2027-01-02-4",
-            "title": "Datum — ستريم",
+            "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [

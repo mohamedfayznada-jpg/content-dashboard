@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T09:51:13+00:00",
+  "updated_at": "2027-01-02T10:21:02+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -744,6 +744,19 @@
           "scheduled_at": "٨:٠٠م",
           "blocker": null,
           "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — «١٣ شغلانة في ٦ شهور»",
+          "type": "misc",
+          "done": true,
+          "url": "https://www.facebook.com/reel/1792083389378992",
+          "content_id": "auto-fb-datum-19b0e02665",
+          "id": "auto-fb-datum-19b0e02665",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://www.facebook.com/reel/1792083389378992",
           "auto": true
         }
       ]
@@ -2813,6 +2826,13 @@
   ],
   "published": [
     {
+      "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/B3dloh_ojEE",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "فخ التفتيش النهائي: ليه الفحص في آخر الخط مش بيمنع العيب؟",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtube.com/shorts/rMsIgJj-hNY",
@@ -3082,13 +3102,6 @@
       "title": "ربح الطن مش كل الحكاية. احسب ربح ساعة الماكينة قبل ما تختار. | بحوث العمليات (٦)",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/5LpEK_QLE_c",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "التوأم الرقمي يختبر الخطط قبل التنفيذ، والحوسبة الكمومية تفتح أفقًا جديدًا. | بحوث العمليات (٨)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/SPAvJYHqbY4",
       "content_id": null,
       "date": "2026-12-29"
     }
