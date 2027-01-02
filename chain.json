@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T19:36:24+02:00",
+ "generated_at": "2027-01-02T19:56:52+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
@@ -3543,7 +3543,7 @@
    "result": {
     "url": "https://youtube.com/shorts/9HzNowYxGZ8",
     "published_at": "مش متاح",
-    "views": 109,
+    "views": 124,
     "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…"
    }
   },
@@ -5469,7 +5469,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 44,
+    "views": 166,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6309,7 +6309,7 @@
    "result": {
     "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": 49,
+    "views": 50,
     "title": "ريل أطفال — Lise world"
    }
   },
