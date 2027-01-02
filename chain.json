@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T08:43:28+02:00",
+ "generated_at": "2027-01-02T09:24:15+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 212,
@@ -2522,7 +2522,7 @@
    "result": {
     "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": 22,
+    "views": 23,
     "title": "نزل برّه الخطة — لعنة الفراعنة | الحكاية اللي اتصنعت | حكاي…"
    }
   },
@@ -2688,7 +2688,7 @@
    "result": {
     "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": 22,
+    "views": 23,
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الحكاية اللي اتصنعت "
    }
   },
@@ -3334,7 +3334,7 @@
    "result": {
     "url": "https://youtube.com/shorts/6VpN8xNXU0c",
     "published_at": "مش متاح",
-    "views": 22,
+    "views": 23,
     "title": "نزل برّه الخطة — فيديو: لعنة الفراعنة | الجملة اللي مفيش حد…"
    }
   },
@@ -5744,7 +5744,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 99,
+    "views": 100,
     "title": "ريل أطفال — Lise world"
    }
   },
