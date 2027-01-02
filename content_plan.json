@@ -2588,11 +2588,13 @@
     "time": "٤:٣٠م",
     "title": "Lise — الدكتور",
     "platform": "يوتيوب · Lise world",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "yt-lise"
     ],
-    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/qbziaYG6le4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/qbziaYG6le4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م",
+    "url": "https://youtube.com/shorts/qbziaYG6le4",
+    "at": "2027-01-02T14:30:07+00:00"
   },
   {
     "date": "2027-01-02",
