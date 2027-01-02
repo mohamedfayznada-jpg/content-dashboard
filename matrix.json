@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:48:12+00:00",
+  "updated_at": "2027-01-02T10:51:45+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -3152,7 +3152,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T12:48:12+02:00",
+    "generated_at": "2027-01-02T11:26:30+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3181,7 +3181,7 @@
           {
             "n": 2,
             "id": "prod-2027-01-02-2",
-            "title": "Datum — «١٣ شغلانة في ٦ شهور»",
+            "title": "Datum — ستريم",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [
@@ -3190,9 +3190,9 @@
             "accounts": [
               "fb-datum"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://www.facebook.com/reel/1792083389378992",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
@@ -3208,16 +3208,16 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "done",
-            "status_label": "تم",
-            "url": "https://youtube.com/shorts/pQVoSV5hTpM",
+            "status": "scheduled",
+            "status_label": "مجدول",
+            "url": null,
             "source": "plan",
             "note": null
           },
           {
             "n": 4,
             "id": "prod-2027-01-02-4",
-            "title": "Datum — ستريم",
+            "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
             "kind": "datum",
             "kind_label": "حلقة Datum",
             "platforms": [

@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T10:21:02+00:00",
+  "updated_at": "2027-01-02T10:51:45+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1283,6 +1283,32 @@
           "blocker": "نُشر قبل كده — 2026-12-31",
           "link": "https://youtu.be/fVQSHnkGSTs",
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: رحلة ٦٠٤ | طيارة نزلت في البحر بعد…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtu.be/B3dloh_ojEE",
+          "content_id": "auto-yt-horror-8e07a47182",
+          "id": "auto-yt-horror-8e07a47182",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtu.be/B3dloh_ojEE",
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtube.com/shorts/QjUXyiNVaDk",
+          "content_id": "auto-yt-horror-4d7d8dfd0b",
+          "id": "auto-yt-horror-4d7d8dfd0b",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/QjUXyiNVaDk",
+          "auto": true
         }
       ],
       "channel_id": "UCvTbcQcExmW9MkkKNeLjBFQ"
@@ -2366,14 +2392,14 @@
         {
           "title": "Lise — الكورة",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/pQVoSV5hTpM",
           "content_id": "auto-yt-lise-173e0494af",
           "id": "auto-yt-lise-173e0494af",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "١٢:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/pQVoSV5hTpM",
           "auto": true
         },
         {
@@ -2826,6 +2852,20 @@
   ],
   "published": [
     {
+      "title": "الكورة | الحلقة الحادية عشرة | كتكوت وحكاية | Lise World",
+      "platform": "يوتيوب · Lise world",
+      "url": "https://youtube.com/shorts/pQVoSV5hTpM",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
+      "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع #shorts",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/QjUXyiNVaDk",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دقايق من الإقلاع",
       "platform": "يوتيوب · رعب مصري",
       "url": "https://youtu.be/B3dloh_ojEE",
@@ -3088,20 +3128,6 @@
       "title": "حل سريع يمشي الشغل… لكن هل هو الأفضل فعلًا؟ الفرق بين التخمين والتحسين الرياضي. | بحوث العمليات (٤)",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/dx0NY1UOFP8",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "لو سعر الخامة زاد أو خط وقف، هل خطتك تفضل الأفضل؟ تحليل الحساسية يختبرها. | بحوث العمليات (٥)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/3u1A2Ecf6Sc",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "ربح الطن مش كل الحكاية. احسب ربح ساعة الماكينة قبل ما تختار. | بحوث العمليات (٦)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/5LpEK_QLE_c",
       "content_id": null,
       "date": "2026-12-29"
     }
