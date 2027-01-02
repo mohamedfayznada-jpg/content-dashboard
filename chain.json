@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-02T10:45:33+02:00",
+ "generated_at": "2027-01-02T11:06:14+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
-  "rows": 212,
+  "rows": 213,
   "with_plan": 92,
-  "with_result": 56,
-  "with_views": 27
+  "with_result": 57,
+  "with_views": 28
  },
  "council": {
   "id": "c-m7",
@@ -5231,6 +5231,40 @@
    }
   },
   {
+   "id": "ch-auto-yt-datum-c01b0f651b",
+   "decision": {
+    "id": "مش متاح",
+    "text": "مش متاح",
+    "at": "مش متاح"
+   },
+   "plan": {
+    "id": "مش متاح",
+    "day": "2027-01-02",
+    "title": "مش متاح"
+   },
+   "goal": {
+    "metric": "مش متاح",
+    "target": "مش متاح",
+    "type": "misc"
+   },
+   "task": {
+    "id": "auto-yt-datum-c01b0f651b",
+    "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…",
+    "status": "done",
+    "type": "misc",
+    "account": "yt-datum",
+    "account_name": "Datum الهندسية",
+    "platform": "يوتيوب",
+    "url": "https://youtube.com/shorts/rMsIgJj-hNY"
+   },
+   "result": {
+    "url": "https://youtube.com/shorts/rMsIgJj-hNY",
+    "published_at": "مش متاح",
+    "views": "مش متاح",
+    "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…"
+   }
+  },
+  {
    "id": "ch-yt-lise-1",
    "decision": {
     "id": "مش متاح",
@@ -5992,7 +6026,7 @@
    "result": {
     "url": "https://youtube.com/shorts/odg1yZ8Rr0A",
     "published_at": "مش متاح",
-    "views": 81,
+    "views": 77,
     "title": "Lise — الشمس راحت فين بالليل؟ 🌙"
    }
   },
@@ -6102,7 +6136,7 @@
    "result": {
     "url": "https://youtube.com/shorts/RF3089tF_B4",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 51,
     "title": "Lise — يوم في البحر"
    }
   },

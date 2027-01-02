@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T08:48:22+00:00",
+  "updated_at": "2027-01-02T09:06:14+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2003,6 +2003,19 @@
           "blocker": null,
           "link": "https://youtube.com/shorts/nkU5ZBc3mrk",
           "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فخ التفتيش النهائي: ليه الفحص في آخر الخط…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtube.com/shorts/rMsIgJj-hNY",
+          "content_id": "auto-yt-datum-c01b0f651b",
+          "id": "auto-yt-datum-c01b0f651b",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/rMsIgJj-hNY",
+          "auto": true
         }
       ],
       "channel_id": "UCmj7sUVMeUVrHqn-iMBLcwQ"
@@ -2800,6 +2813,13 @@
   ],
   "published": [
     {
+      "title": "فخ التفتيش النهائي: ليه الفحص في آخر الخط مش بيمنع العيب؟",
+      "platform": "يوتيوب · Datum الهندسية",
+      "url": "https://youtube.com/shorts/rMsIgJj-hNY",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "يوم في البحر | الحلقة العاشرة | كتكوت وحكاية | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/RF3089tF_B4",
@@ -3071,13 +3091,6 @@
       "url": "https://youtu.be/SPAvJYHqbY4",
       "content_id": null,
       "date": "2026-12-29"
-    },
-    {
-      "title": "الذكاء الاصطناعي يتنبأ، وبحوث العمليات تبني الخطة… والخوارزميات الجينية | بحوث العمليات (٧)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/kn5yu7ymyo4",
-      "content_id": null,
-      "date": "2026-12-29"
     }
   ],
   "prev": {
@@ -3100,7 +3113,7 @@
       "athar": "أثر باقي"
     },
     "how_to_read": "كل بند فيه: العنوان، النوع، المنصات، والحالة واللينك لو نزل. source=plan من الخطة، source=queue من طابور الشغل المستني.",
-    "generated_at": "2027-01-02T07:22:03+02:00",
+    "generated_at": "2027-01-02T11:06:14+02:00",
     "days": [
       {
         "date": "2027-01-02",
@@ -3120,9 +3133,9 @@
             "accounts": [
               "yt-lise"
             ],
-            "status": "scheduled",
-            "status_label": "مجدول",
-            "url": null,
+            "status": "done",
+            "status_label": "تم",
+            "url": "https://youtube.com/shorts/RF3089tF_B4",
             "source": "plan",
             "note": null
           },
