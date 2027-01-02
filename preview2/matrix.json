@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T11:24:36+00:00",
+  "updated_at": "2027-01-02T13:11:09+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -1308,6 +1308,32 @@
           "scheduled_at": "١٢:٢١م",
           "blocker": null,
           "link": "https://youtube.com/shorts/QjUXyiNVaDk",
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — فيديو: حريق القاهرة ١٩٥٢ | المدينة اللي ول…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtu.be/a97xj6XY-JA",
+          "content_id": "auto-yt-horror-0f262f7fd5",
+          "id": "auto-yt-horror-0f262f7fd5",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtu.be/a97xj6XY-JA",
+          "auto": true
+        },
+        {
+          "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…",
+          "type": "misc",
+          "done": true,
+          "url": "https://youtube.com/shorts/9HzNowYxGZ8",
+          "content_id": "auto-yt-horror-5ff775ec3c",
+          "id": "auto-yt-horror-5ff775ec3c",
+          "status": "done",
+          "scheduled_at": null,
+          "blocker": null,
+          "link": "https://youtube.com/shorts/9HzNowYxGZ8",
           "auto": true
         }
       ],
@@ -2852,6 +2878,20 @@
   ],
   "published": [
     {
+      "title": "حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في عشر ساعات",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtu.be/a97xj6XY-JA",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
+      "title": "حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في عشر ساعات #shorts",
+      "platform": "يوتيوب · رعب مصري",
+      "url": "https://youtube.com/shorts/9HzNowYxGZ8",
+      "content_id": null,
+      "date": "2027-01-02"
+    },
+    {
       "title": "الكورة | الحلقة الحادية عشرة | كتكوت وحكاية | Lise World",
       "platform": "يوتيوب · Lise world",
       "url": "https://youtube.com/shorts/pQVoSV5hTpM",
@@ -3114,20 +3154,6 @@
       "title": "من غرف الحرب لخطوط الإنتاج، هنا بدأت بحوث العمليات. | بحوث العمليات (٢)",
       "platform": "يوتيوب · Datum الهندسية",
       "url": "https://youtu.be/F0bDp74cuqg",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "إزاي نوصل لأفضل خطة إنتاج بدل ما نجرب كل الاحتمالات؟ طريقة السمبلكس بتشرح. | بحوث العمليات (٣)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/v0GSimlQ4OE",
-      "content_id": null,
-      "date": "2026-12-29"
-    },
-    {
-      "title": "حل سريع يمشي الشغل… لكن هل هو الأفضل فعلًا؟ الفرق بين التخمين والتحسين الرياضي. | بحوث العمليات (٤)",
-      "platform": "يوتيوب · Datum الهندسية",
-      "url": "https://youtu.be/dx0NY1UOFP8",
       "content_id": null,
       "date": "2026-12-29"
     }
