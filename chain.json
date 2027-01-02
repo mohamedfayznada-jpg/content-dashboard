@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T21:18:24+02:00",
+ "generated_at": "2027-01-02T21:38:34+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
@@ -3476,7 +3476,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": 116,
+    "views": 159,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -5368,7 +5368,7 @@
    "result": {
     "url": "https://youtu.be/0rrH8weu0is",
     "published_at": "مش متاح",
-    "views": 32,
+    "views": 33,
     "title": "نزل برّه الخطة — فيديو: الحلقة 34 | صيانة الجودة (Quality M…"
    }
   },
@@ -5470,7 +5470,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 329,
+    "views": 364,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6061,7 +6061,7 @@
    "result": {
     "url": "https://youtube.com/shorts/Gsn0cMg4RBw",
     "published_at": "مش متاح",
-    "views": 35,
+    "views": 36,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6382,7 +6382,7 @@
    "result": {
     "url": "https://youtube.com/shorts/pQVoSV5hTpM",
     "published_at": "مش متاح",
-    "views": 15,
+    "views": 16,
     "title": "Lise — الكورة"
    }
   },
@@ -6454,7 +6454,7 @@
    "result": {
     "url": "https://youtube.com/shorts/UHOgQKE41qo",
     "published_at": "مش متاح",
-    "views": 54,
+    "views": 60,
     "title": "Lise — شنطة المدرسة"
    }
   },
