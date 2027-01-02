@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T14:58:37+00:00",
+  "updated_at": "2027-01-02T16:14:50+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -710,14 +710,14 @@
         {
           "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/61597160738003/posts/122115821655572024/",
           "content_id": "auto-fb-datum-dde1e157d1",
           "id": "auto-fb-datum-dde1e157d1",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٥:٠٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/61597160738003/posts/122115821655572024/",
           "auto": true
         },
         {
