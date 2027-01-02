@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-02T15:51:45+02:00",
+ "generated_at": "2027-01-02T16:12:24+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 218,
   "with_plan": 93,
-  "with_result": 63,
+  "with_result": 64,
   "with_views": 34
  },
  "council": {
@@ -1903,17 +1903,18 @@
    "task": {
     "id": "auto-fb-datum-43c9ea81a2",
     "title": "Datum — ستريم",
-    "status": "scheduled",
+    "status": "done",
     "type": "misc",
     "account": "fb-datum",
     "account_name": "المنتج الهندسي Datum",
     "platform": "فيسبوك",
-    "url": null
+    "url": "https://www.facebook.com/reel/1483589037228631"
    },
    "result": {
-    "url": "مش متاح",
+    "url": "https://www.facebook.com/reel/1483589037228631",
     "published_at": "مش متاح",
-    "views": "مش متاح"
+    "views": "مش متاح",
+    "title": "Datum — ستريم"
    }
   },
   {
@@ -3472,7 +3473,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": 49,
+    "views": 54,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -5950,7 +5951,7 @@
    "result": {
     "url": "https://youtube.com/shorts/_gy1v8ED78o",
     "published_at": "مش متاح",
-    "views": 113,
+    "views": 114,
     "title": "ريل أطفال — Lise world"
    }
   },
@@ -6272,7 +6273,7 @@
    "result": {
     "url": "https://youtube.com/shorts/4f66oOmChMQ",
     "published_at": "مش متاح",
-    "views": 41,
+    "views": 33,
     "title": "ريل أطفال — Lise world"
    }
   },
