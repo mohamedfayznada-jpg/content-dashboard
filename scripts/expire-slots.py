@@ -152,8 +152,8 @@ def main():
                 if r.get('date') != day or r.get('status') not in ('pending', 'scheduled'):
                     continue
                 hit = flip.get((r.get('time'), str(r.get('title') or '')))
-                if hit and hit[0] == 'blocked':
-                    r['status'] = 'blocked'
+                if hit and hit[0] in ('blocked', 'confirm'):
+                    r['status'] = hit[0]
                     if hit[1]:
                         r['reason'] = hit[1]
                     wrote += 1
