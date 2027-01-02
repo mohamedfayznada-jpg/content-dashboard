@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-02T18:35:15+02:00",
+ "generated_at": "2027-01-02T18:55:25+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
   "with_plan": 93,
   "with_result": 68,
-  "with_views": 35
+  "with_views": 36
  },
  "council": {
   "id": "c-m7",
@@ -3475,7 +3475,7 @@
    "result": {
     "url": "https://youtube.com/shorts/QjUXyiNVaDk",
     "published_at": "مش متاح",
-    "views": 101,
+    "views": 113,
     "title": "نزل برّه الخطة — رحلة ٦٠٤ | طيارة نزلت في البحر بعد تلات دق…"
    }
   },
@@ -3543,7 +3543,7 @@
    "result": {
     "url": "https://youtube.com/shorts/9HzNowYxGZ8",
     "published_at": "مش متاح",
-    "views": 70,
+    "views": 86,
     "title": "نزل برّه الخطة — حريق القاهرة ١٩٥٢ | المدينة اللي ولعت في ع…"
    }
   },
@@ -5469,7 +5469,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": "مش متاح",
+    "views": 9,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6417,7 +6417,7 @@
    "result": {
     "url": "https://youtube.com/shorts/qbziaYG6le4",
     "published_at": "مش متاح",
-    "views": 47,
+    "views": 48,
     "title": "Lise — الدكتور"
    }
   },
