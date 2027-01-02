@@ -2489,6 +2489,61 @@
   },
   {
     "date": "2027-01-02",
+    "time": "١١:٠٠ص",
+    "title": "Datum — ستريم",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "ستريم · من خطة main ١ يناير ١٠:٢١م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٣:٠٠م",
+    "title": "Datum — ستريم",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "ستريم · من خطة main ١ يناير ١٠:٢١م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٥:٠٠م",
+    "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "صورة · موضوع جديد متنشرش قبل كده (تأكيد وكيل Datum بمراجعة ~٦٠ كابشن) · الصورة والكابشن في مجلد datum_2jan"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٦:٣٠م",
+    "title": "Datum — TPM ح٣٦",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "الحلقة الجديدة · من خطة main ١ يناير ١٠:٢١م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٨:٠٠م",
+    "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
+    "platform": "فيسبوك · المنتج الهندسي Datum",
+    "status": "scheduled",
+    "accounts": [
+      "fb-datum"
+    ],
+    "note": "صورة · موضوع جديد متنشرش قبل كده (تأكيد وكيل Datum) · الصورة والكابشن في مجلد datum_2jan"
+  },
+  {
+    "date": "2027-01-02",
     "time": "٩:٣٠م",
     "title": "Datum — 5S التوحيد",
     "platform": "فيسبوك · المنتج الهندسي Datum",
@@ -2496,6 +2551,50 @@
     "accounts": [
       "fb-datum"
     ],
-    "note": "كان ١ يناير ٩:٣٠م — Datum نقله لبكرة السبت ٩:٣٠م (تأكيد main من تاب Scheduled)"
+    "note": "كان ١ يناير ٩:٣٠م — اتنقل لبكرة السبت · تأكيد main من تاب Scheduled"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "١٠:٣٠ص",
+    "title": "Lise — يوم في البحر",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/RF3089tF_B4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "١٢:٣٠م",
+    "title": "Lise — الكورة",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/pQVoSV5hTpM · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٤:٣٠م",
+    "title": "Lise — الدكتور",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/qbziaYG6le4 · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
+  },
+  {
+    "date": "2027-01-02",
+    "time": "٨:٣٠م",
+    "title": "Lise — شنطة المدرسة",
+    "platform": "يوتيوب · Lise world",
+    "status": "scheduled",
+    "accounts": [
+      "yt-lise"
+    ],
+    "note": "مجدولة على يوتيوب · https://youtube.com/shorts/UHOgQKE41qo · تأكيد وكيل Lise ١ يناير ٩:٣٦م"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-01T22:32:18+00:00",
+  "updated_at": "2027-01-02T05:18:37+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -679,6 +679,71 @@
           "scheduled_at": "١١:٠٠ص",
           "blocker": null,
           "link": "https://www.facebook.com/reel/2055240538770329/",
+          "auto": true
+        },
+        {
+          "title": "Datum — ستريم",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-940bedeaff",
+          "id": "auto-fb-datum-940bedeaff",
+          "status": "scheduled",
+          "scheduled_at": "١١:٠٠ص",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — ستريم",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-43c9ea81a2",
+          "id": "auto-fb-datum-43c9ea81a2",
+          "status": "scheduled",
+          "scheduled_at": "٣:٠٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — «كانبان: اسحب الشغل متدفعوش»",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-dde1e157d1",
+          "id": "auto-fb-datum-dde1e157d1",
+          "status": "scheduled",
+          "scheduled_at": "٥:٠٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — TPM ح٣٦",
+          "type": "tpm",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-b67b2a48a2",
+          "id": "auto-fb-datum-b67b2a48a2",
+          "status": "scheduled",
+          "scheduled_at": "٦:٣٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-fb-datum-320d50988a",
+          "id": "auto-fb-datum-320d50988a",
+          "status": "scheduled",
+          "scheduled_at": "٨:٠٠م",
+          "blocker": null,
+          "link": null,
           "auto": true
         }
       ]
@@ -2257,6 +2322,58 @@
           "scheduled_at": "٤:٣٠م",
           "blocker": null,
           "link": "https://youtube.com/shorts/4f66oOmChMQ",
+          "auto": true
+        },
+        {
+          "title": "Lise — يوم في البحر",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-6eead0aebf",
+          "id": "auto-yt-lise-6eead0aebf",
+          "status": "scheduled",
+          "scheduled_at": "١٠:٣٠ص",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Lise — الكورة",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-173e0494af",
+          "id": "auto-yt-lise-173e0494af",
+          "status": "scheduled",
+          "scheduled_at": "١٢:٣٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Lise — الدكتور",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-398539090e",
+          "id": "auto-yt-lise-398539090e",
+          "status": "scheduled",
+          "scheduled_at": "٤:٣٠م",
+          "blocker": null,
+          "link": null,
+          "auto": true
+        },
+        {
+          "title": "Lise — شنطة المدرسة",
+          "type": "misc",
+          "done": false,
+          "url": null,
+          "content_id": "auto-yt-lise-4a669558b4",
+          "id": "auto-yt-lise-4a669558b4",
+          "status": "scheduled",
+          "scheduled_at": "٨:٣٠م",
+          "blocker": null,
+          "link": null,
           "auto": true
         }
       ],
