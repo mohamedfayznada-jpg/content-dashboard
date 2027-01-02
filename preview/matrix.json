@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T13:26:38+00:00",
+  "updated_at": "2027-01-02T14:27:46+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -697,14 +697,14 @@
         {
           "title": "Datum — ستريم",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/reel/1483589037228631",
           "content_id": "auto-fb-datum-43c9ea81a2",
           "id": "auto-fb-datum-43c9ea81a2",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٣:٠٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/reel/1483589037228631",
           "auto": true
         },
         {
