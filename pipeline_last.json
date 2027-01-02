@@ -1,6 +1,6 @@
 {
- "ran_at": "2027-01-02T06:19:44+02:00",
- "fingerprint": "bce2a0e6809daeba",
+ "ran_at": "2027-01-02T06:40:09+02:00",
+ "fingerprint": "1fe28aec663a2ad4",
  "ok": [
   "sync",
   "metrics",
@@ -19,61 +19,61 @@
    "name": "sync",
    "code": 0,
    "secs": 4,
-   "tail": "db: ok 203 cells, 2 new view rows content: 1 items · 1 slot matches changed "
+   "tail": "db: ok 203 cells, 0 new view rows content: 1 items · 1 slot matches nochange "
   },
   {
    "name": "metrics",
    "code": 0,
-   "secs": 20,
+   "secs": 23,
    "tail": "  auto-yt-athar-3342c894bf 1249 مشاهدة | None تعليق | أثر باقي — رجّعلك نفس الرقم… حقك ولا لأ؟ supabase: nothing-changed done 27 عنصر "
   },
   {
    "name": "agents-feed",
    "code": 0,
-   "secs": 1,
-   "tail": "done 27 عنصر === 2027-01-02T06:20:08+02:00 agents-feed agents_feed: nochange "
+   "secs": 2,
+   "tail": "done 27 عنصر === 2027-01-02T06:40:36+02:00 agents-feed agents_feed: nochange "
   },
   {
    "name": "hr-github",
    "code": 0,
    "secs": 0,
-   "tail": "agents_feed: nochange === 2027-01-02T06:20:09+02:00 hr-github hr-github: skip (last scan 4.4h ago) "
+   "tail": "agents_feed: nochange === 2027-01-02T06:40:38+02:00 hr-github hr-github: skip (last scan 4.8h ago) "
   },
   {
    "name": "ensure-tasks",
    "code": 0,
    "secs": 1,
-   "tail": "hr-github: skip (last scan 4.4h ago) === 2027-01-02T06:20:09+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 · updated=False "
+   "tail": "hr-github: skip (last scan 4.8h ago) === 2027-01-02T06:40:38+02:00 ensure-tasks بنود مربوطة 1 · صفوف جديدة 0 · updated=False "
   },
   {
    "name": "sync-cells",
    "code": 0,
    "secs": 1,
-   "tail": "=== 2027-01-02T06:20:10+02:00 sync-cells sync_cells: كتبت 1 صف في 2027-01-02 → 200 ملخص 2027-01-02: بنود 1 · خلايا مكتوبة 1 · منها done 0 "
+   "tail": "=== 2027-01-02T06:40:39+02:00 sync-cells sync_cells: كتبت 1 صف في 2027-01-02 → 200 ملخص 2027-01-02: بنود 1 · خلايا مكتوبة 1 · منها done 0 "
   },
   {
    "name": "refresh-matrix",
    "code": 0,
-   "secs": 0,
-   "tail": "ملخص 2027-01-02: بنود 1 · خلايا مكتوبة 1 · منها done 0 === 2027-01-02T06:20:11+02:00 refresh-matrix accounts 7 tasks 203 | wrote=False "
+   "secs": 1,
+   "tail": "ملخص 2027-01-02: بنود 1 · خلايا مكتوبة 1 · منها done 0 === 2027-01-02T06:40:40+02:00 refresh-matrix accounts 7 tasks 203 | wrote=False "
   },
   {
    "name": "production",
    "code": 0,
    "secs": 0,
-   "tail": "accounts 7 tasks 203 | wrote=False === 2027-01-02T06:20:11+02:00 production production: nochange "
+   "tail": "accounts 7 tasks 203 | wrote=False === 2027-01-02T06:40:41+02:00 production production: nochange "
   },
   {
    "name": "chain",
    "code": 0,
    "secs": 0,
-   "tail": "production: nochange === 2027-01-02T06:20:12+02:00 chain chain.json: {'rows': 203, 'with_plan': 83, 'with_result': 55, 'with_views': 27} | wrote: False | council: True "
+   "tail": "production: nochange === 2027-01-02T06:40:41+02:00 chain chain.json: {'rows': 203, 'with_plan': 83, 'with_result': 55, 'with_views': 27} | wrote: False | council: True "
   },
   {
    "name": "sync-results",
    "code": 0,
    "secs": 0,
-   "tail": "chain.json: {'rows': 203, 'with_plan': 83, 'with_result': 55, 'with_views': 27} | wrote: False | council: True === 2027-01-02T06:20:12+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن "
+   "tail": "chain.json: {'rows': 203, 'with_plan': 83, 'with_result': 55, 'with_views': 27} | wrote: False | council: True === 2027-01-02T06:40:41+02:00 sync-results sync_results: مفيش مهام محتاجة تزامن "
   }
  ],
  "state": "تمام",
