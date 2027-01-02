@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T09:19:06+00:00",
+  "updated_at": "2027-01-02T09:51:13+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -2012,7 +2012,7 @@
           "content_id": "auto-yt-datum-c01b0f651b",
           "id": "auto-yt-datum-c01b0f651b",
           "status": "done",
-          "scheduled_at": null,
+          "scheduled_at": "١٠:٥١ص",
           "blocker": null,
           "link": "https://youtube.com/shorts/rMsIgJj-hNY",
           "auto": true
