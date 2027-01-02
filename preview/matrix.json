@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T18:32:34+00:00",
+  "updated_at": "2027-01-02T18:34:15+00:00",
   "owner": "محمد فايز",
   "targets": {
     "reel": 500,
@@ -736,14 +736,14 @@
         {
           "title": "Datum — «العيب بيغلى كل ما يتأخر» — تكلفة العيب COPQ",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://www.facebook.com/61597160738003/posts/122115865455572024/",
           "content_id": "auto-fb-datum-320d50988a",
           "id": "auto-fb-datum-320d50988a",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٨:٠٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://www.facebook.com/61597160738003/posts/122115865455572024/",
           "auto": true
         },
         {
@@ -2457,14 +2457,14 @@
         {
           "title": "Lise — شنطة المدرسة",
           "type": "misc",
-          "done": false,
-          "url": null,
+          "done": true,
+          "url": "https://youtube.com/shorts/UHOgQKE41qo",
           "content_id": "auto-yt-lise-4a669558b4",
           "id": "auto-yt-lise-4a669558b4",
-          "status": "scheduled",
+          "status": "done",
           "scheduled_at": "٨:٣٠م",
           "blocker": null,
-          "link": null,
+          "link": "https://youtube.com/shorts/UHOgQKE41qo",
           "auto": true
         }
       ],
