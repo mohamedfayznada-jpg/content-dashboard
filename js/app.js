@@ -470,7 +470,7 @@
         await CD.sb('read_requests', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify([{ kind: 'flow_read', at, by: 'محمد' }])
+          body: JSON.stringify([{ kind: 'flow_read' }])
         });
         saved = true;
       } catch (e) { saved = false; }
