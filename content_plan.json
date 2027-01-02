@@ -2531,11 +2531,14 @@
     "time": "٦:٣٠م",
     "title": "Datum — TPM ح٣٦",
     "platform": "فيسبوك · المنتج الهندسي Datum",
-    "status": "scheduled",
+    "status": "done",
     "accounts": [
       "fb-datum"
     ],
-    "note": "الحلقة الجديدة · من خطة main ١ يناير ١٠:٢١م"
+    "note": "نزل ٦:٣٠م — تأكيد main بلينك البوست (بوست 122113818075572024)",
+    "url": "https://www.facebook.com/reel/1919992375550812",
+    "at": "2027-01-02T16:30:00+00:00",
+    "fb_post": "122113818075572024"
   },
   {
     "date": "2027-01-02",
