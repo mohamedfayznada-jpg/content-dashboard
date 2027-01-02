@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T20:58:02+02:00",
+ "generated_at": "2027-01-02T21:18:24+02:00",
  "how_to_read": "كل صف = مهمة حقيقية من matrix.json، مربوطة بمعرّفات: decision → plan → goal → task → result. أي حقل مش موجود في الداتا مكتوب فيه \"مش متاح\" — مفيش رقم مخترع.",
  "counts": {
   "rows": 219,
@@ -5470,7 +5470,7 @@
    "result": {
     "url": "https://youtube.com/shorts/5G-Ifoklcy8",
     "published_at": "مش متاح",
-    "views": 324,
+    "views": 329,
     "title": "نزل برّه الخطة — الحلقة 36 | الأتمتة وصلاحيات المكنة — سلسل…"
    }
   },
@@ -6382,7 +6382,7 @@
    "result": {
     "url": "https://youtube.com/shorts/pQVoSV5hTpM",
     "published_at": "مش متاح",
-    "views": 16,
+    "views": 15,
     "title": "Lise — الكورة"
    }
   },
@@ -6454,7 +6454,7 @@
    "result": {
     "url": "https://youtube.com/shorts/UHOgQKE41qo",
     "published_at": "مش متاح",
-    "views": 42,
+    "views": 54,
     "title": "Lise — شنطة المدرسة"
    }
   },
