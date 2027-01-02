@@ -80,3 +80,9 @@ python3 -m http.server 8080
    - الصلاحيات: RLS مفعّل، `grant insert` للـanon، وسياسة `anon insert only` (INSERT فقط، `with check (true)`). مفيش select/update/delete للزائر.
    - **اللي بيقرا الطلبات:** قارئ الأرصدة يقرا `where handled_at is null` بالـ`service_role`، يعمل القراءة، وبعدها يكتب `handled_at` — وإلا الطابور بيتملي صفوف مكررة.
    - اتقفل في 2 يناير 2027 من المتصفح السحابي (SQL Editor) بعد ما الزرار كان بيرجع خطأ.
+7. **شات «كلّم بقلاوة» — `dash_messages` + `dash_replies`.**
+   - `dash_messages`: `id` (uuid، العميل هو اللي بيولّده)، `at`، `body`، `page`، `context` (jsonb: الصفحة + ملخص الأرصدة)، `handled_at` (null = لسه ما وصلش للوكيل).
+   - `dash_replies`: `id`، `message_id` (fk → `dash_messages`)، `at`، `body`.
+   - الصلاحيات: anon **insert بس** على `dash_messages`، وanon **select** على `dash_replies` (محمد مش بيعمل login). الكتابة في `dash_replies` بالـ`service_role` من `scripts/dash_inbox.py`.
+   - الشيت في المتصفح بيسجّل الرسالة في `localStorage` (`cd_chat_v1`)، ولو الشبكة وقعت بتفضل في الطابور وتتبعت لوحدها، وبيعمل polling كل ١٥ ثانية على ردود الرسايل دي.
+   - **دورة الوكيل:** wake كل ٥ دقايق → `python3 scripts/dash_inbox.py --emit` (بيطلع JSON بمسارات ملفات الرسايل) → تتبعت لـmain بالـ`agent_message` → `--mark ID` بعد الإرسال. رد main على رسالة معينة بيتكتب بـ`--reply ID --body-file`.

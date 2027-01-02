@@ -83,6 +83,7 @@
     const h = document.getElementById('sheetHost');
     if (!h) return;
     h.classList.remove('on');
+    if (ui._chatTimer) { clearInterval(ui._chatTimer); ui._chatTimer = 0; }
     if (ui._keyHandler) document.removeEventListener('keydown', ui._keyHandler);
     setTimeout(() => h.remove(), 240);
     const back = ui._lastFocus;
@@ -278,44 +279,167 @@
       (f.updated_at ? ' · آخر قراءة ' + u.dhm(f.updated_at) + ' (' + u.age(f.updated_at) + ')' : ' · مفيش قراءة');
   };
 
+  /* ---------- كلّم بقلاوة: شات حقيقي مع الوكلاء (dash_messages / dash_replies) ---------- */
+  const CHAT_KEY = 'cd_chat_v1';
+  const CHAT_POLL = 15000;
+
+  function chatLoad() {
+    try { return JSON.parse(localStorage.getItem(CHAT_KEY) || '[]') || []; } catch (e) { return []; }
+  }
+  function chatSave(list) {
+    try { localStorage.setItem(CHAT_KEY, JSON.stringify(list.slice(-40))); } catch (e) {}
+  }
+  function chatId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+
+  /* السياق اللي بيتبعت مع الرسالة: الصفحة + الأرصدة اللي شايفها */
+  ui.chatContext = function () {
+    const f = S.flow || {};
+    const accs = f.accounts || [];
+    const newest = f.updated_at ? new Date(u.iso(f.updated_at)).getTime() : null;
+    const inCur = a => {
+      const t = a.reading_at ? new Date(u.iso(a.reading_at)).getTime() : NaN;
+      return newest != null && !isNaN(t) && Math.abs(newest - t) < 30 * 60000;
+    };
+    const cur = accs.filter(a => a.balance != null && inCur(a));
+    return {
+      page: location.hash || '#/home',
+      title: document.title,
+      balances: {
+        total: cur.reduce((s, a) => s + Number(a.balance || 0), 0),
+        readable: cur.length,
+        accounts: accs.length,
+        updated_at: f.updated_at || null,
+        items: cur.map(a => ({ alias: a.alias, balance: a.balance }))
+      },
+      text: ui.instinctContext(),
+      client_at: new Date().toISOString()
+    };
+  };
+
+  function chatPost(m) {
+    return CD.sb('dash_messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify([{ id: m.id, body: m.body, page: m.page, context: m.context }]),
+      timeout: 15000
+    });
+  }
+
   ui.askInstinct = function (prefill) {
+    if (ui._chatTimer) { clearInterval(ui._chatTimer); ui._chatTimer = 0; }
     ui.sheet({
       title: 'كلّم بقلاوة',
-      body: '<div class="msgbox">' +
-        '<p class="hint">دي بتنسخ رسالتك — مش بتبعتها لوحدها. الصقها في شات بقلاوة اللي بتكلمه منه.</p>' +
-        '<textarea id="msgText" rows="4" class="msg-input" placeholder="اكتب هنا…">' + u.esc(prefill || '') + '</textarea>' +
+      body: '<div class="msgbox chat">' +
+        '<div class="chat-thread" id="chatThread"></div>' +
+        '<textarea id="msgText" rows="3" class="msg-input" placeholder="اكتب هنا…">' + u.esc(prefill || '') + '</textarea>' +
         '<div class="msg-actions">' +
-          '<button type="button" class="btn gold" id="msgSend">انسخ الرسالة</button>' +
-          '<button type="button" class="btn" id="msgCopy">انسخ بس</button>' +
+          '<button type="button" class="btn gold" id="msgSend">ابعت</button>' +
         '</div>' +
-        '<div class="hint" id="msgState"></div>' +
+        '<div class="hint" id="msgState">الرسالة بتروح للوكلاء فعلًا، والرد بيرجع هنا في نفس الشيت.</div>' +
         '<div class="msg-ctx">' + u.esc(ui.instinctContext()) + '</div>' +
       '</div>'
     });
     const body = document.getElementById('sheetBody');
     if (!body) return;
+    const thread = body.querySelector('#chatThread');
     const ta = body.querySelector('#msgText');
     const state = body.querySelector('#msgState');
-    const compose = () => {
-      const txt = (ta.value || '').trim();
-      if (!txt) { state.textContent = 'اكتب حاجة الأول.'; return null; }
-      return txt + '\n\n— ' + ui.instinctContext();
-    };
-    const copy = async text => ui.copyText(text, ta);
     const sendBtn = body.querySelector('#msgSend');
-    const copyBtn = body.querySelector('#msgCopy');
-    if (sendBtn) sendBtn.addEventListener('click', async () => {
-      const text = compose();
-      if (!text) return;
-      const ok = await copy(text);
-      state.textContent = ok ? 'اتنسخت. الصقها في شات بقلاوة وابعت.' : 'مش قادر أنسخ تلقائيًا. انسخ النص بنفسك من الخانة.';
+    let busy = false;
+
+    const render = () => {
+      const list = chatLoad();
+      if (!list.length) {
+        thread.innerHTML = '<div class="hint">مفيش رسايل لسه. اكتب تحت وابعتها.</div>';
+        return;
+      }
+      thread.innerHTML = list.map(m => {
+        let h = '<div class="bubble me' + (m.sent ? '' : ' queued') + '">' + u.esc(m.body) +
+          '<span class="bt">' + u.hm(m.at) + (m.sent ? '' : ' · مستنية الشبكة') + '</span></div>';
+        (m.replies || []).forEach(r => {
+          h += '<div class="bubble them">' + u.esc(r.body) + '<span class="bt">' + u.hm(r.at) + '</span></div>';
+        });
+        return h;
+      }).join('');
+      thread.scrollTop = thread.scrollHeight;
+    };
+
+    /* أي رسالة محفوظة ومش متبعتة بتتبعت أول ما الشبكة ترجع */
+    const flush = async () => {
+      const list = chatLoad();
+      let changed = false;
+      for (const m of list) {
+        if (m.sent) continue;
+        try {
+          await chatPost(m);
+          m.sent = true; m.at = new Date().toISOString(); changed = true;
+        } catch (e) {}
+      }
+      if (changed) { chatSave(list); render(); }
+      return changed;
+    };
+
+    const poll = async () => {
+      const list = chatLoad().filter(m => m.sent);
+      if (!list.length) return;
+      const ids = list.slice(-15).map(m => m.id);
+      try {
+        const rows = await CD.sb('dash_replies?select=message_id,at,body&message_id=in.(' + ids.join(',') + ')&order=at.asc', { timeout: 12000 }) || [];
+        const all = chatLoad();
+        let changed = false;
+        all.forEach(m => {
+          const mine = rows.filter(r => r.message_id === m.id).map(r => ({ at: r.at, body: r.body }));
+          if (JSON.stringify(mine) !== JSON.stringify(m.replies || [])) { m.replies = mine; changed = true; }
+        });
+        if (changed) { chatSave(all); render(); }
+      } catch (e) {}
+    };
+
+    const tick = async () => {
+      if (!document.getElementById('sheetHost')) { clearInterval(ui._chatTimer); ui._chatTimer = 0; return; }
+      await flush();
+      await poll();
+    };
+
+    sendBtn.addEventListener('click', async () => {
+      const txt = (ta.value || '').trim();
+      if (!txt) { state.textContent = 'اكتب حاجة الأول.'; return; }
+      if (busy) return;
+      busy = true; sendBtn.disabled = true;
+      state.innerHTML = '<span class="spin"></span> بيبعت…';
+      const m = { id: chatId(), body: txt, page: location.hash || '#/home', context: ui.chatContext(), at: new Date().toISOString(), sent: false, replies: [] };
+      const list = chatLoad(); list.push(m); chatSave(list); render();
+      ta.value = '';
+      try {
+        await chatPost(m);
+        const l2 = chatLoad();
+        const it = l2.find(x => x.id === m.id);
+        if (it) { it.sent = true; it.at = new Date().toISOString(); chatSave(l2); }
+        state.textContent = 'اتبعتت ✓ — الرد هيظهر هنا أول ما يوصل.';
+        ui.toast('اتبعتت');
+        render();
+        poll();
+      } catch (e) {
+        state.textContent = 'النت واقع — الرسالة اتحفظت هنا وهتتبعت لوحدها أول ما الشبكة ترجع.';
+        render();
+      }
+      busy = false; sendBtn.disabled = false;
     });
-    if (copyBtn) copyBtn.addEventListener('click', async () => {
-      const text = compose();
-      if (!text) return;
-      const ok = await copy(text);
-      state.textContent = ok ? 'اتنسخت. الصقها في شات بقلاوة.' : 'مش قادر أنسخ تلقائيًا. حدد النص وانسخه بنفسك.';
+
+    ta.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); sendBtn.click(); }
     });
+    window.addEventListener('online', () => { flush().then(poll); });
+
+    render();
+    flush().then(poll);
+    ui._chatTimer = setInterval(tick, CHAT_POLL);
   };
 
   /* نسخ نص للحافظة — مشترك بين زرار القراءة وزرار الرسالة */
